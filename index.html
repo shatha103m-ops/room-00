@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -63,9 +62,9 @@ h2{color:var(--plum);font-size:30px;font-weight:500}
 .door-card:focus-visible{outline:3px solid #c69a58;outline-offset:5px}
 .hall{position:relative}
 .door{position:relative;transform-style:preserve-3d;perspective:1100px;transition:filter .5s}
-.door:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(#21152c55,#21152c77),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800') center/cover;transform-origin:right center;transform:perspective(1100px) rotateY(0deg);backface-visibility:hidden;transition:transform .95s cubic-bezier(.2,.75,.25,1);box-shadow:inset -8px 0 14px #0005;z-index:1}
+.door:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(#21152c55,#21152c77),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800') center/cover;transform-origin:right center;transition:transform .95s cubic-bezier(.2,.75,.25,1);box-shadow:inset -8px 0 14px #0005;z-index:1}
 .door strong{position:relative;z-index:2;transition:opacity .35s .15s}
-.door.opening:before{transform:perspective(1100px) rotateY(-102deg)}
+.door.opening:before{transform:rotateY(-102deg)}
 .door.opening strong{opacity:0}
 #room{background:linear-gradient(140deg,#fffaf4,#f1e6f2)}
 .room{max-width:1150px;margin:auto;padding:100px 15px 50px}
@@ -175,12 +174,63 @@ input,textarea{border:1px solid #d6c5dc;border-radius:9px;padding:11px;backgroun
 .step-dots span.active{background:#76548b;width:20px;border-radius:8px}
 footer{text-align:center;padding:25px;color:#8c7c91;font-size:11px}
 @media(max-width:600px){.room{padding:90px 10px 35px}.panel{padding:13px}.section{padding:13px}.daytab{font-size:10px}.item{align-items:flex-start;flex-direction:column}.item-photo{width:100%;height:150px}.item button{width:100%}.step-nav button{min-width:105px;padding:10px 13px}.profile-photo{height:270px}.doors{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);grid-template-rows:repeat(2,minmax(190px,auto));padding:18px 8px 25px;gap:22px 5px}.door-card{width:100%;min-height:190px;padding:12px 9px;border-width:6px;border-bottom-width:9px;border-radius:75px 75px 4px 4px}.door-card h3{font-size:16px;margin:25px 0 4px}.door-card p{font-size:10px}.door-card span{font-size:9px}.door-lock{width:20px;height:20px;right:7px}.door-card:nth-child(even) .door-lock{left:7px}.door-lock:after{left:7px;top:5px;width:4px;height:8px}.door{height:300px}}
+
+/* ROOM 00 — cinematic layer */
+:root{--r00-night:#100d16;--r00-glow:#d7b77d;--r00-violet:#60466d}
+html{scroll-behavior:smooth}
+body{background:#120e18}
+body:after{content:"";position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.10;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+.scene.active{animation:r00SceneIn .72s cubic-bezier(.2,.7,.2,1) both}
+@keyframes r00SceneIn{from{opacity:0;transform:scale(1.018);filter:blur(5px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+#entrance{position:relative;isolation:isolate;overflow:hidden;background:#100d16}
+#entrance .r00EntranceVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(.43) saturate(.72);transform:scale(1.04);animation:r00VideoDrift 28s ease-in-out infinite alternate}
+#entrance:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 42%,#9a75452b,transparent 42%),linear-gradient(180deg,#110d1dbb,#1c1228a8 48%,#100d16e8)}
+@keyframes r00VideoDrift{from{transform:scale(1.04) translateX(0)}to{transform:scale(1.13) translateX(-1.5%)}}
+#entrance .entrance{position:relative;z-index:1}
+#entrance .entrance h1{text-shadow:0 5px 32px #000b}
+#entrance .entrance .kicker{color:#e5c58e}
+#entrance .door{border-color:#c9a66e;box-shadow:0 0 0 4px #34243c,0 0 45px #d6ad6833,0 25px 70px #000a}
+#entrance .door:after{content:"";position:absolute;inset:-18px;border:1px solid #d5b47a55;border-radius:160px 160px 10px 10px;animation:r00DoorGlow 4s ease-in-out infinite}
+@keyframes r00DoorGlow{0%,100%{opacity:.25;transform:scale(.99)}50%{opacity:.8;transform:scale(1.015)}}
+#entrance .door.opening{filter:brightness(1.35)}
+#hallway{position:relative;isolation:isolate;background-color:#17111e;background-blend-mode:screen}
+#hallway:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 20%,#c49b5a16,transparent 42%),linear-gradient(90deg,#17111e55,#17111e12 50%,#17111e55)}
+.hall h2{color:#f3e6d4;text-shadow:0 2px 20px #0008}
+.hall>p{color:#e0d2e0}
+.doors{background:linear-gradient(90deg,#221a2b,#47374a 50%,#221a2b);border-color:#8c7390;box-shadow:inset 0 0 90px #0b0810aa,0 20px 60px #0007}
+.doors:before{background:repeating-linear-gradient(180deg,#fff1 0 2px,transparent 2px 54px),linear-gradient(90deg,#4b3c50,#b8a5a8 24%,#e7d8c9 50%,#b8a5a8 76%,#4b3c50)}
+.door-card{border-color:#9b7d9c;box-shadow:inset 0 0 0 2px #e0c58f,0 8px 0 #211927,0 18px 35px #0008}
+.door-card:after{background:linear-gradient(0deg,#100c16f5,#100c1640 90%)}
+.door-card:hover{transform:perspective(900px) rotateY(0) translateY(-5px);box-shadow:inset 0 0 0 2px #f0d6a0,0 8px 0 #211927,0 28px 45px #0009}
+.door-card:nth-child(even):hover{transform:perspective(900px) rotateY(0) translateY(-5px)}
+.door-card h3{color:#f2d39a}
+#room{background:radial-gradient(ellipse at 50% 0%,#fff9f1,#f3e8f1 65%,#e7dbe9)}
+.room-head h2{color:#35253f}
+.panel{box-shadow:0 18px 55px #33203e13;border-color:#dfd0df}
+.hero{overflow:hidden;isolation:isolate;box-shadow:0 14px 40px #2013292b}
+.hero:before{z-index:1;background:linear-gradient(0deg,#100b17ed,#100b171c 78%)}
+.hero>div{z-index:2;text-shadow:0 2px 12px #0009}
+.hero .r00HeroVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(.52) saturate(.72);transform:scale(1.03);animation:r00VideoDrift 25s ease-in-out infinite alternate}
+.section.active{animation:r00SectionIn .55s ease both}
+@keyframes r00SectionIn{from{opacity:0;transform:translateY(14px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+.place,.person,.clue,.note{transition:transform .35s,box-shadow .35s,filter .35s}
+.place:hover,.person:hover{transform:translateY(-4px);box-shadow:0 16px 30px #21152c24;filter:brightness(1.04)}
+.person-photo{background-size:cover!important;background-position:center 30%!important;position:relative;overflow:hidden}
+.person-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#140f1d55,transparent 55%);pointer-events:none}
+.profile-photo{background-size:cover!important;background-position:center 30%!important;box-shadow:0 15px 45px #21152c35}
+#r00Curtain{position:fixed;inset:0;z-index:9998;pointer-events:none;background:radial-gradient(ellipse at center,#2b2033,#08070b 78%);opacity:0;transition:opacity .28s ease}
+#r00Curtain.show{opacity:1}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
 <header><div class="logo">الغرفة <span>00</span></div><small>كل باب يخفي حكاية ✦</small></header>
 
 <section class="scene active" id="entrance">
+ <video class="r00EntranceVideo" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200">
+  <source src="https://videos.pexels.com/video-files/33476208/14241231_1080_1920_60fps.mp4" type="video/mp4">
+ </video>
  <div class="entrance">
   <div class="kicker">A WORLD OF STORIES · ROOM 00</div>
   <h1>هناك حكاية تنتظرك<br><span>خلف هذا الباب</span></h1>
@@ -332,7 +382,20 @@ function load(){
 let S=load();
 function save(){localStorage.setItem(KEY,JSON.stringify(S));updateProgress()}
 let doorBusy=false;
-function go(id){document.querySelectorAll('.scene').forEach(x=>x.classList.remove('active'));$(id).classList.add('active')}
+function go(id){
+ const curtain=$('r00Curtain');
+ if(curtain)curtain.classList.add('show');
+ setTimeout(()=>{
+  document.querySelectorAll('.scene').forEach(x=>x.classList.remove('active'));
+  $(id).classList.add('active');
+  if(id==='hallway'){
+   const mainDoor=document.querySelector('#entrance .door');
+   if(mainDoor)mainDoor.classList.remove('opening');
+   document.querySelectorAll('.door-card').forEach(d=>d.classList.remove('opening'));
+  }
+  if(curtain)curtain.classList.remove('show');
+ },260)
+}
 function openDoor(){
  if(doorBusy)return;doorBusy=true;
  const door=document.querySelector('#entrance .door');door.classList.add('opening');
@@ -340,18 +403,22 @@ function openDoor(){
 }
 function enterRoom(id,el){
  if(doorBusy)return;doorBusy=true;
- if(el){el.classList.add('opening')}
+ if(el)el.classList.add('opening');
+ const curtain=$('r00Curtain');
+ if(curtain)curtain.classList.add('show');
  setTimeout(()=>{
- document.querySelectorAll('.scene').forEach(x=>x.classList.remove('active'));
- $('room').classList.add('active');
- document.querySelectorAll('.panel').forEach(x=>x.classList.remove('show'));
- $(id).classList.add('show');
- const titles={cases:['غرفة التحقيق','قضية جائع قرية الأون · أربعة أيام من البحث.'],archive:['الأرشيف المحظور','همسة اليوم تنتظرك.'],messages:['الرسائل المجهولة','اترك أثرًا دون أن تترك اسمك.'],hiddenRoom:['الباب الأسود','ملف مستقل لم يُكشف سره بعد.']};
- $('roomTitle').textContent=titles[id][0];
- $('roomDesc').textContent=titles[id][1];
- if(id==='cases'){checkUnlock();renderDay(dayNow)}
- if(id==='archive')resetWhisperRoom();else stopWhisperSound();
- doorBusy=false;
+  document.querySelectorAll('.scene').forEach(x=>x.classList.remove('active'));
+  $('room').classList.add('active');
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('show'));
+  $(id).classList.add('show');
+  const titles={cases:['غرفة التحقيق','قضية جائع قرية الأون · أربعة أيام من البحث.'],archive:['الأرشيف المحظور','همسة اليوم تنتظرك.'],messages:['الرسائل المجهولة','اترك أثرًا دون أن تترك اسمك.'],hiddenRoom:['الباب الأسود','ملف مستقل لم يُكشف سره بعد.']};
+  $('roomTitle').textContent=titles[id][0];
+  $('roomDesc').textContent=titles[id][1];
+  if(id==='cases'){checkUnlock();renderDay(dayNow)}
+  if(id==='archive')resetWhisperRoom();else stopWhisperSound();
+  if(el)el.classList.remove('opening');
+  if(curtain)curtain.classList.remove('show');
+  doorBusy=false;
  },650)
 }
 let whisperAudioContext=null;
@@ -511,15 +578,36 @@ function selectDay(i){
 }
 
 function updateProgress(){
- let count=S.clues.length;
- $('progressBar').style.width=Math.min(100,count/12*100)+'%';
- $('progressText').textContent='جمعت '+count+' دليلًا حتى الآن.';
+ const day=D[dayNow]||D[0];
+ const required=day.places.flatMap(place=>place.items.map(item=>item[2]));
+ const count=required.filter(id=>S.clues.includes(id)).length;
+ const total=required.length||1;
+ $('progressBar').style.width=Math.min(100,count/total*100)+'%';
+ $('progressText').textContent='أدلة هذا اليوم: '+count+' من '+required.length+'.';
+}
+
+function characterPortrait(kind){
+ const commonStart=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760"><defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#65506f"/><stop offset="1" stop-color="#17121e"/></linearGradient>
+ <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9ae8c"/><stop offset="1" stop-color="#a96f55"/></linearGradient>
+ <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eee5d5"/><stop offset="1" stop-color="#9b8b83"/></linearGradient>
+ </defs><rect width="600" height="760" fill="url(#bg)"/><circle cx="300" cy="290" r="210" fill="#c59a5a" opacity=".10"/><path d="M65 760 Q80 545 210 510 L390 510 Q520 545 535 760Z" fill="#292331"/>`;
+ let figure='';
+ if(kind==='saleh'){
+  figure=`<path d="M130 760 Q145 545 250 520 L350 520 Q455 545 470 760Z" fill="#35443e"/><path d="M190 190 Q190 70 300 70 Q410 70 410 190 L390 315 L210 315Z" fill="#eee7d8"/><path d="M180 170 Q300 30 420 170 L398 245 Q300 185 202 245Z" fill="#f4efe4"/><path d="M180 164 Q300 115 420 164" fill="none" stroke="#17141b" stroke-width="17"/><ellipse cx="300" cy="295" rx="105" ry="135" fill="url(#skin)"/><path d="M195 280 Q205 135 300 150 Q395 135 405 280 Q365 220 300 220 Q235 220 195 280" fill="#b9b5ae"/><path d="M220 330 Q300 410 380 330 Q370 440 300 440 Q230 440 220 330" fill="#d0cbc2"/><path d="M250 290 Q270 280 285 292 M315 292 Q335 280 350 290" stroke="#40302d" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M300 300 L288 340 L310 345" stroke="#855b49" stroke-width="7" fill="none"/><path d="M255 390 Q300 410 345 390" stroke="#70483e" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+ }else if(kind==='nabil'){
+  figure=`<path d="M105 760 Q125 540 235 510 L365 510 Q475 540 495 760Z" fill="#e8e5df"/><path d="M230 500 L300 600 L370 500 L405 760 L195 760Z" fill="#f7f4ed"/><path d="M250 515 L300 590 L350 515" fill="none" stroke="#8b7b72" stroke-width="8"/><path d="M375 560 Q455 570 420 655" fill="none" stroke="#403849" stroke-width="13"/><circle cx="418" cy="665" r="18" fill="none" stroke="#403849" stroke-width="9"/><ellipse cx="300" cy="295" rx="105" ry="135" fill="url(#skin)"/><path d="M198 275 Q195 150 300 145 Q410 150 402 280 L380 235 Q320 205 240 238Z" fill="#302a2a"/><path d="M230 290 Q260 280 280 292 M320 292 Q340 280 370 290" stroke="#3d2d2b" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M300 300 L288 345 L310 350" stroke="#855b49" stroke-width="7" fill="none"/><path d="M265 390 Q300 400 335 390" stroke="#75493d" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="265" y="525" width="70" height="85" rx="8" fill="#d8d3cb"/><path d="M300 540 L300 585 M278 562 L322 562" stroke="#76548b" stroke-width="7"/>`;
+ }else{
+  figure=`<path d="M115 760 Q130 545 235 515 L365 515 Q470 545 485 760Z" fill="#6b5140"/><path d="M205 520 L300 615 L395 520 L425 760 L175 760Z" fill="#725846"/><ellipse cx="300" cy="295" rx="108" ry="137" fill="url(#skin)"/><path d="M190 280 Q185 135 300 135 Q415 135 410 280 L390 220 Q300 185 210 235Z" fill="#c5c0b7"/><path d="M225 300 Q250 285 280 298 M320 298 Q350 285 375 300" stroke="#51403a" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M300 305 L286 345 L312 350" stroke="#855b49" stroke-width="7" fill="none"/><path d="M220 355 Q300 455 380 355 Q365 470 300 470 Q235 470 220 355" fill="#c7c0b4"/><path d="M255 400 Q300 420 345 400" stroke="#70483e" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M200 535 L400 535 L380 700 L220 700Z" fill="#493354" opacity=".85"/><path d="M240 575 Q300 600 360 575" stroke="#c69a58" stroke-width="6" fill="none"/>`;
+ }
+ const svg=commonStart+figure+`<rect x="22" y="22" width="556" height="716" rx="12" fill="none" stroke="#d0ac73" stroke-opacity=".55" stroke-width="3"/><text x="300" y="710" text-anchor="middle" fill="#f2d6a2" font-family="Arial,sans-serif" font-size="20" letter-spacing="7">ROOM 00</text></svg>`;
+ return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
 }
 
 const people=[
-{id:'rafed',name:'صالح',role:'شيخ القرية',desc:'الرجل الذي يثق به أهل القرية. يتحدث بهدوء، ويصر على أن الأون آمنة.',photo:'https://images.pexels.com/photos/16782477/pexels-photo-16782477.jpeg?auto=compress&cs=tinysrgb&w=900'},
-{id:'nael',name:'نبيل',role:'الطبيب',desc:'يعرف تفاصيل صحة أهل القرية، ويبدو أنه يعرف أكثر مما يقوله.',photo:'https://s.yimg.com/ny/api/res/1.2/3ggAOR45NY9EDu5kZhvegg--/YXBwaWQ9aGlnaGxhbmRlcjt3PTIwNDg7aD0xMTUyO2NmPXdlYnA-/https%3A/media.zenfs.com/en-US/homerun/stat_news_484/96842eb4d1661559f46c16fa02949a79'},
-{id:'salem',name:'سالم',role:'صاحب متجر الحلوى',desc:'رجل مسن محبوب من الأطفال. متجره جزء من ذاكرة القرية.',photo:'https://media.timeout.com/images/105298292/image.jpg'}
+{id:'rafed',name:'صالح',role:'شيخ القرية',desc:'الرجل الذي يثق به أهل القرية. يتحدث بهدوء، ويصر على أن الأون آمنة.',photo:characterPortrait('saleh')},
+{id:'nael',name:'نبيل',role:'الطبيب',desc:'يعرف تفاصيل صحة أهل القرية، ويبدو أنه يعرف أكثر مما يقوله.',photo:characterPortrait('nabil')},
+{id:'salem',name:'سالم',role:'صاحب متجر الحلوى',desc:'رجل مسن محبوب من الأطفال. متجره جزء من ذاكرة القرية.',photo:characterPortrait('salem')}
 ];
 
 const D=[
@@ -550,7 +638,7 @@ const D=[
   {id:'square',name:'ساحة القرية',desc:'هنا يجتمع أهل الأون، وهنا تتغير رواياتهم.',pic:'https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=800',items:[['لوحة الإعلانات','ورقة قديمة عن الأسطورة ممزقة من المنتصف.','clue_legend'],['ساعة الساحة','توقفت عند وقت محدد، لكن أحدهم أعاد تشغيلها لاحقًا.','clue_clock']]}
  ],
  puzzles:[
-  {id:'p1',title:'ثلاث حوادث... تفصيلة واحدة',text:'بعد مقارنة خيوط الاختفاء، من الشخص الذي تقود إليه الأدلة بوصفه الرابط بين الحوادث؟',options:['صالح','نبيل','سالم','صاحب المخبز'],answer:['سالم'],hint:'راجع الأدلة التي تربط بين مواقع الاختفاء.'},
+  {id:'p1',title:'ثلاث حوادث... تفصيلة واحدة',text:'مريم اختفت في طريق المخبز، وهدى قرب البئر، وليلى من منزل مغلق. ما الشيء المشترك الذي يجب أن تبحث عنه في إفادات أهل القرية قبل أن تربط الحوادث؟',answer:['الوقت','التوقيت','الليل','الوقت نفسه'],hint:'لا تبحث عن مكان واحد. قارن متى شوهدت كل امرأة آخر مرة.'},
   {id:'p2',title:'العلامة في دفتر المخبز',text:'في دفتر المخبز وجدت علامة بجانب اسم مريم. اقرأ الدليل مرة أخرى: هل العلامة تعني طلبًا عاديًا أم أن هناك شيئًا غير مكتمل؟ اكتب: طلب أو ناقص.',answer:['ناقص','غير مكتمل'],hint:'الصفحة لا تسجل طلبًا مكتملًا.'}
  ],
  ending:'قبل أن تغادر الساحة، وجدت ورقة صغيرة تحت حجر قرب لوحة الإعلانات. لم يكن عليها اسم، فقط جملة واحدة: «لا تبحثوا عن الوحش في الغابة... ابحثوا عمّن يعرف مواعيد خروج النساء».'
@@ -708,11 +796,15 @@ const D=[
 
 واجهته في المتجر. لم ينكر هذه المرة. نظر إلى الباب الخلفي وقال بصوت منخفض: «لم يكن من المفترض أن تصل إلى هنا».
 
-وهنا فهمت الحقيقة: سالم هو من دبّر اختطاف مريم وهدى وليلى، ونقلهن إلى المخزن السفلي عبر الممر القديم. نبيل ساعده بإعطاء هدى المهدئ وإخفاء زيارتها، بينما تستّر صالح على وجود الممر لحماية سمعته.
+ثم انطفأت الإضاءة للحظة.
 
-لم يكن وحش الأون حقيقيًا. كانت الأسطورة مجرد ستار أخفى خلفه جريمة بشرية.
+حين عادت، كان الباب الخلفي مواربًا، والهواء البارد القادم من خلفه يحمل رائحة تراب رطب. لم تجد أمامك اعترافًا، ولا إجابة مباشرة؛ وجدت أثر حذاء حديثًا ينتهي عند عتبة مخفية.
 
-لكن بقي سؤال واحد: هل ستصل إلى النساء قبل أن يختفي سالم؟`,
+كل شيء أصبح قريبًا، لكن شيئًا واحدًا ما زال ناقصًا: الدليل الذي يربط الطريق بصاحبه، ويثبت من كان يعرف مواعيد النساء قبل اختفائهن.
+
+لم تعد الأسطورة هي ما يخيفك الآن. ما يخيفك أن الشخص الذي تبحث عنه قد يكون عرف أنك وصلت إليه.
+
+هل ستجمع آخر الخيوط قبل أن يختفي الأثر؟`,
  quote:'«آخر سؤال في القضية ليس: من يبدو مخيفًا؟ بل: من تتفق أفعاله مع الأدلة؟»',
  places:[
   {id:'lastHouse',name:'منزل ليلى مرة أخرى',desc:'أعد فحص المكان بعد جمع الأدلة السابقة.',pic:'https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=800',items:[['تفصيلة النافذة','عند إعادة الفحص، تلاحظ خدشًا لا يظهر من الخارج.','clue_finalwindow'],['موضع الفنجان','الفنجان ليس في الموضع الذي وصفه أول شاهد.','clue_finalcup']]},
@@ -732,6 +824,14 @@ function renderDay(i){
  dayNow=i;updateTabs();
  let d=D[i];
  $('hero').style.backgroundImage='url("'+d.image+'")';
+ const oldHeroVideo=$('hero').querySelector('.r00HeroVideo');
+ if(oldHeroVideo)oldHeroVideo.remove();
+ if(i===3){
+  const v=document.createElement('video');
+  v.className='r00HeroVideo';v.autoplay=true;v.muted=true;v.loop=true;v.playsInline=true;v.preload='metadata';
+  v.innerHTML='<source src="https://videos.pexels.com/video-files/29102566/12573180_3840_2160_30fps.mp4" type="video/mp4">';
+  $('hero').prepend(v);
+ }
  $('heroKicker').textContent='DAY 0'+(i+1)+' · ROOM 00';
  $('heroTitle').textContent=d.title;
  $('heroSub').textContent=d.sub;
@@ -817,20 +917,7 @@ function renderPuzzles(){
   box.innerHTML='<h4>'+p.title+'</h4><p>'+p.text+'</p>';
   if(solved){box.innerHTML+='<div class="feedback">تم حل اللغز ✓</div>'}
   else{
-   let input;
-if(p.options){
- input=document.createElement('select');
- input.innerHTML='<option value="">اختر الإجابة</option>';
- p.options.forEach(option=>{
-  let item=document.createElement('option');
-  item.value=option;
-  item.textContent=option;
-  input.appendChild(item);
- });
-}else{
- input=document.createElement('input');
- input.placeholder='اكتب إجابتك هنا';
-}
+   let input=document.createElement('input');input.placeholder='اكتب إجابتك هنا';
    let btn=document.createElement('button');btn.className='gold';btn.textContent='تحقق من الإجابة';
    let feedback=document.createElement('div');feedback.className='feedback';
    btn.onclick=()=>{
@@ -1060,38 +1147,132 @@ function finishDay(){
  }else{
   $('endTitle').textContent='وصلت إلى نهاية التحقيق';
   $('endText').textContent=D[3].ending;
-  $('unlockText').textContent='تم إنقاذ النساء، وكُشف مخبأ سالم، وأُغلقت أبواب المكان الذي بدأت منه الحكاية. ظن الجميع أن الحقيقة اكتملت… حتى وصلت رسالة لم يكن يفترض أن تصل.';
-
-  // الرسالة السرية التي تظهر بعد نهاية القضية الأولى
-  const oldTeaser=$('caseTeaser');
-  if(oldTeaser)oldTeaser.remove();
-  const teaser=document.createElement('div');
-  teaser.id='caseTeaser';
-  teaser.style.cssText='margin-top:26px;padding:22px 18px;border:1px solid #c69a58;border-radius:12px;background:linear-gradient(145deg,#21182c,#382640);text-align:center;box-shadow:0 12px 35px #120b1c66;animation:fade .9s ease both;';
-  teaser.innerHTML=`
-   <div style="color:#c69a58;font-size:10px;letter-spacing:3px;font-weight:700;margin-bottom:12px">ROOM 00 · INCOMING MESSAGE</div>
-   <h3 style="color:#f5d49e;font-size:19px;margin:0 0 18px">تم استلام الرسالة للتو</h3>
-   <div style="height:1px;background:linear-gradient(90deg,transparent,#c69a58,transparent);margin:0 8px 18px"></div>
-   <p style="color:#fff7ec;line-height:2.15;font-size:14px;margin:0 0 10px">«إلى المحققين الذين ظنوا أنهم أنهوا اللعبة…<br>أحسنتم.<br>وجدتم الوحش، وكشفتم مخبأه، وأنقذتم ضحاياه.<br>لكن لدي سؤال واحد…<br>من أخبر سالم أنكم تقتربون منه؟<br>ومن كان يرسل له أسماء النساء ومواعيد خروجهن؟<br>سالم لم يكن يختار ضحاياه وحده…»</p>
-   <p style="color:#f5d49e;line-height:2;font-size:14px;font-weight:700;margin:18px 0">«إذا كنتم تظنون أنكم وجدتم الوحش… فأنتم لم تبحثوا عن صاحبه بعد.»</p>
-   <p style="color:#c9b9ce;text-align:left;font-size:12px;margin:0 4px 22px">— مجهول</p>
-   <div style="height:1px;background:linear-gradient(90deg,transparent,#c69a58,transparent);margin:0 8px 20px"></div>
-   <div style="color:#c69a58;font-size:11px;letter-spacing:4px;font-weight:700;margin-bottom:10px">ROOM 00</div>
-   <h3 style="color:#fff7ec;font-size:20px;margin:0 0 8px">القضية الأولى: انتهت</h3>
-   <p style="color:#f5d49e;font-size:14px;font-weight:600;margin:0 0 12px">لكن اللعبة لم تنتهِ بعد…</p>
-   <p style="color:#fff7ec;font-size:16px;font-weight:700;margin:0">هل تجرؤون على فتح الملف التالي؟</p>
-   <p style="color:#9d8ba5;font-size:10px;letter-spacing:2px;margin:22px 0 0">THE NEXT FILE IS WAITING</p>
-  `;
-  $('dayEnd').appendChild(teaser);
+  $('unlockText').textContent='تم إغلاق القضية. راجع الأدلة: سالم هو المختطف، ونبيل ساعده بإخفاء زيارة هدى وإعطائها المهدئ، بينما أخفى صالح حقيقة الممر لحماية سمعته. لقد انتهت الأسطورة، وظهرت الحقيقة.';
   S.finished=true;
  }
  save();updateTabs();
  $('dayEnd').scrollIntoView({behavior:'smooth',block:'center'});
 }
 
+
+/* Cinematic transition curtain */
+const r00Curtain=document.createElement('div');
+r00Curtain.id='r00Curtain';
+document.body.appendChild(r00Curtain);
+
+/* ROOM 00 — final cinematic reveal */
+(function(){
+ const css=document.createElement('style');
+ css.textContent=`
+ #r00Cinema{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;padding:14px;background:radial-gradient(ellipse at center,#392844,#09080d 72%);color:#f7efe5}
+ #r00Cinema.open{display:flex;animation:r00CinemaIn .65s both}
+ @keyframes r00CinemaIn{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
+ #r00Cinema .frame{width:min(920px,100%);max-height:94vh;overflow:auto;border:1px solid #a78350;background:linear-gradient(145deg,#1c1721,#0c0a0f);box-shadow:0 30px 100px #000c;position:relative}
+ #r00Cinema .frame:before{content:"";position:absolute;inset:9px;border:1px solid #c6a36b44;pointer-events:none}
+ #r00Cinema .image{height:clamp(190px,38vh,360px);background:#08070a center/cover;position:relative}
+ #r00Cinema .image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#100d14,transparent 65%),linear-gradient(90deg,#100d1466,transparent,#100d1466)}
+ #r00Cinema .copy{padding:22px clamp(18px,5vw,48px) 28px;text-align:center;position:relative}
+ #r00Cinema .tag{font-size:10px;letter-spacing:4px;color:#c8a46c}
+ #r00Cinema h2{font-size:clamp(23px,4vw,38px);color:#f0d7a9;margin:12px 0}
+ #r00Cinema .text{font-size:15px;line-height:2.2;color:#e8dfe9;white-space:pre-line;max-width:700px;margin:0 auto 20px}
+ #r00Cinema .controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+ #r00Cinema button{min-width:150px;border-radius:28px;padding:12px 20px;cursor:pointer;font:inherit}
+ #r00Cinema .next{background:linear-gradient(120deg,#886343,#59402f);color:white;border:1px solid #d2ad72}
+ #r00Cinema .close{background:#211a27;color:#eee;border:1px solid #69546f}
+ #r00Cinema .progress{height:2px;background:#4c3a50;margin:0 22px 18px}
+ #r00Cinema .progress span{display:block;height:100%;background:#d2ad72;transition:width .4s}
+ #r00Cinema .stamp{font:700 11px Georgia;letter-spacing:4px;color:#d2ad72;border:1px solid #94734c;padding:10px 18px;display:inline-block;transform:rotate(-4deg);margin:8px}
+ @media(max-width:600px){#r00Cinema .copy{padding:18px 16px 24px}#r00Cinema .text{font-size:13px}}
+ `;
+ document.head.appendChild(css);
+ const layer=document.createElement('div');
+ layer.id='r00Cinema';layer.setAttribute('aria-live','polite');
+ layer.innerHTML=`
+ <div class="frame">
+  <div class="image" id="r00Image"></div>
+  <div class="copy">
+   <div class="tag" id="r00Tag">ROOM 00 · FINAL FILE</div>
+   <h2 id="r00Title"></h2>
+   <div class="text" id="r00Text"></div>
+   <div id="r00Extra"></div>
+   <div class="controls">
+    <button class="next" id="r00Next">تابع المشهد ←</button>
+    <button class="close" id="r00Close">العودة للتحقيق</button>
+   </div>
+  </div>
+  <div class="progress"><span id="r00Progress"></span></div>
+ </div>`;
+ document.body.appendChild(layer);
+ const scenes=[
+  {tag:'ROOM 00 · FINAL FILE',title:'الملف الذي انتظرتموه',text:'اكتمل التحقيق. كل أثر قاد إلى مكان، وكل تناقض قاد إلى صاحبه. لم يبقَ إلا كشف الحقيقة كاملة.',image:()=>D[3].image},
+  {tag:'THE HIDDEN PASSAGE',title:'الطريق الذي لم يكن موجودًا',text:'الممر يبدأ خلف البئر، ويمتد إلى المخزن السفلي المتصل بمستودع متجر الحلوى. لم تكن الاختفاءات حوادث منفصلة؛ كان هناك طريق واحد أخفى أثر النساء الثلاث.',image:()=>D[3].places.find(p=>p.id==='lastHouse')?.pic||D[3].image},
+  {tag:'IDENTITY CONFIRMED',title:'سالم — صاحب الخطة',text:'سالم، صاحب متجر الحلوى، هو من دبّر اختطاف مريم وهدى وليلى. استخدم الممر القديم لنقلهن إلى المخزن السفلي، واستغل معرفته بعادات القرية ومواعيد خروج النساء ليبقى بعيدًا عن الشبهات.',image:()=>people.find(p=>p.id==='salem')?.photo||D[3].image},
+  {tag:'THE ACCOMPLICE',title:'نبيل — ما أخفاه السجل',text:'نبيل ساعد سالم. أعطى هدى مهدئًا، ثم أخفى زيارتها من السجل خوفًا من انكشافه. لم يكن يعرف الخطة كاملة، لكنه أخفى جزءًا حاسمًا من الحقيقة.',image:()=>people.find(p=>p.id==='nael')?.photo||D[3].image},
+  {tag:'THE SILENT SECRET',title:'صالح — توقيع قديم',text:'صالح أخفى وجود الممر ووقّع على إغلاق بابه قديمًا، ثم كذب لحماية سمعته. لم يكن شريكًا في خطة الخطف، لكنه أخفى الحقيقة التي كان يجب أن يكشفها.',image:()=>people.find(p=>p.id==='rafed')?.photo||D[3].image},
+  {tag:'THE LAST REVEAL',title:'لم يكن هناك وحش',text:'كان الخطر إنسانًا يعرف القرية، ويعرف عادات أهلها، ويعرف كيف يجعل الجميع يصدقون الأسطورة. وصلتم إلى الحقيقة، لكن الرسالة التي تنتظركم قد تغيّر معنى النهاية.',image:()=>D[3].image,stamp:true}
+ ];
+ let index=0;
+ const byId=id=>document.getElementById(id);
+ function draw(){
+  const scene=scenes[index];
+  byId('r00Tag').textContent=scene.tag;
+  byId('r00Title').textContent=scene.title;
+  byId('r00Text').textContent=scene.text;
+  byId('r00Image').style.backgroundImage='url("'+scene.image()+'")';
+  byId('r00Extra').innerHTML=scene.stamp?'<div class="stamp">CASE CLOSED · 001</div>':'';
+  byId('r00Progress').style.width=((index+1)/scenes.length*100)+'%';
+  byId('r00Next').textContent=index===scenes.length-1?'اختم القضية نهائيًا':'اكشف المشهد التالي ←';
+  byId('r00Close').style.display=index===0?'':'none';
+ }
+ function close(){
+  layer.classList.remove('open');
+  document.body.style.overflow='';
+ }
+ function finish(){
+  close();
+  const end=byId('dayEnd');
+  end.style.display='block';
+  byId('endTitle').textContent='وصلت إلى نهاية التحقيق';
+  byId('endText').textContent=D[3].ending;
+  byId('unlockText').textContent='أُغلقت القضية بعد كشف دور سالم ونبيل وصالح. لكن الرسالة الأخيرة تشير إلى أن شخصًا آخر كان يعرف تحركات النساء قبل اختفائهن.';
+  const old=byId('caseTeaser');if(old)old.remove();
+  const teaser=document.createElement('div');teaser.id='caseTeaser';
+  teaser.style.cssText='margin-top:26px;padding:22px 18px;border:1px solid #c69a58;border-radius:12px;background:linear-gradient(145deg,#21182c,#382640);text-align:center;box-shadow:0 12px 35px #120b1c66';
+  teaser.innerHTML=`
+   <div style="color:#c69a58;font-size:10px;letter-spacing:3px;font-weight:700;margin-bottom:12px">ROOM 00 · INCOMING MESSAGE</div>
+   <h3 style="color:#f5d49e;font-size:19px;margin:0 0 18px">تم استلام الرسالة للتو</h3>
+   <p style="color:#fff7ec;line-height:2.15;font-size:14px">«إلى المحققين الذين ظنوا أنهم أنهوا اللعبة…<br>أحسنتم.<br>وجدتم الوحش، وكشفتم مخبأه، وأنقذتم ضحاياه.<br>لكن لدي سؤال واحد…<br>من أخبر سالم أنكم تقتربون منه؟<br>ومن كان يرسل له أسماء النساء ومواعيد خروجهن؟<br>سالم لم يكن يختار ضحاياه وحده…»</p>
+   <p style="color:#f5d49e;line-height:2;font-size:14px;font-weight:700">«إذا كنتم تظنون أنكم وجدتم الوحش… فأنتم لم تبحثوا عن صاحبه بعد.»</p>
+   <p style="color:#c9b9ce;text-align:left;font-size:12px">— مجهول</p>
+   <div style="height:1px;background:linear-gradient(90deg,transparent,#c69a58,transparent);margin:18px 8px"></div>
+   <div style="color:#c69a58;font-size:11px;letter-spacing:4px">ROOM 00</div>
+   <h3 style="color:#fff7ec;font-size:20px">القضية الأولى: انتهت</h3>
+   <p style="color:#f5d49e;font-size:14px;font-weight:600">لكن اللعبة لم تنتهِ بعد…</p>
+   <p style="color:#fff7ec;font-size:16px;font-weight:700">هل تجرؤون على فتح الملف التالي؟</p>
+   <p style="color:#9d8ba5;font-size:10px;letter-spacing:2px">THE NEXT FILE IS WAITING</p>`;
+  end.appendChild(teaser);
+  S.finished=true;save();updateTabs();
+  end.scrollIntoView({behavior:'smooth',block:'center'});
+ }
+ byId('r00Next').addEventListener('click',()=>{
+  if(index<scenes.length-1){index++;draw()}else finish()
+ });
+ byId('r00Close').addEventListener('click',close);
+ const originalFinishDay=finishDay;
+ finishDay=function(){
+  if(dayNow!==3)return originalFinishDay();
+  const req=dayRequirements();
+  $('dayEnd').style.display='block';
+  if(!req.complete)return originalFinishDay();
+  if(!S.completedAt[3])S.completedAt[3]=Date.now();
+  save();index=0;layer.classList.add('open');document.body.style.overflow='hidden';draw();
+ };
+})();
+
 checkUnlock();
 updateProgress();
 renderStepNav();
 </script>
+<!-- Atmospheric stock footage: Pexels video pages 33476208 and 29102566. -->
 </body>
 </html>
