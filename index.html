@@ -314,6 +314,12 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #d7b77d;outli
 
 /* CASE 001 — immersive detective game redesign (scoped to the case only) */
 #hallway .hall h2{color:#fff5df!important;text-shadow:0 3px 18px #000,0 0 28px #000!important}
+/* HALLWAY — clearer lettering and a moving underline beneath the full sentence */
+#hallway .hall h2{color:#fff8e9!important;text-shadow:0 2px 5px #09070c,0 0 18px #09070c!important}
+#hallway .hall>p{color:#fffdf6!important;font-weight:600;text-shadow:0 2px 5px #09070c,0 0 16px #09070c,0 0 28px #09070c!important;position:relative;width:fit-content;max-width:min(760px,100%);padding-bottom:17px!important}
+#hallway .hall>p:after{content:"";position:absolute;right:0;bottom:0;width:100%;height:2px;background:linear-gradient(90deg,transparent 0%,#f2d49a 12%,#fff0c7 50%,#d2a967 88%,transparent 100%);transform:scaleX(0);transform-origin:right center;animation:r00SentenceSweep 3.2s cubic-bezier(.65,0,.35,1) .8s infinite}
+@keyframes r00SentenceSweep{0%{transform:scaleX(0);opacity:.25}12%{opacity:1}78%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:.35}}
+@media(prefers-reduced-motion:reduce){#hallway .hall>p:after{animation:none;transform:scaleX(1);opacity:.8}}
 /* HALLWAY TEXT — floating cinematic typography, no boxed banner */
 #hallway .hall{overflow:hidden}
 #hallway .hall .kicker{display:inline-block;animation:r00HallDrift 7s ease-in-out infinite alternate;letter-spacing:.24em}
