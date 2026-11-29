@@ -2039,7 +2039,7 @@ document.body.appendChild(r00Curtain);
   if(scene.rescue||scene.secret){byId('r00Extra').innerHTML='<div class="stamp">'+(scene.rescue?'RESCUE · COMPLETE':'FILE 009 · FOUND')+'</div>'}
   byId('r00Extra').innerHTML=scene.stamp?'<div class="stamp">CASE CLOSED · 001</div>':'';
   byId('r00Progress').style.width=((index+1)/scenes.length*100)+'%';
-  byId('r00Next').disabled=!!(scene.rescue||scene.secret);
+  byId('r00Next').disabled=!!(scene.rescue||scene.secret||scene.prelude);
   byId('r00Next').textContent=['افتح سجل الأدلة ←','افحص آخر دليل ←','اكتشف الممر خلف البئر ←','واجه سالم بالدليل ←','افتح سجل نبيل ←','اكشف محضر صالح ←','تابع بعد فتح الباب ←','اكشف الحقيقة الأخيرة ←'][index]||'اختم القضية نهائيًا';
   byId('r00Close').style.display=index===0?'':'none';
  }
