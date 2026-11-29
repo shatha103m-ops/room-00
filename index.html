@@ -770,6 +770,37 @@ body{font-family:'Tajawal',sans-serif}
 #r00Cinema.rescue-mode .rescue-photo-actions:after{z-index:1!important;pointer-events:none!important}
 #r00Cinema.rescue-mode .rescue-open-light{z-index:2!important;pointer-events:none!important}
 
+
+/* صوت بلا صاحب — غرفة صوتية غامضة */
+#archive .voice-room{max-width:820px;margin:12px auto 4px;color:#e8e1d5}
+#archive .voice-hero{position:relative;min-height:290px;overflow:hidden;border:1px solid #5b5146;border-radius:18px;padding:28px 24px;display:flex;align-items:center;gap:25px;background:radial-gradient(ellipse at 18% 50%,#8b6a3b33,transparent 38%),linear-gradient(115deg,#090b0d 0%,#17191a 55%,#27221d 100%)}
+#archive .voice-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090b0d55,#090b0d05),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200') center/cover;opacity:.28;filter:grayscale(.7)}
+#archive .voice-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,#090b0d 0%,#090b0d88 62%,transparent)}
+#archive .voice-phone{position:relative;z-index:1;flex:0 0 155px;width:155px;height:155px;border:1px solid #b3925e66;border-radius:50%;display:grid;place-items:center;font:92px Georgia;color:#c5a36a;text-shadow:0 0 30px #c5a36a66;background:radial-gradient(circle,#29241d,#0b0d0f 68%);box-shadow:0 0 0 12px #c5a36a0c,0 0 55px #c5a36a18}
+#archive .voice-hero-copy{position:relative;z-index:2;max-width:440px}
+#archive .voice-overline{display:block;color:#b89b70;font-size:10px;letter-spacing:2px;font-weight:700}
+#archive .voice-hero h3{font-size:clamp(27px,5vw,38px);color:#e7d3ad;margin:8px 0}
+#archive .voice-hero p{color:#c2b8aa;font-size:13px;line-height:2}
+#archive .voice-status{font-size:11px!important;color:#9f927f!important}
+#archive .voice-wave{position:absolute;z-index:3;bottom:15px;left:20px;display:flex;align-items:center;gap:3px;height:28px;opacity:.3}
+#archive .voice-wave i{display:block;width:3px;height:7px;background:#d6b77d;border-radius:4px}
+#archive .voice-wave.playing{opacity:1}
+#archive .voice-wave.playing i{animation:voiceWave .55s ease-in-out infinite alternate}
+#archive .voice-wave.playing i:nth-child(3n){animation-delay:.2s}#archive .voice-wave.playing i:nth-child(2n){animation-delay:.1s}
+@keyframes voiceWave{from{height:5px}to{height:25px}}
+#archive .voice-section-head{margin:26px 0 12px}#archive .voice-section-head>span{font-size:10px;letter-spacing:2px;color:#b89b70}#archive .voice-section-head h3{color:#e7d3ad;margin:5px 0;font-size:21px}#archive .voice-section-head p{color:#bcb3a6;font-size:12px;line-height:1.8;margin:0}
+#archive .voice-tape-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#archive .voice-tape{min-height:145px;text-align:right;padding:14px;border:1px solid #46413a;border-radius:12px;background:linear-gradient(145deg,#242321,#131517);color:#e8e1d5;display:flex;flex-direction:column;align-items:flex-start;gap:5px;transition:.25s}
+#archive .voice-tape:active,#archive .voice-tape.played{border-color:#b89b70;background:linear-gradient(145deg,#332b20,#17191a)}
+#archive .tape-number{font-size:9px;letter-spacing:1.5px;color:#b89b70}.voice-tape .tape-icon{font-size:25px;color:#b89b70}.voice-tape b{font-size:13px;color:#e8d9bf}.voice-tape small{font-size:10px;color:#a69c8e}.voice-tape em{font-style:normal;font-size:10px;color:#c5a36a;margin-top:auto}
+#archive .voice-transcript{margin:12px 0;padding:15px;border-right:2px solid #b89b70;background:#111416;border-radius:9px;color:#d9cbb4;font-size:13px;line-height:2;min-height:54px}
+#archive .voice-letter{display:grid;grid-template-columns:50px 1fr auto;align-items:center;gap:12px;margin-top:16px;padding:16px;border:1px solid #5a4c3c;border-radius:13px;background:linear-gradient(110deg,#24211d,#151719)}
+#archive .voice-letter-mark{width:46px;height:46px;border:1px solid #b89b70;border-radius:8px;display:grid;place-items:center;color:#c5a36a;font-size:24px}#archive .voice-letter h3{margin:4px 0;color:#e7d3ad;font-size:17px}#archive .voice-letter p{margin:0;color:#aaa092;font-size:11px;line-height:1.8}
+#archive .voice-letter-content{grid-column:1/-1;padding:15px;background:#e9dec9;color:#463a2e;border-radius:8px;font-size:15px;line-height:2.1}#archive .voice-letter-content small{display:block;text-align:left;color:#8a7557;margin-top:10px}
+#archive .voice-final{margin-top:15px;padding:20px;border:1px solid #8a704b;border-radius:13px;background:radial-gradient(ellipse at 50% 0%,#80623b44,#111416 72%);text-align:center}#archive .voice-final h3{color:#e7d3ad;margin:8px 0}#archive .voice-final p{color:#c3b7a5;font-size:12px;line-height:1.9}#archive .voice-final-text{margin-top:15px;color:#f1d9a9;font-size:18px;line-height:2;text-shadow:0 0 20px #c5a36a55}
+#archive .voice-record-box{margin-top:20px;padding:20px;border:1px dashed #5d5649;border-radius:13px;background:#111416}#archive .voice-record-box h3{color:#e7d3ad;margin:6px 0}#archive .voice-record-box p{color:#bcb3a6;font-size:12px;line-height:2}#archive .voice-record-status{min-height:20px}#archive #voicePlayback{width:100%;max-width:100%;margin-top:8px}#archive .voice-download{display:inline-block;color:#d9bc88;margin-top:10px;font-size:12px}#archive .voice-back{display:block;margin:15px auto 0}
+@media(max-width:600px){#archive .voice-hero{min-height:270px;padding:22px 15px;gap:12px;align-items:flex-start;flex-direction:column}#archive .voice-phone{position:absolute;left:-25px;top:42px;width:125px;height:125px;font-size:72px;opacity:.28}#archive .voice-hero-copy{max-width:100%}#archive .voice-hero-shade{background:linear-gradient(90deg,#090b0d 0%,#090b0dcc 72%,#090b0d88)}#archive .voice-tape-grid{grid-template-columns:1fr}#archive .voice-tape{min-height:112px}#archive .voice-letter{grid-template-columns:42px 1fr}#archive .voice-letter>button{grid-column:1/-1;width:100%}#archive .voice-letter-mark{width:40px;height:40px}}
+
 </style>
 </head>
 <body>
@@ -792,10 +823,10 @@ body{font-family:'Tajawal',sans-serif}
  <div class="hall">
   <div class="kicker">WELCOME TO ROOM 00</div>
   <h2>دخلت الآن... وما ينتظرك خلف الأبواب لن تجده في أي مكان آخر.</h2>
-  <p>أمامك أربعة أبواب… وخلف كل واحدٍ منها حقيقةٌ لم يكن ينبغي أن تُكشف. أيُّها سيقودك إلى السر؟</p>
+  <p>لا تتبع الضوء… اتبع ما يتركه الصمت خلفه.</p>
   <div class="doors">
    <div class="door-card" style="--pic:url('https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=800')" onclick="enterRoom('cases',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ ملف 001</span><h3>القضايا</h3><p>ملفات غامضة تنتظر من يكشف حقيقتها.</p></div>
-   <div class="door-card" style="--pic:url('https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800')" onclick="enterRoom('archive',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ همسة اليوم</span><h3>الهمسات</h3><p>كلمات خافتة قد تحمل معنى لا تراه من النظرة الأولى.</p></div>
+   <div class="door-card" style="--pic:url('https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800')" onclick="enterRoom('archive',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ اتصال مجهول</span><h3>صوت بلا صاحب</h3><p>تسجيلات وصلت من مصدر مجهول… وبعضها لم يكن موجّهًا إليك.</p></div>
    <div class="door-card" style="--pic:url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800')" onclick="enterRoom('messages',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ بلا اسم</span><h3>رسالة من مجهول</h3><p>رسالة تنتظرك… وربما تترك أنت رسالة لا يعرف صاحبها من كتبها.</p></div>
    <div class="door-card" style="--pic:url('https://static.hiamag.com/inline-images/%D8%AC%D9%88%D9%84%D8%A9%20%D9%86%D9%87%D8%A7%D8%B1%D9%8A%D8%A9%20%D9%81%D9%8A%20%D8%AA%D9%8A%D9%85%D8%A7%D8%A1.jpg')" onclick="enterRoom('hiddenRoom',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ 009</span><h3>الغرفة السرية</h3><p>باب لا يظهر ما خلفه إلا لمن يعرف الرمز.</p></div>
   </div>
@@ -876,29 +907,49 @@ body{font-family:'Tajawal',sans-serif}
   </div>
 
   <div class="panel" id="archive">
-   <div class="kicker">ROOM 00 · A QUIET MOMENT</div>
-   <div class="whisper-room" id="whisperRoom">
-    <div class="whisper-intro" id="whisperIntro">
-     <div class="whisper-mark">✧</div>
-     <div class="kicker">همسة اليوم</div>
-     <h3>خذ لحظة لنفسك</h3>
-     <p>هناك كلمات لا تحتاج إلى ضجيج… فقط لحظة هادئة حتى تصل إليك.</p>
-     <button class="gold" id="revealWhisperBtn" onclick="revealDailyWhisper()">اكشف همسة اليوم</button>
-     <div class="whisper-sound-note">الغرفة هادئة… لا موسيقى ولا أصوات مستمرة.</div>
-     <div class="whisper-hint">ستهدأ الإضاءة قليلًا، وتظهر لك رسالة اليوم.</div>
+   <div class="kicker">ROOM 00 · UNKNOWN SIGNAL</div>
+   <div class="voice-room" id="soundRoom">
+    <div class="voice-hero">
+     <div class="voice-hero-shade"></div>
+     <div class="voice-phone" aria-hidden="true">☎</div>
+     <div class="voice-hero-copy">
+      <span class="voice-overline">INCOMING CALL · 00:00</span>
+      <h3>صوت بلا صاحب</h3>
+      <p>يرن الهاتف منذ دقائق… لكن لا أحد يعرف من المتصل.</p>
+      <button class="gold" id="voiceCallBtn" type="button">أجب عن الاتصال</button>
+      <p class="voice-status" id="voiceCallStatus" aria-live="polite">رقم مجهول · اتصال واحد ينتظر الرد</p>
+     </div>
+     <div class="voice-wave" id="voiceWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
-    <div class="whisper-reveal" id="whisperReveal" aria-live="polite">
-     <div class="kicker">رسالة وصلت إليك اليوم</div>
-     <h3>إلى قلبك...</h3>
-     <p id="whisperText"></p>
-     <div class="whisper-sign">بعض الكلمات تصل في وقتها تمامًا.</div>
+    <div class="voice-section-head"><span>01 / ARCHIVED SIGNALS</span><h3>أشرطة لم يسمعها أحد</h3><p>كل شريط يحمل جزءًا من رسالة… استمع إليها بالترتيب الذي تختاره.</p></div>
+    <div class="voice-tape-grid">
+     <button class="voice-tape" type="button" data-tape="0"><span class="tape-number">TAPE 01</span><span class="tape-icon">▰</span><b>قبل أن ينطفئ الضوء</b><small>تسجيل · 00:18</small><em>تشغيل الشريط ←</em></button>
+     <button class="voice-tape" type="button" data-tape="1"><span class="tape-number">TAPE 02</span><span class="tape-icon">▰</span><b>خطوات في الممر</b><small>تسجيل · 00:23</small><em>تشغيل الشريط ←</em></button>
+     <button class="voice-tape" type="button" data-tape="2"><span class="tape-number">TAPE 03</span><span class="tape-icon">▰</span><b>الاسم الذي لم يُذكر</b><small>تسجيل · 00:16</small><em>تشغيل الشريط ←</em></button>
     </div>
-    <div class="whisper-actions" id="whisperActions" style="display:none">
-     <button class="soft" onclick="copyDailyWhisper()">انسخ الهمسة</button>
-     <button class="soft" onclick="closeDailyWhisper()">✕ إغلاق الرسالة</button>
+    <div class="voice-transcript" id="voiceTranscript" aria-live="polite">اختر شريطًا… قد لا يعجبك ما ستسمعه.</div>
+    <div class="voice-letter">
+     <div class="voice-letter-mark">✉</div><div><span class="voice-overline">UNSIGNED LETTER</span><h3>ظرف بلا عنوان</h3><p>وصل هذا الظرف دون طابع أو اسم مرسل.</p></div>
+     <button class="soft" id="voiceLetterBtn" type="button">افتح الظرف</button>
+     <div class="voice-letter-content" id="voiceLetterContent" hidden>«إذا سمعت التسجيل الثالث، فلا تبحث عن صاحب الصوت في الغرفة… ابحث عمّن كان يعرف أنك ستصل إليها.»<small>— لا توقيع</small></div>
     </div>
+    <div class="voice-final" id="voiceFinal" hidden>
+     <span class="voice-overline">RESTRICTED RECORD · 00</span><h3>الصوت الأخير</h3>
+     <p>اكتملت الأجزاء الثلاثة. بقي تسجيل واحد لم يكن يفترض أن يصل إليك.</p>
+     <button class="gold" id="voiceFinalBtn" type="button">تشغيل التسجيل الأخير</button>
+     <div id="voiceFinalText" class="voice-final-text" hidden>«أنا لم أكن أتصل بك… كنت أتأكد فقط أنك ما زلت تسمع.»</div>
+    </div>
+    <div class="voice-record-box">
+     <span class="voice-overline">YOUR VOICE · PRIVATE SESSION</span><h3>اترك صوتًا بلا اسم</h3>
+     <p>سجّل رسالة قصيرة واستمع إليها هنا. التسجيل يبقى في هذه الزيارة على جهازك، ولا يُرسل أو يُنشر للآخرين.</p>
+     <button class="soft" id="voiceRecordBtn" type="button">● ابدأ التسجيل</button>
+     <p class="voice-record-status" id="voiceRecordStatus" aria-live="polite">يتطلب التسجيل السماح باستخدام الميكروفون.</p>
+     <audio id="voicePlayback" controls hidden></audio>
+     <a id="voiceDownload" class="voice-download" hidden download="room-00-voice-note.webm">حفظ التسجيل على جهازك</a>
+    </div>
+    <button class="back voice-back" type="button" onclick="go('hallway')">← العودة إلى الممر</button>
    </div>
-   <div class="backdrop-note">همسة جديدة كل يوم… خذ منها ما تحتاجه واترك الباقي للغد.</div>
+   <div id="legacyWhisperCompat" hidden><div id="whisperRoom"><div id="whisperIntro"></div><button id="revealWhisperBtn"></button><div id="whisperReveal"><p id="whisperText"></p></div><div id="whisperActions"></div></div></div>
   </div>
   <div class="panel" id="messages"><h3>غرفة الرسائل المجهولة</h3><p>اترك رسالة أو اعترافًا أو كلمة قد يحتاج إليها شخص آخر.</p><div class="whisper"><p>قد تكون كلماتك هي الشيء الذي يحتاج شخص غريب إلى قراءته.</p><button class="gold" onclick="window.open(FORM_URL,'_blank')">اكتب رسالة مجهولة ✉</button></div></div>
   <div class="panel" id="hiddenRoom"><h3>الغرفة السرية</h3><p>باب لا يظهر ما خلفه إلا لمن يعرف الرمز.</p><div class="whisper"><h2>009</h2><p>THE BLACK FILE</p></div><input id="blackCode" placeholder="أدخل الرمز"><button class="gold" onclick="unlockBlack()">محاولة فتح الملف</button><div id="blackFeedback" class="feedback"></div><div id="blackSecret" class="secret"><h3>الملف لم يكتمل بعد</h3><p>لقد وصلت إلى ما وراء الباب... لكن بعض الملفات لا تُقرأ في ليلة واحدة.</p></div></div>
@@ -982,7 +1033,7 @@ function enterRoom(id,el){
   $('room').classList.add('active');
   document.querySelectorAll('.panel').forEach(x=>x.classList.remove('show'));
   target.classList.add('show');
-  const titles={cases:['مرحبًا بك أيها المحقق','قضية جائع قرية الأون · أربعة أجزاء من التحقيق.'],archive:['الأرشيف المحظور','همسة اليوم تنتظرك.'],messages:['الرسائل المجهولة','اترك أثرًا دون أن تترك اسمك.'],hiddenRoom:['الباب الأسود','ملف مستقل لم يُكشف سره بعد.']};
+  const titles={cases:['مرحبًا بك أيها المحقق','قضية جائع قرية الأون · أربعة أجزاء من التحقيق.'],archive:['صوت بلا صاحب','هناك تسجيل لم يكن يفترض أن تسمعه.'],messages:['الرسائل المجهولة','اترك أثرًا دون أن تترك اسمك.'],hiddenRoom:['الباب الأسود','ملف مستقل لم يُكشف سره بعد.']};
   if(titles[id]){
    $('roomTitle').textContent=titles[id][0];
    $('roomDesc').textContent=titles[id][1];
@@ -2347,5 +2398,133 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
 })();
 </script>
 <!-- Atmospheric stock footage: Pexels video pages 33476208 and 29102566. -->
+
+<script>
+/* صوت بلا صاحب: recordings are intentionally local to the current visit; no server upload. */
+(function(){
+ const $id=id=>document.getElementById(id);
+ const transcripts=[
+  '«إذا وصل إليك هذا الشريط، فهذا يعني أن الباب فُتح أخيرًا. لا تلتفت الآن.»',
+  '«سمعت خطوات في الممر ثلاث مرات… في المرة الرابعة، لم تكن الخطوات تبتعد. كانت تقترب من جهاز التسجيل.»',
+  '«لا تبحث عن الاسم على الظرف. الشخص الذي أرسله يعرف أنك لن تصدق الصوت.»'
+ ];
+ const spoken=[
+  'إذا وصل إليك هذا الشريط، فهذا يعني أن الباب فُتح أخيرًا. لا تلتفت الآن.',
+  'سمعت خطوات في الممر ثلاث مرات. في المرة الرابعة، لم تكن الخطوات تبتعد. كانت تقترب من جهاز التسجيل.',
+  'لا تبحث عن الاسم على الظرف. الشخص الذي أرسله يعرف أنك لن تصدق الصوت.'
+ ];
+ const visited=new Set();let letterOpened=false,recorder=null,chunks=[],recordUrl=null;
+ const wave=$id('voiceWave'),transcript=$id('voiceTranscript');
+ function speak(text){
+  if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance)return;
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang='ar-SA';utterance.rate=.84;utterance.pitch=.72;utterance.volume=.85;
+  utterance.onstart=()=>wave?.classList.add('playing');
+  utterance.onend=()=>wave?.classList.remove('playing');
+  utterance.onerror=()=>wave?.classList.remove('playing');
+  window.speechSynthesis.speak(utterance);
+ }
+ function maybeUnlock(){
+  const final=$id('voiceFinal');
+  if(final)final.hidden=!(visited.size===3&&letterOpened);
+ }
+ $id('voiceCallBtn')?.addEventListener('click',()=>{
+  const status=$id('voiceCallStatus');
+  if(status)status.textContent='تم فتح الخط… استمع جيدًا.';
+  transcript.textContent='«لا أعرف من أنت… لكنني أعرف أنك وجدت الغرفة.»';
+  speak('لا أعرف من أنت. لكنني أعرف أنك وجدت الغرفة.');
+ });
+ document.querySelectorAll('[data-tape]').forEach(button=>button.addEventListener('click',()=>{
+  const index=Number(button.dataset.tape);if(!Number.isInteger(index)||!spoken[index])return;
+  visited.add(index);button.classList.add('played');button.querySelector('em').textContent='تم الاستماع ✓';
+  transcript.textContent=transcripts[index];speak(spoken[index]);maybeUnlock();
+ }));
+ $id('voiceLetterBtn')?.addEventListener('click',()=>{
+  letterOpened=true;const content=$id('voiceLetterContent');content.hidden=false;
+  $id('voiceLetterBtn').textContent='أُغلق الظرف';$id('voiceLetterBtn').disabled=true;
+  maybeUnlock();
+ });
+ $id('voiceFinalBtn')?.addEventListener('click',()=>{
+  const finalText=$id('voiceFinalText');finalText.hidden=false;
+  speak('أنا لم أكن أتصل بك. كنت أتأكد فقط أنك ما زلت تسمع.');
+  $id('voiceFinalBtn').disabled=true;$id('voiceFinalBtn').textContent='تم كشف التسجيل';
+ });
+ const recordBtn=$id('voiceRecordBtn'),recordStatus=$id('voiceRecordStatus'),playback=$id('voicePlayback'),download=$id('voiceDownload');
+ recordBtn?.addEventListener('click',async()=>{
+  if(recorder&&recorder.state==='recording'){recorder.stop();recordBtn.textContent='● ابدأ تسجيلًا جديدًا';recordStatus.textContent='جارٍ تجهيز التسجيل…';return}
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){recordStatus.textContent='التسجيل الصوتي غير مدعوم في هذا المتصفح. يمكنك استخدام التسجيلات الجاهزة أعلاه.';return}
+  try{
+   const stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];
+   recorder=new MediaRecorder(stream);
+   recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+   recorder.onstop=()=>{
+    const blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
+    if(recordUrl)URL.revokeObjectURL(recordUrl);
+    recordUrl=URL.createObjectURL(blob);playback.src=recordUrl;playback.hidden=false;
+    download.href=recordUrl;download.hidden=false;recordStatus.textContent='اكتمل التسجيل. يمكنك الاستماع إليه أو حفظه على جهازك. لن يُرسل لأي جهة.';
+    stream.getTracks().forEach(track=>track.stop());
+   };
+   recorder.start();recordBtn.textContent='■ إيقاف التسجيل';recordStatus.textContent='الميكروفون يعمل… تحدث الآن، ثم اضغط إيقاف.';
+  }catch(error){recordStatus.textContent='لم نتمكن من استخدام الميكروفون. تحقق من إذن المتصفح ثم حاول مجددًا.'}
+ });
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&window.speechSynthesis)window.speechSynthesis.cancel()});
+})();
+</script>
+<script>
+/* Robust hallway navigation: does not depend on the main script's enterRoom function. */
+(function(){
+ const hallway=document.getElementById('hallway');
+ if(!hallway||hallway.dataset.r00DirectDoors==='1')return;
+ hallway.dataset.r00DirectDoors='1';
+ const titles={
+  cases:['مرحبًا بك أيها المحقق','قضية جائع قرية الأون · أربعة أجزاء من التحقيق.'],
+  archive:['صوت بلا صاحب','هناك تسجيل لم يكن يفترض أن تسمعه.'],
+  messages:['الرسائل المجهولة','اترك أثرًا دون أن تترك اسمك.'],
+  hiddenRoom:['الباب الأسود','ملف مستقل لم يُكشف سره بعد.']
+ };
+ function openDoor(door){
+  const inline=door.getAttribute('onclick')||'';
+  const match=inline.match(/enterRoom\(['"]([^'"]+)['"]/);
+  const id=door.dataset.room||match?.[1];
+  const panel=id&&document.getElementById(id),room=document.getElementById('room');
+  if(!panel||!room)return;
+  if(door.dataset.r00Opening==='1')return;
+  door.dataset.r00Opening='1';door.classList.add('opening');
+  const curtain=document.getElementById('r00Curtain');curtain?.classList.add('show');
+  window.setTimeout(()=>{
+   document.querySelectorAll('.scene').forEach(scene=>scene.classList.remove('active'));
+   room.classList.add('active');
+   room.querySelectorAll('.panel').forEach(item=>item.classList.remove('show'));
+   panel.classList.add('show');
+   const title=document.getElementById('roomTitle'),desc=document.getElementById('roomDesc');
+   if(titles[id]){if(title)title.textContent=titles[id][0];if(desc)desc.textContent=titles[id][1]}
+   if(id==='cases'){
+    if(typeof window.checkUnlock==='function')window.checkUnlock();
+    if(typeof window.renderDay==='function'&&typeof window.dayNow!=='undefined')window.renderDay(window.dayNow);
+   }
+   if(id==='archive'&&typeof window.resetWhisperRoom==='function'){try{window.resetWhisperRoom()}catch(error){}}
+   if(id!=='archive'&&typeof window.stopWhisperSound==='function'){try{window.stopWhisperSound()}catch(error){}}
+   door.classList.remove('opening');delete door.dataset.r00Opening;curtain?.classList.remove('show');
+   window.scrollTo({top:0,behavior:'instant'});
+  },420);
+ }
+ hallway.addEventListener('click',event=>{
+  const door=event.target.closest('.door-card');if(!door||!hallway.contains(door))return;
+  event.preventDefault();event.stopImmediatePropagation();openDoor(door);
+ },true);
+ hallway.addEventListener('keydown',event=>{
+  if(event.key!=='Enter'&&event.key!==' ')return;
+  const door=event.target.closest('.door-card');if(!door)return;
+  event.preventDefault();openDoor(door);
+ },true);
+ hallway.querySelectorAll('.door-card').forEach((door,index)=>{
+  door.setAttribute('role','button');door.setAttribute('tabindex','0');
+  const action=door.getAttribute('onclick')||'',match=action.match(/enterRoom\(['"]([^'"]+)['"]/);
+  if(match)door.dataset.room=match[1];
+ });
+})();
+</script>
+
 </body>
 </html>
