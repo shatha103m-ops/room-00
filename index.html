@@ -503,6 +503,7 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #d7b77d;outli
 
 /* Final dossier: three readable paper pages with an explicit close-before-accusation flow. */
 #cases #stageFinal.book-closed #accuse{display:none!important}
+#cases #stageFinal.book-reviewing #accuse{display:none!important}
 #cases #stageFinal.book-closed #accuse.book-accusation-ready{display:block!important}
 #cases .case-book-pages{border-radius:0 0 14px 14px;min-height:300px}
 #cases .book-sheet{min-height:220px;animation:examOpen .28s ease both}
@@ -1172,8 +1173,9 @@ function renderDay(i){
  $('storyText').textContent=i===0?D[0].story:i===1?D[1].story:titles[i][2];
  $('storyQuote').textContent=i===0?'أهلًا بك أيها المحقق. وصلتك قضية اختفاء مريم وهدى وليلى من قرية الأون. افتح المحضر، واقرأ ما وصل إليك بعناية.':titles[i][2];
  renderPlaces();renderPuzzles();renderPeople();renderEvidence();renderNotes();renderAccuse();
+ if(i===3){S.caseBookOpened=false;save()}
  const pages=$('caseBookPages'),cover=$('caseBookToggle');
- if(pages&&cover){pages.hidden=!S.caseBookOpened;cover.setAttribute('aria-expanded',String(!!S.caseBookOpened));cover.closest('.case-book')?.classList.toggle('open',!!S.caseBookOpened);$('stageFinal')?.classList.toggle('book-opened',!!S.caseBookOpened)}
+ if(pages&&cover){pages.hidden=!S.caseBookOpened;cover.setAttribute('aria-expanded',String(!!S.caseBookOpened));cover.closest('.case-book')?.classList.toggle('open',!!S.caseBookOpened);$('stageFinal')?.classList.toggle('book-opened',!!S.caseBookOpened);$('stageFinal')?.classList.toggle('book-closed',!S.caseBookOpened);$('stageFinal')?.classList.remove('book-reviewing');$('accuse')?.classList.remove('book-accusation-ready')}
  currentPersonId=null;
  $('dayEnd').style.display='none';
  if(i===0)showSec('story');
@@ -1741,7 +1743,7 @@ document.body.appendChild(r00Curtain);
  if(book&&pages&&bookWrap){
   const setBookOpen=(opening)=>{
    pages.hidden=!opening;book.setAttribute('aria-expanded',String(opening));bookWrap.classList.toggle('open',opening);
-   finalStage?.classList.toggle('book-opened',opening);finalStage?.classList.toggle('book-closed',!opening||!S.caseBookOpened);
+   finalStage?.classList.toggle('book-opened',opening);finalStage?.classList.toggle('book-reviewing',opening);finalStage?.classList.toggle('book-closed',!opening);
    $('accuse')?.classList.toggle('book-accusation-ready',!opening&&!!S.caseBookOpened);
    const hint=book.querySelector('.book-open-hint');if(hint)hint.firstChild.textContent=opening?'الملف مفتوح — راجع الصفحات':'اضغط لفتح الملف ';
    if(opening){renderEvidence();renderCaseBookPage(0);playCaseSound('paper');setTimeout(()=>pages.scrollIntoView({behavior:'smooth',block:'nearest'}),90)}
