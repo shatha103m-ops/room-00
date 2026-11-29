@@ -454,7 +454,9 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #d7b77d;outli
 #cases #stageInvestigation #suspectProfile{display:none!important}
 #cases #stageInvestigation #suspectProfile.active{display:block!important}
 #cases #stageInvestigation #interview{display:none!important}
-#cases #stageFinal #notebook,#cases #stageFinal #accuse{display:block!important}
+#cases #stageFinal #notebook{display:block!important}
+#cases #stageFinal #accuse{display:none!important}
+#cases #stageFinal.book-opened #accuse{display:block!important}
 #cases #evidenceList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #cases .book-subhead{color:#e5d0a7;margin:18px 0 10px;font-size:14px}
 #cases #puzzleList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -1156,6 +1158,8 @@ function renderDay(i){
  $('storyText').textContent=i===0?D[0].story:i===1?D[1].story:titles[i][2];
  $('storyQuote').textContent=i===0?'أهلًا بك أيها المحقق. وصلتك قضية اختفاء مريم وهدى وليلى من قرية الأون. افتح المحضر، واقرأ ما وصل إليك بعناية.':titles[i][2];
  renderPlaces();renderPuzzles();renderPeople();renderEvidence();renderNotes();renderAccuse();
+ const pages=$('caseBookPages'),cover=$('caseBookToggle');
+ if(pages&&cover){pages.hidden=!S.caseBookOpened;cover.setAttribute('aria-expanded',String(!!S.caseBookOpened));$('notebook')?.classList.toggle('open',!!S.caseBookOpened);$('stageFinal')?.classList.toggle('book-opened',!!S.caseBookOpened)}
  currentPersonId=null;
  $('dayEnd').style.display='none';
  if(i===0)showSec('story');
@@ -1422,7 +1426,7 @@ function renderInterview(){
 }
 function renderAccuse(){
  $('accuseBox').innerHTML='';
- let label=document.createElement('p');label.className='decision-prompt';label.textContent='بعد مراجعة الملف والإفادات… بمن تشك؟';
+ let label=document.createElement('p');label.className='decision-prompt';label.textContent='بمن تشك؟ وما سبب اشتباهك؟';
  $('accuseBox').appendChild(label);
  let grid=document.createElement('div');grid.className='decision-suspects';
  people.forEach(p=>{
@@ -1466,8 +1470,8 @@ function dayRequirements(){
   const missingInterviews=people.filter(p=>!S.interviewed.some(key=>key.startsWith('part3_'+p.id+'_'))).map(p=>p.name);
   return{missingClues:[],missingPuzzles:[],missingInterviews,hasChoice:true,hasReason:true,complete:!missingInterviews.length};
  }
- const hasChoice=!!S.suspicions[3],hasReason=String(S.suspicions.reason3||'').trim().length>=8;
- return{missingClues:[],missingPuzzles:[],missingInterviews:[],hasChoice,hasReason,complete:hasChoice&&hasReason};
+ const hasChoice=!!S.suspicions[3],hasReason=String(S.suspicions.reason3||'').trim().length>=8,hasBook=!!S.caseBookOpened;
+ return{missingClues:[],missingPuzzles:[],missingInterviews:[],hasChoice,hasReason,hasBook,complete:hasBook&&hasChoice&&hasReason};
 }
 function finishDay(){
  const oldFilm=$('dayEnd').querySelector('.r00FinalFilm');if(oldFilm)oldFilm.remove();
@@ -1481,6 +1485,7 @@ function finishDay(){
   if(req.missingClues.length)todo.push(...req.missingClues);
   if(req.missingPuzzles.length)todo.push('أجب عن '+req.missingPuzzles.length+' من أسئلة المحقق الأربعة');
   if(req.missingInterviews.length)todo.push('استجوب: '+req.missingInterviews.join('، '));
+  if(!req.hasBook)todo.push('افتح ملف القضية وراجع ما جمعته');
   if(!req.hasChoice)todo.push('اختر المشتبه به الذي تشك فيه');
   if(!req.hasReason)todo.push('اكتب سبب اشتباهك بتفصيل كافٍ');
   $('unlockText').textContent=todo.join(' · ');
@@ -1652,6 +1657,7 @@ document.body.appendChild(r00Curtain);
    pages.hidden=!opening;
    book.setAttribute('aria-expanded',String(opening));
    bookWrap.classList.toggle('open',opening);
+   if(opening){S.caseBookOpened=true;$('stageFinal')?.classList.add('book-opened');save()}
    const hint=book.querySelector('.book-open-hint');
    if(hint)hint.firstChild.textContent=opening?'الملف مفتوح — اضغط للإغلاق ':'اضغط لفتح الملف ';
    if(opening){renderEvidence();renderNotes();playCaseSound('paper');setTimeout(()=>pages.scrollIntoView({behavior:'smooth',block:'nearest'}),90)}
