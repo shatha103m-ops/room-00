@@ -783,7 +783,7 @@ body{font-family:'Tajawal',sans-serif}
   <h1>هناك حكاية تنتظرك<br><span>خلف هذا الباب</span></h1>
   <p>بعض الأسرار لا تظهر من الزيارة الأولى.<br>هل تجرؤ على الدخول؟</p>
   <div class="door"><strong>00</strong></div>
-  <button class="gold" onclick="openDoor()">افتح الباب وابدأ الرحلة</button>
+  <button class="gold" id="r00EntranceEnter" type="button" onclick="r00OpenEntrance()">افتح الباب وابدأ الرحلة</button>
  </div>
 </section>
 
@@ -2299,6 +2299,34 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  },true);
 })();
 
+</script>
+<script>
+/* Independent entrance handler: keeps the first doorway usable even if another game script fails. */
+(function(){
+  function enter(){
+    var entrance=document.getElementById('entrance');
+    var hallway=document.getElementById('hallway');
+    var door=entrance&&entrance.querySelector('.door');
+    if(!hallway)return;
+    if(door)door.classList.add('opening');
+    var button=document.getElementById('r00EntranceEnter');
+    if(button)button.disabled=true;
+    window.setTimeout(function(){
+      document.querySelectorAll('.scene').forEach(function(scene){scene.classList.remove('active');});
+      hallway.classList.add('active');
+      window.scrollTo(0,0);
+      if(door)door.classList.remove('opening');
+      if(button)button.disabled=false;
+    },520);
+  }
+  window.r00OpenEntrance=enter;
+  var button=document.getElementById('r00EntranceEnter');
+  if(button)button.addEventListener('click',function(event){
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    enter();
+  },true);
+})();
 </script>
 <!-- Atmospheric stock footage: Pexels video pages 33476208 and 29102566. -->
 </body>
