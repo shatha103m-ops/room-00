@@ -719,6 +719,34 @@ body.suspect-file-open{overflow:hidden!important}
 #r00Cinema.passage-reveal .image{animation:r00PassageReveal 1.25s ease both}
 #r00Cinema.passage-reveal .copy{animation:r00SuspectCopy .8s .2s both}
 @keyframes r00PassageReveal{0%{filter:brightness(.08) blur(8px);transform:scale(1.12)}52%{filter:brightness(.5) blur(2px);transform:scale(1.04)}100%{filter:brightness(1) blur(0);transform:scale(1)}}
+
+/* Part 2 inspection questions: balanced two-column layout on phones and desktop. */
+#cases #puzzleList{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:10px!important;
+ align-items:stretch;
+}
+#cases #puzzleList .field-question{
+ min-width:0;
+ padding:12px;
+ gap:8px;
+ border-radius:12px;
+ box-shadow:0 5px 14px #0002;
+}
+#cases #puzzleList .field-question h4{font-size:14px;margin:2px 0}
+#cases #puzzleList .field-question p{font-size:12px;line-height:1.7;margin:0}
+#cases #puzzleList .field-q-number{font-size:9px;letter-spacing:.7px}
+#cases #puzzleList .field-options{grid-template-columns:1fr;gap:6px}
+#cases #puzzleList .field-option{min-height:36px;padding:8px;font-size:11px;line-height:1.5}
+#cases #puzzleList .field-question textarea{min-height:76px;padding:9px;font-size:12px}
+@media(max-width:680px){
+ #cases #puzzleList{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #cases #puzzleList .field-question{padding:9px;gap:7px}
+ #cases #puzzleList .field-question h4{font-size:12px}
+ #cases #puzzleList .field-question p{font-size:11px;line-height:1.65}
+ #cases #puzzleList .field-option{font-size:10px;padding:7px 6px}
+}
 </style>
 </head>
 <body>
