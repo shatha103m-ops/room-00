@@ -1859,7 +1859,7 @@ document.body.appendChild(r00Curtain);
  function draw(){
   const scene=scenes[index];
   const cinemaTransition=['passage-reveal','suspect-salem','suspect-nael','suspect-rafed'][index-1]||'';
-  layer.classList.remove('passage-reveal','suspect-salem','suspect-nael','suspect-rafed');
+  layer.classList.remove('passage-reveal','suspect-salem','suspect-nael','suspect-rafed','suspect-face-fade');
   const transitionImage=byId('r00Image');
   transitionImage.style.animation='none';void transitionImage.offsetWidth;
   if(cinemaTransition)layer.classList.add(cinemaTransition);
