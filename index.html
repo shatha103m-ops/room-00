@@ -761,6 +761,14 @@ body{font-family:'Tajawal',sans-serif}
 @keyframes caseFileClose{0%{opacity:1;transform:scale(1)}45%{opacity:.7;transform:scale(.96) translateY(-8px)}100%{opacity:0;transform:scale(.86) translateY(-18px)}}
 #cases .interview-finished{max-width:620px;margin:22px auto;padding:20px;text-align:center}
 @media(max-width:600px){#r00Cinema .frame{width:94vw!important;max-height:86vh!important}#r00Cinema .image{height:clamp(135px,24vh,210px)!important}}
+
+/* RESCUE HOTFIX: make the entire rescue photo reliably tappable on touch devices. */
+#r00Cinema.rescue-mode #r00Image{position:relative!important;isolation:isolate!important;touch-action:manipulation!important}
+#r00Cinema.rescue-mode .rescue-photo-actions{inset:0!important;height:100%!important;min-height:0!important;z-index:4!important;pointer-events:auto!important}
+#r00Cinema.rescue-mode #r00Knock{position:absolute!important;inset:0!important;z-index:6!important;display:flex!important;pointer-events:auto!important;touch-action:manipulation!important}
+#r00Cinema.rescue-mode .rescue-photo-actions:after{z-index:1!important;pointer-events:none!important}
+#r00Cinema.rescue-mode .rescue-open-light{z-index:2!important;pointer-events:none!important}
+
 </style>
 </head>
 <body>
@@ -2263,6 +2271,32 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   go(0);
   setTimeout(()=>{modal.scrollTop=0;dossier.scrollTop=0},220);
  };
+})();
+
+
+/* Rescue tap fallback: capture taps anywhere on the rescue image, even if a mobile overlay intercepts the button. */
+(function(){
+ const image=document.getElementById('r00Image');
+ if(!image||image.dataset.rescueCaptureBound)return;
+ image.dataset.rescueCaptureBound='1';
+ image.addEventListener('click',function(e){
+  const cinema=document.getElementById('r00Cinema');
+  if(!cinema||!cinema.classList.contains('rescue-mode'))return;
+  const button=document.getElementById('r00Knock');
+  if(!button||button.disabled||button.dataset.opened==='1')return;
+  button.dataset.opened='1';
+  const set=document.getElementById('r00RescueSet');
+  set?.classList.add('opened');
+  const title=document.getElementById('r00Title');
+  const body=document.getElementById('r00Text');
+  const status=document.getElementById('r00ActionStatus');
+  const next=document.getElementById('r00Next');
+  if(title)title.textContent='ثلاث ناجيات… وسرّ أخير';
+  if(body)body.textContent='ينفتح الباب ببطء… ثلاث ظلال تتراجع من الضوء. تنادون أسماءهن واحدةً تلو الأخرى. مريم، هدى، ليلى. هذه المرة يأتي الرد. أنفاس متعبة، وخطوات مرتبكة، ثم يد تمتد من خلف الباب. لقد وجدتموهن. لكن قبل أن تغادروا، تهمس مريم: «لا تثقوا بمن فتح لكم الطريق… هو يعرف أنكم هنا».';
+  if(status){status.textContent='تم إنقاذهن';status.classList.add('complete');}
+  button.disabled=true;
+  if(next){next.disabled=false;next.textContent='اكتشف الغرفة المخفية ←';}
+ },true);
 })();
 
 </script>
