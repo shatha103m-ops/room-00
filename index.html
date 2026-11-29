@@ -850,7 +850,9 @@ body.suspect-file-open{overflow:hidden!important}
 
 #r00Cinema .rescue-action-status{width:min(100%,520px);max-width:100%;bottom:8px;padding:5px 12px;border:0;border-radius:0;background:#b9232b;color:#fff;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;box-shadow:0 3px 15px #0008}
 #r00Cinema .rescue-action-status.complete{animation:r00RescueTicker .65s ease both}
+#r00Cinema .rescue-action-status.complete span{display:inline-block;min-width:max-content;animation:r00NewsScroll 9s linear infinite}
 @keyframes r00RescueTicker{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes r00NewsScroll{from{transform:translateX(115%)}to{transform:translateX(-115%)}}
 #r00Cinema .controls .back{min-width:34px!important;width:34px!important;height:34px!important;padding:0!important;border-radius:50%!important;font-size:0!important;display:inline-grid!important;place-items:center!important}
 #r00Cinema .controls .back:before{content:"←";font-size:17px;line-height:1}
 #r00Cinema .r00-lights-arrow{width:42px;height:42px;display:grid;place-items:center;margin:18px auto 6px;border:1px solid #d5b77b;border-radius:50%;background:#19151d;color:#f4d9a2;font-size:24px;cursor:pointer;box-shadow:0 0 20px #d5b77b22}
@@ -2010,7 +2012,7 @@ document.body.appendChild(r00Curtain);
   const isNews=index>=1&&index<=5;
   layer.classList.toggle('r00-news-bulletin',isNews);
   byId('r00Back').style.display=index>=1?'inline-flex':'none';
-  byId('r00Back').disabled=index<=1;
+  byId('r00Back').disabled=index<=0;
   byId('r00Back').setAttribute('aria-label','العودة إلى الصفحة السابقة');byId('r00Back').textContent='';
   const cinemaTransition=['passage-reveal','suspect-salem','suspect-nael','suspect-rafed'][index-1]||'';
   layer.classList.remove('passage-reveal','suspect-salem','suspect-nael','suspect-rafed');
@@ -2101,7 +2103,7 @@ document.body.appendChild(r00Curtain);
  }
  byId('r00Image').addEventListener('click',e=>{
   if(index===5&&e.target.closest('#r00Knock')){
-   const set=byId('r00RescueSet');if(rescueStep===0){rescueStep=2;set.classList.add('opened');byId('r00Title').textContent='عاجل: المحقق يفتح الباب وينقذ النساء الثلاث';byId('r00Text').textContent='أنا المحقق… فتحت الباب بنفسي. وجدتهن أحياء؛ مريم وهدى وليلى. أخرجتهن من الممر إلى الأمان، وها هي القرية تشهد نهاية الاختفاءات الثلاثة.';byId('r00ActionStatus').textContent='عاجل | تم إنقاذ مريم وهدى وليلى';byId('r00ActionStatus').classList.add('complete');byId('r00Knock').disabled=true;byId('r00Next').disabled=false;byId('r00Next').textContent='اكشف الحقيقة الأخيرة ←';}return;
+   const set=byId('r00RescueSet');if(rescueStep===0){rescueStep=2;set.classList.add('opened');byId('r00Title').textContent='عاجل: المحقق يفتح الباب وينقذ النساء الثلاث';byId('r00Text').textContent='أنا المحقق… فتحت الباب بنفسي. وجدتهن أحياء؛ مريم وهدى وليلى. أخرجتهن من الممر إلى الأمان، وها هي القرية تشهد نهاية الاختفاءات الثلاثة.';byId('r00ActionStatus').innerHTML='<span>عاجل | تم إنقاذ مريم وهدى وليلى | انتهت عملية الإنقاذ بنجاح</span>';byId('r00ActionStatus').classList.add('complete');byId('r00Knock').disabled=true;byId('r00Next').disabled=false;byId('r00Next').textContent='اكشف الحقيقة الأخيرة ←';}return;
   }
 
  });
