@@ -2341,8 +2341,18 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   event.preventDefault();
   event.stopImmediatePropagation();
   const action=door.getAttribute('onclick')||'';
-  const match=action.match(/enterRoom\(['\"]([^'\"]+)['\"]/);
-  if(match&&typeof window.enterRoom==='function')window.enterRoom(match[1],door);
+  const match=action.match(/enterRoom\(['"]([^'"]+)['"]/);
+  const roomId=door.dataset.room||(match&&match[1]);
+  if(roomId&&typeof window.enterRoom==='function')window.enterRoom(roomId,door);
+  else if(roomId){
+   door.classList.add('opening');
+   setTimeout(function(){
+    document.querySelectorAll('.scene').forEach(function(scene){scene.classList.remove('active')});
+    var room=document.getElementById('room'),panel=document.getElementById(roomId);
+    if(room&&panel){room.classList.add('active');document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('show')});panel.classList.add('show');window.scrollTo(0,0);}
+    door.classList.remove('opening');
+   },650);
+  }
  },true);
 })();
 </script>
