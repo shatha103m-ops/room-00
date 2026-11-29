@@ -312,6 +312,7 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #d7b77d;outli
 .r00SoundToast.show{opacity:1}
 
 
+.door-card{z-index:2;pointer-events:auto;touch-action:manipulation}.door-card:before,.door-card:after{pointer-events:none}.doors:before{pointer-events:none}
 /* CASE 001 — immersive detective game redesign (scoped to the case only) */
 #hallway .hall h2{color:#fff5df!important;text-shadow:0 3px 18px #000,0 0 28px #000!important}
 /* HALLWAY — clearer lettering and a moving underline beneath the full sentence */
@@ -791,7 +792,7 @@ body{font-family:'Tajawal',sans-serif}
  <div class="hall">
   <div class="kicker">WELCOME TO ROOM 00</div>
   <h2>دخلت الآن... وما ينتظرك خلف الأبواب لن تجده في أي مكان آخر.</h2>
-  <p>أربعة أبواب أمامك. كل باب يخفي تجربة مختلفة. اختر بحذر.</p>
+  <p>أمامك أربعة أبواب… وخلف كل واحدٍ منها حقيقةٌ لم يكن ينبغي أن تُكشف. أيُّها سيقودك إلى السر؟</p>
   <div class="doors">
    <div class="door-card" style="--pic:url('https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=800')" onclick="enterRoom('cases',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ ملف 001</span><h3>القضايا</h3><p>ملفات غامضة تنتظر من يكشف حقيقتها.</p></div>
    <div class="door-card" style="--pic:url('https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800')" onclick="enterRoom('archive',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ همسة اليوم</span><h3>الهمسات</h3><p>كلمات خافتة قد تحمل معنى لا تراه من النظرة الأولى.</p></div>
@@ -2326,6 +2327,23 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
     event.stopImmediatePropagation();
     enter();
   },true);
+})();
+</script>
+<script>
+/* HALLWAY DOORS — capture taps reliably on touch screens before inline handlers. */
+(function(){
+ const hallway=document.getElementById('hallway');
+ if(!hallway||hallway.dataset.doorCaptureBound)return;
+ hallway.dataset.doorCaptureBound='1';
+ hallway.addEventListener('click',function(event){
+  const door=event.target.closest('.door-card');
+  if(!door||!hallway.contains(door))return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  const action=door.getAttribute('onclick')||'';
+  const match=action.match(/enterRoom\(['\"]([^'\"]+)['\"]/);
+  if(match&&typeof window.enterRoom==='function')window.enterRoom(match[1],door);
+ },true);
 })();
 </script>
 <!-- Atmospheric stock footage: Pexels video pages 33476208 and 29102566. -->
