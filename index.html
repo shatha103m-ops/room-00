@@ -669,6 +669,52 @@ body.suspect-file-open{overflow:hidden!important}
 #caseTeaser .r00-exit-room.ready{opacity:1;pointer-events:auto}
 @keyframes r00LineReveal{to{opacity:1;transform:translateY(0)}}
 
+
+/* CASE DOSSIER — compact, page-based and side-by-side like the suspect file. */
+#cases #notebook .case-book{width:min(100%,760px);margin:0 auto;border-radius:13px!important}
+#cases #notebook .case-book-cover{min-height:118px;padding:14px 12px;gap:5px}
+#cases #notebook .book-stamp{font-size:8px;letter-spacing:2px}
+#cases #notebook .book-title{font-size:22px}
+#cases #notebook .book-subtitle{font-size:10px}
+#cases #notebook .book-open-hint{font-size:10px;margin-top:4px}
+#cases #notebook .book-open-hint b{width:21px;height:21px;font-size:14px}
+#cases #notebook .case-book-pages{padding:9px;max-width:100%;animation:r00BookCompactIn .45s ease both}
+#cases #notebook .book-page-head{padding-bottom:6px;margin-bottom:7px}
+#cases #notebook .book-page-head span{font-size:8px;letter-spacing:1px}
+#cases #notebook .book-page-head h3{font-size:14px;margin:4px 0}
+#cases #notebook .book-page-head p{font-size:10px;margin:2px 0;line-height:1.5}
+#cases #notebook .book-sheet{max-height:34vh;overflow-y:auto;overscroll-behavior:contain;padding:2px 1px}
+#cases #notebook .book-subhead{font-size:11px;margin:6px 0}
+#cases #notebook #evidenceList,#cases #notebook #interviewList,#cases #notebook #notesList.review-grid,#cases #notebook #solvedList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:start}
+#cases #notebook .clue,#cases #notebook .note{padding:7px;border-radius:8px;min-width:0;line-height:1.45;font-size:10px}
+#cases #notebook .clue h4,#cases #notebook .note b{font-size:10px;line-height:1.4}
+#cases #notebook .clue p,#cases #notebook .note p{font-size:9px;line-height:1.5;margin:4px 0}
+#cases #notebook .clue small,#cases #notebook .note small{font-size:8px}
+#cases #notebook .book-page-controls{display:grid;grid-template-columns:1fr auto 1fr;gap:5px;align-items:center;margin-top:8px}
+#cases #notebook .book-page-controls button,#cases #notebook .book-close-final{font-size:9px;min-height:30px;padding:6px 7px;white-space:normal}
+#cases #notebook #bookPageCounter{font-size:10px;color:#e4c98f}
+#cases #notebook .book-close-final{width:100%;margin-top:7px}
+@keyframes r00BookCompactIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+@media(max-width:600px){#cases #notebook .case-book{width:100%}#cases #notebook .case-book-cover{min-height:105px}#cases #notebook .case-book-pages{padding:7px}#cases #notebook .book-sheet{max-height:31vh}#cases #notebook #evidenceList,#cases #notebook #interviewList,#cases #notebook #notesList.review-grid,#cases #notebook #solvedList{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}#cases #notebook .clue,#cases #notebook .note{padding:6px}#cases #notebook .book-page-controls button{font-size:8px;padding:5px}}
+/* Finale chapter transitions: breathing light and camera push/pull between the three suspects. */
+#r00Cinema.suspect-salem .image{animation:r00SalemReveal 1.4s ease both}
+#r00Cinema.suspect-nael .image{animation:r00NaelReveal 1.35s ease both}
+#r00Cinema.suspect-rafed .image{animation:r00RafedReveal 1.35s ease both}
+@keyframes r00SalemReveal{0%{filter:brightness(.12);transform:scale(1.12)}45%{filter:brightness(.5);transform:scale(1.04)}75%{filter:brightness(1.35);transform:scale(.985)}100%{filter:brightness(.95);transform:scale(1)}}
+@keyframes r00NaelReveal{0%{filter:brightness(.1);transform:scale(.72)}48%{filter:brightness(.48);transform:scale(.92)}78%{filter:brightness(1.4);transform:scale(1.055)}100%{filter:brightness(.95);transform:scale(1)}}
+@keyframes r00RafedReveal{0%{filter:brightness(.1);transform:scale(1.18)}45%{filter:brightness(.45);transform:scale(.9)}75%{filter:brightness(1.35);transform:scale(1.035)}100%{filter:brightness(.95);transform:scale(1)}}
+#r00Cinema.secret-mode{background:radial-gradient(ellipse at 50% 25%,#a78a5b,#0a090b 76%)!important;animation:r00SecretDiscovery 2.8s ease-in-out infinite alternate}
+#r00Cinema.secret-mode .image{animation:r00SecretRoomOpen 1.8s cubic-bezier(.2,.8,.2,1) both}
+#r00Cinema.secret-mode .secret-object{box-shadow:0 0 22px #e5c78a22;transition:transform .5s,filter .5s,box-shadow .5s}
+#r00Cinema.secret-mode .secret-object:not(:disabled){animation:r00ObjectPulse 2.3s ease-in-out infinite}
+#r00Cinema.secret-mode .secret-object.object-open{filter:brightness(1.65);box-shadow:0 0 30px #e6c58b88}
+#r00Cinema .secret-action-status{max-width:90%;margin:12px auto 0;padding:10px 12px;border:1px solid #b99a66;border-radius:9px;background:#080a0bdc;color:#f4dfb7;font-size:clamp(11px,2.8vw,14px);line-height:1.7;text-align:center;box-shadow:0 0 25px #0009}
+#r00Cinema.secret-mode .copy{animation:r00CopyReveal 1s .35s both}
+@keyframes r00SecretDiscovery{from{filter:brightness(.55)}to{filter:brightness(1.15)}}
+@keyframes r00SecretRoomOpen{0%{filter:brightness(.08) blur(9px);transform:scale(1.14)}55%{filter:brightness(.42) blur(3px);transform:scale(1.06)}100%{filter:brightness(.92) blur(0);transform:scale(1)}}
+@keyframes r00ObjectPulse{0%,100%{filter:brightness(.92)}50%{filter:brightness(1.3)}}
+#caseTeaser .r00-exit-room{letter-spacing:.2px}
+
 </style>
 </head>
 <body>
@@ -1811,7 +1857,7 @@ document.body.appendChild(r00Curtain);
   byId('r00Image').style.backgroundImage='url("'+scene.image()+'")';
   byId('r00Image').innerHTML=scene.rescue?'<div class="rescue-photo-actions" id="r00RescueSet"><button type="button" class="rescue-door-action" id="r00Knock">اضغط على الباب</button><div class="rescue-action-status" id="r00ActionStatus" aria-live="polite"></div><div class="rescue-open-light"></div></div>':scene.secret?'<div class="secret-photo-actions" id="r00SecretSet"><button type="button" class="secret-object drawer-object" data-secret="drawer"><span>درج حديدي</span></button><button type="button" class="secret-object ledger-object" data-secret="ledger" disabled><span>سجل قديم</span></button><button type="button" class="secret-object map-object" data-secret="map" disabled><span>خريطة الممر</span></button><button type="button" class="secret-object file-object" data-secret="file" disabled><span>ملف 009</span></button><div class="secret-action-status" id="r00SecretStatus">اسحب الدرج الحديدي</div></div>':'';
   if(scene.rescue){rescueStep=0;byId('r00Text').textContent='';byId('r00Next').textContent='تابع بعد فتح الباب';byId('r00Next').disabled=true;}
-  if(scene.secret){window.r00SecretStep=0;byId('r00Text').textContent='';byId('r00Next').textContent='تابع بعد فحص الملف';byId('r00Next').disabled=true;}
+  if(scene.secret){window.r00SecretStep=0;byId('r00Text').textContent='أُنقذوا… لكن المكان لم ينتهِ من كشف أسراره. خلف الدرج أثر حديث، وعلى الجدار علامة لا تظهر إلا تحت الضوء.';byId('r00Next').textContent='تابع بعد فحص الملف';byId('r00Next').disabled=true;}
   layer.classList.toggle('rescue-mode',!!scene.rescue);layer.classList.toggle('secret-mode',!!scene.secret);
   if(scene.rescue||scene.secret){byId('r00Extra').innerHTML='<div class="stamp">'+(scene.rescue?'RESCUE · COMPLETE':'FILE 009 · FOUND')+'</div>'}
   byId('r00Extra').innerHTML=scene.stamp?'<div class="stamp">CASE CLOSED · 001</div>':'';
@@ -1848,12 +1894,12 @@ document.body.appendChild(r00Curtain);
      <h3 class="r00-end-line line-2">القضية الأولى: انتهت</h3>
      <p class="r00-end-line line-3">لكن اللعبة لم تنتهِ بعد…</p>
      <span class="r00-end-line line-4">THE NEXT FILE IS WAITING</span>
-     <button type="button" id="r00ExitRoom" class="r00-exit-room">الخروج من الغرفة</button>
+     <button type="button" id="r00ExitRoom" class="r00-exit-room">الخروج من القضية</button>
     </div>
    </div>`;
   end.appendChild(teaser);
   const lightsButton=teaser.querySelector('#r00LightsOut');
-  teaser.querySelector('#r00ExitRoom')?.addEventListener('click',()=>{teaser.style.transition='opacity .7s ease,transform .7s ease';teaser.style.opacity='0';teaser.style.transform='translateY(-12px)';setTimeout(()=>{teaser.remove();window.scrollTo({top:0,behavior:'smooth'});},750);});
+  teaser.querySelector('#r00ExitRoom')?.addEventListener('click',()=>{teaser.style.transition='opacity .6s ease';teaser.style.opacity='0';setTimeout(()=>{teaser.remove();go('entrance');window.scrollTo({top:0,behavior:'smooth'});},620);});
   lightsButton?.addEventListener('click',()=>{
    lightsButton.disabled=true;
    lightsButton.textContent='...';
@@ -1871,9 +1917,9 @@ document.body.appendChild(r00Curtain);
  }
  byId('r00Image').addEventListener('click',e=>{
   if(index===5&&e.target.closest('#r00Knock')){
-   const set=byId('r00RescueSet');if(rescueStep===0){rescueStep=2;set.classList.add('opened');byId('r00ActionStatus').textContent='تم الوصول إليهم';byId('r00ActionStatus').classList.add('complete');byId('r00Knock').disabled=true;byId('r00Next').disabled=false;byId('r00Next').textContent='ادخل الغرفة ←';}return;
+   const set=byId('r00RescueSet');if(rescueStep===0){rescueStep=2;set.classList.add('opened');byId('r00Title').textContent='تم الوصول إليهم وإنقاذهم';byId('r00Text').textContent='انفتح الباب أخيرًا. وجدتم النساء الثلاث، وتم إخراجهن إلى الأمان. لكن خلف الغرفة أثرٌ لم يكن موجودًا في أي مخطط…';byId('r00ActionStatus').textContent='تم الوصول إليهم وإنقاذهم';byId('r00ActionStatus').classList.add('complete');byId('r00Knock').disabled=true;byId('r00Next').disabled=false;byId('r00Next').textContent='اكتشف الغرفة المخفية ←';}return;
   }
-  if(index===6){const obj=e.target.closest('[data-secret]');if(!obj||obj.disabled)return;const order=['drawer','ledger','map','file'];const step=window.r00SecretStep||0;if(obj.dataset.secret!==order[step])return;obj.classList.add('object-open');obj.disabled=true;window.r00SecretStep=step+1;const labels=['انفتح الدرج — ظهر سجل قديم','فُتح السجل — انكشفت خريطة مطوية','فُردت الخريطة — ظهر موضع مخفي','انفتح الملف الأسود — الرقم 009'];byId('r00SecretStatus').textContent=labels[step];const next=order[step+1];if(next){const n=byId('r00SecretSet').querySelector('[data-secret="'+next+'"]');n.disabled=false;}else{byId('r00Next').disabled=false;byId('r00Next').textContent='اكشف الرسالة الأخيرة ←';}}
+  if(index===6){const obj=e.target.closest('[data-secret]');if(!obj||obj.disabled)return;const order=['drawer','ledger','map','file'];const step=window.r00SecretStep||0;if(obj.dataset.secret!==order[step])return;obj.classList.add('object-open');obj.disabled=true;window.r00SecretStep=step+1;const labels=['تحرك الدرج بصوت ثقيل… وفي قاعه سجلّ يحمل آثار أقدام حديثة','بين الصفحات ورقة ممزقة؛ عليها رسم للغرفة من الداخل','الخريطة تكشف بابًا خلف الجدار… بابًا غير مسجل في المخطط','الملف الأسود يحمل رسالة أخيرة: «لم يكن هذا المكان مهجورًا قط»'];byId('r00SecretStatus').textContent=labels[step];const next=order[step+1];if(next){const n=byId('r00SecretSet').querySelector('[data-secret="'+next+'"]');n.disabled=false;}else{byId('r00Next').disabled=false;byId('r00Next').textContent='اكشف الرسالة الأخيرة ←';}}
  });
  byId('r00Next').addEventListener('click',()=>{
   if(index<scenes.length-1){index++;draw()}else finish()
