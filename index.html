@@ -482,6 +482,9 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #d7b77d;outli
 /* Specificity guard: legacy chapter grid rules must never expose locked chapters. */
 #cases #stageStory,#cases #stageEvidence,#cases #stageInvestigation,#cases #stageFinal{display:none!important}
 #cases #stageStory.active,#cases #stageEvidence.active,#cases #stageInvestigation.active,#cases #stageFinal.active{display:grid!important}
+#cases #stageEvidence.active,#cases #stageFinal.active{grid-template-columns:minmax(0,1fr)!important}
+#cases #stageEvidence #places,#cases #stageEvidence #puzzles{width:100%}
+#cases #stageFinal #notebook,#cases #stageFinal #accuse{width:100%}
 </style>
 </head>
 <body>
