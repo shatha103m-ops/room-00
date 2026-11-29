@@ -555,6 +555,25 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #d7b77d;outli
 #caseTeaser .r00-final-title span{display:block;margin-top:26px;font-size:9px;letter-spacing:4px;color:#8d8170}
 @keyframes r00FinalReveal{0%{opacity:0;transform:scale(.94);filter:blur(8px)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
 
+
+/* Suspect files open as focused, self-contained interview panels. */
+#cases #suspectProfile.suspect-file-modal.active{display:block!important;position:fixed!important;inset:68px 12px 12px!important;z-index:120!important;width:auto!important;max-width:760px!important;margin:0 auto!important;padding:16px!important;overflow-y:auto!important;overscroll-behavior:contain;background:linear-gradient(145deg,#252a28,#111514)!important;border:1px solid #9b8054!important;border-radius:16px!important;box-shadow:0 24px 90px #000e!important;animation:suspectModalIn .35s ease both}
+body.suspect-file-open{overflow:hidden!important}
+#cases #suspectProfile.suspect-file-modal.active:before{content:"ملف المشتبه به · ROOM 00";display:block;color:#d8bb83;font-size:11px;letter-spacing:2px;text-align:center;padding:0 0 12px;border-bottom:1px solid #5e5748;margin-bottom:14px}
+#cases #profileBox .profile{grid-template-columns:minmax(110px,170px) minmax(0,1fr);gap:12px}
+#cases #profileBox .profile-photo{min-height:175px}
+#cases #profileBox .suspect-next{grid-column:1/-1;justify-self:stretch;margin-top:10px}
+#cases #profileBox .profile>.soft{grid-column:1/-1;justify-self:stretch}
+#cases #profileBox .inline-interview{scroll-margin-top:12px}
+#cases #profileBox .inline-interview .interview-head{position:sticky;top:-16px;z-index:2;padding:10px;background:#1c211f;border-bottom:1px solid #5c513d}
+#cases #profileBox .inline-interview .choice{min-height:48px}
+@keyframes suspectModalIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:600px){
+ #cases #suspectProfile.suspect-file-modal.active{inset:62px 8px 8px!important;padding:12px!important}
+ #cases #profileBox .profile{grid-template-columns:1fr}
+ #cases #profileBox .profile-photo{grid-row:auto;min-height:180px}
+}
+
 </style>
 </head>
 <body>
@@ -1786,7 +1805,47 @@ document.body.appendChild(r00Curtain);
   if(card){card.classList.add('vanishing');setTimeout(()=>{card.hidden=true},330)}
   originalOpenProfile(id);
   const profile=$('suspectProfile');
-  if(profile)profile.classList.add('active');
+  const box=$('profileBox');
+  if(profile){
+   profile.classList.add('active','suspect-file-modal');
+   document.body.classList.add('suspect-file-open');
+  }
+  if(box){
+   const controls=box.querySelector('.profile');
+   const close=box.querySelector('.profile .soft');
+   if(close){
+    close.textContent='إغلاق الملف والعودة للمشتبه بهم';
+    close.onclick=()=>{
+     profile?.classList.remove('active','suspect-file-modal');
+     document.body.classList.remove('suspect-file-open');
+     box.innerHTML='';
+     renderPeople();
+     showSec('suspects');
+    };
+   }
+   if(controls&&!controls.querySelector('.suspect-next')){
+    const next=document.createElement('button');
+    next.type='button';next.className='gold suspect-next';next.textContent='إغلاق الملف والانتقال للمشتبه التالي ←';
+    next.onclick=()=>{
+     const at=people.findIndex(x=>x.id===id);
+     const following=people[(at+1)%people.length];
+     profile?.classList.remove('active','suspect-file-modal');
+     document.body.classList.remove('suspect-file-open');
+     box.innerHTML='';
+     openProfile(following.id);
+    };
+    controls.appendChild(next);
+   }
+   const start=box.querySelector('.profile .gold');
+   if(start&&!start.dataset.modalBound){
+    start.dataset.modalBound='1';
+    start.addEventListener('click',()=>{
+     if(!box.querySelector('#inlineInterviewBox')?.hidden){
+      setTimeout(()=>box.querySelector('#inlineInterviewBox')?.scrollIntoView({behavior:'smooth',block:'start'}),80);
+     }
+    });
+   }
+  }
  };
  const originalRenderEvidence=window.renderEvidence;
  window.renderEvidence=function(){
