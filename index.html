@@ -1738,7 +1738,7 @@ function dayIsSolved(index){
   const found=allIds.filter(id=>S.clues.includes(id)).length;
   return found>=6&&caseQuestions.every(q=>S.solved.includes(q.id));
  }
- if(index===2)return people.every(p=>S.interviewed.some(key=>key.startsWith('part3_'+p.id+'_')));
+ if(index===2)return people.every(p=>S.interviewed.some(key=>key.startsWith('part3_'+p.id+'_')||key.startsWith('suspectfile_'+p.id+'_')));
  if(index===3)return !!S.suspicions[3]&&String(S.suspicions.reason3||'').trim().length>=8;
  return false;
 }
@@ -1752,7 +1752,7 @@ function dayRequirements(){
   return{missingClues,missingPuzzles,missingInterviews:[],hasChoice:true,hasReason:true,complete:!missingClues.length&&!missingPuzzles.length};
  }
  if(dayNow===2){
-  const missingInterviews=people.filter(p=>!S.interviewed.some(key=>key.startsWith('part3_'+p.id+'_'))).map(p=>p.name);
+  const missingInterviews=people.filter(p=>!S.interviewed.some(key=>key.startsWith('part3_'+p.id+'_')||key.startsWith('suspectfile_'+p.id+'_'))).map(p=>p.name);
   return{missingClues:[],missingPuzzles:[],missingInterviews,hasChoice:true,hasReason:true,complete:!missingInterviews.length};
  }
  const hasChoice=!!S.suspicions[3],hasReason=String(S.suspicions.reason3||'').trim().length>=8,hasBook=!!S.caseBookOpened;
