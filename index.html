@@ -2493,7 +2493,8 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
    if(id!=='archive'&&typeof window.stopWhisperSound==='function'){try{window.stopWhisperSound()}catch(error){}}
    door.classList.remove('opening');delete door.dataset.r00Opening;curtain?.classList.remove('show');
    window.scrollTo(0,0);
-  },420);
+   /* Re-render the case after the room transition has fully settled. */
+   if(id==='cases')window.setTimeout(()=>{try{if(typeof window.r00RefreshCases==='function')window.r00RefreshCases();const story=document.getElementById('story'),stage=document.getElementById('stageStory');if(story&&stage){document.querySelectorAll('.case-stage').forEach(x=>x.classList.remove('active'));stage.classList.add('active');document.querySelectorAll('#cases .section').forEach(x=>x.classList.remove('active'));story.classList.add('active');}},120);},420);
  }
  hallway.addEventListener('click',event=>{
   const door=event.target.closest('.door-card');if(!door||!hallway.contains(door))return;
