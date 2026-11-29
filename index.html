@@ -1136,10 +1136,11 @@ function enterRoom(id,el){
   $('room').classList.add('active');
   document.querySelectorAll('.panel').forEach(x=>x.classList.remove('show'));
   target.classList.add('show');
-  const titles={cases:['مرحبًا بك أيها المحقق','قضية جائع قرية الأون · أربعة أجزاء من التحقيق.'],archive:['الأرشيف المحظور','همسة اليوم تنتظرك.'],messages:['الرسائل المجهولة','اترك أثرًا دون أن تترك اسمك.'],hiddenRoom:['الباب الأسود','ملف مستقل لم يُكشف سره بعد.']};
+  const titles={cases:['مرحبًا بك أيها المحقق','كل قضية تخفي حقيقة… فهل تملك عين المحقق؟'],archive:['الأرشيف المحظور','همسة اليوم تنتظرك.'],messages:['الرسائل المجهولة','اترك أثرًا دون أن تترك اسمك.'],hiddenRoom:['الباب الأسود','ملف مستقل لم يُكشف سره بعد.']};
   if(titles[id]){
    $('roomTitle').textContent=titles[id][0];
    $('roomDesc').textContent=titles[id][1];
+   $('roomDesc').style.color=id==='cases'?'#f1d7a6':'';
   }
   if(id==='cases'){ $('caseLibrary').hidden=false; $('caseWorkspace').hidden=true; }
   if(id==='archive')resetWhisperRoom();else stopWhisperSound();
