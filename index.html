@@ -674,6 +674,10 @@ body.suspect-file-open{overflow:hidden!important}
 @keyframes r00LineReveal{to{opacity:1;transform:translateY(0)}}
 
 
+/* Compact investigator notes box for better page balance. */
+#cases #notebook #notesList.review-grid{width:min(100%,620px);margin:0 auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#cases #notebook #notesList .note{padding:8px 9px;font-size:10px;line-height:1.55;border-radius:8px}
+#cases #notebook #notesList .note b{font-size:10px}
 /* CASE DOSSIER — compact, page-based and side-by-side like the suspect file. */
 #cases #notebook .case-book{width:min(100%,760px);margin:0 auto;border-radius:13px!important}
 #cases #notebook .case-book-cover{min-height:118px;padding:14px 12px;gap:5px}
