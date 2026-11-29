@@ -794,10 +794,10 @@ body{font-family:'Tajawal',sans-serif}
   <h2>دخلت الآن... وما ينتظرك خلف الأبواب لن تجده في أي مكان آخر.</h2>
   <p>أمامك أربعة أبواب… وخلف كل واحدٍ منها حقيقةٌ لم يكن ينبغي أن تُكشف. أيُّها سيقودك إلى السر؟</p>
   <div class="doors">
-   <div class="door-card" style="--pic:url('https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=800')" onclick="enterRoom('cases',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ ملف 001</span><h3>القضايا</h3><p>ملفات غامضة تنتظر من يكشف حقيقتها.</p></div>
-   <div class="door-card" style="--pic:url('https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800')" onclick="enterRoom('archive',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ همسة اليوم</span><h3>الهمسات</h3><p>كلمات خافتة قد تحمل معنى لا تراه من النظرة الأولى.</p></div>
-   <div class="door-card" style="--pic:url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800')" onclick="enterRoom('messages',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ بلا اسم</span><h3>رسالة من مجهول</h3><p>رسالة تنتظرك… وربما تترك أنت رسالة لا يعرف صاحبها من كتبها.</p></div>
-   <div class="door-card" style="--pic:url('https://static.hiamag.com/inline-images/%D8%AC%D9%88%D9%84%D8%A9%20%D9%86%D9%87%D8%A7%D8%B1%D9%8A%D8%A9%20%D9%81%D9%8A%20%D8%AA%D9%8A%D9%85%D8%A7%D8%A1.jpg')" onclick="enterRoom('hiddenRoom',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ 009</span><h3>الغرفة السرية</h3><p>باب لا يظهر ما خلفه إلا لمن يعرف الرمز.</p></div>
+   <div class="door-card" style="--pic:url('https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=800')" data-room="cases" role="button" tabindex="0"><i class="door-lock" aria-hidden="true"></i><span>✦ ملف 001</span><h3>القضايا</h3><p>ملفات غامضة تنتظر من يكشف حقيقتها.</p></div>
+   <div class="door-card" style="--pic:url('https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800')" data-room="archive" role="button" tabindex="0"><i class="door-lock" aria-hidden="true"></i><span>✦ همسة اليوم</span><h3>الهمسات</h3><p>كلمات خافتة قد تحمل معنى لا تراه من النظرة الأولى.</p></div>
+   <div class="door-card" style="--pic:url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800')" data-room="messages" role="button" tabindex="0"><i class="door-lock" aria-hidden="true"></i><span>✦ بلا اسم</span><h3>رسالة من مجهول</h3><p>رسالة تنتظرك… وربما تترك أنت رسالة لا يعرف صاحبها من كتبها.</p></div>
+   <div class="door-card" style="--pic:url('https://static.hiamag.com/inline-images/%D8%AC%D9%88%D9%84%D8%A9%20%D9%86%D9%87%D8%A7%D8%B1%D9%8A%D8%A9%20%D9%81%D9%8A%20%D8%AA%D9%8A%D9%85%D8%A7%D8%A1.jpg')" data-room="hiddenRoom" role="button" tabindex="0"><i class="door-lock" aria-hidden="true"></i><span>✦ 009</span><h3>الغرفة السرية</h3><p>باب لا يظهر ما خلفه إلا لمن يعرف الرمز.</p></div>
   </div>
   <button class="back" onclick="go('entrance')">العودة إلى المدخل</button>
  </div>
@@ -2331,5 +2331,62 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
 </script>
 
 <!-- Atmospheric stock footage: Pexels video pages 33476208 and 29102566. -->
+
+<script>
+/* ROOM 00 — reliable hallway navigation on touch and desktop */
+(function(){
+  var titles={
+    cases:['مرحبًا بك أيها المحقق','قضية جائع قرية الأون · أربعة أجزاء من التحقيق.'],
+    archive:['الأرشيف المحظور','همسة اليوم تنتظرك.'],
+    messages:['الرسائل المجهولة','اترك أثرًا دون أن تترك اسمك.'],
+    hiddenRoom:['الباب الأسود','ملف مستقل لم يُكشف سره بعد.']
+  };
+  function enter(card){
+    if(!card || card.dataset.navigating==='1') return;
+    var id=card.getAttribute('data-room');
+    var target=document.getElementById(id);
+    var room=document.getElementById('room');
+    if(!target || !room) return;
+    card.dataset.navigating='1';
+    card.classList.add('opening');
+    var curtain=document.getElementById('r00Curtain');
+    if(curtain) curtain.classList.add('show');
+    window.setTimeout(function(){
+      document.querySelectorAll('.scene').forEach(function(x){x.classList.remove('active');});
+      room.classList.add('active');
+      document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('show');});
+      target.classList.add('show');
+      var t=titles[id], title=document.getElementById('roomTitle'), desc=document.getElementById('roomDesc');
+      if(t && title && desc){title.textContent=t[0];desc.textContent=t[1];}
+      try{
+        if(id==='cases' && typeof renderDay==='function'){
+          if(typeof checkUnlock==='function') checkUnlock();
+          renderDay(typeof dayNow==='number'?dayNow:0);
+        }
+        if(id==='archive' && typeof resetWhisperRoom==='function') resetWhisperRoom();
+        else if(typeof stopWhisperSound==='function') stopWhisperSound();
+      }catch(err){console.error('ROOM 00 room initialization:',err);}
+      if(curtain) curtain.classList.remove('show');
+      card.classList.remove('opening');
+      card.dataset.navigating='0';
+      window.scrollTo(0,0);
+    },420);
+  }
+  function handle(e){
+    var card=e.target && e.target.closest ? e.target.closest('#hallway .door-card[data-room]') : null;
+    if(!card) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    enter(card);
+  }
+  document.addEventListener('click',handle,true);
+  document.addEventListener('keydown',function(e){
+    if((e.key==='Enter'||e.key===' ') && e.target && e.target.matches('#hallway .door-card[data-room]')){
+      e.preventDefault(); enter(e.target);
+    }
+  },true);
+})();
+</script>
+
 </body>
 </html>
