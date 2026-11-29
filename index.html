@@ -715,6 +715,10 @@ body.suspect-file-open{overflow:hidden!important}
 @keyframes r00ObjectPulse{0%,100%{filter:brightness(.92)}50%{filter:brightness(1.3)}}
 #caseTeaser .r00-exit-room{letter-spacing:.2px}
 
+
+#r00Cinema.passage-reveal .image{animation:r00PassageReveal 1.25s ease both}
+#r00Cinema.passage-reveal .copy{animation:r00SuspectCopy .8s .2s both}
+@keyframes r00PassageReveal{0%{filter:brightness(.08) blur(8px);transform:scale(1.12)}52%{filter:brightness(.5) blur(2px);transform:scale(1.04)}100%{filter:brightness(1) blur(0);transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -1845,6 +1849,11 @@ document.body.appendChild(r00Curtain);
  const byId=id=>document.getElementById(id);
  function draw(){
   const scene=scenes[index];
+  const cinemaTransition=['passage-reveal','suspect-salem','suspect-nael','suspect-rafed'][index-1]||'';
+  layer.classList.remove('passage-reveal','suspect-salem','suspect-nael','suspect-rafed');
+  const transitionImage=byId('r00Image');
+  transitionImage.style.animation='none';void transitionImage.offsetWidth;
+  if(cinemaTransition)layer.classList.add(cinemaTransition);
   byId('r00Tag').textContent=scene.tag;
   byId('r00Title').textContent=scene.title;
   byId('r00Text').textContent=scene.text;
