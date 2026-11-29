@@ -1938,6 +1938,11 @@ document.body.appendChild(r00Curtain);
  css.textContent=`
  #r00Cinema{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;padding:14px;background:radial-gradient(ellipse at center,#392844,#09080d 72%);color:#f7efe5}
  #r00Cinema.open{display:flex;animation:r00CinemaIn .65s both}
+ #r00Cinema.r00-blackout-transition:after,#r00Cinema.r00-blackout-reveal:after{content:'';position:fixed;inset:0;background:#000;z-index:10002;pointer-events:none}
+ #r00Cinema.r00-blackout-transition:after{animation:r00NewsBlackout .85s ease-in forwards}
+ #r00Cinema.r00-blackout-reveal:after{animation:r00NewsReveal 1.05s ease-out forwards}
+ @keyframes r00NewsBlackout{from{opacity:0}to{opacity:1}}
+ @keyframes r00NewsReveal{from{opacity:1}to{opacity:0}}
   #r00Cinema.r00-door-opening .image{animation:r00FinalDoor .42s ease both}
   @keyframes r00FinalDoor{0%{filter:brightness(1);transform:scale(1)}45%{filter:brightness(1.8);transform:scale(1.035)}100%{filter:brightness(.72);transform:scale(1.01)}}
  @keyframes r00CinemaIn{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
@@ -2105,7 +2110,7 @@ document.body.appendChild(r00Curtain);
   end.scrollIntoView({behavior:'smooth',block:'center'});
  }
  byId('r00Image').addEventListener('click',e=>{
-  if(index===1&&e.target.closest('#r00InspectClue')){byId('r00ClueStatus').textContent='وجدت علامة محفورة… إنها تشير إلى موضع خلف البئر لم يظهر في خريطة القرية.';byId('r00ClueStatus').classList.add('found');byId('r00InspectClue').textContent='تم فحص الدليل ✓';byId('r00InspectClue').disabled=true;byId('r00Next').disabled=false;return;}
+  if(index===1&&e.target.closest('#r00InspectClue')){byId('r00ClueStatus').textContent='وجدت علامة محفورة… إنها تشير إلى موضع خلف البئر لم يظهر في خريطة القرية.';byId('r00ClueStatus').classList.add('found');byId('r00InspectClue').textContent='تم فحص الدليل ✓';byId('r00InspectClue').disabled=true;byId('r00Next').disabled=true;layer.classList.add('r00-blackout-transition');setTimeout(()=>{index=2;draw();layer.classList.remove('r00-blackout-transition');layer.classList.add('r00-blackout-reveal');setTimeout(()=>layer.classList.remove('r00-blackout-reveal'),1100);},900);return;}
   if(index===6&&e.target.closest('#r00Knock')){
    const set=byId('r00RescueSet');if(rescueStep===0){rescueStep=2;set.classList.add('opened');byId('r00Title').textContent='عاجل: المحقق يفتح الباب وينقذ النساء الثلاث';byId('r00Text').textContent='أنا المحقق… فتحت الباب بنفسي. وجدتهن أحياء؛ مريم وهدى وليلى. أخرجتهن من الممر إلى الأمان، وها هي القرية تشهد نهاية الاختفاءات الثلاثة.';byId('r00ActionStatus').innerHTML='<span>عاجل | تم إنقاذ مريم وهدى وليلى | انتهت عملية الإنقاذ بنجاح</span>';byId('r00ActionStatus').classList.add('complete');byId('r00Knock').disabled=true;byId('r00Next').disabled=false;byId('r00Next').textContent='اكشف الحقيقة الأخيرة ←';}return;
   }
