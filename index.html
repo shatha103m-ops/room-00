@@ -2381,23 +2381,8 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   },true);
 })();
 </script>
-<script>
-/* HALLWAY DOORS — capture taps reliably on touch screens before inline handlers. */
-(function(){
- const hallway=document.getElementById('hallway');
- if(!hallway||hallway.dataset.doorCaptureBound)return;
- hallway.dataset.doorCaptureBound='1';
- hallway.addEventListener('click',function(event){
-  const door=event.target.closest('.door-card');
-  if(!door||!hallway.contains(door))return;
-  event.preventDefault();
-  event.stopImmediatePropagation();
-  const action=door.getAttribute('onclick')||'';
-  const match=action.match(/enterRoom\(['\"]([^'\"]+)['\"]/);
-  if(match&&typeof window.enterRoom==='function')window.enterRoom(match[1],door);
- },true);
-})();
-</script>
+<!-- Old hallway capture listener removed; the independent handler below owns door taps. -->
+
 <!-- Atmospheric stock footage: Pexels video pages 33476208 and 29102566. -->
 
 <script>
