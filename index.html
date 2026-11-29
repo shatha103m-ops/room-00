@@ -477,6 +477,9 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #d7b77d;outli
  #cases .case-sound-row{align-items:flex-start;flex-direction:column}
  #cases .place-door-grid,#cases .exam-items,#cases #puzzleList,#cases #evidenceList{grid-template-columns:1fr!important}
 }
+/* Specificity guard: legacy chapter grid rules must never expose locked chapters. */
+#cases #stageStory,#cases #stageEvidence,#cases #stageInvestigation,#cases #stageFinal{display:none!important}
+#cases #stageStory.active,#cases #stageEvidence.active,#cases #stageInvestigation.active,#cases #stageFinal.active{display:grid!important}
 </style>
 </head>
 <body>
@@ -843,6 +846,7 @@ function showSec(id){
  currentStep=index;
  const curtain=$('r00Curtain');
  if(curtain)curtain.classList.add('show');
+ playCaseSound('lock');
  setTimeout(()=>{
   document.querySelectorAll('.case-stage').forEach(x=>x.classList.remove('active'));
   const stage=$(targetStage);if(stage)stage.classList.add('active');
