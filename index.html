@@ -726,7 +726,7 @@ body{font-family:'Tajawal',sans-serif}
 #cases .kicker,#cases .suspect-page-heading small{color:#e2c48e}#cases .suspect-profile-copy p,#cases .suspect-record p{color:#e8e0d5}
 #cases .suspect-profile-copy h2,#cases .suspect-page-heading h3{color:#f0d7a8}#r00Cinema .text{color:#f0e8dc}#r00Cinema .tag{color:#e4c58a}
 #r00Cinema .suspect-face-advance{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;background:linear-gradient(0deg,#08070bdc,transparent 55%);color:#fff1d2;display:flex;align-items:flex-end;justify-content:center;padding:22px;font:700 17px 'Tajawal',sans-serif;z-index:6;text-shadow:0 2px 12px #000}
-#r00Cinema .suspect-face-advance:after{content:'اضغط على الوجه للمتابعة';padding:9px 18px;border:1px solid #e1c38c99;border-radius:30px;background:#100d16b8}
+#r00Cinema .suspect-face-advance:after{content:'↓';font:700 34px/1 Arial,sans-serif;padding:10px 18px;color:#f0d7a9;border:1px solid #e1c38c99;border-radius:50%;background:#100d16b8;animation:r00ArrowDown 1.15s ease-in-out infinite;box-shadow:0 0 22px #d7b77b55}@keyframes r00ArrowDown{0%,100%{transform:translateY(0);opacity:.65}50%{transform:translateY(10px);opacity:1}}
 #r00Cinema.suspect-face-fade{animation:r00SuspectFade .82s ease both;pointer-events:none}@keyframes r00SuspectFade{0%{filter:brightness(1)}45%{filter:brightness(.16)}100%{filter:brightness(0);opacity:.35}}
 
 /* غرفة استجواب جديدة + انتقال تلقائي بين ملفات المشتبه بهم */
@@ -743,6 +743,24 @@ body{font-family:'Tajawal',sans-serif}
 .r00-transition-light{position:absolute;top:0;left:50%;width:2px;height:100%;background:linear-gradient(transparent,#e5c88f,transparent);box-shadow:0 0 70px 28px #c49b5c55;animation:r00LightSweep .65s ease both}
 @keyframes r00TransitionIn{from{opacity:0}to{opacity:1}}@keyframes r00LightSweep{from{transform:translateX(-50%) scaleY(0);opacity:0}to{transform:translateX(-50%) scaleY(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){.r00-suspect-transition,.r00-transition-light{animation:none!important}}
+
+/* FINAL CASE PRESENTATION — compact dossier and restrained rescue cue */
+#r00Cinema .frame{width:min(700px,94vw)!important;max-height:88vh!important}
+#r00Cinema .image{height:clamp(145px,28vh,250px)!important}
+#r00Cinema .copy{padding:14px clamp(14px,3vw,26px) 16px!important}
+#r00Cinema .text{font-size:13px!important;line-height:1.9!important}
+#r00Cinema .suspect-face-advance{align-items:flex-end!important;padding-bottom:14px!important;background:linear-gradient(0deg,#08070bd0,transparent 34%)!important}
+#r00Cinema .suspect-face-advance:after{content:'↓'!important;font:700 34px/1 Arial,sans-serif!important;border-radius:50%!important;padding:9px 16px!important;animation:r00ArrowDown 1.15s ease-in-out infinite!important}
+@keyframes r00ArrowDown{0%,100%{transform:translateY(0);opacity:.65}50%{transform:translateY(9px);opacity:1}}
+#r00Cinema .rescue-door-action{font-family:Arial,sans-serif!important;letter-spacing:.18em!important;font-size:clamp(14px,3vw,18px)!important;animation:r00DoorPrompt 1.6s ease-in-out infinite}
+@keyframes r00DoorPrompt{0%,100%{opacity:.65;transform:translateY(0)}50%{opacity:1;transform:translateY(-7px)}}
+#r00Cinema .rescue-action-status{top:auto!important;bottom:12px!important;left:50%!important;transform:translateX(-50%)!important;width:auto!important;max-width:90%!important;padding:4px 9px!important;border:0!important;border-radius:3px!important;background:#1119!important;color:#f4e6ce!important;font-size:10px!important;font-weight:500!important;letter-spacing:.08em}
+#caseTeaser{width:min(680px,100%);margin-left:auto!important;margin-right:auto!important;padding:18px 16px!important}
+#dayEnd{max-width:760px;margin:22px auto!important;padding:16px!important}
+.suspect-dossier.suspect-file-closing{animation:caseFileClose .8s ease both;pointer-events:none}
+@keyframes caseFileClose{0%{opacity:1;transform:scale(1)}45%{opacity:.7;transform:scale(.96) translateY(-8px)}100%{opacity:0;transform:scale(.86) translateY(-18px)}}
+#cases .interview-finished{max-width:620px;margin:22px auto;padding:20px;text-align:center}
+@media(max-width:600px){#r00Cinema .frame{width:94vw!important;max-height:86vh!important}#r00Cinema .image{height:clamp(135px,24vh,210px)!important}}
 </style>
 </head>
 <body>
@@ -1856,14 +1874,14 @@ document.body.appendChild(r00Curtain);
   #r00Cinema.r00-door-opening .image{animation:r00FinalDoor .42s ease both}
   @keyframes r00FinalDoor{0%{filter:brightness(1);transform:scale(1)}45%{filter:brightness(1.8);transform:scale(1.035)}100%{filter:brightness(.72);transform:scale(1.01)}}
  @keyframes r00CinemaIn{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
- #r00Cinema .frame{width:min(920px,100%);max-height:94vh;overflow:auto;border:1px solid #a78350;background:linear-gradient(145deg,#1c1721,#0c0a0f);box-shadow:0 30px 100px #000c;position:relative}
+ #r00Cinema .frame{width:min(700px,94vw);max-height:88vh;overflow:auto;border:1px solid #a78350;background:linear-gradient(145deg,#1c1721,#0c0a0f);box-shadow:0 30px 100px #000c;position:relative}
  #r00Cinema .frame:before{content:"";position:absolute;inset:9px;border:1px solid #c6a36b44;pointer-events:none}
- #r00Cinema .image{height:clamp(190px,38vh,360px);background:#08070a center/cover;position:relative}
+ #r00Cinema .image{height:clamp(150px,29vh,260px);background:#08070a center/cover;position:relative}
  #r00Cinema .image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#100d14,transparent 65%),linear-gradient(90deg,#100d1466,transparent,#100d1466)}
- #r00Cinema .copy{padding:22px clamp(18px,5vw,48px) 28px;text-align:center;position:relative}
+ #r00Cinema .copy{padding:15px clamp(14px,3vw,28px) 18px;text-align:center;position:relative}
  #r00Cinema .tag{font-size:10px;letter-spacing:4px;color:#c8a46c}
  #r00Cinema h2{font-size:clamp(23px,4vw,38px);color:#f0d7a9;margin:12px 0}
- #r00Cinema .text{font-size:15px;line-height:2.2;color:#e8dfe9;white-space:pre-line;max-width:700px;margin:0 auto 20px}
+ #r00Cinema .text{font-size:13px;line-height:1.95;color:#e8dfe9;white-space:pre-line;max-width:700px;margin:0 auto 20px}
  #r00Cinema .controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
  #r00Cinema button{min-width:150px;border-radius:28px;padding:12px 20px;cursor:pointer;font:inherit}
  #r00Cinema .next{background:linear-gradient(120deg,#886343,#59402f);color:white;border:1px solid #d2ad72}
@@ -1939,7 +1957,7 @@ document.body.appendChild(r00Curtain);
    byId('r00Text').textContent='اعتمدتَ اتهام '+(chosen?chosen.name:'مشتبه به غير محدد')+'، لكن هذا الاتهام لم يكشف الحقيقة. لم تكن الأدلة كافية للوصول إلى الجاني. تابع الكشف لترى من كان وراء الاختطاف.';
   }
   byId('r00Image').style.backgroundImage='url("'+scene.image()+'")';
-  byId('r00Image').innerHTML=(index>=2&&index<=4)?'<button type="button" class="suspect-face-advance" aria-label="الانتقال إلى المشتبه التالي"></button>':scene.rescue?'<div class="rescue-photo-actions" id="r00RescueSet"><button type="button" class="rescue-door-action" id="r00Knock">اضغط على الباب</button><div class="rescue-action-status" id="r00ActionStatus" aria-live="polite"></div><div class="rescue-open-light"></div></div>':scene.secret?'<div class="secret-photo-actions" id="r00SecretSet"><button type="button" class="secret-object drawer-object" data-secret="drawer"><span>درج حديدي</span></button><button type="button" class="secret-object ledger-object" data-secret="ledger" disabled><span>سجل قديم</span></button><button type="button" class="secret-object map-object" data-secret="map" disabled><span>خريطة الممر</span></button><button type="button" class="secret-object file-object" data-secret="file" disabled><span>ملف 009</span></button><div class="secret-action-status" id="r00SecretStatus">اسحب الدرج الحديدي</div></div>':'';
+  byId('r00Image').innerHTML=(index>=2&&index<=4)?'<button type="button" class="suspect-face-advance" aria-label="الانتقال إلى المشتبه التالي"></button>':scene.rescue?'<div class="rescue-photo-actions" id="r00RescueSet"><button type="button" class="rescue-door-action" id="r00Knock">OPEN THE DOOR</button><div class="rescue-action-status" id="r00ActionStatus" aria-live="polite"></div><div class="rescue-open-light"></div></div>':scene.secret?'<div class="secret-photo-actions" id="r00SecretSet"><button type="button" class="secret-object drawer-object" data-secret="drawer"><span>درج حديدي</span></button><button type="button" class="secret-object ledger-object" data-secret="ledger" disabled><span>سجل قديم</span></button><button type="button" class="secret-object map-object" data-secret="map" disabled><span>خريطة الممر</span></button><button type="button" class="secret-object file-object" data-secret="file" disabled><span>ملف 009</span></button><div class="secret-action-status" id="r00SecretStatus">اسحب الدرج الحديدي</div></div>':'';
   if(scene.rescue){rescueStep=0;byId('r00Text').textContent='';byId('r00Next').textContent='تابع بعد فتح الباب';byId('r00Next').disabled=true;}
   if(scene.secret){window.r00SecretStep=0;byId('r00Text').textContent='أُنقذوا… لكن المكان لم ينتهِ من كشف أسراره. خلف الدرج أثر حديث، وعلى الجدار علامة لا تظهر إلا تحت الضوء.';byId('r00Next').textContent='تابع بعد فحص الملف';byId('r00Next').disabled=true;}
   layer.classList.toggle('rescue-mode',!!scene.rescue);layer.classList.toggle('secret-mode',!!scene.secret);
@@ -1959,17 +1977,18 @@ document.body.appendChild(r00Curtain);
   close();
   const end=byId('dayEnd');
   end.style.display='block';
-  byId('endTitle').textContent=window.r00InvestigationFailed?'لم تصل إلى المتهم… لكن الحقيقة ظهرت':'انتهت القضية الأولى — لكن الأثر لم ينتهِ';
-  byId('endText').textContent=window.r00InvestigationFailed?'لم يوصلك الاتهام إلى الجاني، لكن الأدلة كشفت الحقيقة كاملة: سالم دبّر الاختطاف، ونبيل أخفى جزءًا من الجريمة، وصالح دفن سرّ الممر.':'جمعت الأدلة وربطت الخيوط: سالم دبّر الاختطاف، ونبيل أخفى جزءًا من الجريمة، وصالح أخفى سرّ الممر. والنساء الثلاث عدن إلى الأمان.';
-  byId('unlockText').textContent='أُغلقت القضية بعد كشف دور سالم ونبيل وصالح. لكن الرسالة الأخيرة تشير إلى أن شخصًا آخر كان يعرف تحركات النساء قبل اختفائهن.';
+  byId('endTitle').textContent=window.r00InvestigationFailed?'لم تصل إلى المتهم… لكن الحقيقة ظهرت':'القضية الأولى: اكتملت الحقيقة';
+  byId('endText').textContent=window.r00InvestigationFailed?'لم يوصلك الاتهام إلى الجاني، لكن التحقيق كشف الحقيقة كاملة: سالم دبّر اختطاف مريم وهدى وليلى، ونبيل أخفى زيارة هدى والدواء، وصالح أخفى محضر الممر. أُعيدت النساء إلى عائلاتهن، وأُحيلت الاعترافات والأدلة إلى الجهات المختصة.':'نجحت في ربط الأدلة وكشف الحقيقة: سالم دبّر اختطاف مريم وهدى وليلى، ونبيل ساعده بإخفاء زيارة هدى والدواء، وصالح أخفى سرّ الممر لحماية سمعته. عادت النساء الثلاث إلى عائلاتهن، وأُغلقت الطريق السرية، وحُفظت الأدلة لمحاكمة المتورطين.';
+  byId('unlockText').textContent='لم يكن هناك وحش. كانت هناك جريمة صنعها إنسان، وغذّتها الأسطورة والصمت والخوف. لقد انتهت قضية قرية الأون، لكن ملف ROOM 00 لا يغلق أمام المحقق الناجح.';
   const old=byId('caseTeaser');if(old)old.remove();
   const teaser=document.createElement('div');teaser.id='caseTeaser';
   teaser.style.cssText='margin-top:26px;padding:22px 18px;border:1px solid #c69a58;border-radius:12px;background:linear-gradient(145deg,#21182c,#382640);text-align:center;box-shadow:0 12px 35px #120b1c66';
   teaser.innerHTML=`
    <div style="color:#c69a58;font-size:10px;letter-spacing:3px;font-weight:700;margin-bottom:12px">ROOM 00 · INCOMING MESSAGE</div>
-   <h3 style="color:#f5d49e;font-size:19px;margin:0 0 18px">تم استلام الرسالة للتو</h3>
-   <p style="color:#fff7ec;line-height:2.15;font-size:14px">«وصلت النساء إلى بيوتهن… لكن إحداهن تذكرت شيئًا لم تقله أثناء التحقيق.<br>قبل اختفائها، رأت شخصًا يقف عند نافذة غرفة التحقيق.<br>لم يكن سالم.<br>ولم يكن نبيل.<br>كان يحمل مفتاحًا عليه الرقم 00.<br>والآن… اختفى المفتاح من مكتبكم.»</p>
-   <p style="color:#f5d49e;line-height:2;font-size:14px;font-weight:700">«لا تفتحوا الباب إذا سمعتم ثلاث طرقات… حتى لو جاءكم الصوت من الداخل.»</p>
+   <h3 style="color:#f5d49e;font-size:19px;margin:0 0 12px">وصل ملف جديد… لكنه بلا اسم</h3>
+   <p style="color:#fff7ec;line-height:2.05;font-size:13px">«بعد إنقاذ النساء، وصلت إلى مكتب ROOM 00 صورة لممرّ لا تعرفه. في آخره باب يحمل الرقم 00، وتحته أثر طين حديث… رغم أن المكان مغلق منذ عشرين عامًا.»</p>
+   <p style="color:#f5d49e;line-height:2;font-size:13px;font-weight:700">«على ظهر الصورة كُتبت عبارة: المحقق الذي كشف كذبة الوحش… هل يجرؤ على كشف سرّ الباب؟»</p>
+   <p style="color:#e5d8c8;line-height:2;font-size:12px">إذا كنت محققًا ناجحًا، فلن تكون هذه آخر قضية لك. ستواصل حل الملفات، وكلما كشفت حقيقةً ظهر سؤال أخطر منها.</p>
    <p style="color:#c9b9ce;text-align:left;font-size:12px">— مجهول</p>
    <button type="button" id="r00LightsOut" class="gold" style="width:100%;margin:18px 0 8px;padding:14px">إطفاء الأنوار</button>
    <div id="r00FinalBlackout" aria-live="polite">
@@ -1984,7 +2003,7 @@ document.body.appendChild(r00Curtain);
    </div>`;
   end.appendChild(teaser);
   const lightsButton=teaser.querySelector('#r00LightsOut');
-  teaser.querySelector('#r00ExitRoom')?.addEventListener('click',()=>{teaser.style.transition='opacity .6s ease';teaser.style.opacity='0';setTimeout(()=>{teaser.remove();go('entrance');window.scrollTo({top:0,behavior:'smooth'});},620);});
+  teaser.querySelector('#r00ExitRoom')?.addEventListener('click',()=>{teaser.style.transition='opacity .6s ease';teaser.style.opacity='0';setTimeout(()=>{teaser.remove();go('hallway');window.scrollTo({top:0,behavior:'smooth'});},620);});
   lightsButton?.addEventListener('click',()=>{
    lightsButton.disabled=true;
    lightsButton.textContent='...';
@@ -2008,7 +2027,7 @@ document.body.appendChild(r00Curtain);
    return;
   }
   if(index===5&&e.target.closest('#r00Knock')){
-   const set=byId('r00RescueSet');if(rescueStep===0){rescueStep=2;set.classList.add('opened');byId('r00Title').textContent='ثلاث ناجيات… وسرّ أخير';byId('r00Text').textContent='ينفتح الباب ببطء… ثلاث ظلال تتراجع من الضوء. تنادون أسماءهن واحدةً تلو الأخرى. مريم، هدى، ليلى. هذه المرة يأتي الرد. أنفاس متعبة، وخطوات مرتبكة، ثم يد تمتد من خلف الباب. لقد وجدتموهن. لكن قبل أن تغادروا، تهمس مريم: «لا تثقوا بمن فتح لكم الطريق… هو يعرف أنكم هنا». ';byId('r00ActionStatus').textContent='ثلاثة أصوات… وثلاث ناجيات';byId('r00ActionStatus').classList.add('complete');byId('r00Knock').disabled=true;byId('r00Next').disabled=false;byId('r00Next').textContent='اكتشف الغرفة المخفية ←';}return;
+   const set=byId('r00RescueSet');if(rescueStep===0){rescueStep=2;set.classList.add('opened');byId('r00Title').textContent='ثلاث ناجيات… وسرّ أخير';byId('r00Text').textContent='ينفتح الباب ببطء… ثلاث ظلال تتراجع من الضوء. تنادون أسماءهن واحدةً تلو الأخرى. مريم، هدى، ليلى. هذه المرة يأتي الرد. أنفاس متعبة، وخطوات مرتبكة، ثم يد تمتد من خلف الباب. لقد وجدتموهن. لكن قبل أن تغادروا، تهمس مريم: «لا تثقوا بمن فتح لكم الطريق… هو يعرف أنكم هنا». ';byId('r00ActionStatus').textContent='تم إنقاذهن';byId('r00ActionStatus').classList.add('complete');byId('r00Knock').disabled=true;byId('r00Next').disabled=false;byId('r00Next').textContent='اكتشف الغرفة المخفية ←';}return;
   }
   if(index===6){const obj=e.target.closest('[data-secret]');if(!obj||obj.disabled)return;const order=['drawer','ledger','map','file'];const step=window.r00SecretStep||0;if(obj.dataset.secret!==order[step])return;obj.classList.add('object-open');obj.disabled=true;window.r00SecretStep=step+1;const labels=['تحرك الدرج بصوت ثقيل… وفي قاعه سجلّ يحمل آثار أقدام حديثة','بين الصفحات ورقة ممزقة؛ عليها رسم للغرفة من الداخل','الخريطة تكشف بابًا خلف الجدار… بابًا غير مسجل في المخطط','الملف الأسود يحمل رسالة أخيرة: «لم يكن هذا المكان مهجورًا قط»'];byId('r00SecretStatus').textContent=labels[step];const next=order[step+1];if(next){const n=byId('r00SecretSet').querySelector('[data-secret="'+next+'"]');n.disabled=false;}else{byId('r00Next').disabled=false;byId('r00Next').textContent='اكشف الرسالة الأخيرة ←';}}
  });
@@ -2167,7 +2186,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
     const h=document.createElement('b');h.textContent='إجابة '+person.name;
     const p=document.createElement('p');p.textContent='«'+q[1]+'»';
     const saveBtn=document.createElement('button');saveBtn.type='button';saveBtn.className='soft';
-    const key='suspectfile_'+id+'_'+i;
+    const key='part3_'+id+'_'+i;
     const already=Array.isArray(S.interviewed)&&S.interviewed.includes(key);
     saveBtn.textContent=already?'الإفادة محفوظة ✓':'حفظ الإفادة في المحضر';
     saveBtn.disabled=already;
@@ -2180,6 +2199,21 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
       save();renderNotes();
      }
      saveBtn.textContent='تم حفظ الإفادة ✓';saveBtn.disabled=true;drawRecords();
+     if(qs.every((item,j)=>S.interviewed.includes('part3_'+id+'_'+j))){
+      saveBtn.textContent='اكتمل الملف — جارٍ الانتقال…';
+      dossier.classList.add('suspect-file-closing');
+      setTimeout(()=>{
+       modal.classList.remove('active','suspect-file-modal');document.body.classList.remove('suspect-file-open');
+       const next=people[people.findIndex(p=>p.id===id)+1];
+       box.innerHTML='';
+       if(next){openProfile(next.id)}
+       else{
+        box.innerHTML='<div class="quote interview-finished"><small class="kicker">ROOM 00 · INTERROGATION COMPLETE</small><h3>اكتملت ملفات المشتبه بهم الثلاثة</h3><p>أُغلقت ملفات صالح ونبيل وسالم. كل الإفادات محفوظة، ولم تعد هناك رواية بلا مواجهة.</p><button type="button" class="gold" id="finishInterviews">اعتماد انتهاء الاستجوابات ←</button></div>';
+        $('finishInterviews').onclick=()=>finishDay();
+        box.scrollIntoView({behavior:'smooth',block:'center'});
+       }
+      },950);
+     }
     });
     answerPanel.append(h,p,saveBtn);
    });
@@ -2207,11 +2241,8 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
    modal.classList.remove('active','suspect-file-modal');document.body.classList.remove('suspect-file-open');
    box.innerHTML='';renderPeople();showSec('suspects');
   });
-  dossier.querySelector('[data-next-person]').addEventListener('click',()=>{
-   const next=people[(people.findIndex(p=>p.id===id)+1)%people.length];
-   modal.classList.remove('active','suspect-file-modal');document.body.classList.remove('suspect-file-open');
-   box.innerHTML='';openProfile(next.id);
-  });
+  dossier.querySelector('[data-next-person]').hidden=true;
+  dossier.querySelector('[data-next-person]').disabled=true;
   go(0);
   setTimeout(()=>{modal.scrollTop=0;dossier.scrollTop=0},220);
  };
