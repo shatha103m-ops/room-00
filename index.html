@@ -312,7 +312,6 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #d7b77d;outli
 .r00SoundToast.show{opacity:1}
 
 
-.door-card{z-index:2;pointer-events:auto;touch-action:manipulation}.door-card:before,.door-card:after{pointer-events:none}.doors:before{pointer-events:none}
 /* CASE 001 — immersive detective game redesign (scoped to the case only) */
 #hallway .hall h2{color:#fff5df!important;text-shadow:0 3px 18px #000,0 0 28px #000!important}
 /* HALLWAY — clearer lettering and a moving underline beneath the full sentence */
@@ -762,14 +761,6 @@ body{font-family:'Tajawal',sans-serif}
 @keyframes caseFileClose{0%{opacity:1;transform:scale(1)}45%{opacity:.7;transform:scale(.96) translateY(-8px)}100%{opacity:0;transform:scale(.86) translateY(-18px)}}
 #cases .interview-finished{max-width:620px;margin:22px auto;padding:20px;text-align:center}
 @media(max-width:600px){#r00Cinema .frame{width:94vw!important;max-height:86vh!important}#r00Cinema .image{height:clamp(135px,24vh,210px)!important}}
-
-/* RESCUE HOTFIX: make the entire rescue photo reliably tappable on touch devices. */
-#r00Cinema.rescue-mode #r00Image{position:relative!important;isolation:isolate!important;touch-action:manipulation!important}
-#r00Cinema.rescue-mode .rescue-photo-actions{inset:0!important;height:100%!important;min-height:0!important;z-index:4!important;pointer-events:auto!important}
-#r00Cinema.rescue-mode #r00Knock{position:absolute!important;inset:0!important;z-index:6!important;display:flex!important;pointer-events:auto!important;touch-action:manipulation!important}
-#r00Cinema.rescue-mode .rescue-photo-actions:after{z-index:1!important;pointer-events:none!important}
-#r00Cinema.rescue-mode .rescue-open-light{z-index:2!important;pointer-events:none!important}
-
 </style>
 </head>
 <body>
@@ -784,7 +775,7 @@ body{font-family:'Tajawal',sans-serif}
   <h1>هناك حكاية تنتظرك<br><span>خلف هذا الباب</span></h1>
   <p>بعض الأسرار لا تظهر من الزيارة الأولى.<br>هل تجرؤ على الدخول؟</p>
   <div class="door"><strong>00</strong></div>
-  <button class="gold" id="r00EntranceEnter" type="button" onclick="r00OpenEntrance()">افتح الباب وابدأ الرحلة</button>
+  <button class="gold" onclick="openDoor()">افتح الباب وابدأ الرحلة</button>
  </div>
 </section>
 
@@ -792,12 +783,12 @@ body{font-family:'Tajawal',sans-serif}
  <div class="hall">
   <div class="kicker">WELCOME TO ROOM 00</div>
   <h2>دخلت الآن... وما ينتظرك خلف الأبواب لن تجده في أي مكان آخر.</h2>
-  <p>أمامك أربعة أبواب… وخلف كل واحدٍ منها حقيقةٌ لم يكن ينبغي أن تُكشف. أيُّها سيقودك إلى السر؟</p>
+  <p>أربعة أبواب أمامك. كل باب يخفي تجربة مختلفة. اختر بحذر.</p>
   <div class="doors">
-   <div class="door-card" style="--pic:url('https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=800')" data-room="cases" role="button" tabindex="0"><i class="door-lock" aria-hidden="true"></i><span>✦ ملف 001</span><h3>القضايا</h3><p>ملفات غامضة تنتظر من يكشف حقيقتها.</p></div>
-   <div class="door-card" style="--pic:url('https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800')" data-room="archive" role="button" tabindex="0"><i class="door-lock" aria-hidden="true"></i><span>✦ همسة اليوم</span><h3>الهمسات</h3><p>كلمات خافتة قد تحمل معنى لا تراه من النظرة الأولى.</p></div>
-   <div class="door-card" style="--pic:url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800')" data-room="messages" role="button" tabindex="0"><i class="door-lock" aria-hidden="true"></i><span>✦ بلا اسم</span><h3>رسالة من مجهول</h3><p>رسالة تنتظرك… وربما تترك أنت رسالة لا يعرف صاحبها من كتبها.</p></div>
-   <div class="door-card" style="--pic:url('https://static.hiamag.com/inline-images/%D8%AC%D9%88%D9%84%D8%A9%20%D9%86%D9%87%D8%A7%D8%B1%D9%8A%D8%A9%20%D9%81%D9%8A%20%D8%AA%D9%8A%D9%85%D8%A7%D8%A1.jpg')" data-room="hiddenRoom" role="button" tabindex="0"><i class="door-lock" aria-hidden="true"></i><span>✦ 009</span><h3>الغرفة السرية</h3><p>باب لا يظهر ما خلفه إلا لمن يعرف الرمز.</p></div>
+   <div class="door-card" style="--pic:url('https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=800')" onclick="enterRoom('cases',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ ملف 001</span><h3>القضايا</h3><p>ملفات غامضة تنتظر من يكشف حقيقتها.</p></div>
+   <div class="door-card" style="--pic:url('https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800')" onclick="enterRoom('archive',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ همسة اليوم</span><h3>الهمسات</h3><p>كلمات خافتة قد تحمل معنى لا تراه من النظرة الأولى.</p></div>
+   <div class="door-card" style="--pic:url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800')" onclick="enterRoom('messages',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ بلا اسم</span><h3>رسالة من مجهول</h3><p>رسالة تنتظرك… وربما تترك أنت رسالة لا يعرف صاحبها من كتبها.</p></div>
+   <div class="door-card" style="--pic:url('https://static.hiamag.com/inline-images/%D8%AC%D9%88%D9%84%D8%A9%20%D9%86%D9%87%D8%A7%D8%B1%D9%8A%D8%A9%20%D9%81%D9%8A%20%D8%AA%D9%8A%D9%85%D8%A7%D8%A1.jpg')" onclick="enterRoom('hiddenRoom',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ 009</span><h3>الغرفة السرية</h3><p>باب لا يظهر ما خلفه إلا لمن يعرف الرمز.</p></div>
   </div>
   <button class="back" onclick="go('entrance')">العودة إلى المدخل</button>
  </div>
@@ -1886,7 +1877,7 @@ document.body.appendChild(r00Curtain);
  #r00Cinema .frame{width:min(700px,94vw);max-height:88vh;overflow:auto;border:1px solid #a78350;background:linear-gradient(145deg,#1c1721,#0c0a0f);box-shadow:0 30px 100px #000c;position:relative}
  #r00Cinema .frame:before{content:"";position:absolute;inset:9px;border:1px solid #c6a36b44;pointer-events:none}
  #r00Cinema .image{height:clamp(150px,29vh,260px);background:#08070a center/cover;position:relative}
- #r00Cinema .image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#100d14,transparent 65%),linear-gradient(90deg,#100d1466,transparent,#100d1466)}#r00Cinema .image:after{pointer-events:none!important}
+ #r00Cinema .image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#100d14,transparent 65%),linear-gradient(90deg,#100d1466,transparent,#100d1466)}
  #r00Cinema .copy{padding:15px clamp(14px,3vw,28px) 18px;text-align:center;position:relative}
  #r00Cinema .tag{font-size:10px;letter-spacing:4px;color:#c8a46c}
  #r00Cinema h2{font-size:clamp(23px,4vw,38px);color:#f0d7a9;margin:12px 0}
@@ -2274,119 +2265,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  };
 })();
 
-
-/* Rescue tap fallback: capture taps anywhere on the rescue image, even if a mobile overlay intercepts the button. */
-(function(){
- const image=document.getElementById('r00Image');
- if(!image||image.dataset.rescueCaptureBound)return;
- image.dataset.rescueCaptureBound='1';
- image.addEventListener('click',function(e){
-  const cinema=document.getElementById('r00Cinema');
-  if(!cinema||!cinema.classList.contains('rescue-mode'))return;
-  const button=document.getElementById('r00Knock');
-  if(!button||button.disabled||button.dataset.opened==='1')return;
-  button.dataset.opened='1';
-  const set=document.getElementById('r00RescueSet');
-  set?.classList.add('opened');
-  const title=document.getElementById('r00Title');
-  const body=document.getElementById('r00Text');
-  const status=document.getElementById('r00ActionStatus');
-  const next=document.getElementById('r00Next');
-  if(title)title.textContent='ثلاث ناجيات… وسرّ أخير';
-  if(body)body.textContent='ينفتح الباب ببطء… ثلاث ظلال تتراجع من الضوء. تنادون أسماءهن واحدةً تلو الأخرى. مريم، هدى، ليلى. هذه المرة يأتي الرد. أنفاس متعبة، وخطوات مرتبكة، ثم يد تمتد من خلف الباب. لقد وجدتموهن. لكن قبل أن تغادروا، تهمس مريم: «لا تثقوا بمن فتح لكم الطريق… هو يعرف أنكم هنا».';
-  if(status){status.textContent='تم إنقاذهن';status.classList.add('complete');}
-  button.disabled=true;
-  if(next){next.disabled=false;next.textContent='اكتشف الغرفة المخفية ←';}
- },true);
-})();
-
 </script>
-<script>
-/* Independent entrance handler: keeps the first doorway usable even if another game script fails. */
-(function(){
-  function enter(){
-    var entrance=document.getElementById('entrance');
-    var hallway=document.getElementById('hallway');
-    var door=entrance&&entrance.querySelector('.door');
-    if(!hallway)return;
-    if(door)door.classList.add('opening');
-    var button=document.getElementById('r00EntranceEnter');
-    if(button)button.disabled=true;
-    window.setTimeout(function(){
-      document.querySelectorAll('.scene').forEach(function(scene){scene.classList.remove('active');});
-      hallway.classList.add('active');
-      window.scrollTo(0,0);
-      if(door)door.classList.remove('opening');
-      if(button)button.disabled=false;
-    },520);
-  }
-  window.r00OpenEntrance=enter;
-  var button=document.getElementById('r00EntranceEnter');
-  if(button)button.addEventListener('click',function(event){
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    enter();
-  },true);
-})();
-</script>
-
 <!-- Atmospheric stock footage: Pexels video pages 33476208 and 29102566. -->
-
-<script>
-/* ROOM 00 — reliable hallway navigation on touch and desktop */
-(function(){
-  var titles={
-    cases:['مرحبًا بك أيها المحقق','قضية جائع قرية الأون · أربعة أجزاء من التحقيق.'],
-    archive:['الأرشيف المحظور','همسة اليوم تنتظرك.'],
-    messages:['الرسائل المجهولة','اترك أثرًا دون أن تترك اسمك.'],
-    hiddenRoom:['الباب الأسود','ملف مستقل لم يُكشف سره بعد.']
-  };
-  function enter(card){
-    if(!card || card.dataset.navigating==='1') return;
-    var id=card.getAttribute('data-room');
-    var target=document.getElementById(id);
-    var room=document.getElementById('room');
-    if(!target || !room) return;
-    card.dataset.navigating='1';
-    card.classList.add('opening');
-    var curtain=document.getElementById('r00Curtain');
-    if(curtain) curtain.classList.add('show');
-    window.setTimeout(function(){
-      document.querySelectorAll('.scene').forEach(function(x){x.classList.remove('active');});
-      room.classList.add('active');
-      document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('show');});
-      target.classList.add('show');
-      var t=titles[id], title=document.getElementById('roomTitle'), desc=document.getElementById('roomDesc');
-      if(t && title && desc){title.textContent=t[0];desc.textContent=t[1];}
-      try{
-        if(id==='cases' && typeof renderDay==='function'){
-          if(typeof checkUnlock==='function') checkUnlock();
-          renderDay(typeof dayNow==='number'?dayNow:0);
-        }
-        if(id==='archive' && typeof resetWhisperRoom==='function') resetWhisperRoom();
-        else if(typeof stopWhisperSound==='function') stopWhisperSound();
-      }catch(err){console.error('ROOM 00 room initialization:',err);}
-      if(curtain) curtain.classList.remove('show');
-      card.classList.remove('opening');
-      card.dataset.navigating='0';
-      window.scrollTo(0,0);
-    },420);
-  }
-  function handle(e){
-    var card=e.target && e.target.closest ? e.target.closest('#hallway .door-card[data-room]') : null;
-    if(!card) return;
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    enter(card);
-  }
-  document.addEventListener('click',handle,true);
-  document.addEventListener('keydown',function(e){
-    if((e.key==='Enter'||e.key===' ') && e.target && e.target.matches('#hallway .door-card[data-room]')){
-      e.preventDefault(); enter(e.target);
-    }
-  },true);
-})();
-</script>
-
 </body>
 </html>
