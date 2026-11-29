@@ -857,6 +857,51 @@ body.suspect-file-open{overflow:hidden!important}
 #r00Cinema .controls .back:before{content:"←";font-size:17px;line-height:1}
 #r00Cinema .r00-lights-arrow{width:42px;height:42px;display:grid;place-items:center;margin:18px auto 6px;border:1px solid #d5b77b;border-radius:50%;background:#19151d;color:#f4d9a2;font-size:24px;cursor:pointer;box-shadow:0 0 20px #d5b77b22}
 #r00Cinema .r00-lights-arrow:active{transform:scale(.92)}
+
+/* ROOM 00 — whisper letter + visible heart-light reveal */
+#whisperAtmosphere{
+ background:radial-gradient(ellipse at 50% 48%,rgba(207,164,104,.25) 0%,rgba(94,65,91,.72) 34%,rgba(13,10,18,.94) 78%);
+ transition:opacity 1.35s ease;
+}
+#whisperRoom.revealed{position:relative;isolation:isolate}
+#whisperRoom.revealed:before{
+ content:"";position:fixed;z-index:26;pointer-events:none;inset:-15vh -15vw;
+ background:radial-gradient(ellipse at 50% 48%,rgba(255,224,164,.38) 0%,rgba(224,184,124,.19) 19%,rgba(169,124,160,.08) 37%,transparent 61%);
+ opacity:0;animation:whisperHeartLight 2.1s ease-out .12s forwards;
+}
+@keyframes whisperHeartLight{
+ 0%{opacity:0;transform:scale(.72)}
+ 45%{opacity:1;transform:scale(1.04)}
+ 100%{opacity:.9;transform:scale(1)}
+}
+.whisper-reveal{
+ border-radius:42% 9% 38% 11% / 8% 15% 7% 13%;
+ background:
+  radial-gradient(ellipse at 50% 12%,rgba(255,255,255,.72),transparent 48%),
+  linear-gradient(145deg,#f8efdF 0%,#ead9bc 52%,#dfc8a5 100%);
+ border:1px solid #c7ad83;
+ box-shadow:0 0 0 7px rgba(203,171,124,.10),0 0 48px rgba(255,218,157,.55),0 0 115px rgba(255,211,139,.3),0 24px 60px #0008;
+}
+.whisper-reveal:before{
+ inset:12px;border:1px solid rgba(157,125,82,.65);
+ border-radius:41% 8% 37% 10% / 8% 14% 7% 12%;
+}
+.whisper-reveal:after{
+ content:"✦";position:absolute;top:22px;left:25px;
+ width:34px;height:34px;display:grid;place-items:center;
+ border:1px solid rgba(151,117,73,.5);border-radius:50%;
+ color:#98774b;font-size:15px;box-shadow:0 0 18px rgba(255,255,255,.45);
+}
+.whisper-reveal h3{text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.whisper-reveal p{text-shadow:0 1px 0 rgba(255,255,255,.45)}
+@media(max-width:600px){
+ .whisper-reveal{border-radius:34% 8% 31% 9% / 6% 12% 6% 10%;padding:clamp(34px,8vw,46px) 20px}
+ .whisper-reveal:before{border-radius:33% 7% 30% 8% / 6% 11% 6% 9%}
+ .whisper-reveal:after{top:19px;left:19px;width:29px;height:29px}
+}
+@media(prefers-reduced-motion:reduce){
+ #whisperRoom.revealed:before{animation:none;opacity:.9}
+}
 </style>
 </head>
 <body>
@@ -1179,7 +1224,7 @@ function revealDailyWhisper(){
    text.textContent=message.slice(0,++i);
    if(i>=message.length){clearInterval(whisperTypingTimer)}
   },48);
- },480);
+ },900);
 }
 function closeDailyWhisper(){
  clearInterval(whisperTypingTimer);
