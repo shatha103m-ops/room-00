@@ -1999,7 +1999,7 @@ document.body.appendChild(r00Curtain);
  document.body.appendChild(layer);
  const scenes=[
   {tag:'ROOM 00 · FINAL FILE',title:'الملف الذي انتظرتموه',text:'اكتمل التحقيق. كل أثر قاد إلى مكان، وكل تناقض قاد إلى صاحبه. لم يبقَ إلا كشف الحقيقة كاملة.',image:()=>'https://oss.turtlenoir.com/blog/mystery_dossier_cover.jpg'},
-  {tag:'ROOM 00 · FIELD REVIEW',title:'لحظة أيها المحقق…',text:'قبل إغلاق الملف، راجع آخر دليل. هناك تفصيل صغير لم يتطابق مع بقية الأدلة.',image:()=>D[3].image,prelude:true},
+  {tag:'ROOM 00 · FIELD REVIEW',title:'لحظة أيها المحقق…',text:'قبل إغلاق الملف، راجع آخر دليل. هناك تفصيل صغير لم يتطابق مع بقية الأدلة.',image:()=>'https://hawkeyedetective.in/img/s7.jpg',prelude:true},
   {tag:'THE HIDDEN PASSAGE',title:'الطريق الذي لم يكن موجودًا',text:'الممر يبدأ خلف البئر، ويمتد إلى المخزن السفلي المتصل بمستودع متجر الحلوى. لم تكن الاختفاءات حوادث منفصلة؛ كان هناك طريق واحد أخفى أثر النساء الثلاث.',image:()=>D[3].places.find(p=>p.id==='lastHouse')?.pic||D[3].image},
   {tag:'IDENTITY CONFIRMED',title:'سالم — صاحب الخطة',text:'سالم، صاحب متجر الحلوى، هو من دبّر اختطاف مريم وهدى وليلى. استخدم الممر القديم لنقلهن إلى المخزن السفلي، واستغل معرفته بعادات القرية ومواعيد خروج النساء ليبقى بعيدًا عن الشبهات.',image:()=>people.find(p=>p.id==='salem')?.photo||D[3].image},
   {tag:'THE ACCOMPLICE',title:'نبيل — ما أخفاه السجل',text:'نبيل ساعد سالم. أعطى هدى مهدئًا، ثم أخفى زيارتها من السجل خوفًا من انكشافه. لم يكن يعرف الخطة كاملة، لكنه أخفى جزءًا حاسمًا من الحقيقة.',image:()=>people.find(p=>p.id==='nael')?.photo||D[3].image},
