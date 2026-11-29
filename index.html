@@ -2343,7 +2343,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   const action=door.getAttribute('onclick')||'';
   const match=action.match(/enterRoom\(['"]([^'"]+)['"]/);
   const roomId=door.dataset.room||(match&&match[1]);
-  if(roomId&&typeof window.enterRoom==='function')window.enterRoom(roomId,door);
+  if(roomId&&typeof window.enterRoom==='function'){window.enterRoom(roomId,door);if(roomId==='cases'){setTimeout(function(){var room=document.getElementById('room'),panel=document.getElementById('cases'),title=document.getElementById('heroTitle'),story=document.getElementById('stageStory');if(room&&room.classList.contains('active')&&panel&&panel.classList.contains('show')&&title&&!title.textContent.trim()&&typeof renderDay==='function'){renderDay(0);}},900);}}
   else if(roomId){
    door.classList.add('opening');
    setTimeout(function(){
