@@ -1547,7 +1547,25 @@ document.body.appendChild(r00Curtain);
  #r00Cinema .progress{height:2px;background:#4c3a50;margin:0 22px 18px}
  #r00Cinema .progress span{display:block;height:100%;background:#d2ad72;transition:width .4s}
  #r00Cinema .stamp{font:700 11px Georgia;letter-spacing:4px;color:#d2ad72;border:1px solid #94734c;padding:10px 18px;display:inline-block;transform:rotate(-4deg);margin:8px}
- @media(max-width:600px){#r00Cinema .copy{padding:18px 16px 24px}#r00Cinema .text{font-size:13px}}
+ #r00Cinema .rescue-set{position:absolute;inset:0;display:grid;place-items:center;perspective:900px;overflow:hidden;background:radial-gradient(ellipse at 50% 75%,#5b171b,#160d13 70%)}
+ #r00Cinema .rescue-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 72% 55%,#ffbd7044,transparent 48%);opacity:0;transition:opacity 1.2s}
+ #r00Cinema .rescue-door{position:absolute;width:min(48%,260px);height:88%;left:50%;top:6%;transform:translateX(-50%);transform-origin:left center;background:linear-gradient(90deg,#34251e,#62452f 18%,#2b1d18 23%,#503725 85%,#241915);border:7px solid #1b1413;box-shadow:0 0 0 2px #a8875c, inset 0 0 20px #000;transition:transform 1.35s cubic-bezier(.2,.7,.1,1);z-index:3}
+ #r00Cinema .rescue-door:before{content:"";position:absolute;inset:12px;border:2px solid #92704a;box-shadow:inset 0 0 0 5px #241a16}
+ #r00Cinema .rescue-door:after{content:"";position:absolute;right:13px;top:48%;width:13px;height:13px;border-radius:50%;background:#d0ad70;box-shadow:0 0 12px #e2bd7d}
+ #r00Cinema .rescue-latch{position:absolute;z-index:5;left:calc(50% + min(21%,112px));top:49%;width:48px;height:8px;background:#b69a68;box-shadow:0 2px 4px #000;transition:transform .45s}
+ #r00Cinema .rescue-figures{position:absolute;left:50%;top:25%;transform:translateX(-50%);display:flex;gap:13px;opacity:0;transition:opacity 1.2s;z-index:1}
+ #r00Cinema .rescue-figures i{display:block;width:35px;height:92px;border-radius:45% 45% 15% 15%;background:linear-gradient(#2b2020 0 25%,#aa8c73 26% 34%,#4b3b37 35%);filter:drop-shadow(0 0 12px #ffc98b66)}
+ #r00Cinema .rescue-figures i:before{content:"";display:block;width:23px;height:23px;margin:-16px auto 0;border-radius:50%;background:#a98972}
+ #r00Cinema .rescue-steps{position:absolute;bottom:9%;left:12%;display:flex;gap:26px;opacity:0;transition:opacity .8s}
+ #r00Cinema .rescue-steps i{width:12px;height:24px;border-radius:60% 40%;background:#e6c99a;transform:rotate(28deg);box-shadow:0 0 12px #e6c99a88}
+ #r00Cinema .rescue-set.knock .rescue-door{animation:r00Knock .45s 2}
+ #r00Cinema .rescue-set.opened{background:radial-gradient(ellipse at 50% 50%,#7c5534,#201b1a 76%)}
+ #r00Cinema .rescue-set.opened .rescue-glow{opacity:1}
+ #r00Cinema .rescue-set.opened .rescue-door{transform:translateX(-50%) rotateY(-76deg)}
+ #r00Cinema .rescue-set.opened .rescue-latch{transform:rotate(-35deg) translateX(8px)}
+ #r00Cinema .rescue-set.opened .rescue-figures,#r00Cinema .rescue-set.opened .rescue-steps{opacity:1}
+ @keyframes r00Knock{0%,100%{translate:0 0}25%{translate:3px 0}50%{translate:-3px 0}75%{translate:2px 0}}
+ @media(max-width:600px){#r00Cinema .copy{padding:18px 16px 24px}#r00Cinema .text{font-size:13px}#r00Cinema .rescue-door{width:58%}#r00Cinema .rescue-latch{left:calc(50% + 25%)}}
  `;
  document.head.appendChild(css);
  const layer=document.createElement('div');
@@ -1574,11 +1592,11 @@ document.body.appendChild(r00Curtain);
   {tag:'IDENTITY CONFIRMED',title:'سالم — صاحب الخطة',text:'سالم، صاحب متجر الحلوى، هو من دبّر اختطاف مريم وهدى وليلى. استخدم الممر القديم لنقلهن إلى المخزن السفلي، واستغل معرفته بعادات القرية ومواعيد خروج النساء ليبقى بعيدًا عن الشبهات.',image:()=>people.find(p=>p.id==='salem')?.photo||D[3].image},
   {tag:'THE ACCOMPLICE',title:'نبيل — ما أخفاه السجل',text:'نبيل ساعد سالم. أعطى هدى مهدئًا، ثم أخفى زيارتها من السجل خوفًا من انكشافه. لم يكن يعرف الخطة كاملة، لكنه أخفى جزءًا حاسمًا من الحقيقة.',image:()=>people.find(p=>p.id==='nael')?.photo||D[3].image},
   {tag:'THE SILENT SECRET',title:'صالح — توقيع قديم',text:'صالح أخفى وجود الممر ووقّع على إغلاق بابه قديمًا، ثم كذب لحماية سمعته. لم يكن شريكًا في خطة الخطف، لكنه أخفى الحقيقة التي كان يجب أن يكشفها.',image:()=>people.find(p=>p.id==='rafed')?.photo||D[3].image},
-  {tag:'THE RESCUE',title:'أصوات خلف الباب',text:'تسمع طرقًا ضعيفًا من خلف الجدار. تسحب المزلاج، ينفتح الباب الثقيل، وتجد النساء الثلاث في الغرفة المخفية. تتبدل الإضاءة من الأحمر إلى ضوء دافئ، ويصل صوت خطوات فريق الإنقاذ إلى الممر.',image:()=>D[3].image,rescue:true},
+  {tag:'THE RESCUE',title:'أصوات خلف الباب',text:'الباب أمامك. اقترب واختبره، ثم افتح المزلاج بنفسك.',image:()=>D[3].image,rescue:true},
   {tag:'THE HIDDEN ROOM',title:'الغرفة التي لم تظهر في المخطط',text:'بعد الإنقاذ، تفتح درجًا حديديًا داخل الغرفة. في داخله سجلّ قديم، وخريطة للممر، وملف أسود مختوم بالرقم 009. تضيء الغرفة تدريجيًا، لكن الملف لا يحمل اسمًا… بل علامة تعرفها من رسالة سابقة.',image:()=>D[3].image,secret:true},
   {tag:'THE LAST REVEAL',title:'لم يكن هناك وحش',text:'كان الخطر إنسانًا يعرف القرية، ويعرف عادات أهلها، ويعرف كيف يجعل الجميع يصدقون الأسطورة. وصلتم إلى الحقيقة، لكن الرسالة التي تنتظركم قد تغيّر معنى النهاية.',image:()=>D[3].image,stamp:true}
  ];
- let index=0;
+ let index=0,rescueStep=0;
  const byId=id=>document.getElementById(id);
  function draw(){
   const scene=scenes[index];
@@ -1586,6 +1604,8 @@ document.body.appendChild(r00Curtain);
   byId('r00Title').textContent=scene.title;
   byId('r00Text').textContent=scene.text;
   byId('r00Image').style.backgroundImage='url("'+scene.image()+'")';
+  byId('r00Image').innerHTML=scene.rescue?'<div class="rescue-set" id="r00RescueSet"><div class="rescue-glow"></div><div class="rescue-figures"><i></i><i></i><i></i></div><div class="rescue-door"></div><div class="rescue-latch"></div><div class="rescue-steps"><i></i><i></i><i></i></div></div>':'';
+  if(scene.rescue){rescueStep=0;byId('r00Text').textContent='الباب أمامك. اقترب واختبره، ثم افتح المزلاج بنفسك.';byId('r00Next').textContent='اضغط على الباب';}
   layer.classList.toggle('rescue-mode',!!scene.rescue);layer.classList.toggle('secret-mode',!!scene.secret);
   if(scene.rescue||scene.secret){byId('r00Extra').innerHTML='<div class="stamp">'+(scene.rescue?'RESCUE · COMPLETE':'FILE 009 · FOUND')+'</div>'}
   byId('r00Extra').innerHTML=scene.stamp?'<div class="stamp">CASE CLOSED · 001</div>':'';
@@ -1624,6 +1644,11 @@ document.body.appendChild(r00Curtain);
   end.scrollIntoView({behavior:'smooth',block:'center'});
  }
  byId('r00Next').addEventListener('click',()=>{
+  if(index===5){
+   const set=byId('r00RescueSet');
+   if(rescueStep===0){rescueStep=1;set?.classList.add('knock');byId('r00Text').textContent='ثلاث طرقات تردّ من الداخل. المزلاج يهتز تحت يدك.';byId('r00Next').textContent='اسحب المزلاج وافتح الباب';return;}
+   if(rescueStep===1){rescueStep=2;set?.classList.remove('knock');set?.classList.add('opened');byId('r00Text').textContent='ينفتح الباب الثقيل. تظهر النساء الثلاث في الضوء، وتقترب خطوات فريق الإنقاذ من آخر الممر.';byId('r00Next').textContent='تابع إلى ما وُجد داخل الغرفة ←';return;}
+  }
   if(index<scenes.length-1){index++;draw()}else finish()
  });
  byId('r00Close').addEventListener('click',close);
