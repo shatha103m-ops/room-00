@@ -1702,9 +1702,18 @@ document.body.appendChild(r00Curtain);
  window.finishDay=function(){
   if(dayNow===3&&S.suspicions[3]&&S.suspicions[3]!=='salem'){
    $('dayEnd').style.display='block';
-   $('endTitle').textContent='هناك تناقض لم يُحل بعد…';
-   $('endText').textContent='اتهامك لا يطابق أقوى سلسلة من الأدلة. راجع إيصال الحبل، وآثار الطريق، والقماش الذي عُثر عليه في المخزن. يمكنك تغيير اختيارك قبل إغلاق الملف.';
-   $('unlockText').textContent='المواجهة لم تنتهِ. ارجع إلى قرار المحقق واختر من تتفق أفعاله مع الأدلة.';
+   $('endTitle').textContent='تنبيه: اختيار المشتبه به غير صحيح';
+   $('endText').textContent='الاسم الذي اخترته في خانة «بمن تشك؟» ليس المسؤول عن الاختطاف. الخطأ في اختيار المشتبه به فقط؛ لا تحتاج إلى إعادة التفتيش أو حل الألغاز أو إعادة الاستجواب.';
+   $('unlockText').textContent='ارجع إلى خانة اختيار المشتبه به، غيّر الاسم، ثم أعد اعتماد قرارك.';
+   const oldRetry=$('retrySuspectChoice');if(oldRetry)oldRetry.remove();
+   const retry=document.createElement('button');retry.id='retrySuspectChoice';retry.className='gold';retry.style.marginTop='12px';
+   retry.textContent='ارجع إلى خانة اختيار المشتبه به';
+   retry.onclick=()=>{
+    $('accuse')?.scrollIntoView({behavior:'smooth',block:'center'});
+    const first=$('accuseBox')?.querySelector('.decision-suspect');
+    first?.focus({preventScroll:true});
+   };
+   $('dayEnd').appendChild(retry);
    $('dayEnd').scrollIntoView({behavior:'smooth',block:'center'});
    return;
   }
