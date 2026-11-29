@@ -2473,6 +2473,9 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   const inline=door.getAttribute('onclick')||'';
   const match=inline.match(/enterRoom\(['"]([^'"]+)['"]/);
   const id=door.dataset.room||match?.[1];
+  if(!id)return;
+  /* Use the original room transition so every case renderer and saved-progress hook runs normally. */
+  if(typeof window.enterRoom==='function'){window.enterRoom(id,door);return;}
   const panel=id&&document.getElementById(id),room=document.getElementById('room');
   if(!panel||!room)return;
   if(door.dataset.r00Opening==='1')return;
