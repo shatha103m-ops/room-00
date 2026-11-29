@@ -451,6 +451,23 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #d7b77d;outli
 @keyframes r00SceneDoor{0%{filter:brightness(.25);transform:scale(1.08);clip-path:inset(0 50% 0 50%)}55%{filter:brightness(1.45);clip-path:inset(0 12% 0 12%)}100%{filter:brightness(.85);transform:scale(1);clip-path:inset(0)}}
 #r00Cinema .frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#090b0d66,transparent 18%,transparent 82%,#090b0d66);opacity:.7}
 #r00Cinema .copy{z-index:1}
+/* Suspect reveal as a live-news broadcast rather than stacked cards. */
+#r00Cinema.r00-news-bulletin .frame{width:min(1040px,100%);max-height:94vh;border:0;background:#080d12;box-shadow:0 28px 90px #000d;overflow:hidden}
+#r00Cinema.r00-news-bulletin .frame:before{display:none}
+#r00Cinema.r00-news-bulletin .image{height:clamp(260px,57vh,560px);background-position:center 28%}
+#r00Cinema.r00-news-bulletin .image:after{background:linear-gradient(0deg,#071018 0%,#07101822 38%,transparent 70%),linear-gradient(90deg,#07101855,transparent 55%,#07101833)}
+#r00Cinema.r00-news-bulletin .copy{margin-top:-2px;padding:17px clamp(16px,4vw,38px) 20px;text-align:right;background:linear-gradient(105deg,#101b25,#071018);border-top:5px solid #c62d32}
+#r00Cinema.r00-news-bulletin .tag{display:inline-flex;align-items:center;gap:8px;background:#bd252c;color:#fff;padding:7px 12px;font-size:11px;letter-spacing:1px;font-weight:800}
+#r00Cinema.r00-news-bulletin h2{color:#fff;font-size:clamp(22px,4vw,34px);margin:12px 0 7px;text-align:right}
+#r00Cinema.r00-news-bulletin .text{max-width:none;margin:0 0 14px;text-align:right;color:#e4eaf0;font-size:14px;line-height:1.9}
+#r00Cinema.r00-news-bulletin .controls{justify-content:flex-start;border-top:1px solid #ffffff24;padding-top:12px}
+#r00Cinema.r00-news-bulletin .next{background:#bd252c;border-color:#e65a5f}
+#r00Cinema.r00-news-bulletin .back{background:#1b2b37;color:#fff;border:1px solid #71808b;min-width:130px}
+#r00Cinema.r00-news-bulletin .back:disabled{opacity:.4;cursor:not-allowed}
+#r00Cinema.r00-news-bulletin .progress{margin:0;height:3px;background:#27323b}
+#r00Cinema.r00-news-bulletin .progress span{background:#d72e35}
+@media(max-width:600px){#r00Cinema.r00-news-bulletin .image{height:43vh;min-height:235px}#r00Cinema.r00-news-bulletin .copy{padding:14px 13px 16px}#r00Cinema.r00-news-bulletin .text{font-size:12px;line-height:1.8}#r00Cinema.r00-news-bulletin .controls{gap:7px}#r00Cinema.r00-news-bulletin .controls button{min-width:0;padding:10px 12px;font-size:12px}}
+
 @media(max-width:680px){
  #cases #stageEvidence{grid-template-columns:1fr}
  #cases #evidenceList.evidence-board,#cases #puzzleList.question-board{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1911,6 +1928,7 @@ document.body.appendChild(r00Curtain);
    <div class="text" id="r00Text"></div>
    <div id="r00Extra"></div>
    <div class="controls">
+    <button class="back" id="r00Back" type="button" style="display:none">→ الرجوع للخلف</button>
     <button class="next" id="r00Next">تابع المشهد ←</button>
     <button class="close" id="r00Close">العودة للتحقيق</button>
    </div>
@@ -1931,13 +1949,18 @@ document.body.appendChild(r00Curtain);
  const byId=id=>document.getElementById(id);
  function draw(){
   const scene=scenes[index];
+  const isNews=index>=2&&index<=4;
+  layer.classList.toggle('r00-news-bulletin',isNews);
+  byId('r00Back').style.display=isNews?'inline-flex':'none';
+  byId('r00Back').disabled=index<=2;
+  byId('r00Back').textContent=index===2?'→ بداية كشف المتهمين':'→ الرجوع للخبر السابق';
   const cinemaTransition=['passage-reveal','suspect-salem','suspect-nael','suspect-rafed'][index-1]||'';
   layer.classList.remove('passage-reveal','suspect-salem','suspect-nael','suspect-rafed');
   const transitionImage=byId('r00Image');
   transitionImage.style.animation='none';void transitionImage.offsetWidth;
   if(cinemaTransition)layer.classList.add(cinemaTransition);
-  byId('r00Tag').textContent=scene.tag;
-  byId('r00Title').textContent=scene.title;
+  byId('r00Tag').textContent=isNews?'● عاجل الآن  |  ROOM 00 NEWS':scene.tag;
+  byId('r00Title').textContent=isNews?({2:'تم كشف العقل المدبّر: سالم',3:'عاجل: الطبيب نبيل متورط في التستر',4:'آخر المستجدات: صالح أخفى الممر'}[index]):scene.title;
   byId('r00Text').textContent=scene.text;
   if(index===0&&window.r00InvestigationFailed){
    const chosen=people.find(p=>p.id===S.suspicions[3]);
@@ -2014,6 +2037,9 @@ document.body.appendChild(r00Curtain);
  });
  byId('r00Next').addEventListener('click',()=>{
   if(index<scenes.length-1){index++;draw()}else finish()
+ });
+ byId('r00Back').addEventListener('click',()=>{
+  if(index>=3&&index<=4){index--;draw();}
  });
  byId('r00Close').addEventListener('click',close);
  const originalFinishDay=finishDay;
