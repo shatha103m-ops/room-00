@@ -1501,10 +1501,20 @@ function finishDay(){
   S.unlocked[next]=true;if(!S.times[next])S.times[next]=Date.now();
   $('endTitle').textContent=['تم استلام القضية','اكتمل التفتيش الميداني','اكتملت الاستجوابات'][dayNow];
   $('endText').textContent=['وصل المحضر إلى يدك. الباب التالي ينتظرك.','سجّلت الآثار والإجابات. حان وقت مواجهة أصحاب الروايات.','أغلقت ملفات المشتبه بهم. بقي أن تجمع الخيوط وتقرر.'][dayNow];
-  $('unlockText').textContent='تسمع صوت قفل قديم يتحرك خلف الباب… الجزء التالي أصبح متاحًا.';
+  $('unlockText').textContent='';
   const btn=document.createElement('button');btn.id='nextDayAction';btn.className='gold';btn.style.marginTop='12px';
-  btn.textContent=['ادخل إلى التفتيش الميداني ←','افتح ملفات المشتبه بهم ←','افتح ملف القضية الأخير ←'][dayNow];
-  btn.onclick=()=>selectDay(next);$('dayEnd').appendChild(btn);
+  btn.textContent=['تابع التحقيق','ابدأ الاستجواب','اجمع خيوط القضية'][dayNow];
+  btn.onclick=()=>{
+   if(document.getElementById('r00StageTransition'))return;
+   const names=['التفتيش الميداني','استجواب المشتبه بهم','ملف تجميع الخيوط'];
+   const transition=document.createElement('div');transition.id='r00StageTransition';
+   transition.innerHTML='<div class="r00st-frame"><div class="r00st-mark">ROOM 00 <span>· ملف التحقيق</span></div><div class="r00st-line"></div><div class="r00st-title">'+names[dayNow]+'</div><div class="r00st-sub">يُعاد ترتيب أوراق القضية…</div><div class="r00st-paper">✦</div></div>';
+   document.body.appendChild(transition);
+   const style=document.createElement('style');style.id='r00StageTransitionStyle';style.textContent='#r00StageTransition{position:fixed;inset:0;z-index:10002;display:grid;place-items:center;background:#08090b;opacity:0;animation:r00stFade .35s ease forwards;color:#e6d6b7;text-align:center}#r00StageTransition .r00st-frame{width:min(90vw,520px);padding:34px 22px;position:relative;border:1px solid #8c775244;background:radial-gradient(ellipse,#202124,#090a0c 75%);box-shadow:0 0 80px #000}#r00StageTransition .r00st-mark{font-size:11px;letter-spacing:4px;color:#b49b70}#r00StageTransition .r00st-mark span{letter-spacing:1px;opacity:.65}#r00StageTransition .r00st-line{height:1px;background:linear-gradient(90deg,transparent,#c6a36b,transparent);margin:24px 0;animation:r00stLine 1s ease both}#r00StageTransition .r00st-title{font-size:clamp(23px,6vw,34px);font-weight:700;letter-spacing:1px;animation:r00stText .6s .25s both}#r00StageTransition .r00st-sub{margin-top:12px;font-size:13px;color:#aaa397;animation:r00stText .6s .45s both}#r00StageTransition .r00st-paper{margin:25px auto 0;width:35px;height:35px;border:1px solid #b49b70;border-radius:50%;display:grid;place-items:center;color:#c5a66d;animation:r00stPulse 1.2s infinite}@keyframes r00stFade{to{opacity:1}}@keyframes r00stLine{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}@keyframes r00stText{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes r00stPulse{50%{box-shadow:0 0 22px #c5a66d66;transform:scale(1.08)}}';
+   document.head.appendChild(style);
+   setTimeout(()=>{selectDay(next);transition.remove();style.remove();},1250);
+  };
+  $('dayEnd').appendChild(btn);
  }else{
   $('endTitle').textContent='تم اعتماد قرار المحقق';
   $('endText').textContent='الملف جاهز للكشف النهائي.';
