@@ -819,6 +819,16 @@ body.suspect-file-open{overflow:hidden!important}
  #r00Cinema.open.suspect-rafed .copy{animation:none!important}
 }
 
+#r00Cinema.r00-news-bulletin .back{background:#1b2b37;color:#fff;border:1px solid #71808b;min-width:34px;width:34px;height:34px;padding:0;border-radius:50%;display:inline-grid;place-items:center;font-size:0}
+#r00Cinema.r00-news-bulletin .back:before{content:"←";font-size:17px;line-height:1}
+#r00Cinema.r00-news-bulletin .back:disabled{opacity:.35;cursor:not-allowed}
+#r00Cinema .controls .back{min-width:34px;width:34px;height:34px;padding:0;border-radius:50%;font-size:0;display:inline-grid;place-items:center}
+#r00Cinema .controls .back:before{content:"←";font-size:17px;line-height:1}
+.coming-case{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 20px;padding:13px 16px;border:1px dashed #a98b64;border-radius:12px;background:linear-gradient(110deg,#171a1d,#24202a);color:#e8dfd2}
+.coming-case span{font-size:9px;letter-spacing:1.5px;color:#c5a36a}
+.coming-case b{font-size:13px;color:#f1dfc1}
+.coming-case em{font-size:11px;font-style:normal;color:#f1d49b;border:1px solid #94764d;border-radius:20px;padding:5px 11px}
+@media(max-width:600px){.coming-case{padding:11px 12px}.coming-case span{font-size:8px}}
 </style>
 </head>
 <body>
@@ -859,7 +869,7 @@ body.suspect-file-open{overflow:hidden!important}
 
   <div class="panel" id="cases">
    <div class="kicker">CASE FILE · 001 / THE AUN VILLAGE</div>
-   <div class="banner"><h3>جائع قرية الأون</h3><p>ثلاث نساء اختفين. قرية ترفض تصديق الأسطورة. وثلاثة رجال لا يقولون كل ما يعرفونه.</p><small style="display:block;margin-top:12px;color:#d7bd8b;letter-spacing:.12em">FOUR PARTS · ONE HIDDEN PASSAGE · THREE STORIES</small></div>
+   <div class="banner"><h3>جائع قرية الأون</h3><p>ثلاث نساء اختفين. قرية ترفض تصديق الأسطورة. وثلاثة رجال لا يقولون كل ما يعرفونه.</p><small style="display:block;margin-top:12px;color:#d7bd8b;letter-spacing:.12em">FOUR PARTS · ONE HIDDEN PASSAGE · THREE STORIES</small></div><div class="coming-case" aria-label="القضية القادمة"><span>ROOM 00 · NEXT CASE</span><b>قضية جديدة</b><em>قريبًا</em></div>
    <div class="progress"><span id="progressBar"></span></div>
    <div class="feedback" id="progressText"></div>
    <div class="daytabs" aria-hidden="true">
@@ -1942,25 +1952,25 @@ document.body.appendChild(r00Curtain);
   {tag:'IDENTITY CONFIRMED',title:'سالم — صاحب الخطة',text:'سالم، صاحب متجر الحلوى، هو من دبّر اختطاف مريم وهدى وليلى. استخدم الممر القديم لنقلهن إلى المخزن السفلي، واستغل معرفته بعادات القرية ومواعيد خروج النساء ليبقى بعيدًا عن الشبهات.',image:()=>people.find(p=>p.id==='salem')?.photo||D[3].image},
   {tag:'THE ACCOMPLICE',title:'نبيل — ما أخفاه السجل',text:'نبيل ساعد سالم. أعطى هدى مهدئًا، ثم أخفى زيارتها من السجل خوفًا من انكشافه. لم يكن يعرف الخطة كاملة، لكنه أخفى جزءًا حاسمًا من الحقيقة.',image:()=>people.find(p=>p.id==='nael')?.photo||D[3].image},
   {tag:'THE SILENT SECRET',title:'صالح — توقيع قديم',text:'صالح أخفى وجود الممر ووقّع على إغلاق بابه قديمًا، ثم كذب لحماية سمعته. لم يكن شريكًا في خطة الخطف، لكنه أخفى الحقيقة التي كان يجب أن يكشفها.',image:()=>people.find(p=>p.id==='rafed')?.photo||D[3].image},
-  {tag:'THE RESCUE',title:'الباب الأخير',text:'',image:()=>'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/71/41/b5/caption.jpg?h=1800&s=1&w=2400',rescue:true},
+  {tag:'THE RESCUE',title:'عاجل: المحقق يفتح الباب وينقذ النساء الثلاث',text:'وصل المحقق إلى الباب الأخير. لم يعد يراقب ما يحدث من بعيد؛ أمسك بالمقبض وفتح الباب بنفسه، لتظهر مريم وهدى وليلى على قيد الحياة. خرجن من الممر إلى الأمان، وانتهت مطاردة الخوف أخيرًا.',image:()=>'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/71/41/b5/caption.jpg?h=1800&s=1&w=2400',rescue:true},
   {tag:'THE FINAL TRUTH',title:'لم يكن هناك وحش',text:'مع طلوع الشمس انكشفت قرية الأون كما هي… لا خرافة ولا وحش يختطف أهلها. كان سالم يختبئ خلف حكاية الأسطورة، ويستخدم الممر القديم ليخفي جريمته. نبيل اختار الصمت والتستر، وصالح أخفى الحقيقة خوفًا على سمعته.\n\nلكن هذه المرة لم تعد القرية تصدّق الخوف؛ عادت مريم وهدى وليلى إلى أهلهن، وسقطت الحكاية التي أخفت الجريمة طويلًا. لم تنتصروا على وحش… بل كشفتم إنسانًا ظن أن أسراره ستبقى مدفونة إلى الأبد.',image:()=>'https://resource.myaiart.io/myaiart/generated/image/f4c797323f0447368aef9bcd1e634302.jpg',stamp:true}
  ];
  let index=0,rescueStep=0;
  const byId=id=>document.getElementById(id);
  function draw(){
   const scene=scenes[index];
-  const isNews=index>=2&&index<=4;
+  const isNews=index>=2&&index<=5;
   layer.classList.toggle('r00-news-bulletin',isNews);
-  byId('r00Back').style.display=isNews?'inline-flex':'none';
+  byId('r00Back').style.display=index>=2?'inline-flex':'none';
   byId('r00Back').disabled=index<=2;
-  byId('r00Back').textContent=index===2?'→ بداية كشف المتهمين':'→ الرجوع للخبر السابق';
+  byId('r00Back').setAttribute('aria-label','الرجوع إلى الخبر السابق');
   const cinemaTransition=['passage-reveal','suspect-salem','suspect-nael','suspect-rafed'][index-1]||'';
   layer.classList.remove('passage-reveal','suspect-salem','suspect-nael','suspect-rafed');
   const transitionImage=byId('r00Image');
   transitionImage.style.animation='none';void transitionImage.offsetWidth;
   if(cinemaTransition)layer.classList.add(cinemaTransition);
   byId('r00Tag').textContent=isNews?'● عاجل الآن  |  ROOM 00 NEWS':scene.tag;
-  byId('r00Title').textContent=isNews?({2:'تم كشف العقل المدبّر: سالم',3:'عاجل: الطبيب نبيل متورط في التستر',4:'آخر المستجدات: صالح أخفى الممر'}[index]):scene.title;
+  byId('r00Title').textContent=isNews?({2:'تم كشف العقل المدبّر: سالم',3:'عاجل: الطبيب نبيل متورط في التستر',4:'آخر المستجدات: صالح أخفى الممر',5:'عاجل: المحقق يفتح الباب وينقذ النساء الثلاث'}[index]):scene.title;
   byId('r00Text').textContent=scene.text;
   if(index===0&&window.r00InvestigationFailed){
    const chosen=people.find(p=>p.id===S.suspicions[3]);
@@ -1988,7 +1998,7 @@ document.body.appendChild(r00Curtain);
   close();
   const end=byId('dayEnd');
   end.style.display='block';
-  byId('endTitle').textContent=window.r00InvestigationFailed?'انكشفت الحقيقة — وأُغلقت القضية':'انتصار الحقيقة — أُغلقت القضية';
+  byId('endTitle').textContent=window.r00InvestigationFailed?'انكشفت الحقيقة — وأُغلقت القضية':'انتصار الحقيقة — وأُغلقت القضية';
   byId('endText').textContent='عادت مريم وهدى وليلى إلى الأمان. كُشف سالم صاحب الخطة، وانفضح تستر نبيل، وظهرت حقيقة الممر الذي أخفاه صالح. لم تعد الأسطورة قادرة على إخافة القرية؛ فقد صار لكل أثر تفسير ولكل جريمة مسؤول.';
   byId('unlockText').textContent='محضر القضية رقم 001 · قرية الأون — تم إنقاذ المفقودات، وكشف الجناة، وإغلاق الملف نهائيًا.';
   const old=byId('caseTeaser');if(old)old.remove();
@@ -1996,9 +2006,14 @@ document.body.appendChild(r00Curtain);
   teaser.style.cssText='margin-top:26px;padding:22px 18px;border:1px solid #c69a58;border-radius:12px;background:linear-gradient(145deg,#21182c,#382640);text-align:center;box-shadow:0 12px 35px #120b1c66;overflow:hidden';
   teaser.innerHTML=`
    <div style="color:#c69a58;font-size:10px;letter-spacing:3px;font-weight:700;margin-bottom:12px">ROOM 00 · CASE 001</div>
-   <h3 style="color:#f5d49e;font-size:clamp(21px,5vw,29px);margin:0 0 14px">الحقيقة ظهرت… والملف أُغلق</h3>
-   <p style="color:#fff7ec;line-height:2.1;font-size:14px;margin:0 auto;max-width:620px">مع عودة النساء الثلاث، انطفأت الشائعة التي أرعبت قرية الأون. فُتح الممر، وكُشفت الأسرار، وسقطت أقنعة من ظنوا أن الخوف سيحميهم. انتهت الحكاية التي بدأت باختفاء… وانتهت بعودة الحياة إلى القرية.</p>
-   <button type="button" id="r00LightsOut" class="gold" style="width:100%;margin:20px 0 8px;padding:14px">إطفاء الأنوار — المشهد الأخير</button>
+   <h3 style="color:#f5d49e;font-size:clamp(21px,5vw,29px);margin:0 0 14px">انتصار الحقيقة… وأُغلقت القضية</h3>
+   <p style="color:#fff7ec;line-height:2.1;font-size:14px;margin:0 auto 18px;max-width:620px">أنتم لم تكتفوا بكشف الأسماء؛ وصلتم إلى الباب، وفتحتموه، وأعدتم مريم وهدى وليلى إلى أهلهن. انتهت قضية جائع قرية الأون، وأُغلق الملف بعد أن ظهرت الحقيقة كاملة.</p>
+   <button type="button" id="r00RevealTruth" class="gold" style="width:100%;margin:10px 0 8px;padding:14px">افتحوا البيان الأخير ←</button>
+   <div id="r00TruthReveal" style="display:none;opacity:0;transform:translateY(12px);transition:opacity .8s,transform .8s">
+    <h3 style="color:#f5d49e;font-size:clamp(22px,5vw,30px);margin:12px 0">الحقيقة ظهرت</h3>
+    <p style="color:#fff7ec;line-height:2.1;font-size:14px;margin:0 auto;max-width:620px">لم يكن هناك وحش. كان هناك إنسان اختبأ خلف الأسطورة، وقرية استعادت شجاعتها حين قررت أن تواجه الحقيقة.</p>
+    <button type="button" id="r00LightsOut" class="gold" style="width:100%;margin:20px 0 8px;padding:14px">إطفاء الأنوار — المشهد الأخير</button>
+   </div>
    <div id="r00FinalBlackout" aria-live="polite">
     <div class="r00-black-screen"></div>
     <div class="r00-final-title" id="r00FinalTitle">
@@ -2010,10 +2025,18 @@ document.body.appendChild(r00Curtain);
     </div>
    </div>`;
   end.appendChild(teaser);
+  const revealButton=teaser.querySelector('#r00RevealTruth');
+  revealButton?.addEventListener('click',()=>{
+   const reveal=teaser.querySelector('#r00TruthReveal');
+   revealButton.disabled=true;revealButton.textContent='الحقيقة ظهرت ✓';
+   reveal.style.display='block';
+   requestAnimationFrame(()=>{reveal.style.opacity='1';reveal.style.transform='translateY(0)';});
+   setTimeout(()=>reveal.querySelector('#r00LightsOut')?.scrollIntoView({behavior:'smooth',block:'center'}),180);
+  });
   const lightsButton=teaser.querySelector('#r00LightsOut');
   teaser.querySelector('#r00ExitRoom')?.addEventListener('click',()=>{
    teaser.style.transition='opacity .6s ease';teaser.style.opacity='0';
-   setTimeout(()=>{teaser.remove();go('entrance');window.scrollTo({top:0,behavior:'smooth'});},620);
+   setTimeout(()=>{teaser.remove();go('hallway');window.scrollTo({top:0,behavior:'smooth'});},620);
   });
   lightsButton?.addEventListener('click',()=>{
    lightsButton.disabled=true;
@@ -2031,7 +2054,7 @@ document.body.appendChild(r00Curtain);
  }
  byId('r00Image').addEventListener('click',e=>{
   if(index===5&&e.target.closest('#r00Knock')){
-   const set=byId('r00RescueSet');if(rescueStep===0){rescueStep=2;set.classList.add('opened');byId('r00Title').textContent='تم الوصول إليهم وإنقاذهم';byId('r00Text').textContent='انفتح الباب أخيرًا! وجدتم مريم وهدى وليلى أحياء، وخرجتم بهن إلى الأمان. ارتفعت أصوات أهل القرية في الخارج، وانكسرت أخيرًا رهبة الحكاية التي أخافتهم طويلًا.';byId('r00ActionStatus').textContent='تم الوصول إليهم وإنقاذهم';byId('r00ActionStatus').classList.add('complete');byId('r00Knock').disabled=true;byId('r00Next').disabled=false;byId('r00Next').textContent='اكشف الحقيقة الأخيرة ←';}return;
+   const set=byId('r00RescueSet');if(rescueStep===0){rescueStep=2;set.classList.add('opened');byId('r00Title').textContent='عاجل: المحقق يفتح الباب وينقذ النساء الثلاث';byId('r00Text').textContent='أنا المحقق… فتحت الباب بنفسي. وجدتهن أحياء؛ مريم وهدى وليلى. أخرجتهن من الممر إلى الأمان، وها هي القرية تشهد نهاية الاختفاءات الثلاثة.';byId('r00ActionStatus').textContent='تم إنقاذ مريم وهدى وليلى';byId('r00ActionStatus').classList.add('complete');byId('r00Knock').disabled=true;byId('r00Next').disabled=false;byId('r00Next').textContent='اكشف الحقيقة الأخيرة ←';}return;
   }
 
  });
@@ -2039,7 +2062,7 @@ document.body.appendChild(r00Curtain);
   if(index<scenes.length-1){index++;draw()}else finish()
  });
  byId('r00Back').addEventListener('click',()=>{
-  if(index>=3&&index<=4){index--;draw();}
+  if(index>2&&index<=6){index--;draw();}
  });
  byId('r00Close').addEventListener('click',close);
  const originalFinishDay=finishDay;
