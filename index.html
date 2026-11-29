@@ -775,7 +775,7 @@ body{font-family:'Tajawal',sans-serif}
   <h1>هناك حكاية تنتظرك<br><span>خلف هذا الباب</span></h1>
   <p>بعض الأسرار لا تظهر من الزيارة الأولى.<br>هل تجرؤ على الدخول؟</p>
   <div class="door"><strong>00</strong></div>
-  <button class="gold" onclick="openDoor()">افتح الباب وابدأ الرحلة</button>
+  <button class="gold" type="button" onclick="document.querySelectorAll('.scene').forEach(function(s){s.classList.remove('active')});document.getElementById('hallway').classList.add('active');window.scrollTo(0,0)">افتح الباب وابدأ الرحلة</button>
  </div>
 </section>
 
