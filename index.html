@@ -500,6 +500,22 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #d7b77d;outli
 #cases #stageEvidence.active,#cases #stageFinal.active{grid-template-columns:minmax(0,1fr)!important}
 #cases #stageEvidence #places,#cases #stageEvidence #puzzles{width:100%}
 #cases #stageFinal #notebook,#cases #stageFinal #accuse{width:100%}
+
+/* Final dossier: three readable paper pages with an explicit close-before-accusation flow. */
+#cases #stageFinal.book-closed #accuse{display:none!important}
+#cases #stageFinal.book-closed #accuse.book-accusation-ready{display:block!important}
+#cases .case-book-pages{border-radius:0 0 14px 14px;min-height:300px}
+#cases .book-sheet{min-height:220px;animation:examOpen .28s ease both}
+#cases .book-sheet[hidden]{display:none!important}
+#cases .book-page-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:20px 0 10px;padding-top:14px;border-top:1px solid #76684e}
+#cases .book-page-controls button{font-size:12px;padding:10px 12px}
+#cases #bookPageCounter{color:#e8d4ad;font-size:12px;white-space:nowrap}
+#cases .book-close-final{width:100%;margin-top:8px;padding:14px;font-weight:700}
+#cases #interviewList{display:grid;grid-template-columns:1fr;gap:10px}
+#cases #interviewList .note,#cases #solvedList .note{background:#303430;border:1px solid #656354;border-radius:10px;padding:12px;color:#e8e3d8;line-height:1.85;margin:8px 0}
+#cases #interviewList .note b,#cases #solvedList .note b{color:#ead4a9}
+@media(max-width:420px){#cases .book-page-controls{gap:5px}#cases .book-page-controls button{padding:9px 7px;font-size:11px}}
+
 </style>
 </head>
 <body>
@@ -590,7 +606,7 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #d7b77d;outli
    </div>
    <div class="case-stage" id="stageFinal">
    <section class="section" id="notebook">
-    <div class="notebook case-book"><button type="button" class="case-book-cover" id="caseBookToggle" aria-expanded="false"><span class="book-stamp">ROOM 00 · CASE 001</span><span class="book-title">ملف القضية</span><span class="book-subtitle">تجميع الخيوط · الأدلة · الإفادات</span><span class="book-open-hint">اضغط لفتح الملف <b>＋</b></span></button><div class="case-book-pages" id="caseBookPages" hidden><div class="book-page-head"><span>CONFIDENTIAL EVIDENCE</span><h3>ما جمعه المحقق حتى الآن</h3><p>الأدلة التي عثرت عليها في القرية، ثم ملاحظاتك من الاستجواب.</p></div><h4 class="book-subhead">الأدلة المادية</h4><div id="evidenceList"></div><h4 class="book-subhead">دفتر ملاحظات المحقق</h4><div id="notesList"></div></div></div>
+    <div class="notebook case-book"><button type="button" class="case-book-cover" id="caseBookToggle" aria-expanded="false"><span class="book-stamp">ROOM 00 · CASE 001</span><span class="book-title">ملف القضية</span><span class="book-subtitle">تجميع الخيوط · الأدلة · الإفادات</span><span class="book-open-hint">اضغط لفتح الملف <b>＋</b></span></button><div class="case-book-pages" id="caseBookPages" hidden><div class="book-page-head"><span>CONFIDENTIAL EVIDENCE · المحفوظات السرية</span><h3 id="bookPageTitle">الصفحة الأولى · الأدلة المادية</h3><p id="bookPageIntro">راجع ما عثرت عليه في مواقع الاختفاء.</p></div><div class="book-sheet" id="bookSheet1"><h4 class="book-subhead">الأدلة المادية التي فحصتها</h4><div id="evidenceList"></div></div><div class="book-sheet" id="bookSheet2" hidden><h4 class="book-subhead">إفادات المشتبه بهم</h4><div id="interviewList"></div></div><div class="book-sheet" id="bookSheet3" hidden><h4 class="book-subhead">ملاحظات المحقق والألغاز المحلولة</h4><div id="notesList"></div><div id="solvedList"></div></div><div class="book-page-controls"><button type="button" class="soft" id="bookPrev" disabled>← الصفحة السابقة</button><span id="bookPageCounter">1 / 3</span><button type="button" class="gold" id="bookNext">الصفحة التالية →</button></div><button type="button" class="gold book-close-final" id="bookCloseFinal" hidden>إغلاق الملف والانتقال إلى الاتهام</button></div></div>
    </section>
 
    <section class="section" id="accuse">
@@ -1235,6 +1251,35 @@ function renderNotes(){
   $('notesList').appendChild(d)
  })
 }
+window.r00BookPage=0;
+function renderCaseBookPage(index){
+ window.r00BookPage=Math.max(0,Math.min(2,index));
+ const titles=['الصفحة الأولى · الأدلة المادية','الصفحة الثانية · إفادات المشتبه بهم','الصفحة الثالثة · ملاحظات المحقق'];
+ const intros=['آثار وأشياء عُثر عليها في مواقع الاختفاء.','ما دوّنه المحقق من إجابات وروايات أثناء الاستجواب.','استنتاجاتك والأسئلة التي أجبت عنها خلال التحقيق.'];
+ $('bookPageTitle').textContent=titles[window.r00BookPage];
+ $('bookPageIntro').textContent=intros[window.r00BookPage];
+ for(let i=0;i<3;i++)$('bookSheet'+(i+1)).hidden=i!==window.r00BookPage;
+ $('bookPageCounter').textContent=(window.r00BookPage+1)+' / 3';
+ $('bookPrev').disabled=window.r00BookPage===0;
+ $('bookNext').hidden=window.r00BookPage===2;
+ $('bookCloseFinal').hidden=window.r00BookPage!==2;
+ if(window.r00BookPage===1){
+  const list=$('interviewList');list.innerHTML='';
+  const statements=S.notes.filter(n=>String(n.title).startsWith('إفادة'));
+  if(!statements.length)list.innerHTML='<p>لا توجد إفادات محفوظة بعد.</p>';
+  statements.forEach(n=>{const card=document.createElement('article');card.className='note';const title=document.createElement('b');title.textContent=n.title;const body=document.createElement('p');body.textContent=n.description;const day=document.createElement('small');day.textContent='اليوم '+n.day;card.append(title,body,day);list.appendChild(card)});
+ }
+ if(window.r00BookPage===2){
+  $('notesList').innerHTML='';
+  const notes=S.notes.filter(n=>!String(n.title).startsWith('دليل:')&&!String(n.title).startsWith('إفادة'));
+  if(!notes.length)$('notesList').innerHTML='<p>لا توجد ملاحظات إضافية مسجلة.</p>';
+  notes.forEach(n=>{const card=document.createElement('article');card.className='note';const title=document.createElement('b');title.textContent=n.title;const body=document.createElement('p');body.textContent=n.description;card.append(title,body)});
+  const solved=$('solvedList');solved.innerHTML='<h4 class="book-subhead">إجابات ألغاز المحقق</h4>';
+  const answers=typeof caseQuestions!=='undefined'?caseQuestions.filter(q=>S.solved.includes(q.id)):[];
+  if(!answers.length){const empty=document.createElement('p');empty.textContent='لم تُسجّل إجابات الألغاز بعد.';solved.appendChild(empty)}
+  answers.forEach(q=>{const card=document.createElement('article');card.className='note';const title=document.createElement('b');title.textContent=q.title;const body=document.createElement('p');body.textContent=S.fieldAnswers?.[q.id]||'تم حل هذا السؤال وحفظه.';card.append(title,body);solved.appendChild(card)});
+ }
+}
 const caseQuestions=[
  {id:'field_q1',title:'الخيط المشترك',text:'اختفت مريم قرب المخبز، وهدى قرب البئر، وليلى من منزل مغلق. ما أول رابط تريد اختباره بين الحوادث؟',options:['توقيت الاختفاء','طريق قديم يربط الأماكن','شخص يعرف عادات القرية']},
  {id:'field_q2',title:'الصورة القديمة',text:'ما التفصيلة التي لفتت انتباهك في صورة البئر؟ وما الذي تريد فحصه بنفسك؟'},
@@ -1692,17 +1737,24 @@ document.body.appendChild(r00Curtain);
   $('puzzleList')?.classList.add('question-board');
  };
  const book=$('caseBookToggle'),pages=$('caseBookPages'),bookWrap=book?.closest('.case-book');
+ const finalStage=$('stageFinal');
  if(book&&pages&&bookWrap){
-  book.addEventListener('click',()=>{
-   const opening=pages.hidden;
-   pages.hidden=!opening;
-   book.setAttribute('aria-expanded',String(opening));
-   bookWrap.classList.toggle('open',opening);
-   if(opening){S.caseBookOpened=true;$('stageFinal')?.classList.add('book-opened');save()}
-   const hint=book.querySelector('.book-open-hint');
-   if(hint)hint.firstChild.textContent=opening?'الملف مفتوح — اضغط للإغلاق ':'اضغط لفتح الملف ';
-   if(opening){renderEvidence();renderNotes();playCaseSound('paper');setTimeout(()=>pages.scrollIntoView({behavior:'smooth',block:'nearest'}),90)}
+  const setBookOpen=(opening)=>{
+   pages.hidden=!opening;book.setAttribute('aria-expanded',String(opening));bookWrap.classList.toggle('open',opening);
+   finalStage?.classList.toggle('book-opened',opening);finalStage?.classList.toggle('book-closed',!opening||!S.caseBookOpened);
+   $('accuse')?.classList.toggle('book-accusation-ready',!opening&&!!S.caseBookOpened);
+   const hint=book.querySelector('.book-open-hint');if(hint)hint.firstChild.textContent=opening?'الملف مفتوح — راجع الصفحات':'اضغط لفتح الملف ';
+   if(opening){renderEvidence();renderCaseBookPage(0);playCaseSound('paper');setTimeout(()=>pages.scrollIntoView({behavior:'smooth',block:'nearest'}),90)}
+  };
+  book.addEventListener('click',()=>setBookOpen(true));
+  $('bookPrev')?.addEventListener('click',()=>renderCaseBookPage(Math.max(0,window.r00BookPage-1)));
+  $('bookNext')?.addEventListener('click',()=>renderCaseBookPage(Math.min(2,window.r00BookPage+1)));
+  $('bookCloseFinal')?.addEventListener('click',()=>{
+   S.caseBookOpened=true;save();setBookOpen(false);
+   finalStage?.classList.add('book-closed');$('accuse')?.classList.add('book-accusation-ready');
+   $('accuse')?.scrollIntoView({behavior:'smooth',block:'start'});
   });
+  setBookOpen(false);
  }
  const oldFinish=window.finishDay;
  window.finishDay=function(){
