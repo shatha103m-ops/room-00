@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#493354">
 <title>ROOM 00 | جائع قرية الأون</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-MP9XWRCJ86">
 </script>
 <script>
@@ -16,7 +16,7 @@ gtag('js',new Date());gtag('config','G-MP9XWRCJ86');
 <style>
 :root{--ink:#e8e1d5;--plum:#171a1d;--purple:#5e6263;--gold:#c5a36a;--cream:#e8e0d2;--rose:#9c7770;--muted:#aaa39a;--paper:#171a1d;--line:#343638}
 *{box-sizing:border-box}
-body{margin:0;background:#090b0d;color:var(--ink);font-family:'IBM Plex Sans Arabic',sans-serif;background-image:radial-gradient(ellipse at 50% -15%,#34312b 0%,#121416 42%,#090b0d 78%);background-attachment:fixed}
+body{margin:0;background:#090b0d;color:var(--ink);font-family:'Tajawal',sans-serif;background-image:radial-gradient(ellipse at 50% -15%,#34312b 0%,#121416 42%,#090b0d 78%);background-attachment:fixed}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
 header{position:fixed;z-index:20;top:0;right:0;left:0;background:#090b0de8;backdrop-filter:blur(18px);border-bottom:1px solid #39352d;padding:12px 5%;display:flex;justify-content:space-between;align-items:center}
@@ -719,6 +719,15 @@ body.suspect-file-open{overflow:hidden!important}
 #r00Cinema.passage-reveal .image{animation:r00PassageReveal 1.25s ease both}
 #r00Cinema.passage-reveal .copy{animation:r00SuspectCopy .8s .2s both}
 @keyframes r00PassageReveal{0%{filter:brightness(.08) blur(8px);transform:scale(1.12)}52%{filter:brightness(.5) blur(2px);transform:scale(1.04)}100%{filter:brightness(1) blur(0);transform:scale(1)}}
+
+/* Arabic font and text contrast refinement without changing the layout */
+body{font-family:'Tajawal',sans-serif}
+#cases .section h3,#cases .hero h2{color:#e9d3a7}#cases .story{color:#eee7dc}#cases .quote{color:#e5d9c7}
+#cases .kicker,#cases .suspect-page-heading small{color:#e2c48e}#cases .suspect-profile-copy p,#cases .suspect-record p{color:#e8e0d5}
+#cases .suspect-profile-copy h2,#cases .suspect-page-heading h3{color:#f0d7a8}#r00Cinema .text{color:#f0e8dc}#r00Cinema .tag{color:#e4c58a}
+#r00Cinema .suspect-face-advance{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;background:linear-gradient(0deg,#08070bdc,transparent 55%);color:#fff1d2;display:flex;align-items:flex-end;justify-content:center;padding:22px;font:700 17px 'Tajawal',sans-serif;z-index:6;text-shadow:0 2px 12px #000}
+#r00Cinema .suspect-face-advance:after{content:'اضغط على الوجه للمتابعة';padding:9px 18px;border:1px solid #e1c38c99;border-radius:30px;background:#100d16b8}
+#r00Cinema.suspect-face-fade{animation:r00SuspectFade .82s ease both;pointer-events:none}@keyframes r00SuspectFade{0%{filter:brightness(1)}45%{filter:brightness(.16)}100%{filter:brightness(0);opacity:.35}}
 </style>
 </head>
 <body>
@@ -773,7 +782,7 @@ body.suspect-file-open{overflow:hidden!important}
 
    <div class="case-stage active" id="stageStory">
    <section class="section active" id="story">
-    <h3>محضر التحقيق · الجزء الحالي</h3><div class="story" id="storyText"></div><div class="quote" id="storyQuote"></div>
+    <h3>محضر التحقيق</h3><div class="story" id="storyText"></div><div class="quote" id="storyQuote"></div>
    </section>
 
 
@@ -1841,7 +1850,7 @@ document.body.appendChild(r00Curtain);
   {tag:'IDENTITY CONFIRMED',title:'سالم — صاحب الخطة',text:'سالم، صاحب متجر الحلوى، هو من دبّر اختطاف مريم وهدى وليلى. استخدم الممر القديم لنقلهن إلى المخزن السفلي، واستغل معرفته بعادات القرية ومواعيد خروج النساء ليبقى بعيدًا عن الشبهات.',image:()=>people.find(p=>p.id==='salem')?.photo||D[3].image},
   {tag:'THE ACCOMPLICE',title:'نبيل — ما أخفاه السجل',text:'نبيل ساعد سالم. أعطى هدى مهدئًا، ثم أخفى زيارتها من السجل خوفًا من انكشافه. لم يكن يعرف الخطة كاملة، لكنه أخفى جزءًا حاسمًا من الحقيقة.',image:()=>people.find(p=>p.id==='nael')?.photo||D[3].image},
   {tag:'THE SILENT SECRET',title:'صالح — توقيع قديم',text:'صالح أخفى وجود الممر ووقّع على إغلاق بابه قديمًا، ثم كذب لحماية سمعته. لم يكن شريكًا في خطة الخطف، لكنه أخفى الحقيقة التي كان يجب أن يكشفها.',image:()=>people.find(p=>p.id==='rafed')?.photo||D[3].image},
-  {tag:'THE RESCUE',title:'الباب الأخير',text:'',image:()=>'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/71/41/b5/caption.jpg?h=1800&s=1&w=2400',rescue:true},
+  {tag:'THE RESCUE',title:'الصوت خلف الباب',text:'',image:()=>'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/71/41/b5/caption.jpg?h=1800&s=1&w=2400',rescue:true},
   {tag:'THE HIDDEN ROOM',title:'الغرفة التي لم تظهر في المخطط',text:'',image:()=>'https://www.schoenau.it/images/zoom/speckkeller/speckkeller_03.jpg',secret:true},
   {tag:'THE LAST REVEAL',title:'لم يكن هناك وحش',text:'كان الخطر إنسانًا يعرف القرية، ويعرف عادات أهلها، ويعرف كيف يجعل الجميع يصدقون الأسطورة. وصلتم إلى الحقيقة، لكن الرسالة التي تنتظركم قد تغيّر معنى النهاية.',image:()=>D[3].image,stamp:true}
  ];
@@ -1864,14 +1873,15 @@ document.body.appendChild(r00Curtain);
    byId('r00Text').textContent='اعتمدتَ اتهام '+(chosen?chosen.name:'مشتبه به غير محدد')+'، لكن هذا الاتهام لم يكشف الحقيقة. لم تكن الأدلة كافية للوصول إلى الجاني. تابع الكشف لترى من كان وراء الاختطاف.';
   }
   byId('r00Image').style.backgroundImage='url("'+scene.image()+'")';
-  byId('r00Image').innerHTML=scene.rescue?'<div class="rescue-photo-actions" id="r00RescueSet"><button type="button" class="rescue-door-action" id="r00Knock">اضغط على الباب</button><div class="rescue-action-status" id="r00ActionStatus" aria-live="polite"></div><div class="rescue-open-light"></div></div>':scene.secret?'<div class="secret-photo-actions" id="r00SecretSet"><button type="button" class="secret-object drawer-object" data-secret="drawer"><span>درج حديدي</span></button><button type="button" class="secret-object ledger-object" data-secret="ledger" disabled><span>سجل قديم</span></button><button type="button" class="secret-object map-object" data-secret="map" disabled><span>خريطة الممر</span></button><button type="button" class="secret-object file-object" data-secret="file" disabled><span>ملف 009</span></button><div class="secret-action-status" id="r00SecretStatus">اسحب الدرج الحديدي</div></div>':'';
+  byId('r00Image').innerHTML=(index>=2&&index<=4)?'<button type="button" class="suspect-face-advance" aria-label="الانتقال إلى المشتبه التالي"></button>':scene.rescue?'<div class="rescue-photo-actions" id="r00RescueSet"><button type="button" class="rescue-door-action" id="r00Knock">اضغط على الباب</button><div class="rescue-action-status" id="r00ActionStatus" aria-live="polite"></div><div class="rescue-open-light"></div></div>':scene.secret?'<div class="secret-photo-actions" id="r00SecretSet"><button type="button" class="secret-object drawer-object" data-secret="drawer"><span>درج حديدي</span></button><button type="button" class="secret-object ledger-object" data-secret="ledger" disabled><span>سجل قديم</span></button><button type="button" class="secret-object map-object" data-secret="map" disabled><span>خريطة الممر</span></button><button type="button" class="secret-object file-object" data-secret="file" disabled><span>ملف 009</span></button><div class="secret-action-status" id="r00SecretStatus">اسحب الدرج الحديدي</div></div>':'';
   if(scene.rescue){rescueStep=0;byId('r00Text').textContent='';byId('r00Next').textContent='تابع بعد فتح الباب';byId('r00Next').disabled=true;}
   if(scene.secret){window.r00SecretStep=0;byId('r00Text').textContent='أُنقذوا… لكن المكان لم ينتهِ من كشف أسراره. خلف الدرج أثر حديث، وعلى الجدار علامة لا تظهر إلا تحت الضوء.';byId('r00Next').textContent='تابع بعد فحص الملف';byId('r00Next').disabled=true;}
   layer.classList.toggle('rescue-mode',!!scene.rescue);layer.classList.toggle('secret-mode',!!scene.secret);
   if(scene.rescue||scene.secret){byId('r00Extra').innerHTML='<div class="stamp">'+(scene.rescue?'RESCUE · COMPLETE':'FILE 009 · FOUND')+'</div>'}
   byId('r00Extra').innerHTML=scene.stamp?'<div class="stamp">CASE CLOSED · 001</div>':'';
   byId('r00Progress').style.width=((index+1)/scenes.length*100)+'%';
-  byId('r00Next').disabled=!!(scene.rescue||scene.secret);
+  byId('r00Next').disabled=!!(scene.rescue||scene.secret||(index>=2&&index<=4));
+  byId('r00Next').style.display=(index>=2&&index<=4)?'none':'';
   byId('r00Next').textContent=['افتح سجل الأدلة ←','اتبع أثر الممر خلف البئر ←','واجه سالم بالدليل ←','افتح سجل نبيل ←','اكشف محضر صالح ←','تابع بعد فتح الباب ←','تابع بعد فحص الملف ←','اكشف الرسالة الأخيرة ←'][index]||'اختم القضية نهائيًا';
   byId('r00Close').style.display=index===0?'':'none';
  }
@@ -1883,8 +1893,8 @@ document.body.appendChild(r00Curtain);
   close();
   const end=byId('dayEnd');
   end.style.display='block';
-  byId('endTitle').textContent=window.r00InvestigationFailed?'فشل التحقيق — تم كشف المتهم الحقيقي':'وصلت إلى نهاية التحقيق';
-  byId('endText').textContent=window.r00InvestigationFailed?'لم ينجح اتهامك في الوصول إلى الجاني، لكن ملف القضية كشف الحقيقة: سالم هو من دبّر الاختطاف، ونبيل ساعده في إخفاء جزء من الجريمة.':'نجح التحقيق وكُشفت الحقيقة: سالم دبّر الاختطاف، ونبيل ساعده في إخفاء جزء من الجريمة.';
+  byId('endTitle').textContent=window.r00InvestigationFailed?'لم تصل إلى المتهم… لكن الحقيقة ظهرت':'انتهت القضية الأولى — لكن الأثر لم ينتهِ';
+  byId('endText').textContent=window.r00InvestigationFailed?'لم يوصلك الاتهام إلى الجاني، لكن الأدلة كشفت الحقيقة كاملة: سالم دبّر الاختطاف، ونبيل أخفى جزءًا من الجريمة، وصالح دفن سرّ الممر.':'جمعت الأدلة وربطت الخيوط: سالم دبّر الاختطاف، ونبيل أخفى جزءًا من الجريمة، وصالح أخفى سرّ الممر. والنساء الثلاث عدن إلى الأمان.';
   byId('unlockText').textContent='أُغلقت القضية بعد كشف دور سالم ونبيل وصالح. لكن الرسالة الأخيرة تشير إلى أن شخصًا آخر كان يعرف تحركات النساء قبل اختفائهن.';
   const old=byId('caseTeaser');if(old)old.remove();
   const teaser=document.createElement('div');teaser.id='caseTeaser';
@@ -1892,8 +1902,8 @@ document.body.appendChild(r00Curtain);
   teaser.innerHTML=`
    <div style="color:#c69a58;font-size:10px;letter-spacing:3px;font-weight:700;margin-bottom:12px">ROOM 00 · INCOMING MESSAGE</div>
    <h3 style="color:#f5d49e;font-size:19px;margin:0 0 18px">تم استلام الرسالة للتو</h3>
-   <p style="color:#fff7ec;line-height:2.15;font-size:14px">«إلى المحققين الذين ظنوا أنهم أنهوا اللعبة…<br>أحسنتم.<br>وجدتم الوحش، وكشفتم مخبأه، وأنقذتم ضحاياه.<br>لكن لدي سؤال واحد…<br>من أخبر سالم أنكم تقتربون منه؟<br>ومن كان يرسل له أسماء النساء ومواعيد خروجهن؟<br>سالم لم يكن يختار ضحاياه وحده…»</p>
-   <p style="color:#f5d49e;line-height:2;font-size:14px;font-weight:700">«إذا كنتم تظنون أنكم وجدتم الوحش… فأنتم لم تبحثوا عن صاحبه بعد.»</p>
+   <p style="color:#fff7ec;line-height:2.15;font-size:14px">«وصلت النساء إلى بيوتهن… لكن إحداهن تذكرت شيئًا لم تقله أثناء التحقيق.<br>قبل اختفائها، رأت شخصًا يقف عند نافذة غرفة التحقيق.<br>لم يكن سالم.<br>ولم يكن نبيل.<br>كان يحمل مفتاحًا عليه الرقم 00.<br>والآن… اختفى المفتاح من مكتبكم.»</p>
+   <p style="color:#f5d49e;line-height:2;font-size:14px;font-weight:700">«لا تفتحوا الباب إذا سمعتم ثلاث طرقات… حتى لو جاءكم الصوت من الداخل.»</p>
    <p style="color:#c9b9ce;text-align:left;font-size:12px">— مجهول</p>
    <button type="button" id="r00LightsOut" class="gold" style="width:100%;margin:18px 0 8px;padding:14px">إطفاء الأنوار</button>
    <div id="r00FinalBlackout" aria-live="polite">
@@ -1925,8 +1935,14 @@ document.body.appendChild(r00Curtain);
   end.scrollIntoView({behavior:'smooth',block:'center'});
  }
  byId('r00Image').addEventListener('click',e=>{
+  if(index>=2&&index<=4&&e.target.closest('.suspect-face-advance')){
+   if(layer.classList.contains('suspect-face-fade'))return;
+   layer.classList.add('suspect-face-fade');
+   setTimeout(()=>{index++;draw();},820);
+   return;
+  }
   if(index===5&&e.target.closest('#r00Knock')){
-   const set=byId('r00RescueSet');if(rescueStep===0){rescueStep=2;set.classList.add('opened');byId('r00Title').textContent='تم الوصول إليهم وإنقاذهم';byId('r00Text').textContent='انفتح الباب أخيرًا. وجدتم النساء الثلاث، وتم إخراجهن إلى الأمان. لكن خلف الغرفة أثرٌ لم يكن موجودًا في أي مخطط…';byId('r00ActionStatus').textContent='تم الوصول إليهم وإنقاذهم';byId('r00ActionStatus').classList.add('complete');byId('r00Knock').disabled=true;byId('r00Next').disabled=false;byId('r00Next').textContent='اكتشف الغرفة المخفية ←';}return;
+   const set=byId('r00RescueSet');if(rescueStep===0){rescueStep=2;set.classList.add('opened');byId('r00Title').textContent='ثلاث ناجيات… وسرّ أخير';byId('r00Text').textContent='ينفتح الباب ببطء… ثلاث ظلال تتراجع من الضوء. تنادون أسماءهن واحدةً تلو الأخرى. مريم، هدى، ليلى. هذه المرة يأتي الرد. أنفاس متعبة، وخطوات مرتبكة، ثم يد تمتد من خلف الباب. لقد وجدتموهن. لكن قبل أن تغادروا، تهمس مريم: «لا تثقوا بمن فتح لكم الطريق… هو يعرف أنكم هنا». ';byId('r00ActionStatus').textContent='ثلاثة أصوات… وثلاث ناجيات';byId('r00ActionStatus').classList.add('complete');byId('r00Knock').disabled=true;byId('r00Next').disabled=false;byId('r00Next').textContent='اكتشف الغرفة المخفية ←';}return;
   }
   if(index===6){const obj=e.target.closest('[data-secret]');if(!obj||obj.disabled)return;const order=['drawer','ledger','map','file'];const step=window.r00SecretStep||0;if(obj.dataset.secret!==order[step])return;obj.classList.add('object-open');obj.disabled=true;window.r00SecretStep=step+1;const labels=['تحرك الدرج بصوت ثقيل… وفي قاعه سجلّ يحمل آثار أقدام حديثة','بين الصفحات ورقة ممزقة؛ عليها رسم للغرفة من الداخل','الخريطة تكشف بابًا خلف الجدار… بابًا غير مسجل في المخطط','الملف الأسود يحمل رسالة أخيرة: «لم يكن هذا المكان مهجورًا قط»'];byId('r00SecretStatus').textContent=labels[step];const next=order[step+1];if(next){const n=byId('r00SecretSet').querySelector('[data-secret="'+next+'"]');n.disabled=false;}else{byId('r00Next').disabled=false;byId('r00Next').textContent='اكشف الرسالة الأخيرة ←';}}
  });
