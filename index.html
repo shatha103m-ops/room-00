@@ -618,6 +618,57 @@ body.suspect-file-open{overflow:hidden!important}
  #cases .suspect-file-bottom{grid-template-columns:1fr}
 }
 
+
+/* Final mobile refinements: compact suspect pages and clear rescue/ending sequence. */
+#cases #suspectProfile.suspect-file-modal.active{inset:52px 6px 6px!important;padding:7px!important;border-radius:12px!important}
+#cases #suspectProfile.suspect-file-modal.active:before{font-size:9px;padding:0 0 6px;margin-bottom:6px}
+#cases .suspect-dossier{gap:6px;min-height:0}
+#cases .suspect-dossier-top{padding:4px 7px;font-size:9px}
+#cases .suspect-page{min-height:0;padding:8px}
+#cases .suspect-profile-grid{grid-template-columns:minmax(90px,.58fr) minmax(0,1.42fr);gap:8px}
+#cases .suspect-profile-photo{min-height:145px;max-height:165px}
+#cases .suspect-profile-copy h2{font-size:17px;margin:4px 0}
+#cases .suspect-profile-copy p{font-size:11px;line-height:1.55;margin:5px 0}
+#cases .suspect-file-note{padding:6px}
+#cases .suspect-profile-copy button,#cases .suspect-file-bottom button{font-size:10px;padding:7px 9px}
+#cases .suspect-page-heading{margin-bottom:7px}
+#cases .suspect-page-heading h3{font-size:14px}
+#cases .suspect-question-grid,#cases .suspect-record-grid{gap:5px}
+#cases .suspect-question{min-height:44px;padding:6px 7px;font-size:10px;line-height:1.45;border-radius:7px}
+#cases .suspect-answer-panel{margin-top:7px;padding:8px;min-height:0;font-size:11px;line-height:1.6}
+#cases .suspect-answer-panel p{font-size:11px;margin:4px 0 7px}
+#cases .suspect-record{padding:7px}
+#cases .suspect-record b{font-size:10px}
+#cases .suspect-record p{font-size:10px;line-height:1.5;margin:4px 0}
+#cases .suspect-page-footer,#cases .suspect-file-bottom{gap:5px;margin-top:6px;padding-top:6px}
+#cases .suspect-page-footer button,#cases .suspect-file-bottom button{min-height:32px;font-size:10px;padding:6px}
+#cases .suspect-page-count{font-size:10px}
+#r00Cinema .rescue-door-action{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;background:linear-gradient(0deg,#090a0bd9,transparent 52%);color:#fff1d2;font-size:clamp(16px,4vw,22px);font-weight:700;text-shadow:0 2px 12px #000;padding:18px;display:flex;align-items:flex-end;justify-content:center;z-index:4}
+#r00Cinema .rescue-door-action:active{background:#0005}
+#r00Cinema .rescue-door-action:disabled{opacity:0}
+#r00Cinema .rescue-action-status{position:absolute;z-index:5;top:50%;left:50%;transform:translate(-50%,-50%);width:max-content;max-width:90%;padding:12px 20px;border:1px solid #d9bd83;border-radius:10px;background:#111d;color:#ffe5b2;font-size:clamp(19px,5vw,27px);font-weight:700;text-align:center;opacity:0;transition:opacity .5s}
+#r00Cinema .rescue-action-status.complete{opacity:1}
+#r00Cinema .rescue-photo-actions.opened .rescue-door-action{opacity:0;pointer-events:none}
+#r00Cinema.secret-mode #r00Image{animation:r00RoomReveal 1.5s ease both}
+#r00Cinema.secret-mode .copy{animation:r00CopyReveal 1.1s .25s both}
+@keyframes r00RoomReveal{0%{filter:brightness(.12) blur(7px);transform:scale(1.025)}55%{filter:brightness(.38) blur(2px)}100%{filter:brightness(.82) blur(0);transform:scale(1)}}
+@keyframes r00CopyReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#caseTeaser.r00-lights-fading{filter:brightness(.55)}
+#caseTeaser.r00-lights-off{background:#050607!important;border-color:#39342b!important;box-shadow:0 0 0 100vmax #000!important;filter:none!important;min-height:340px}
+#caseTeaser #r00FinalBlackout{background:#050607!important;min-height:340px}
+#caseTeaser .r00-final-title{opacity:1;transform:none;animation:none;color:#fff;padding:30px 14px;width:100%}
+#caseTeaser .r00-end-line{opacity:0;transform:translateY(12px);animation:r00LineReveal .65s ease forwards}
+#caseTeaser .r00-end-line.line-1{animation-delay:.2s}
+#caseTeaser .r00-end-line.line-2{animation-delay:1.15s}
+#caseTeaser .r00-end-line.line-3{animation-delay:2.1s}
+#caseTeaser .r00-end-line.line-4{animation-delay:3.05s}
+#caseTeaser .r00-final-title h3{font-size:clamp(25px,6vw,34px);color:#fff!important;text-shadow:0 0 22px #d7b77d88}
+#caseTeaser .r00-final-title p{color:#f5d49e!important}
+#caseTeaser .r00-final-title span{color:#d5c6a8!important}
+#caseTeaser .r00-exit-room{display:block;opacity:0;pointer-events:none;margin:24px auto 0;padding:11px 24px;border:1px solid #d6b77d;border-radius:24px;background:#c6a36a;color:#17130e;font-weight:700;transition:opacity .6s ease}
+#caseTeaser .r00-exit-room.ready{opacity:1;pointer-events:auto}
+@keyframes r00LineReveal{to{opacity:1;transform:translateY(0)}}
+
 </style>
 </head>
 <body>
@@ -1740,7 +1791,7 @@ document.body.appendChild(r00Curtain);
   {tag:'IDENTITY CONFIRMED',title:'سالم — صاحب الخطة',text:'سالم، صاحب متجر الحلوى، هو من دبّر اختطاف مريم وهدى وليلى. استخدم الممر القديم لنقلهن إلى المخزن السفلي، واستغل معرفته بعادات القرية ومواعيد خروج النساء ليبقى بعيدًا عن الشبهات.',image:()=>people.find(p=>p.id==='salem')?.photo||D[3].image},
   {tag:'THE ACCOMPLICE',title:'نبيل — ما أخفاه السجل',text:'نبيل ساعد سالم. أعطى هدى مهدئًا، ثم أخفى زيارتها من السجل خوفًا من انكشافه. لم يكن يعرف الخطة كاملة، لكنه أخفى جزءًا حاسمًا من الحقيقة.',image:()=>people.find(p=>p.id==='nael')?.photo||D[3].image},
   {tag:'THE SILENT SECRET',title:'صالح — توقيع قديم',text:'صالح أخفى وجود الممر ووقّع على إغلاق بابه قديمًا، ثم كذب لحماية سمعته. لم يكن شريكًا في خطة الخطف، لكنه أخفى الحقيقة التي كان يجب أن يكشفها.',image:()=>people.find(p=>p.id==='rafed')?.photo||D[3].image},
-  {tag:'THE RESCUE',title:'أصوات خلف الباب',text:'',image:()=>'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/71/41/b5/caption.jpg?h=1800&s=1&w=2400',rescue:true},
+  {tag:'THE RESCUE',title:'الباب الأخير',text:'',image:()=>'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/71/41/b5/caption.jpg?h=1800&s=1&w=2400',rescue:true},
   {tag:'THE HIDDEN ROOM',title:'الغرفة التي لم تظهر في المخطط',text:'',image:()=>'https://www.schoenau.it/images/zoom/speckkeller/speckkeller_03.jpg',secret:true},
   {tag:'THE LAST REVEAL',title:'لم يكن هناك وحش',text:'كان الخطر إنسانًا يعرف القرية، ويعرف عادات أهلها، ويعرف كيف يجعل الجميع يصدقون الأسطورة. وصلتم إلى الحقيقة، لكن الرسالة التي تنتظركم قد تغيّر معنى النهاية.',image:()=>D[3].image,stamp:true}
  ];
@@ -1758,7 +1809,7 @@ document.body.appendChild(r00Curtain);
    byId('r00Text').textContent='اعتمدتَ اتهام '+(chosen?chosen.name:'مشتبه به غير محدد')+'، لكن هذا الاتهام لم يكشف الحقيقة. لم تكن الأدلة كافية للوصول إلى الجاني. تابع الكشف لترى من كان وراء الاختطاف.';
   }
   byId('r00Image').style.backgroundImage='url("'+scene.image()+'")';
-  byId('r00Image').innerHTML=scene.rescue?'<div class="rescue-photo-actions" id="r00RescueSet"><button type="button" class="rescue-hotspot" id="r00Knock">👊</button><button type="button" class="rescue-hotspot latch-hotspot" id="r00Latch" disabled>↗</button><div class="rescue-action-status" id="r00ActionStatus">افحص الباب</div><div class="rescue-open-light"></div></div>':scene.secret?'<div class="secret-photo-actions" id="r00SecretSet"><button type="button" class="secret-object drawer-object" data-secret="drawer"><span>درج حديدي</span></button><button type="button" class="secret-object ledger-object" data-secret="ledger" disabled><span>سجل قديم</span></button><button type="button" class="secret-object map-object" data-secret="map" disabled><span>خريطة الممر</span></button><button type="button" class="secret-object file-object" data-secret="file" disabled><span>ملف 009</span></button><div class="secret-action-status" id="r00SecretStatus">اسحب الدرج الحديدي</div></div>':'';
+  byId('r00Image').innerHTML=scene.rescue?'<div class="rescue-photo-actions" id="r00RescueSet"><button type="button" class="rescue-door-action" id="r00Knock">اضغط على الباب</button><div class="rescue-action-status" id="r00ActionStatus" aria-live="polite"></div><div class="rescue-open-light"></div></div>':scene.secret?'<div class="secret-photo-actions" id="r00SecretSet"><button type="button" class="secret-object drawer-object" data-secret="drawer"><span>درج حديدي</span></button><button type="button" class="secret-object ledger-object" data-secret="ledger" disabled><span>سجل قديم</span></button><button type="button" class="secret-object map-object" data-secret="map" disabled><span>خريطة الممر</span></button><button type="button" class="secret-object file-object" data-secret="file" disabled><span>ملف 009</span></button><div class="secret-action-status" id="r00SecretStatus">اسحب الدرج الحديدي</div></div>':'';
   if(scene.rescue){rescueStep=0;byId('r00Text').textContent='';byId('r00Next').textContent='تابع بعد فتح الباب';byId('r00Next').disabled=true;}
   if(scene.secret){window.r00SecretStep=0;byId('r00Text').textContent='';byId('r00Next').textContent='تابع بعد فحص الملف';byId('r00Next').disabled=true;}
   layer.classList.toggle('rescue-mode',!!scene.rescue);layer.classList.toggle('secret-mode',!!scene.secret);
@@ -1792,15 +1843,17 @@ document.body.appendChild(r00Curtain);
    <button type="button" id="r00LightsOut" class="gold" style="width:100%;margin:18px 0 8px;padding:14px">إطفاء الأنوار</button>
    <div id="r00FinalBlackout" aria-live="polite">
     <div class="r00-black-screen"></div>
-    <div class="r00-final-title">
-     <div>ROOM 00</div>
-     <h3>القضية الأولى: انتهت</h3>
-     <p>لكن اللعبة لم تنتهِ بعد…</p>
-     <span>THE NEXT FILE IS WAITING</span>
+    <div class="r00-final-title" id="r00FinalTitle">
+     <div class="r00-end-line line-1">ROOM 00</div>
+     <h3 class="r00-end-line line-2">القضية الأولى: انتهت</h3>
+     <p class="r00-end-line line-3">لكن اللعبة لم تنتهِ بعد…</p>
+     <span class="r00-end-line line-4">THE NEXT FILE IS WAITING</span>
+     <button type="button" id="r00ExitRoom" class="r00-exit-room">الخروج من الغرفة</button>
     </div>
    </div>`;
   end.appendChild(teaser);
   const lightsButton=teaser.querySelector('#r00LightsOut');
+  teaser.querySelector('#r00ExitRoom')?.addEventListener('click',()=>{teaser.style.transition='opacity .7s ease,transform .7s ease';teaser.style.opacity='0';teaser.style.transform='translateY(-12px)';setTimeout(()=>{teaser.remove();window.scrollTo({top:0,behavior:'smooth'});},750);});
   lightsButton?.addEventListener('click',()=>{
    lightsButton.disabled=true;
    lightsButton.textContent='...';
@@ -1810,6 +1863,7 @@ document.body.appendChild(r00Curtain);
     const black=teaser.querySelector('#r00FinalBlackout');
     black?.classList.add('show-title');
     lightsButton.remove();
+    setTimeout(()=>teaser.querySelector('#r00ExitRoom')?.classList.add('ready'),5200);
    },1250);
   });
   S.finished=true;save();updateTabs();
@@ -1817,10 +1871,7 @@ document.body.appendChild(r00Curtain);
  }
  byId('r00Image').addEventListener('click',e=>{
   if(index===5&&e.target.closest('#r00Knock')){
-   const set=byId('r00RescueSet');if(rescueStep===0){rescueStep=1;set.classList.add('knock');byId('r00ActionStatus').textContent='اهتز المزلاج — اسحبه الآن';byId('r00Latch').disabled=false;byId('r00Knock').disabled=true;}return;
-  }
-  if(index===5&&e.target.closest('#r00Latch')){
-   if(rescueStep===1){rescueStep=2;const set=byId('r00RescueSet');set.classList.add('opened');byId('r00ActionStatus').textContent='الباب انفتح — تم الوصول إليهن';byId('r00Latch').disabled=true;byId('r00Next').disabled=false;byId('r00Next').textContent='ادخل الغرفة ←';}return;
+   const set=byId('r00RescueSet');if(rescueStep===0){rescueStep=2;set.classList.add('opened');byId('r00ActionStatus').textContent='تم الوصول إليهم';byId('r00ActionStatus').classList.add('complete');byId('r00Knock').disabled=true;byId('r00Next').disabled=false;byId('r00Next').textContent='ادخل الغرفة ←';}return;
   }
   if(index===6){const obj=e.target.closest('[data-secret]');if(!obj||obj.disabled)return;const order=['drawer','ledger','map','file'];const step=window.r00SecretStep||0;if(obj.dataset.secret!==order[step])return;obj.classList.add('object-open');obj.disabled=true;window.r00SecretStep=step+1;const labels=['انفتح الدرج — ظهر سجل قديم','فُتح السجل — انكشفت خريطة مطوية','فُردت الخريطة — ظهر موضع مخفي','انفتح الملف الأسود — الرقم 009'];byId('r00SecretStatus').textContent=labels[step];const next=order[step+1];if(next){const n=byId('r00SecretSet').querySelector('[data-secret="'+next+'"]');n.disabled=false;}else{byId('r00Next').disabled=false;byId('r00Next').textContent='اكشف الرسالة الأخيرة ←';}}
  });
