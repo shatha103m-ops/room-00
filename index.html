@@ -1162,7 +1162,7 @@ function renderDay(i){
  $('storyQuote').textContent=i===0?'أهلًا بك أيها المحقق. وصلتك قضية اختفاء مريم وهدى وليلى من قرية الأون. افتح المحضر، واقرأ ما وصل إليك بعناية.':titles[i][2];
  renderPlaces();renderPuzzles();renderPeople();renderEvidence();renderNotes();renderAccuse();
  const pages=$('caseBookPages'),cover=$('caseBookToggle');
- if(pages&&cover){pages.hidden=!S.caseBookOpened;cover.setAttribute('aria-expanded',String(!!S.caseBookOpened));$('notebook')?.classList.toggle('open',!!S.caseBookOpened);$('stageFinal')?.classList.toggle('book-opened',!!S.caseBookOpened)}
+ if(pages&&cover){pages.hidden=!S.caseBookOpened;cover.setAttribute('aria-expanded',String(!!S.caseBookOpened));cover.closest('.case-book')?.classList.toggle('open',!!S.caseBookOpened);$('stageFinal')?.classList.toggle('book-opened',!!S.caseBookOpened)}
  currentPersonId=null;
  $('dayEnd').style.display='none';
  if(i===0)showSec('story');
@@ -1316,7 +1316,9 @@ function openProfile(id){
  let start=document.createElement('button');start.className='gold';start.textContent='ابدأ الاستجواب ←';
  let interview=document.createElement('div');interview.id='inlineInterviewBox';interview.className='inline-interview';interview.hidden=true;
  start.onclick=()=>{interview.hidden=!interview.hidden;start.textContent=interview.hidden?'ابدأ الاستجواب ←':'إغلاق الاستجواب ×';if(!interview.hidden)renderInterview()};
- profile.append(photo,kicker,title,desc,warning,start,interview);
+ const closeFile=document.createElement('button');closeFile.className='soft';closeFile.textContent='إغلاق الملف والعودة إلى قائمة المشتبه بهم';
+ closeFile.onclick=()=>{box.innerHTML='';renderPeople();showSec('suspects')};
+ profile.append(photo,kicker,title,desc,warning,start,interview,closeFile);
  box.appendChild(profile);
  showSec('suspectProfile')
 }
@@ -1508,7 +1510,7 @@ function finishDay(){
   $('endText').textContent='الملف جاهز للكشف النهائي.';
   $('unlockText').textContent='ستُفتح الحقيقة الآن.';
  }
- save();updateTabs();
+ save();updateTabs();renderStepNav();
  if(dayNow<3)$('dayEnd').scrollIntoView({behavior:'smooth',block:'center'});
 }
 /* Cinematic transition curtain */
