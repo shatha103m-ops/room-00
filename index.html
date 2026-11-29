@@ -728,6 +728,21 @@ body{font-family:'Tajawal',sans-serif}
 #r00Cinema .suspect-face-advance{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;background:linear-gradient(0deg,#08070bdc,transparent 55%);color:#fff1d2;display:flex;align-items:flex-end;justify-content:center;padding:22px;font:700 17px 'Tajawal',sans-serif;z-index:6;text-shadow:0 2px 12px #000}
 #r00Cinema .suspect-face-advance:after{content:'اضغط على الوجه للمتابعة';padding:9px 18px;border:1px solid #e1c38c99;border-radius:30px;background:#100d16b8}
 #r00Cinema.suspect-face-fade{animation:r00SuspectFade .82s ease both;pointer-events:none}@keyframes r00SuspectFade{0%{filter:brightness(1)}45%{filter:brightness(.16)}100%{filter:brightness(0);opacity:.35}}
+
+/* غرفة استجواب جديدة + انتقال تلقائي بين ملفات المشتبه بهم */
+#cases #interview{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,rgba(12,10,8,.78),rgba(12,10,8,.96)),url('https://images.squarespace-cdn.com/content/v1/66f273f907e8887a304cf45e/3893c1de-e806-409a-a6af-611a72f9c11f/amber-queen_cinematic_photorealistic_1920s_police_interrogati_52656a8f-5cfb-4853-857a-fe1117f1e6e7_3.png') center/cover no-repeat!important;border:1px solid #8d704a;border-radius:16px;padding:clamp(16px,3vw,28px)}
+#cases #interview>h3,#cases #interview>p{position:relative;z-index:1;text-shadow:0 2px 8px #000}
+#cases #profileBox .profile-photo{min-height:210px}
+#cases #peopleGrid[hidden]{display:none!important}
+#cases .interview-progress{margin:12px 0 18px;color:#f0d6a6;font-size:12px}
+#cases .interview-progress>div{height:5px;margin-top:8px;border-radius:8px;background:#ffffff24;overflow:hidden}
+#cases .interview-progress i{display:block;height:100%;background:#d8b77c;transition:width .3s}
+#cases #interviewBox .saved-question{border-color:#82977a;color:#d8e6d0;opacity:.82}
+.r00-suspect-transition{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#080706;color:#f4e4c8;animation:r00TransitionIn .65s ease both;text-align:center}
+.r00-suspect-transition p{letter-spacing:.25em;color:#d8b77c;font-size:12px}.r00-suspect-transition h2{font-size:clamp(30px,7vw,58px);margin:12px 0;text-shadow:0 0 28px #d4ae6b66}.r00-suspect-transition span{color:#d9cbb8;font-size:13px}
+.r00-transition-light{position:absolute;top:0;left:50%;width:2px;height:100%;background:linear-gradient(transparent,#e5c88f,transparent);box-shadow:0 0 70px 28px #c49b5c55;animation:r00LightSweep .65s ease both}
+@keyframes r00TransitionIn{from{opacity:0}to{opacity:1}}@keyframes r00LightSweep{from{transform:translateX(-50%) scaleY(0);opacity:0}to{transform:translateX(-50%) scaleY(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.r00-suspect-transition,.r00-transition-light{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1541,21 +1556,38 @@ function saveFieldAnswer(id,value,status){
  S.fieldAnswers[id]=value;
  if(status)status.textContent='اخترت إجابة — اضغط حفظ لتسجيلها في الملف';
 }
+function isPersonInterviewComplete(id){
+ const total=(questions[id]||[]).length+(day3Questions[id]||[]).length;
+ return total>0&&Array.from({length:total},(_,i)=>'part3_'+id+'_'+i).every(key=>S.interviewed.includes(key));
+}
+function nextPersonToInterview(){
+ return people.find(p=>!isPersonInterviewComplete(p.id))||null;
+}
 function renderPeople(){
- $('peopleGrid').innerHTML='';
+ const grid=$('peopleGrid');grid.innerHTML='';
+ const next=nextPersonToInterview();
+ if(!next){
+  grid.hidden=true;
+  $('profileBox').innerHTML='<div class="quote"><h3>اكتملت الاستجوابات الثلاثة</h3><p>أُغلقت ملفات صالح ونبيل وسالم. كل إفادة حُفظت في دفتر المحقق.</p><button class="gold" onclick="finishDay()">اعتماد انتهاء الاستجواب والانتقال ←</button></div>';
+  showSec('suspectProfile');return;
+ }
+ grid.hidden=false;
  people.forEach(p=>{
-  let el=document.createElement('div');el.className='person';
+  let el=document.createElement('div');el.className='person'+(p.id===next.id?' next-suspect':'');el.style.opacity=p.id===next.id?'1':'.48';
   let photo=document.createElement('div');photo.className='person-photo';
   photo.style.backgroundImage='linear-gradient(#21152c22,#21152c66),url("'+p.photo+'")';
   let info=document.createElement('div');info.className='person-info';
-  info.innerHTML='<h4>'+p.name+' · '+p.role+'</h4><p>'+p.desc+'</p><button class="soft">افتح ملف المشتبه ←</button>';
+  info.innerHTML='<h4>'+p.name+' · '+p.role+'</h4><p>'+p.desc+'</p><button class="soft" '+(p.id!==next.id?'disabled':'')+'>'+(p.id===next.id?'ابدأ ملف الاستجواب ←':isPersonInterviewComplete(p.id)?'اكتمل الاستجواب ✓':'بانتظار المشتبه السابق')+'</button>';
   el.append(photo,info);
-  el.onclick=()=>openProfile(p.id);
-  $('peopleGrid').appendChild(el)
+  if(p.id===next.id)el.onclick=()=>openProfile(p.id);
+  grid.appendChild(el)
  })
 }
-function openProfile(id){
+function openProfile(id,autoStart=false){
+ const next=nextPersonToInterview();
+ if(!next||next.id!==id)return;
  currentPersonId=id;
+ $('peopleGrid').hidden=true;
  let p=people.find(x=>x.id===id);if(!p)return;
  let box=$('profileBox');box.innerHTML='';
  let profile=document.createElement('div');profile.className='profile';
@@ -1565,15 +1597,14 @@ function openProfile(id){
  let title=document.createElement('h2');title.textContent=p.name+' · '+p.role;
  let desc=document.createElement('p');desc.textContent=p.desc;
  let warning=document.createElement('div');warning.className='quote';
- warning.textContent='هذا الملف لا يحتوي على الحقيقة كاملة. اقرأ التفاصيل، ثم ابدأ الاستجواب بنفسك.';
+ warning.textContent='ابدأ المواجهة. لن يُفتح الملف التالي حتى تنتهي من أسئلة هذا المشتبه به وتحفظ إفاداته.';
  let start=document.createElement('button');start.className='gold';start.textContent='ابدأ الاستجواب ←';
  let interview=document.createElement('div');interview.id='inlineInterviewBox';interview.className='inline-interview';interview.hidden=true;
- start.onclick=()=>{interview.hidden=!interview.hidden;start.textContent=interview.hidden?'ابدأ الاستجواب ←':'إغلاق الاستجواب ×';if(!interview.hidden)renderInterview()};
- const closeFile=document.createElement('button');closeFile.className='soft';closeFile.textContent='إغلاق الملف والعودة إلى قائمة المشتبه بهم';
- closeFile.onclick=()=>{box.innerHTML='';renderPeople();showSec('suspects')};
- profile.append(photo,kicker,title,desc,warning,start,interview,closeFile);
+ start.onclick=()=>{interview.hidden=false;start.hidden=true;renderInterview()};
+ profile.append(photo,kicker,title,desc,warning,start,interview);
  box.appendChild(profile);
- showSec('suspectProfile')
+ showSec('suspectProfile');
+ if(autoStart)setTimeout(()=>start.click(),220);
 }
 
 const questions={
@@ -1639,30 +1670,65 @@ const day2Questions={
  ],
  nael:[
   ['لماذا يظهر اسم هدى في سجل العيادة؟','ربما مرت للسؤال عن شيء. لا يعني ذلك أنها كانت مريضة أو أنها أخبرتني بشيء مهم.','سجّل: نبيل لم ينكر ظهور اسم هدى في السجل.'],
-  ['أين الصفحة المفقودة من السجل؟','لا أعرف. الملفات قديمة، وقد تضيع منها أوراق مع الوقت.','سجّل: نبيل نسب اختفاء الصفحة إلى قدم الملفات.'],
-  ['ما علاقة الرقم 03 بالتاريخ الموجود في السجل؟','لا أستطيع الإجابة عن رقم لا أعرف مصدره. هل وجدته في مكان آخر؟','سجّل: نبيل سأل عن مصدر الرقم قبل أن يوضح معناه.']
- ],
- salem:[
-  ['كيف عرفت أن الصورة تُظهر بابًا؟','رأيت البئر قديمًا مرات كثيرة. من الطبيعي أن أتذكر ما كان حوله.','سجّل: سالم قال إنه يتذكر شكل المكان القديم.'],
-  ['هل بعت حبلًا ومصباحًا في تلك الليلة؟','أبيع الحبال والمصابيح طوال الوقت. لا أحتفظ بذاكرة لكل عملية بيع.','سجّل: سالم لم ينفِ عملية البيع، لكنه لم يتذكرها.'],
-  ['هل تعرف المفتاح الذي وصل في الظرف؟','المفاتيح القديمة تتشابه. لا أستطيع أن أقول لك شيئًا من مجرد النظر إليه.','سجّل: سالم وصف المفتاح بأنه قديم دون أن يسألك عن مكان العثور عليه.']
- ]
-};
-
-function renderInterview(){
+  ['أين الصفحة المفقودة من السجل؟function renderInterview(){
  let p=people.find(x=>x.id===currentPersonId);
  if(!p){$('interviewBox').innerHTML='<p>اختر مشتبهًا به لفتح ملفه.</p>';return}
  const qs=[...(questions[currentPersonId]||[]),...(day3Questions[currentPersonId]||[])];
  let box=document.createElement('div');
  let head=document.createElement('div');head.className='interview-head';
- head.innerHTML='<h3>استجواب '+p.name+'</h3><p>'+p.role+' · اختر سؤالًا، استمع إلى إجابته، ثم قرّر ما يستحق التسجيل في دفتر المحقق.</p>';
+ const completed=qs.filter((q,i)=>S.interviewed.includes('part3_'+currentPersonId+'_'+i)).length;
+ head.innerHTML='<h3>استجواب '+p.name+'</h3><p>'+p.role+' · أجب عن الأسئلة واحفظ كل إفادة. بعد اكتمال الملف سينتقل التحقيق تلقائيًا إلى المشتبه التالي.</p><div class="interview-progress"><span>'+completed+' / '+qs.length+' إفادات محفوظة</span><div><i style="width:'+Math.round(completed/qs.length*100)+'%"></i></div></div>';
  box.appendChild(head);
  qs.forEach((q,i)=>{
   let b=document.createElement('button');b.className='choice';b.textContent='؟ '+q[0];
+  const key='part3_'+currentPersonId+'_'+i;
+  if(S.interviewed.includes(key)){b.classList.add('saved-question');b.textContent='✓ '+q[0]+' · تم حفظ الإفادة'}
   b.onclick=()=>{
    box.querySelectorAll('.answer,.save-answer').forEach(x=>x.remove());
    let ans=document.createElement('div');ans.className='quote answer';
    ans.innerHTML='<b>إجابة '+p.name+':</b><br>«'+q[1]+'»';
+   let saveBtn=document.createElement('button');saveBtn.className='soft save-answer';
+   let already=S.interviewed.includes(key);
+   saveBtn.textContent=already?'الملاحظة محفوظة ✓':'سجّل هذه الإفادة في دفتر المحقق';
+   saveBtn.disabled=already;
+   saveBtn.onclick=()=>{
+    if(!S.interviewed.includes(key)){
+     S.interviewed.push(key);
+     S.notes.push({title:'إفادة '+p.name,description:q[2]+' الإجابة: '+q[1],day:3});
+     save();renderNotes();
+    }
+    saveBtn.textContent='تم حفظ الإفادة ✓';saveBtn.disabled=true;
+    b.classList.add('saved-question');b.textContent='✓ '+q[0]+' · تم حفظ الإفادة';
+    const done=qs.every((item,j)=>S.interviewed.includes('part3_'+currentPersonId+'_'+j));
+    if(done){
+     head.querySelector('.interview-progress span').textContent=qs.length+' / '+qs.length+' إفادات محفوظة';
+     head.querySelector('.interview-progress i').style.width='100%';
+     const next=people[people.findIndex(x=>x.id===currentPersonId)+1];
+     setTimeout(()=>{
+      const overlay=document.createElement('div');overlay.className='r00-suspect-transition';
+      overlay.innerHTML='<div class="r00-transition-light"></div><p>أُغلق الملف</p><h2>'+p.name+'</h2><span>انتقال إلى الملف التالي…</span>';
+      document.body.appendChild(overlay);
+      setTimeout(()=>{
+       overlay.remove();
+       if(next)openProfile(next.id,true);
+       else{
+        $('profileBox').innerHTML='<div class="quote interview-finished"><span class="kicker">ROOM 00 · INTERROGATION COMPLETE</span><h3>انتهت المواجهات الثلاث</h3><p>أُغلقت ملفات صالح ونبيل وسالم. جميع الإفادات حُفظت. لم يعد هناك ما يستدعي العودة إلى الملفات السابقة.</p><button class="gold" onclick="finishDay()">اعتماد انتهاء الاستجواب والانتقال إلى ملف الحقيقة ←</button></div>';
+        $('profileBox').scrollIntoView({behavior:'smooth',block:'center'});
+       }
+      },650);
+     },500);
+    }else{
+     head.querySelector('.interview-progress span').textContent=(completed+1)+' / '+qs.length+' إفادات محفوظة';
+     head.querySelector('.interview-progress i').style.width=Math.round((completed+1)/qs.length*100)+'%';
+    }
+   };
+   box.append(ans,saveBtn);playCaseSound('paper');
+  };
+  box.appendChild(b);
+ });
+ let target=$('inlineInterviewBox')||$('interviewBox');target.innerHTML='';target.appendChild(box);
+}
+ة '+p.name+':</b><br>«'+q[1]+'»';
    let saveBtn=document.createElement('button');saveBtn.className='soft save-answer';
    let key='part3_'+currentPersonId+'_'+i;
    let already=S.interviewed.includes(key);
@@ -1711,7 +1777,7 @@ function dayIsSolved(index){
   const found=allIds.filter(id=>S.clues.includes(id)).length;
   return found>=6&&caseQuestions.every(q=>S.solved.includes(q.id));
  }
- if(index===2)return people.every(p=>S.interviewed.some(key=>key.startsWith('part3_'+p.id+'_')));
+ if(index===2)return people.every(p=>isPersonInterviewComplete(p.id));
  if(index===3)return !!S.suspicions[3]&&String(S.suspicions.reason3||'').trim().length>=8;
  return false;
 }
@@ -1725,7 +1791,7 @@ function dayRequirements(){
   return{missingClues,missingPuzzles,missingInterviews:[],hasChoice:true,hasReason:true,complete:!missingClues.length&&!missingPuzzles.length};
  }
  if(dayNow===2){
-  const missingInterviews=people.filter(p=>!S.interviewed.some(key=>key.startsWith('part3_'+p.id+'_'))).map(p=>p.name);
+  const missingInterviews=people.filter(p=>!isPersonInterviewComplete(p.id)).map(p=>p.name);
   return{missingClues:[],missingPuzzles:[],missingInterviews,hasChoice:true,hasReason:true,complete:!missingInterviews.length};
  }
  const hasChoice=!!S.suspicions[3],hasReason=String(S.suspicions.reason3||'').trim().length>=8,hasBook=!!S.caseBookOpened;
