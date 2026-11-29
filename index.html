@@ -755,6 +755,53 @@ body.suspect-file-open{overflow:hidden!important}
  #cases #puzzleList .field-question p{font-size:11px;line-height:1.65}
  #cases #puzzleList .field-option{font-size:10px;padding:7px 6px}
 }
+
+/* ROOM 00 — compact suspect reveal portraits; keep the cinematic transitions inside the frame. */
+#r00Cinema.open.suspect-salem .image,
+#r00Cinema.open.suspect-nael .image,
+#r00Cinema.open.suspect-rafed .image{
+ width:min(78%,620px)!important;
+ height:clamp(135px,25vh,220px)!important;
+ min-height:0!important;
+ margin:14px auto 0!important;
+ border:1px solid #a88958;
+ border-radius:5px;
+ background-color:#111!important;
+ background-size:contain!important;
+ background-repeat:no-repeat!important;
+ box-shadow:0 12px 34px #0009,0 0 24px #c4a16a18;
+}
+#r00Cinema.open.suspect-salem .image{animation:r00SalemPortrait 1.35s cubic-bezier(.2,.75,.25,1) both!important}
+#r00Cinema.open.suspect-nael .image{animation:r00NaelPortrait 1.35s cubic-bezier(.2,.75,.25,1) both!important}
+#r00Cinema.open.suspect-rafed .image{animation:r00RafedPortrait 1.35s cubic-bezier(.2,.75,.25,1) both!important}
+#r00Cinema.open.suspect-salem .copy{animation:r00RevealCopy .8s .25s both}
+#r00Cinema.open.suspect-nael .copy{animation:r00RevealCopy .8s .3s both}
+#r00Cinema.open.suspect-rafed .copy{animation:r00RevealCopy .8s .25s both}
+@keyframes r00SalemPortrait{0%{opacity:.15;filter:brightness(.1) blur(7px);transform:scale(.82) translateY(16px)}55%{opacity:1;filter:brightness(.65) blur(1px);transform:scale(1.025)}100%{filter:brightness(1);transform:scale(1)}}
+@keyframes r00NaelPortrait{0%{opacity:.15;filter:brightness(.1) blur(7px);transform:scale(1.08) translateX(34px)}55%{opacity:1;filter:brightness(.7) blur(1px);transform:scale(.98) translateX(-4px)}100%{filter:brightness(1);transform:scale(1) translateX(0)}}
+@keyframes r00RafedPortrait{0%{opacity:.15;filter:brightness(.1) blur(7px);transform:scale(.88) translateX(-34px)}55%{opacity:1;filter:brightness(.72) blur(1px);transform:scale(1.025) translateX(4px)}100%{filter:brightness(1);transform:scale(1) translateX(0)}}
+@keyframes r00RevealCopy{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){
+ #r00Cinema.open.suspect-salem .image,
+ #r00Cinema.open.suspect-nael .image,
+ #r00Cinema.open.suspect-rafed .image{
+  width:min(72%,390px)!important;
+  height:clamp(112px,20vh,165px)!important;
+  margin-top:9px!important;
+ }
+ #r00Cinema.open.suspect-salem .copy,
+ #r00Cinema.open.suspect-nael .copy,
+ #r00Cinema.open.suspect-rafed .copy{padding-top:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ #r00Cinema.open.suspect-salem .image,
+ #r00Cinema.open.suspect-nael .image,
+ #r00Cinema.open.suspect-rafed .image,
+ #r00Cinema.open.suspect-salem .copy,
+ #r00Cinema.open.suspect-nael .copy,
+ #r00Cinema.open.suspect-rafed .copy{animation:none!important}
+}
+
 </style>
 </head>
 <body>
