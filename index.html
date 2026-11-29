@@ -389,6 +389,57 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #d7b77d;outli
 #cases #notesList .note{margin:0;min-width:0}
 @media(max-width:600px){#cases #profileBox .profile{grid-template-columns:1fr}#cases #profileBox .profile-photo{grid-row:auto;min-height:160px}#cases #accuseBox .decision-suspects{grid-template-columns:repeat(2,minmax(0,1fr))}#cases #notesList.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#cases #evidenceList.evidence-board,#cases #puzzleList.question-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* CASE 001 — final interaction pass */
+#cases{--case-paper:#252827;--case-edge:#6d6556}
+#cases .case-stage .section{background:linear-gradient(145deg,#242827,#171b1b);border-color:#55584f}
+#cases .case-stage .section h3{color:#e5d0a7}
+#cases .case-stage .section p{color:#d3d0c8}
+#cases #stageEvidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+#cases #stageEvidence>.section{display:block!important;min-width:0;margin:0}
+#cases #evidenceList.evidence-board,#cases #puzzleList.question-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#cases .clue,#cases .puzzle{background:linear-gradient(145deg,#303330,#202423);border-color:#666454;padding:13px}
+#cases .clue h4,#cases .puzzle h4{color:#e7d4ae}
+#cases .clue p,#cases .puzzle p{color:#e5e2da}
+#cases #stageInvestigation #suspects{display:block!important}
+#cases #stageInvestigation #suspectProfile{display:none}
+#cases #stageInvestigation #suspectProfile.active{display:block!important;animation:examOpen .4s ease both}
+#cases .person.vanishing{animation:casePersonVanish .32s ease forwards;pointer-events:none}
+@keyframes casePersonVanish{to{opacity:0;transform:translateY(-12px) scale(.94);height:0;margin:0;padding:0;border:0;overflow:hidden}}
+#cases #stageFinal{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#cases #stageFinal>.section{display:block!important;margin:0}
+#cases .case-book{padding:0!important;overflow:hidden;border:1px solid #aa8958!important;background:#1a1d1c!important}
+#cases .case-book-cover{width:100%;min-height:190px;border:0;padding:24px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#f1e5cf;background:radial-gradient(ellipse at 50% 0%,#b69a6533,transparent 58%),linear-gradient(145deg,#30332f,#171a19);position:relative;cursor:pointer}
+#cases .case-book-cover:before{content:"";position:absolute;inset:10px;border:1px solid #b89b6b66;pointer-events:none}
+#cases .book-stamp{font-size:10px;letter-spacing:3px;color:#d9bf8c}
+#cases .book-title{font-size:clamp(25px,5vw,36px);font-weight:700;color:#f2ddb2}
+#cases .book-subtitle{font-size:13px;color:#ddd2bf}
+#cases .book-open-hint{margin-top:8px;font-size:12px;color:#d7bd8b}
+#cases .book-open-hint b{display:inline-grid;place-items:center;border:1px solid #b89b6b;border-radius:50%;width:26px;height:26px;margin-right:8px;font-size:18px}
+#cases .case-book.open .book-open-hint b{transform:rotate(45deg);background:#b89b6b;color:#171a19}
+#cases .case-book-pages{padding:18px;background:linear-gradient(145deg,#292d2a,#1b1f1e);border-top:1px solid #8e7650;animation:examOpen .45s ease both}
+#cases .case-book-pages[hidden]{display:none}
+#cases .book-page-head{padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #615b4c}
+#cases .book-page-head span{font-size:9px;letter-spacing:2px;color:#d0b47e}
+#cases .book-page-head h3{margin:7px 0;color:#f0d9ac}
+#cases #notesList.review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#cases #notesList .note{background:#303430;border:1px solid #656354;border-radius:10px;padding:12px;color:#e8e3d8;line-height:1.9}
+#cases #notesList .note b{color:#ead4a9}
+#cases #accuse{background:linear-gradient(145deg,#242927,#171b1b)!important}
+#cases #accuseBox .feedback{color:#e7d7b8}
+#r00Cinema .image{transition:filter .45s,transform .65s;overflow:hidden}
+#r00Cinema.open .image{animation:r00SceneDoor .8s cubic-bezier(.2,.75,.25,1) both}
+@keyframes r00SceneDoor{0%{filter:brightness(.25);transform:scale(1.08);clip-path:inset(0 50% 0 50%)}55%{filter:brightness(1.45);clip-path:inset(0 12% 0 12%)}100%{filter:brightness(.85);transform:scale(1);clip-path:inset(0)}}
+#r00Cinema .frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#090b0d66,transparent 18%,transparent 82%,#090b0d66);opacity:.7}
+#r00Cinema .copy{z-index:1}
+@media(max-width:680px){
+ #cases #stageEvidence{grid-template-columns:1fr}
+ #cases #evidenceList.evidence-board,#cases #puzzleList.question-board{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #cases #stageFinal{grid-template-columns:1fr}
+ #cases .case-book-cover{min-height:165px}
+}
+@media(prefers-reduced-motion:reduce){#cases .person.vanishing,#r00Cinema.open .image{animation:none}}
+
 </style>
 </head>
 <body>
@@ -481,7 +532,7 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #d7b77d;outli
    </div>
    <div class="case-stage" id="stageFinal">
    <section class="section" id="notebook">
-    <div class="notebook"><h3>ملف القضية · تجميع الخيوط</h3><p>راجع الأدلة والإفادات التي جمعتها قبل المواجهة الأخيرة.</p><div id="notesList"></div></div>
+    <div class="notebook case-book"><button type="button" class="case-book-cover" id="caseBookToggle" aria-expanded="false"><span class="book-stamp">ROOM 00 · CASE 001</span><span class="book-title">ملف القضية</span><span class="book-subtitle">تجميع الخيوط · الأدلة · الإفادات</span><span class="book-open-hint">اضغط لفتح الملف <b>＋</b></span></button><div class="case-book-pages" id="caseBookPages" hidden><div class="book-page-head"><span>CONFIDENTIAL EVIDENCE</span><h3>ما جمعه المحقق حتى الآن</h3><p>كل دليل وإفادة ولغز محلول في مكان واحد.</p></div><div id="notesList"></div></div></div>
    </section>
 
    <section class="section" id="accuse">
@@ -1497,6 +1548,67 @@ document.body.appendChild(r00Curtain);
   if(!S.completedAt[3])S.completedAt[3]=Date.now();
   save();index=0;layer.classList.add('open');document.body.style.overflow='hidden';draw();
  };
+})();
+
+
+/* ROOM 00 — inline case flow, evidence board and closing dossier */
+(function(){
+ const originalOpenProfile=window.openProfile;
+ window.openProfile=function(id){
+  const personIndex=people.findIndex(p=>p.id===id);
+  const card=$('peopleGrid')?.children?.[personIndex];
+  if(card){card.classList.add('vanishing');setTimeout(()=>{card.hidden=true},330)}
+  originalOpenProfile(id);
+  const profile=$('suspectProfile');
+  if(profile)profile.classList.add('active');
+ };
+ const originalRenderEvidence=window.renderEvidence;
+ window.renderEvidence=function(){
+  originalRenderEvidence();
+  $('evidenceList')?.classList.add('evidence-board');
+ };
+ const originalRenderPuzzles=window.renderPuzzles;
+ window.renderPuzzles=function(){
+  originalRenderPuzzles();
+  $('puzzleList')?.classList.add('question-board');
+ };
+ const book=$('caseBookToggle'),pages=$('caseBookPages'),bookWrap=book?.closest('.case-book');
+ if(book&&pages&&bookWrap){
+  book.addEventListener('click',()=>{
+   const opening=pages.hidden;
+   pages.hidden=!opening;
+   book.setAttribute('aria-expanded',String(opening));
+   bookWrap.classList.toggle('open',opening);
+   const hint=book.querySelector('.book-open-hint');
+   if(hint)hint.firstChild.textContent=opening?'الملف مفتوح — اضغط للإغلاق ':'اضغط لفتح الملف ';
+   if(opening)setTimeout(()=>pages.scrollIntoView({behavior:'smooth',block:'nearest'}),90);
+  });
+ }
+ const oldFinish=window.finishDay;
+ window.finishDay=function(){
+  if(dayNow===3&&S.suspicions[3]&&S.suspicions[3]!=='salem'){
+   $('dayEnd').style.display='block';
+   $('endTitle').textContent='هناك تناقض لم يُحل بعد…';
+   $('endText').textContent='اتهامك لا يطابق أقوى سلسلة من الأدلة. راجع إيصال الحبل، وآثار الطريق، والقماش الذي عُثر عليه في المخزن. يمكنك تغيير اختيارك قبل إغلاق الملف.';
+   $('unlockText').textContent='المواجهة لم تنتهِ. ارجع إلى قرار المحقق واختر من تتفق أفعاله مع الأدلة.';
+   $('dayEnd').scrollIntoView({behavior:'smooth',block:'center'});
+   return;
+  }
+  return oldFinish();
+ };
+ const oldDraw=window.draw;
+ const cinema=document.getElementById('r00Cinema');
+ if(cinema){
+  const extra=cinema.querySelector('#r00Extra');
+  const originalNext=cinema.querySelector('#r00Next');
+  // Keep rescue and secret stamps visible; the earlier renderer cleared them immediately.
+  const observer=new MutationObserver(()=>{
+   const sceneText=cinema.querySelector('#r00Tag')?.textContent||'';
+   if(extra&&sceneText==='THE RESCUE'&&!extra.textContent.trim())extra.innerHTML='<div class="stamp">RESCUE · COMPLETE</div>';
+   if(extra&&sceneText==='THE HIDDEN ROOM'&&!extra.textContent.trim())extra.innerHTML='<div class="stamp">FILE 009 · FOUND</div>';
+  });
+  observer.observe(cinema,{subtree:true,childList:true,characterData:true});
+ }
 })();
 
 checkUnlock();
