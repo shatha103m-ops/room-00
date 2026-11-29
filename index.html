@@ -1977,6 +1977,7 @@ document.body.appendChild(r00Curtain);
  @media(max-width:600px){#r00Cinema .copy{padding:18px 16px 24px}#r00Cinema .text{font-size:13px}#r00Cinema .rescue-door{width:58%}#r00Cinema .rescue-latch{left:calc(50% + 25%)}}
  `;
  document.head.appendChild(css);
+ const clueStyle=document.createElement('style');clueStyle.textContent='.r00-clue-inspect{position:absolute;inset:auto 0 7%;display:flex;flex-direction:column;align-items:center;gap:9px;z-index:5;padding:12px}.r00-clue-inspect button{border:1px solid #c9a46b;border-radius:30px;background:#211a18eF;color:#f8e8cc;padding:10px 20px;font-weight:700;font-size:13px;box-shadow:0 4px 18px #0008}.r00-clue-inspect button:disabled{opacity:.65}.r00-clue-inspect div{background:#171411d9;color:#f7e9d3;border:1px solid #8f754d;border-radius:8px;padding:8px 12px;font-size:12px;text-align:center;max-width:90%}.r00-clue-inspect div.found{border-color:#c6a15e;color:#f5d59d}';document.head.appendChild(clueStyle);
  const layer=document.createElement('div');
  layer.id='r00Cinema';layer.setAttribute('aria-live','polite');
  layer.innerHTML=`
@@ -1998,6 +1999,7 @@ document.body.appendChild(r00Curtain);
  document.body.appendChild(layer);
  const scenes=[
   {tag:'ROOM 00 · FINAL FILE',title:'الملف الذي انتظرتموه',text:'اكتمل التحقيق. كل أثر قاد إلى مكان، وكل تناقض قاد إلى صاحبه. لم يبقَ إلا كشف الحقيقة كاملة.',image:()=>'https://oss.turtlenoir.com/blog/mystery_dossier_cover.jpg'},
+  {tag:'ROOM 00 · FIELD REVIEW',title:'لحظة أيها المحقق…',text:'قبل إغلاق الملف، راجع آخر دليل. هناك تفصيل صغير لم يتطابق مع بقية الأدلة.',image:()=>D[3].image,prelude:true},
   {tag:'THE HIDDEN PASSAGE',title:'الطريق الذي لم يكن موجودًا',text:'الممر يبدأ خلف البئر، ويمتد إلى المخزن السفلي المتصل بمستودع متجر الحلوى. لم تكن الاختفاءات حوادث منفصلة؛ كان هناك طريق واحد أخفى أثر النساء الثلاث.',image:()=>D[3].places.find(p=>p.id==='lastHouse')?.pic||D[3].image},
   {tag:'IDENTITY CONFIRMED',title:'سالم — صاحب الخطة',text:'سالم، صاحب متجر الحلوى، هو من دبّر اختطاف مريم وهدى وليلى. استخدم الممر القديم لنقلهن إلى المخزن السفلي، واستغل معرفته بعادات القرية ومواعيد خروج النساء ليبقى بعيدًا عن الشبهات.',image:()=>people.find(p=>p.id==='salem')?.photo||D[3].image},
   {tag:'THE ACCOMPLICE',title:'نبيل — ما أخفاه السجل',text:'نبيل ساعد سالم. أعطى هدى مهدئًا، ثم أخفى زيارتها من السجل خوفًا من انكشافه. لم يكن يعرف الخطة كاملة، لكنه أخفى جزءًا حاسمًا من الحقيقة.',image:()=>people.find(p=>p.id==='nael')?.photo||D[3].image},
@@ -2009,18 +2011,18 @@ document.body.appendChild(r00Curtain);
  const byId=id=>document.getElementById(id);
  function draw(){
   const scene=scenes[index];
-  const isNews=index>=1&&index<=5;
+  const isNews=index>=2&&index<=6;
   layer.classList.toggle('r00-news-bulletin',isNews);
   byId('r00Back').style.display=index>=1?'inline-flex':'none';
   byId('r00Back').disabled=index<=0;
   byId('r00Back').setAttribute('aria-label','العودة إلى الصفحة السابقة');byId('r00Back').textContent='';
-  const cinemaTransition=['passage-reveal','suspect-salem','suspect-nael','suspect-rafed'][index-1]||'';
+  const cinemaTransition=['passage-reveal','suspect-salem','suspect-nael','suspect-rafed'][index-2]||'';
   layer.classList.remove('passage-reveal','suspect-salem','suspect-nael','suspect-rafed');
   const transitionImage=byId('r00Image');
   transitionImage.style.animation='none';void transitionImage.offsetWidth;
   if(cinemaTransition)layer.classList.add(cinemaTransition);
   byId('r00Tag').textContent=isNews?'● بث مباشر · عاجل الآن  |  ROOM 00 NEWS':scene.tag;
-  byId('r00Title').textContent=isNews?({1:'عاجل: اكتشاف ممرّ سري خلف البئر',2:'تم كشف العقل المدبّر: سالم',3:'عاجل: الطبيب نبيل متورط في التستر',4:'آخر المستجدات: صالح أخفى الممر',5:'عاجل: المحقق يفتح الباب وينقذ النساء الثلاث'}[index]):scene.title;
+  byId('r00Title').textContent=isNews?({2:'عاجل: اكتشاف ممرّ سري خلف البئر',3:'تم كشف العقل المدبّر: سالم',4:'عاجل: الطبيب نبيل متورط في التستر',5:'آخر المستجدات: صالح أخفى الممر',6:'عاجل: المحقق يفتح الباب وينقذ النساء الثلاث'}[index]):scene.title;
   byId('r00Text').textContent=scene.text;
   if(index===0&&window.r00InvestigationFailed){
    const chosen=people.find(p=>p.id===S.suspicions[3]);
@@ -2029,7 +2031,8 @@ document.body.appendChild(r00Curtain);
    byId('r00Text').textContent='اعتمدتَ اتهام '+(chosen?chosen.name:'مشتبه به غير محدد')+'، لكن هذا الاتهام لم يكشف الحقيقة. لم تكن الأدلة كافية للوصول إلى الجاني. تابع الكشف لترى من كان وراء الاختطاف.';
   }
   byId('r00Image').style.backgroundImage='url("'+scene.image()+'")';
-  byId('r00Image').innerHTML=scene.rescue?'<div class="rescue-photo-actions" id="r00RescueSet"><button type="button" class="rescue-door-action" id="r00Knock">اضغط على الباب</button><div class="rescue-action-status" id="r00ActionStatus" aria-live="polite"></div><div class="rescue-open-light"></div></div>':scene.secret?'<div class="secret-photo-actions" id="r00SecretSet"><button type="button" class="secret-object drawer-object" data-secret="drawer"><span>درج حديدي</span></button><button type="button" class="secret-object ledger-object" data-secret="ledger" disabled><span>سجل قديم</span></button><button type="button" class="secret-object map-object" data-secret="map" disabled><span>خريطة الممر</span></button><button type="button" class="secret-object file-object" data-secret="file" disabled><span>ملف 009</span></button><div class="secret-action-status" id="r00SecretStatus">اسحب الدرج الحديدي</div></div>':'';
+  byId('r00Image').innerHTML=scene.prelude?'<div class="r00-clue-inspect"><button type="button" id="r00InspectClue">افحص آخر دليل</button><div id="r00ClueStatus">افحص العلامة التي ظهرت على الدليل</div></div>':scene.rescue?'<div class="rescue-photo-actions" id="r00RescueSet"><button type="button" class="rescue-door-action" id="r00Knock">اضغط على الباب</button><div class="rescue-action-status" id="r00ActionStatus" aria-live="polite"></div><div class="rescue-open-light"></div></div>':scene.secret?'<div class="secret-photo-actions" id="r00SecretSet"><button type="button" class="secret-object drawer-object" data-secret="drawer"><span>درج حديدي</span></button><button type="button" class="secret-object ledger-object" data-secret="ledger" disabled><span>سجل قديم</span></button><button type="button" class="secret-object map-object" data-secret="map" disabled><span>خريطة الممر</span></button><button type="button" class="secret-object file-object" data-secret="file" disabled><span>ملف 009</span></button><div class="secret-action-status" id="r00SecretStatus">اسحب الدرج الحديدي</div></div>':'';
+  if(scene.prelude){byId('r00Next').disabled=true;byId('r00Next').textContent='انتقل إلى الخبر العاجل ←';}
   if(scene.rescue){rescueStep=0;byId('r00Text').textContent='';byId('r00Next').textContent='تابع بعد فتح الباب';byId('r00Next').disabled=true;}
   if(scene.secret){window.r00SecretStep=0;byId('r00Text').textContent='أُنقذوا… لكن المكان لم ينتهِ من كشف أسراره. خلف الدرج أثر حديث، وعلى الجدار علامة لا تظهر إلا تحت الضوء.';byId('r00Next').textContent='تابع بعد فحص الملف';byId('r00Next').disabled=true;}
   layer.classList.toggle('rescue-mode',!!scene.rescue);layer.classList.toggle('secret-mode',!!scene.secret);
@@ -2037,7 +2040,7 @@ document.body.appendChild(r00Curtain);
   byId('r00Extra').innerHTML=scene.stamp?'<div class="stamp">CASE CLOSED · 001</div>':'';
   byId('r00Progress').style.width=((index+1)/scenes.length*100)+'%';
   byId('r00Next').disabled=!!(scene.rescue||scene.secret);
-  byId('r00Next').textContent=['افتح سجل الأدلة ←','اتبع أثر الممر خلف البئر ←','واجه سالم بالدليل ←','افتح سجل نبيل ←','اكشف محضر صالح ←','تابع بعد فتح الباب ←','اكشف الحقيقة الأخيرة ←'][index]||'اختم القضية نهائيًا';
+  byId('r00Next').textContent=['افتح سجل الأدلة ←','افحص آخر دليل ←','اكتشف الممر خلف البئر ←','واجه سالم بالدليل ←','افتح سجل نبيل ←','اكشف محضر صالح ←','تابع بعد فتح الباب ←','اكشف الحقيقة الأخيرة ←'][index]||'اختم القضية نهائيًا';
   byId('r00Close').style.display=index===0?'':'none';
  }
  function close(){
@@ -2102,7 +2105,8 @@ document.body.appendChild(r00Curtain);
   end.scrollIntoView({behavior:'smooth',block:'center'});
  }
  byId('r00Image').addEventListener('click',e=>{
-  if(index===5&&e.target.closest('#r00Knock')){
+  if(index===1&&e.target.closest('#r00InspectClue')){byId('r00ClueStatus').textContent='وجدت علامة محفورة… إنها تشير إلى موضع خلف البئر لم يظهر في خريطة القرية.';byId('r00ClueStatus').classList.add('found');byId('r00InspectClue').textContent='تم فحص الدليل ✓';byId('r00InspectClue').disabled=true;byId('r00Next').disabled=false;return;}
+  if(index===6&&e.target.closest('#r00Knock')){
    const set=byId('r00RescueSet');if(rescueStep===0){rescueStep=2;set.classList.add('opened');byId('r00Title').textContent='عاجل: المحقق يفتح الباب وينقذ النساء الثلاث';byId('r00Text').textContent='أنا المحقق… فتحت الباب بنفسي. وجدتهن أحياء؛ مريم وهدى وليلى. أخرجتهن من الممر إلى الأمان، وها هي القرية تشهد نهاية الاختفاءات الثلاثة.';byId('r00ActionStatus').innerHTML='<span>عاجل | تم إنقاذ مريم وهدى وليلى | انتهت عملية الإنقاذ بنجاح</span>';byId('r00ActionStatus').classList.add('complete');byId('r00Knock').disabled=true;byId('r00Next').disabled=false;byId('r00Next').textContent='اكشف الحقيقة الأخيرة ←';}return;
   }
 
@@ -2111,7 +2115,7 @@ document.body.appendChild(r00Curtain);
   if(index<scenes.length-1){index++;draw()}else finish()
  });
  byId('r00Back').addEventListener('click',()=>{
-  if(index>0&&index<=6){index--;draw();}
+  if(index>0&&index<=7){index--;draw();}
  });
  byId('r00Close').addEventListener('click',close);
  const originalFinishDay=finishDay;
