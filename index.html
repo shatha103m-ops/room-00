@@ -73,6 +73,9 @@ h2{color:var(--gold);font-size:30px;font-weight:500}
 .panel.show{display:block;animation:fade .35s}
 .room-head{text-align:center}
 .room-head h2{margin:8px}
+#roomDesc.cases-intro-motion{display:inline-block;max-width:100%;padding:4px 10px;color:#ffe7b5!important;font-weight:800;font-size:clamp(14px,2.5vw,17px);letter-spacing:.25px;text-shadow:0 0 5px #e9c47b99,0 2px 12px #e5b96b88;animation:casesIntroWalk 3.2s ease-in-out infinite alternate;will-change:transform}
+@keyframes casesIntroWalk{from{transform:translateX(9px);filter:brightness(.96)}to{transform:translateX(-9px);filter:brightness(1.22)}}
+@media(prefers-reduced-motion:reduce){#roomDesc.cases-intro-motion{animation:none}}
 .banner{background:linear-gradient(120deg,#101214ee,#292a28dd),url('https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1200') center/cover;color:#eee5d7;border:1px solid #6c5c43;border-radius:17px;padding:24px;text-align:center;margin:18px 0}
 .banner h3{color:#f6d8a3;font-size:25px;margin:5px}
 .banner p{color:#fff;line-height:2;margin-bottom:0}
@@ -1140,7 +1143,8 @@ function enterRoom(id,el){
   if(titles[id]){
    $('roomTitle').textContent=titles[id][0];
    $('roomDesc').textContent=titles[id][1];
-   $('roomDesc').style.color=id==='cases'?'#f1d7a6':'';
+   $('roomDesc').classList.toggle('cases-intro-motion',id==='cases');
+   $('roomDesc').style.color=id==='cases'?'#ffe7b5':'';
   }
   if(id==='cases'){ $('caseLibrary').hidden=false; $('caseWorkspace').hidden=true; }
   if(id==='archive')resetWhisperRoom();else stopWhisperSound();
