@@ -1603,6 +1603,12 @@ document.body.appendChild(r00Curtain);
   byId('r00Tag').textContent=scene.tag;
   byId('r00Title').textContent=scene.title;
   byId('r00Text').textContent=scene.text;
+  if(index===0&&window.r00InvestigationFailed){
+   const chosen=people.find(p=>p.id===S.suspicions[3]);
+   byId('r00Tag').textContent='ROOM 00 · FAILED INVESTIGATION';
+   byId('r00Title').textContent='فشل التحقيق';
+   byId('r00Text').textContent='اعتمدتَ اتهام '+(chosen?chosen.name:'مشتبه به غير محدد')+'، لكن هذا الاتهام لم يكشف الحقيقة. لم تكن الأدلة كافية للوصول إلى الجاني. تابع الكشف لترى من كان وراء الاختطاف.';
+  }
   byId('r00Image').style.backgroundImage='url("'+scene.image()+'")';
   byId('r00Image').innerHTML=scene.rescue?'<div class="rescue-set" id="r00RescueSet"><div class="rescue-glow"></div><div class="rescue-figures"><i></i><i></i><i></i></div><div class="rescue-door"></div><div class="rescue-latch"></div><div class="rescue-steps"><i></i><i></i><i></i></div></div>':'';
   if(scene.rescue){rescueStep=0;byId('r00Text').textContent='الباب أمامك. اقترب واختبره، ثم افتح المزلاج بنفسك.';byId('r00Next').textContent='اضغط على الباب';}
@@ -1621,8 +1627,8 @@ document.body.appendChild(r00Curtain);
   close();
   const end=byId('dayEnd');
   end.style.display='block';
-  byId('endTitle').textContent='وصلت إلى نهاية التحقيق';
-  byId('endText').textContent=D[3].ending;
+  byId('endTitle').textContent=window.r00InvestigationFailed?'فشل التحقيق — تم كشف المتهم الحقيقي':'وصلت إلى نهاية التحقيق';
+  byId('endText').textContent=window.r00InvestigationFailed?'لم ينجح اتهامك في الوصول إلى الجاني، لكن ملف القضية كشف الحقيقة: سالم هو من دبّر الاختطاف، ونبيل ساعده في إخفاء جزء من الجريمة.':'نجح التحقيق وكُشفت الحقيقة: سالم دبّر الاختطاف، ونبيل ساعده في إخفاء جزء من الجريمة.';
   byId('unlockText').textContent='أُغلقت القضية بعد كشف دور سالم ونبيل وصالح. لكن الرسالة الأخيرة تشير إلى أن شخصًا آخر كان يعرف تحركات النساء قبل اختفائهن.';
   const old=byId('caseTeaser');if(old)old.remove();
   const teaser=document.createElement('div');teaser.id='caseTeaser';
@@ -1700,23 +1706,7 @@ document.body.appendChild(r00Curtain);
  }
  const oldFinish=window.finishDay;
  window.finishDay=function(){
-  if(dayNow===3&&S.suspicions[3]&&S.suspicions[3]!=='salem'){
-   $('dayEnd').style.display='block';
-   $('endTitle').textContent='تنبيه: اختيار المشتبه به غير صحيح';
-   $('endText').textContent='الاسم الذي اخترته في خانة «بمن تشك؟» ليس المسؤول عن الاختطاف. الخطأ في اختيار المشتبه به فقط؛ لا تحتاج إلى إعادة التفتيش أو حل الألغاز أو إعادة الاستجواب.';
-   $('unlockText').textContent='ارجع إلى خانة اختيار المشتبه به، غيّر الاسم، ثم أعد اعتماد قرارك.';
-   const oldRetry=$('retrySuspectChoice');if(oldRetry)oldRetry.remove();
-   const retry=document.createElement('button');retry.id='retrySuspectChoice';retry.className='gold';retry.style.marginTop='12px';
-   retry.textContent='ارجع إلى خانة اختيار المشتبه به';
-   retry.onclick=()=>{
-    $('accuse')?.scrollIntoView({behavior:'smooth',block:'center'});
-    const first=$('accuseBox')?.querySelector('.decision-suspect');
-    first?.focus({preventScroll:true});
-   };
-   $('dayEnd').appendChild(retry);
-   $('dayEnd').scrollIntoView({behavior:'smooth',block:'center'});
-   return;
-  }
+  if(dayNow===3)window.r00InvestigationFailed=S.suspicions[3]!=='salem';
   return oldFinish();
  };
  const oldDraw=window.draw;
