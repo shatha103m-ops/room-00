@@ -299,11 +299,11 @@ body.blackout #game{filter:brightness(.08);transition:filter .35s}
   </section>
   <section id="ending" class="case-stage">
    <div class="ending-light"></div><div class="stage-kicker">CASE FILE 002 · FINAL REVEAL</div>
-   <h2>انطفأت أضواء الغرفة…</h2>
+   <h2>عادت القطعة إلى مكانها…</h2>
    <p class="ending-prelude">صوت جهاز التسجيل يتوقف. ثم يعود صوت المحقق من الظلام:</p>
    <div class="ending-reveal"><span>الرواية التي انهارت أمام الدليل</span><strong>اللاعب الثالث</strong></div>
-   <p>على الطاولة بقيت قطعة اللاعب. أثر الاستخدام الحديث لا ينسجم مع إنكاره القاطع بأنه لم يستخدمها، وأنه لم يحمل سوى هاتفه. لم يعد أمامه تفسير يطابق الدليل.</p>
-   <p class="ending-last">لكن سجل الدخول يحتوي على حركة أخرى… شخصٌ ما فتح الباب قبل وصوله بدقائق.</p>
+   <p>اللاعب الثالث حرّك القطعة بعد انطفاء الأنوار، ثم أنكر ذلك. لم يكن يحاول الفوز… كان يحاول إخراج اللاعب الرابع من مسار اللعبة قبل أن تختاره الجولة التالية.</p>
+   <p class="ending-last">لكن اللعبة لم تنتهِ. حين أُغلقت العلبة، تحرّكت القطعة الرابعة وحدها… وظهر على اللوحة سطر جديد: دورك الآن.</p>
    <button class="close" id="endingBack">العودة إلى لوحة الأدلة</button>
   </section>
  </div>
@@ -316,7 +316,7 @@ function enter(){if(code.value===PASS){lock.style.display='none';game.style.disp
 document.getElementById('unlock').onclick=enter;code.addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
 const canvas=document.getElementById('world'),ctx=canvas.getContext('2d'),interact=document.getElementById('interact'),joystick=document.getElementById('joystick'),stick=document.getElementById('stick');
 let W=0,H=0,dpr=1,player={x:0,y:0},cam={x:0,y:0},move={x:0,y:0},active=false,started=false,found=new Set(),toastTimer;
-const SAVE_KEY='zero_hour_progress_v1';
+const SAVE_KEY='the_last_game_progress_v1';
 let progressStage='explore';
 function saveProgress(){
  try{
