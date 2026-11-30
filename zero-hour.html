@@ -210,10 +210,59 @@
 <script>
 (()=>{
 const PASS='333',lock=document.getElementById('lock'),game=document.getElementById('game'),code=document.getElementById('code'),error=document.getElementById('error');
-function enter(){if(code.value===PASS){lock.style.display='none';game.style.display='block';resize();draw()}else{error.textContent='الرمز غير صحيح. حاولي مرة أخرى.';code.value=''}}
+function enter(){if(code.value===PASS){lock.style.display='none';game.style.display='block';restoreProgress();resize();draw();if(started)toast('تم استرجاع تقدمك السابق')}else{error.textContent='الرمز غير صحيح. حاولي مرة أخرى.';code.value=''}}
 document.getElementById('unlock').onclick=enter;code.addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
 const canvas=document.getElementById('world'),ctx=canvas.getContext('2d'),interact=document.getElementById('interact'),joystick=document.getElementById('joystick'),stick=document.getElementById('stick');
 let W=0,H=0,dpr=1,player={x:0,y:0},cam={x:0,y:0},move={x:0,y:0},active=false,started=false,found=new Set(),toastTimer;
+const SAVE_KEY='zero_hour_progress_v1';
+let progressStage='explore';
+function saveProgress(){
+ try{
+  localStorage.setItem(SAVE_KEY,JSON.stringify({
+   found:[...found],x:player.x,y:player.y,started,
+   completed:[...completedSuspects],stage:progressStage
+  }));
+ }catch(e){}
+}
+function restoreProgress(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');
+  if(!saved)return;
+  found=new Set(Array.isArray(saved.found)?saved.found.filter(id=>clues.some(c=>c.id===id)):[]);
+  if(Number.isFinite(saved.x))player.x=saved.x;
+  if(Number.isFinite(saved.y))player.y=saved.y;
+  started=!!saved.started;
+  completedSuspects=new Set(Array.isArray(saved.completed)?saved.completed.filter(n=>[0,1,2].includes(n)) : []);
+  progressStage=['explore','transition','investigation','review'].includes(saved.stage)?saved.stage:'explore';
+  document.getElementById('count').textContent=found.size+' / 3';
+  document.getElementById('missionText').textContent=found.size===3?'اكتملت مهمة التفتيش. انتقل الملف إلى غرفة التحقيق.':'واصل البحث عن الآثار المتبقية في الحي.';
+  renderEvidence();
+  if(!started)return;
+  document.getElementById('intro').style.display='none';
+  if(found.size===3){
+   if(progressStage==='explore')progressStage='transition';
+   if(progressStage==='transition'){showInvestigation();return}
+   document.getElementById('controls').style.display='none';
+   document.getElementById('mission').style.display='none';
+   document.getElementById('inventoryBtn').style.display='none';
+   document.getElementById('counter').style.display='none';
+   document.getElementById('investigation').style.display='block';
+   document.getElementById('transition').style.display='none';
+   document.getElementById('suspectArea').style.display=completedSuspects.size===3?'none':'block';
+   document.querySelectorAll('[data-suspect]').forEach(btn=>{
+    const n=Number(btn.dataset.suspect);
+    btn.disabled=completedSuspects.has(n)||n>completedSuspects.size;
+    btn.style.display='';
+    btn.querySelector('small').textContent=completedSuspects.has(n)?'اكتمل · أُغلق الملف':btn.disabled?'ينتظر دوره':'اضغطي لفتح الملف';
+   });
+   if(completedSuspects.size===3||progressStage==='review'){
+    document.getElementById('contradiction').style.display='block';
+    document.getElementById('invStep').textContent='المرحلة 03 · مراجعة التناقضات';
+   }
+  }
+ }catch(e){}
+}
+
 const clues=[
  {id:'phone',x:360,y:280,name:'هاتف محمول مكسور',desc:'هاتف متوقف عند 11:48. آخر إشارة صادرة منه كانت من هذا الحي.',label:'دليل 01 · الهاتف'},
  {id:'ticket',x:760,y:610,name:'إيصال موقف سيارات',desc:'إيصال يحمل توقيتًا بعد اختفاء صاحب البلاغ بدقائق.',label:'دليل 02 · الإيصال'},
@@ -267,19 +316,19 @@ let audioCtx;function playCue(kind='open'){try{audioCtx=audioCtx||new (window.Au
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
 function update(){if(!started)return;const speed=3.2;player.x=Math.max(-250,Math.min(1550,player.x+move.x*speed));player.y=Math.max(-250,Math.min(1250,player.y+move.y*speed));cam.x=player.x;cam.y=player.y}
 function loop(){update();requestAnimationFrame(loop)}loop();
-function inspect(){const c=clues.find(c=>!found.has(c.id)&&Math.hypot(c.x-player.x,c.y-player.y)<58);if(!c)return;found.add(c.id);toast('تم العثور على دليل جديد · '+c.name);document.getElementById('count').textContent=found.size+' / 3';document.getElementById('missionText').textContent=found.size===3?'اكتملت مهمة التفتيش. انتقل الملف إلى غرفة التحقيق.':'واصل البحث عن الآثار المتبقية في الحي.';renderEvidence();if(found.size===3){interact.disabled=true;setTimeout(showInvestigation,1500)}}
+function inspect(){const c=clues.find(c=>!found.has(c.id)&&Math.hypot(c.x-player.x,c.y-player.y)<58);if(!c)return;found.add(c.id);saveProgress();toast('تم العثور على دليل جديد · '+c.name);document.getElementById('count').textContent=found.size+' / 3';document.getElementById('missionText').textContent=found.size===3?'اكتملت مهمة التفتيش. انتقل الملف إلى غرفة التحقيق.':'واصل البحث عن الآثار المتبقية في الحي.';renderEvidence();if(found.size===3){interact.disabled=true;setTimeout(showInvestigation,1500)}}
 interact.onclick=inspect;
 function renderEvidence(){const list=document.getElementById('evidenceList');const items=clues.filter(c=>found.has(c.id));list.innerHTML=items.length?items.map(c=>'<div class="evidence"><b>'+c.label+' — '+c.name+'</b><small>'+c.desc+'</small></div>').join(''):'لم تجمع أي دليل بعد.'}
 document.getElementById('inventoryBtn').onclick=()=>{document.getElementById('inventory').style.display='grid';renderEvidence()};document.getElementById('closeInv').onclick=()=>document.getElementById('inventory').style.display='none';
-document.getElementById('start').onclick=()=>{document.getElementById('intro').style.display='none';started=true;toast('المهمة 01 بدأت · ابحث عن أول أثر')};
+document.getElementById('start').onclick=()=>{document.getElementById('intro').style.display='none';started=true;progressStage='explore';saveProgress();toast('المهمة 01 بدأت · ابحث عن أول أثر')};
 let joyPointer=null;function joystickMove(e){const r=joystick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=r.width*.29,len=Math.hypot(dx,dy),scale=len>max?max/len:1,px=dx*scale,py=dy*scale;stick.style.transform='translate('+px+'px,'+py+'px)';move.x=Math.max(-1,Math.min(1,px/max));move.y=Math.max(-1,Math.min(1,py/max));if(Math.abs(move.x)<.12)move.x=0;if(Math.abs(move.y)<.12)move.y=0}
 function resetJoystick(){joyPointer=null;move.x=0;move.y=0;stick.style.transform='translate(0,0)'}
 joystick.addEventListener('pointerdown',e=>{e.preventDefault();joyPointer=e.pointerId;joystick.setPointerCapture(e.pointerId);joystickMove(e)});joystick.addEventListener('pointermove',e=>{if(e.pointerId===joyPointer){e.preventDefault();joystickMove(e)}});joystick.addEventListener('pointerup',e=>{if(e.pointerId===joyPointer)resetJoystick()});joystick.addEventListener('pointercancel',resetJoystick);joystick.addEventListener('lostpointercapture',resetJoystick);
 window.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='w')move.y=-1;if(e.key==='ArrowDown'||e.key==='s')move.y=1;if(e.key==='ArrowLeft'||e.key==='a')move.x=-1;if(e.key==='ArrowRight'||e.key==='d')move.x=1;if(e.key==='e'||e.key==='Enter')inspect()});
 window.addEventListener('keyup',e=>{if(['ArrowUp','ArrowDown','w','s'].includes(e.key))move.y=0;if(['ArrowLeft','ArrowRight','a','d'].includes(e.key))move.x=0});
 
-function showInvestigation(){document.getElementById('controls').style.display='none';document.getElementById('mission').style.display='none';document.getElementById('inventoryBtn').style.display='none';document.getElementById('counter').style.display='none';document.getElementById('transition').style.display='grid';toast('اكتملت مهمة التفتيش · انتقل إلى غرفة التحقيق')}
-document.getElementById('enterInvestigation').onclick=()=>{document.getElementById('transition').style.display='none';document.getElementById('investigation').style.display='block';toast('بدأت المرحلة الثانية · غرفة التحقيق')};
+function showInvestigation(){progressStage='transition';saveProgress();document.getElementById('controls').style.display='none';document.getElementById('mission').style.display='none';document.getElementById('inventoryBtn').style.display='none';document.getElementById('counter').style.display='none';document.getElementById('transition').style.display='grid';toast('اكتملت مهمة التفتيش · انتقل إلى غرفة التحقيق')}
+document.getElementById('enterInvestigation').onclick=()=>{progressStage='investigation';saveProgress();document.getElementById('transition').style.display='none';document.getElementById('investigation').style.display='block';toast('بدأت المرحلة الثانية · غرفة التحقيق')};
 const interrogationData=[
  [{q:'أين كنت عند الساعة 11:48؟',a:'كنت أعبر الشارع المقابل، ولم أتوقف عند المبنى.'},{q:'هل لاحظت هاتفًا في المكان؟',a:'رأيت ضوءًا قرب الرصيف، لكنني لم أقترب منه.'}],
  [{q:'متى دخلت المبنى آخر مرة؟',a:'قبل منتصف الليل بقليل. سجل الدخول يثبت وقت مروري.'},{q:'هل تعرف صاحب الهاتف؟',a:'لا أعرفه شخصيًا، لكنني رأيته قرب المدخل.'}],
@@ -308,7 +357,7 @@ function showQuestion(){
 document.querySelectorAll('[data-suspect]').forEach(btn=>btn.addEventListener('click',()=>openSuspect(Number(btn.dataset.suspect))));
 document.getElementById('questionNext').onclick=()=>{if(questionIndex<interrogationData[activeSuspect].length-1){questionIndex++;showQuestion()}};
 document.getElementById('finishSuspect').onclick=()=>{
- completedSuspects.add(activeSuspect);playCue('finish');
+ completedSuspects.add(activeSuspect);saveProgress();playCue('finish');
  const finished=document.querySelector('[data-suspect="'+activeSuspect+'"]');
  finished.disabled=true;finished.style.display='';finished.setAttribute('aria-label','اكتمل الاستجواب');
  finished.querySelector('small').textContent='اكتمل · أُغلق الملف';
@@ -330,6 +379,7 @@ document.getElementById('reviewClues').onclick=()=>{
  const items=clues.filter(c=>found.has(c.id));
  review.innerHTML=items.map(c=>'<div class="evidence"><b>'+c.label+' — '+c.name+'</b><small>'+c.desc+'</small></div>').join('')+'<p>تم جمع الأدلة الثلاثة والاستماع إلى أقوال المشتبهين. قارن التوقيتات قبل اتخاذ قرارك.</p>';
  review.style.display='block';
+ progressStage='review';saveProgress();
  document.getElementById('reviewClues').textContent='تم عرض ملف الأدلة';
 };
 window.addEventListener('resize',resize);
