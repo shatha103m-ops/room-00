@@ -363,6 +363,17 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #d7b77d;outli
 #cases .exam-heading h3{color:#f3d8a8;margin:8px 0}
 #cases .exam-heading p{color:#e3d8c8}
 #cases .exam-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#cases .exam-item{grid-template-columns:52px minmax(0,1fr);gap:5px;padding:6px;border-radius:8px}
+#cases .exam-item .item-photo{width:52px;height:52px}
+#cases .exam-item .item-content b{font-size:10px}
+#cases .exam-item .item-content p{-webkit-line-clamp:1;font-size:9px;line-height:1.4}
+#cases .exam-item .inspect-btn{padding:6px 5px;font-size:9px}
+#cases .place-jump-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}
+#cases .place-jump-nav button{min-width:0;padding:10px 5px;border:1px solid #8b704b;border-radius:9px;background:#211a13;color:#f1d39e;font-size:11px;line-height:1.5}
+#cases .place-jump-nav button.active{background:linear-gradient(120deg,#b88e53,#74502d);color:#fff;border-color:#e0c18b}
+#cases .place-dossier{scroll-margin-top:90px}
+@media(max-width:600px){#cases .exam-item .item-photo{width:48px;height:48px}#cases .exam-item{grid-template-columns:48px minmax(0,1fr);padding:5px}#cases .place-jump-nav button{font-size:10px;padding:9px 3px}}
+
 #cases .exam-item{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-areas:'photo content' 'button button';align-items:center;gap:7px;padding:8px;background:#2a2119;border:1px solid #6d573a;border-radius:10px;min-width:0}
 #cases .exam-item .item-photo{grid-area:photo;width:64px;height:64px;object-fit:cover;border-radius:7px;margin:0}
 #cases .exam-item .item-content{grid-area:content;min-width:0}
@@ -1701,6 +1712,12 @@ function allCasePlaces(){return D[1]?.places||[]}
 function renderPlaces(){
  const grid=$('placeGrid');grid.innerHTML='';$('placeDetail').innerHTML='';
  grid.classList.add('place-door-grid');
+ const nav=document.createElement('div');nav.className='place-jump-nav';nav.setAttribute('aria-label','التنقل بين مواقع التفتيش');
+ allCasePlaces().forEach((p,index)=>{
+  const jump=document.createElement('button');jump.type='button';jump.textContent='0'+(index+1)+' · '+p.name;jump.dataset.target=p.id;
+  jump.onclick=()=>openPlace(p.id,true);nav.appendChild(jump);
+ });
+ grid.before(nav);
  allCasePlaces().forEach((p,index)=>{
   const wrap=document.createElement('article');wrap.className='place-dossier';wrap.dataset.place=p.id;
   const el=document.createElement('button');el.type='button';el.className='place place-door';el.style.setProperty('--pic','url("'+p.pic+'")');
@@ -1710,9 +1727,10 @@ function renderPlaces(){
   wrap.append(el,detail);grid.appendChild(wrap);
  });
 }
-function openPlace(id){
+function openPlace(id,fromNav=false){
  const p=allCasePlaces().find(x=>x.id===id);if(!p)return;
  placeNow=id;
+ document.querySelectorAll('.place-jump-nav button').forEach(b=>b.classList.toggle('active',b.dataset.target===id));
  document.querySelectorAll('.place-exam').forEach(x=>{if(x.id!=='place-exam-'+id){x.hidden=true;x.innerHTML=''}});
  document.querySelectorAll('.place-door').forEach(x=>x.classList.remove('opened'));
  const detail=$('place-exam-'+id),door=document.querySelector('.place-dossier[data-place="'+id+'"] .place-door');
