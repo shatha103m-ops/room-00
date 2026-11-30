@@ -186,12 +186,12 @@
   <div class="eyebrow">ZERO HOUR · CASE FILE 002</div>
   <h2>انتهى التفتيش</h2>
   <p>جُمعت الأدلة من موقع البلاغ.<br>الآن حان وقت مواجهة أصحاب الروايات الثلاث.<br>غرفة التحقيق بانتظارك.</p>
-  <button class="primary" id="enterInvestigation">دخول غرفة التحقيق</button>
+  <button class="primary" id="enterInvestigation">التالي → دخول غرفة التحقيق</button>
  </div>
 </div>
 
 <div id="investigation">
- <div class="inv-head"><button class="close" id="investigationPrev" style="margin:0">← السابق</button><strong>ZERO HOUR · غرفة التحقيق</strong><span id="invStep">المرحلة 02 · الاستجواب</span></div>
+ <div class="inv-head"><button class="close" id="investigationPrev" style="margin:0">← السابق</button><button class="primary" id="investigationNext" style="margin:0;padding:9px 14px">التالي →</button><strong>ZERO HOUR · غرفة التحقيق</strong><span id="invStep">المرحلة 02 · الاستجواب</span></div>
  <div class="office">
   <div class="office-scene room-wide">
    <img class="room-art" src="https://image.play.rakuten.co.jp/article/category/people/people0220.jpg?imwidth=1296" alt="محقق حقيقي يستجوب مشتبهًا به في غرفة تحقيق احترافية" loading="eager">
@@ -388,6 +388,7 @@ function showInvestigation(){progressStage='transition';saveProgress();document.
 document.getElementById('enterInvestigation').onclick=()=>{progressStage='investigation';saveProgress();document.getElementById('transition').style.display='none';document.getElementById('investigation').style.display='block';toast('بدأت المرحلة الثانية · غرفة التحقيق')};
 document.getElementById('transitionPrev').onclick=()=>{progressStage='explore';saveProgress();document.getElementById('transition').style.display='none';document.getElementById('controls').style.display='flex';document.getElementById('mission').style.display='block';document.getElementById('inventoryBtn').style.display='block';document.getElementById('counter').style.display='block';toast('رجعتي إلى مرحلة التفتيش')};
 document.getElementById('investigationPrev').onclick=()=>{progressStage='transition';saveProgress();document.getElementById('investigation').style.display='none';document.getElementById('interrogation').style.display='none';document.getElementById('transition').style.display='grid';toast('رجعتي إلى الصفحة السابقة')};
+document.getElementById('investigationNext').onclick=()=>{document.getElementById('suspectArea').scrollIntoView({behavior:'smooth',block:'start'});toast('ملفات المشتبهين · تابعي التحقيق')};
 const interrogationData=[
  [{q:'أين كنت عند الساعة 11:48؟',a:'كنت أعبر الشارع المقابل، ولم أتوقف عند المبنى.'},{q:'هل لاحظت هاتفًا في المكان؟',a:'رأيت ضوءًا قرب الرصيف، لكنني لم أقترب منه.'}],
  [{q:'متى دخلت المبنى آخر مرة؟',a:'قبل منتصف الليل بقليل. سجل الدخول يثبت وقت مروري.'},{q:'هل تعرف صاحب الهاتف؟',a:'لا أعرفه شخصيًا، لكنني رأيته قرب المدخل.'}],
