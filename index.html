@@ -1831,11 +1831,11 @@ const caseQuestions=[
    setTimeout(()=>{index++;draw();layer.classList.remove('r00-blackout-transition');layer.classList.add('r00-blackout-reveal');setTimeout(()=>layer.classList.remove('r00-blackout-reveal'),1800);},1650);
    return;
   }
-  if(index===3){index=6;draw();return;}
+  if(index===3){index=4;draw();return;}
   if(index<scenes.length-1){index++;draw()}else finish()
  });
  byId('r00Back').addEventListener('click',()=>{
-  if(index===6){index=3;draw();return;}
+  if(index===4){index=3;draw();return;}
   if(index>0&&index<=5){index--;draw();}
  });
  byId('r00Close').addEventListener('click',close);
