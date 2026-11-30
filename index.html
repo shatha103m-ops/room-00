@@ -1216,6 +1216,14 @@ body.suspect-file-open{overflow:hidden!important}
  #suspectProfile.suspect-file-modal.active .suspect-question-grid{grid-template-columns:1fr!important}
 }
 
+
+/* Highlight the dossier opening control so players notice it */
+.case-book-cover{position:relative;isolation:isolate;overflow:visible}
+.case-book-cover:not([aria-expanded="true"]){animation:caseBookFlash 2.1s ease-in-out infinite;box-shadow:0 0 0 2px #d7b77d,0 0 14px 5px #d7b77d88,0 0 32px 10px #d7b77d55!important}
+.case-book-cover:not([aria-expanded="true"]):after{content:"";position:absolute;inset:-8px;border-radius:inherit;pointer-events:none;z-index:2;box-shadow:0 0 22px 8px #e5c47c66;animation:caseBookHalo 1.65s ease-in-out infinite}
+@keyframes caseBookFlash{0%,100%{filter:brightness(1)}50%{filter:brightness(1.28)}}
+@keyframes caseBookHalo{0%,100%{opacity:.3;transform:scale(.99)}50%{opacity:1;transform:scale(1.015)}}
+@media(prefers-reduced-motion:reduce){.case-book-cover:not([aria-expanded="true"]),.case-book-cover:not([aria-expanded="true"]):after{animation:none}}
 </style>
 </head>
 <body>
