@@ -87,16 +87,23 @@ function draw(){
  for(let i=-2;i<9;i++){const y=H/2+i*150-cam.y%150;ctx.fillStyle='#e6c98d';ctx.beginPath();ctx.arc(W/2-125,y,4,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(W/2+125,y+70,4,0,Math.PI*2);ctx.fill()}
  // clues
  for(const c of clues){if(found.has(c.id))continue;const p=worldPos(c.x,c.y);ctx.beginPath();ctx.arc(p.x,p.y,18+Math.sin(Date.now()/260)*3,0,Math.PI*2);ctx.fillStyle='#d8b77933';ctx.fill();ctx.strokeStyle='#f0d49e';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#f5dba8';ctx.font='bold 15px sans-serif';ctx.textAlign='center';ctx.fillText('!',p.x,p.y+5)}
- // Michael: calm, adult detective in a dark coat and cap
- const pp=worldPos(player.x,player.y),walking=Math.sin(Date.now()/105)*2.2;
- ctx.fillStyle='#0009';ctx.beginPath();ctx.ellipse(pp.x,pp.y+20,15,6,0,0,Math.PI*2);ctx.fill();
+ // Michael: understated adult detective silhouette, viewed from behind
+ const pp=worldPos(player.x,player.y),walking=Math.sin(Date.now()/155)*1.15;
+ ctx.fillStyle='rgba(0,0,0,.48)';ctx.beginPath();ctx.ellipse(pp.x,pp.y+22,13,4.5,0,0,Math.PI*2);ctx.fill();
  ctx.save();ctx.translate(pp.x,pp.y);
- ctx.strokeStyle='#b7a28a';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-5,12);ctx.lineTo(-7+walking,20);ctx.moveTo(5,12);ctx.lineTo(7-walking,20);ctx.stroke();
- ctx.fillStyle='#18222b';ctx.beginPath();ctx.moveTo(-10,-1);ctx.lineTo(-8,13);ctx.lineTo(0,17);ctx.lineTo(9,13);ctx.lineTo(10,-1);ctx.closePath();ctx.fill();
- ctx.fillStyle='#34424a';ctx.fillRect(-4,-4,8,13);
- ctx.fillStyle='#d4b18b';ctx.beginPath();ctx.arc(0,-9,6.5,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#101820';ctx.beginPath();ctx.ellipse(0,-14,8,3.5,0,0,Math.PI*2);ctx.fill();ctx.fillRect(-5,-18,10,4);
- ctx.fillStyle='#e4c995';ctx.fillRect(2,-9,1.5,1.5);
+ // legs and polished dark shoes
+ ctx.strokeStyle='#10161b';ctx.lineWidth=4.5;ctx.lineCap='round';ctx.beginPath();
+ ctx.moveTo(-4,11);ctx.lineTo(-5+walking,20);ctx.moveTo(4,11);ctx.lineTo(5-walking,20);ctx.stroke();
+ ctx.fillStyle='#0b1015';ctx.beginPath();ctx.ellipse(-6+walking,21,4.5,2,0,0,Math.PI*2);ctx.ellipse(6-walking,21,4.5,2,0,0,Math.PI*2);ctx.fill();
+ // long tailored trench coat, broad shoulders and a natural hem
+ const coat=ctx.createLinearGradient(-11,0,11,0);coat.addColorStop(0,'#111a21');coat.addColorStop(.48,'#26323a');coat.addColorStop(1,'#0d141a');
+ ctx.fillStyle=coat;ctx.beginPath();ctx.moveTo(-5,-5);ctx.quadraticCurveTo(-10,-5,-11,2);ctx.lineTo(-9,15);ctx.quadraticCurveTo(0,19,9,15);ctx.lineTo(11,2);ctx.quadraticCurveTo(10,-5,5,-5);ctx.lineTo(3,-8);ctx.lineTo(-3,-8);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='rgba(180,160,130,.22)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,-5);ctx.lineTo(0,14);ctx.stroke();
+ // neck and head kept in shadow; no cartoon facial features
+ ctx.fillStyle='#171d21';ctx.fillRect(-2.5,-10,5,5);
+ ctx.fillStyle='#20282d';ctx.beginPath();ctx.ellipse(0,-14,5.2,6.8,0,0,Math.PI*2);ctx.fill();
+ // understated brim and crown of a detective cap
+ ctx.fillStyle='#0a1117';ctx.beginPath();ctx.ellipse(0,-19,8.5,2.2,0,0,Math.PI*2);ctx.fill();ctx.fillRect(-5.8,-22,11.6,3.5);
  ctx.restore();
  const near=clues.find(c=>!found.has(c.id)&&Math.hypot(c.x-player.x,c.y-player.y)<58);interact.disabled=!near;interact.textContent=near?'فحص':'اقترب';
  requestAnimationFrame(draw);
