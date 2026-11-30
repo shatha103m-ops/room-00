@@ -1997,7 +1997,7 @@ document.body.appendChild(r00Curtain);
  document.body.appendChild(layer);
  const scenes=[
   {tag:'ROOM 00 · FINAL FILE',title:'الملف الذي انتظرتموه',text:'وصلتم إلى آخر الخيوط… بقي كشف الحقيقة.',image:()=>'https://oss.turtlenoir.com/blog/mystery_dossier_cover.jpg'},
-  {tag:'ROOM 00 · FIELD REVIEW',title:'لحظة أيها المحقق…',text:'تفصيل واحد لا يزال ناقصًا… افحص آخر دليل.',image:()=>'https://detektivnastolki.ru/assets/hero-slide-4.png',prelude:true},
+  {tag:'ROOM 00 · كشف الحقيقة',title:'حان وقت كشف الأسماء',text:'انتهى جمع الأدلة والاستجواب. افتح الملف… ودع الحقيقة تظهر، اسمًا بعد اسم.',image:()=>'https://oss.turtlenoir.com/blog/mystery_dossier_cover.jpg'},
   {tag:'THE HIDDEN PASSAGE',title:'الطريق الذي لم يكن موجودًا',text:'الممر خلف البئر يصل إلى مخزن متجر سالم… الاختفاءات الثلاثة مرتبطة بطريق واحد.',image:()=>D[3].places.find(p=>p.id==='lastHouse')?.pic||D[3].image},
   {tag:'IDENTITY CONFIRMED',title:'سالم — صاحب الخطة',text:'سالم دبّر اختطاف النساء الثلاث، واستخدم الممر القديم لإخفائهن… والأسطورة كانت ستارًا لجريمته.',image:()=>people.find(p=>p.id==='salem')?.photo||D[3].image},
   {tag:'THE ACCOMPLICE',title:'نبيل — ما أخفاه السجل',text:'نبيل ساعد سالم وأخفى زيارة هدى من السجل. صمته كشف تورطه.',image:()=>people.find(p=>p.id==='nael')?.photo||D[3].image},
@@ -2009,7 +2009,7 @@ document.body.appendChild(r00Curtain);
  const byId=id=>document.getElementById(id);
  function draw(){
   const scene=scenes[index];
-  const isNews=index>=2&&index<=6;
+  const isNews=false;
   layer.classList.toggle('r00-news-bulletin',isNews);
   byId('r00Back').style.display=index>=1?'inline-flex':'none';
   byId('r00Back').disabled=index<=0;
@@ -2019,8 +2019,8 @@ document.body.appendChild(r00Curtain);
   const transitionImage=byId('r00Image');
   transitionImage.style.animation='none';void transitionImage.offsetWidth;
   if(cinemaTransition)layer.classList.add(cinemaTransition);
-  byId('r00Tag').textContent=isNews?'● بث مباشر · عاجل الآن  |  ROOM 00 NEWS':scene.tag;
-  byId('r00Title').textContent=isNews?({2:'عاجل: اكتشاف ممرّ سري خلف البئر',3:'تم كشف العقل المدبّر: سالم',4:'عاجل: الطبيب نبيل متورط في التستر',5:'آخر المستجدات: صالح أخفى الممر',6:'عاجل: المحقق يفتح الباب وينقذ النساء الثلاث'}[index]):scene.title;
+  byId('r00Tag').textContent=scene.tag;
+  byId('r00Title').textContent=scene.title;
   byId('r00Text').textContent=scene.text;
   if(index===0&&window.r00InvestigationFailed){
    const chosen=people.find(p=>p.id===S.suspicions[3]);
@@ -2103,25 +2103,14 @@ document.body.appendChild(r00Curtain);
   end.scrollIntoView({behavior:'smooth',block:'center'});
  }
  byId('r00Image').addEventListener('click',e=>{
-  if(index===1&&e.target.closest('#r00InspectClue')){byId('r00ClueStatus').textContent='وجدت علامة محفورة… إنها تشير إلى موضع خلف البئر لم يظهر في خريطة القرية.';byId('r00ClueStatus').classList.add('found');byId('r00InspectClue').textContent='تم فحص الدليل ✓';byId('r00InspectClue').disabled=true;byId('r00Next').disabled=true;byId('r00Next').textContent='جارٍ تسجيل الملاحظة…';setTimeout(()=>{byId('r00Next').disabled=false;byId('r00Next').textContent='عرض صورة الدليل ←';},4500);return;}
+  /* no additional clue inspection in the final reveal */
   if(index===6&&e.target.closest('#r00Knock')){
    const set=byId('r00RescueSet');if(rescueStep===0){rescueStep=2;set.classList.add('opened');byId('r00Title').textContent='عاجل: المحقق يفتح الباب وينقذ النساء الثلاث';byId('r00Text').textContent='أنا المحقق… فتحت الباب بنفسي. وجدتهن أحياء؛ مريم وهدى وليلى. أخرجتهن من الممر إلى الأمان، وها هي القرية تشهد نهاية الاختفاءات الثلاثة.';byId('r00ActionStatus').innerHTML='<span>عاجل | تم إنقاذ مريم وهدى وليلى | انتهت عملية الإنقاذ بنجاح</span>';byId('r00ActionStatus').classList.add('complete');byId('r00Knock').disabled=true;byId('r00Next').disabled=false;byId('r00Next').textContent='اكشف الحقيقة الأخيرة ←';}return;
   }
 
  });
  byId('r00Next').addEventListener('click',()=>{
-  if(index===1&&cluePhase===0){
-   cluePhase=1;
-   byId('r00Tag').textContent='ROOM 00 · LAST EVIDENCE';
-   byId('r00Title').textContent='الدليل الأخير · العلامة خلف البئر';
-   byId('r00Text').textContent='أثر محفور على ورقة قديمة… يطابق العلامة التي ظهرت في محضر التفتيش، ويشير إلى موضع مخفي خلف البئر.';
-   byId('r00Image').style.backgroundImage='url("https://detektivnastolki.ru/assets/hero-slide-4.png")';
-   byId('r00Image').innerHTML='';
-   byId('r00Next').textContent='انتقل إلى الخبر العاجل ←';
-   byId('r00Next').disabled=false;
-   return;
-  }
-  if(index===1&&cluePhase===1){
+  if(index===1){
    byId('r00Next').disabled=true;layer.classList.add('r00-blackout-transition');
    setTimeout(()=>{index=2;draw();layer.classList.remove('r00-blackout-transition');layer.classList.add('r00-blackout-reveal');setTimeout(()=>layer.classList.remove('r00-blackout-reveal'),1800);},1650);
    return;
