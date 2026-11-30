@@ -93,6 +93,30 @@
 .transition-card p{color:#d5dde5;line-height:2;font-size:15px}
 .transition-card .primary{margin-top:12px}
 
+
+/* cinematic full interrogation room and human character portraits */
+.room-wide{height:clamp(230px,42vh,390px);min-height:230px!important;background:#111c27}
+.room-art{display:block;width:100%;height:100%;object-fit:cover}
+.room-caption{position:absolute;bottom:8px;right:12px;left:12px;text-align:center;color:#f1d8aa;font-size:11px;text-shadow:0 2px 5px #000;pointer-events:none}
+.suspects{align-items:stretch}
+.suspect{min-height:180px;background:linear-gradient(150deg,#263545,#0b131d);border-color:#716044}
+.suspect:disabled{display:block;opacity:.38;filter:grayscale(.8);cursor:not-allowed}
+.suspect:disabled small{color:#8995a0}
+.suspect:enabled{box-shadow:0 5px 20px #0006}
+.suspect-figure{width:88px;height:94px;margin:0 auto 8px;transform:none!important;position:relative;overflow:hidden;border-radius:48% 48% 13px 13px;background:linear-gradient(145deg,#354a5b,#111a24)}
+.suspect-figure:before{top:9px;left:31px;width:27px;height:31px;border-radius:48%;background:linear-gradient(90deg,#986c55,#c18d6b,#8c614c);border:0}
+.suspect-figure:after{bottom:-2px;left:12px;width:64px;height:58px;clip-path:polygon(25% 0,75% 0,100% 100%,0 100%);background:linear-gradient(90deg,#111a25,#566573,#111a25)}
+.portrait-one:before{background:linear-gradient(90deg,#986c55,#c18d6b,#8c614c)}
+.portrait-one:after{background:linear-gradient(90deg,#1a2632,#617080,#1a2632)!important}
+.portrait-two:before{background:linear-gradient(90deg,#a8795d,#d0a07e,#986b52)}
+.portrait-two:after{background:linear-gradient(90deg,#251d1b,#6c5148,#251d1b)!important}
+.portrait-three:before{background:linear-gradient(90deg,#865e49,#b78363,#79533f)}
+.portrait-three:after{background:linear-gradient(90deg,#18241d,#5c6d5d,#18241d)!important}
+#interrogation{position:relative;background:linear-gradient(145deg,#172636,#0a121c);border:1px solid #b18e58}
+#interrogation:before{content:"ملف تحقيق سري";display:block;color:#cdb17c;font-size:10px;letter-spacing:2px;margin-bottom:10px}
+#interrogation.file-open{animation:fileOpen .45s ease-out}
+@keyframes fileOpen{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@media(max-width:560px){.room-wide{height:230px;min-height:230px!important}.suspect{min-height:145px;padding:8px 4px}.suspect-figure{width:68px;height:78px}.suspect-figure:before{left:24px;width:21px;height:25px}.suspect-figure:after{left:9px;width:50px;height:47px}.room-caption{font-size:10px}.suspect b{font-size:11px}.suspect small{font-size:9px}}
 </style>
 </head>
 <body>
@@ -117,13 +141,79 @@
 <div id="investigation">
  <div class="inv-head"><strong>ZERO HOUR · غرفة التحقيق</strong><span id="invStep">المرحلة 02 · الاستجواب</span></div>
  <div class="office">
-  <div class="office-scene"><div class="office-window"></div><div class="detective"></div><div class="office-title">المحقق · غرفة العمليات</div><div class="office-desk"></div></div>
+  <div class="office-scene room-wide">
+   <svg class="room-art" viewBox="0 0 1200 430" role="img" aria-label="غرفة تحقيق ليلية، المحقق خلف مكتبه وثلاثة رجال يجلسون أمامه">
+    <defs>
+     <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#26394a"/><stop offset="1" stop-color="#101a25"/></linearGradient>
+     <linearGradient id="desk" x2="0" y2="1"><stop stop-color="#a47b50"/><stop offset=".22" stop-color="#5d402b"/><stop offset="1" stop-color="#211811"/></linearGradient>
+     <linearGradient id="suit" x2="1"><stop stop-color="#111923"/><stop offset=".5" stop-color="#53606a"/><stop offset="1" stop-color="#111923"/></linearGradient>
+     <linearGradient id="coat" x2="1"><stop stop-color="#0c131c"/><stop offset=".5" stop-color="#394653"/><stop offset="1" stop-color="#0c131c"/></linearGradient>
+     <filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
+    </defs>
+    <rect width="1200" height="430" fill="url(#wall)"/>
+    <rect x="425" y="28" width="350" height="160" rx="5" fill="#0a121c" stroke="#8e7959" stroke-width="10"/>
+    <rect x="440" y="42" width="320" height="132" fill="#34495a"/>
+    <path d="M600 42V174M440 108H760" stroke="#111c27" stroke-width="9"/>
+    <circle cx="520" cy="77" r="26" fill="#d4c29b" opacity=".13"/><circle cx="690" cy="65" r="17" fill="#d4c29b" opacity=".1"/>
+    <rect x="45" y="45" width="245" height="245" fill="#101a24" stroke="#6e5b43" stroke-width="8"/>
+    <path d="M68 90H266M68 165H266M68 240H266" stroke="#8e7959" stroke-width="5"/>
+    <path d="M83 85v-32h45v32M150 160v-49h42v49M218 235v-55h28v55" fill="#b89a67" opacity=".55"/>
+    <rect x="930" y="45" width="225" height="245" fill="#101a24" stroke="#6e5b43" stroke-width="8"/>
+    <path d="M952 90H1132M952 165H1132M952 240H1132" stroke="#8e7959" stroke-width="5"/>
+    <rect x="0" y="290" width="1200" height="140" fill="#111922"/>
+    <path d="M0 310H1200" stroke="#5c4935" stroke-width="5"/>
+    <!-- suspects seated facing the investigator -->
+    <g transform="translate(205 188)">
+     <ellipse cx="0" cy="175" rx="92" ry="18" fill="#000" opacity=".45" filter="url(#shadow)"/>
+     <path d="M-70 112Q-85 48-43 22H43Q85 48 70 112L92 168H-92Z" fill="#26313c" stroke="#697887" stroke-width="3"/>
+     <path d="M-42 43Q0 25 42 43L58 140H-58Z" fill="#273746"/>
+     <ellipse cy="0" rx="35" ry="43" fill="#a8795d"/><path d="M-36 -9Q-35 -52 0 -48Q39 -48 37 -7L22 -22Q0 -34 -23 -18Z" fill="#17191d"/>
+     <path d="M-17 8Q0 17 17 8" fill="none" stroke="#4b2924" stroke-width="3"/>
+    </g>
+    <g transform="translate(410 200)">
+     <ellipse cx="0" cy="165" rx="86" ry="17" fill="#000" opacity=".42" filter="url(#shadow)"/>
+     <path d="M-68 100Q-82 40-40 20H40Q82 40 68 100L88 160H-88Z" fill="#3c302d" stroke="#8a7564" stroke-width="3"/>
+     <path d="M-38 35Q0 22 38 35L55 135H-55Z" fill="#574640"/>
+     <ellipse cy="0" rx="34" ry="42" fill="#bd8b6d"/><path d="M-35 -10Q-32 -50 0 -46Q37 -45 36 -4L21 -20Q-3 -31 -23 -15Z" fill="#29201d"/>
+     <path d="M-16 8Q0 13 16 8" fill="none" stroke="#5c3028" stroke-width="3"/>
+    </g>
+    <g transform="translate(790 200)">
+     <ellipse cx="0" cy="165" rx="86" ry="17" fill="#000" opacity=".42" filter="url(#shadow)"/>
+     <path d="M-68 100Q-82 40-40 20H40Q82 40 68 100L88 160H-88Z" fill="#26352e" stroke="#758374" stroke-width="3"/>
+     <path d="M-38 35Q0 22 38 35L55 135H-55Z" fill="#354b40"/>
+     <ellipse cy="0" rx="34" ry="42" fill="#986d55"/><path d="M-35 -10Q-32 -50 0 -46Q37 -45 36 -4L21 -20Q-3 -31 -23 -15Z" fill="#171a17"/>
+     <path d="M-16 8Q0 13 16 8" fill="none" stroke="#4b2924" stroke-width="3"/>
+    </g>
+    <g transform="translate(995 188)">
+     <ellipse cx="0" cy="175" rx="92" ry="18" fill="#000" opacity=".45" filter="url(#shadow)"/>
+     <path d="M-70 112Q-85 48-43 22H43Q85 48 70 112L92 168H-92Z" fill="#30313c" stroke="#7c7585" stroke-width="3"/>
+     <path d="M-42 43Q0 25 42 43L58 140H-58Z" fill="#423c4a"/>
+     <ellipse cy="0" rx="35" ry="43" fill="#c08d6b"/><path d="M-36 -9Q-35 -52 0 -48Q39 -48 37 -7L22 -22Q0 -34 -23 -18Z" fill="#30231e"/>
+     <path d="M-17 8Q0 17 17 8" fill="none" stroke="#542d27" stroke-width="3"/>
+    </g>
+    <!-- investigator seated behind the desk -->
+    <g transform="translate(600 185)">
+     <ellipse cx="0" cy="170" rx="108" ry="18" fill="#000" opacity=".45" filter="url(#shadow)"/>
+     <path d="M-82 125Q-95 35-45 18H45Q95 35 82 125L110 165H-110Z" fill="url(#coat)" stroke="#82909a" stroke-width="3"/>
+     <path d="M-31 23L0 84L31 23L17 140H-17Z" fill="#d4c8ad"/>
+     <ellipse cy="-13" rx="39" ry="45" fill="#a97b60"/>
+     <path d="M-42 -24Q-37 -68 0 -65Q43 -63 42 -18L25 -34Q0 -45 -28 -30Z" fill="#15191f"/>
+     <path d="M-18 -4Q0 4 18 -4" fill="none" stroke="#4a2925" stroke-width="3"/>
+     <path d="M-118 80Q-160 100-165 145M118 80Q160 100 165 145" fill="none" stroke="#202a35" stroke-width="24" stroke-linecap="round"/>
+    </g>
+    <path d="M90 330H1110L1160 430H40Z" fill="url(#desk)" stroke="#c09a65" stroke-width="5"/>
+    <rect x="520" y="307" width="160" height="22" rx="4" fill="#111b25" stroke="#b99863" stroke-width="3"/>
+    <rect x="545" y="296" width="110" height="12" rx="2" fill="#c4a36e"/>
+    <text x="600" y="404" text-anchor="middle" fill="#f0d7a8" font-size="18" font-family="Arial">غرفة التحقيق · ZERO HOUR</text>
+   </svg>
+   <div class="room-caption">المحقق خلف المكتب · ثلاثة مشتبهين أمامه</div>
+  </div>
   <div id="suspectArea">
-   <div class="suspect-prompt">ثلاثة أشخاص · ثلاث روايات · اختر أول من ستواجهه</div>
+   <div class="suspect-prompt">ملفات المشتبهين · اختاري ملف الرجل الذي تريدين استجوابه</div>
    <div class="suspects">
-    <button class="suspect" data-suspect="0"><span class="suspect-figure"></span><b>المشتبه الأول</b><small>ملف الشخص · 01</small></button>
-    <button class="suspect" data-suspect="1" disabled><span class="suspect-figure"></span><b>المشتبه الثاني</b><small>ملف الشخص · 02</small></button>
-    <button class="suspect" data-suspect="2" disabled><span class="suspect-figure"></span><b>المشتبه الثالث</b><small>ملف الشخص · 03</small></button>
+    <button class="suspect" data-suspect="0"><span class="suspect-figure portrait-one"></span><b>المشتبه الأول</b><small>اضغطي لفتح الملف</small></button>
+    <button class="suspect" data-suspect="1" disabled><span class="suspect-figure portrait-two"></span><b>المشتبه الثاني</b><small>ينتظر دوره</small></button>
+    <button class="suspect" data-suspect="2" disabled><span class="suspect-figure portrait-three"></span><b>المشتبه الثالث</b><small>ينتظر دوره</small></button>
    </div>
   </div>
   <div id="interrogation">
@@ -191,6 +281,7 @@ function draw(){
  const near=clues.find(c=>!found.has(c.id)&&Math.hypot(c.x-player.x,c.y-player.y)<58);interact.disabled=!near;interact.textContent=near?'فحص':'اقترب';
  requestAnimationFrame(draw);
 }
+let audioCtx;function playCue(kind='open'){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const now=audioCtx.currentTime;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.setValueAtTime(kind==='close'?520:kind==='finish'?390:660,now);osc.frequency.exponentialRampToValueAtTime(kind==='close'?240:kind==='finish'?180:880,now+.12);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.055,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+.17);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+.18)}catch(e){}}
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
 function update(){if(!started)return;const speed=3.2;player.x=Math.max(-250,Math.min(1550,player.x+move.x*speed));player.y=Math.max(-250,Math.min(1250,player.y+move.y*speed));cam.x=player.x;cam.y=player.y}
 function loop(){update();requestAnimationFrame(loop)}loop();
@@ -215,10 +306,13 @@ const interrogationData=[
 let activeSuspect=-1,questionIndex=0,completedSuspects=new Set();
 const suspectNames=['الأول','الثاني','الثالث'];
 function openSuspect(index){
- activeSuspect=index;questionIndex=0;
- document.getElementById('suspectArea').style.display='none';
+ if(index!==completedSuspects.size)return;
+ activeSuspect=index;questionIndex=0;playCue('open');
+ document.getElementById('suspectArea').style.display='block';
  document.getElementById('interrogation').style.display='block';
+ const file=document.getElementById('interrogation');file.classList.remove('file-open');void file.offsetWidth;file.classList.add('file-open');
  document.getElementById('suspectHeading').textContent='استجواب المشتبه '+suspectNames[index];
+ document.querySelectorAll('[data-suspect]').forEach(btn=>btn.style.display=Number(btn.dataset.suspect)===index?'none':'');
  showQuestion();
 }
 function showQuestion(){
@@ -232,17 +326,17 @@ function showQuestion(){
 document.querySelectorAll('[data-suspect]').forEach(btn=>btn.addEventListener('click',()=>openSuspect(Number(btn.dataset.suspect))));
 document.getElementById('questionNext').onclick=()=>{if(questionIndex<interrogationData[activeSuspect].length-1){questionIndex++;showQuestion()}};
 document.getElementById('finishSuspect').onclick=()=>{
- completedSuspects.add(activeSuspect);
+ completedSuspects.add(activeSuspect);playCue('finish');
  const finished=document.querySelector('[data-suspect="'+activeSuspect+'"]');
- finished.disabled=true;finished.setAttribute('aria-label','اكتمل الاستجواب');
- finished.querySelector('small').textContent='اكتمل الاستجواب';
+ finished.disabled=true;finished.style.display='';finished.setAttribute('aria-label','اكتمل الاستجواب');
+ finished.querySelector('small').textContent='اكتمل · أُغلق الملف';
  document.getElementById('interrogation').style.display='none';
+ document.querySelectorAll('[data-suspect]').forEach(btn=>btn.style.display='');
  const nextIndex=[0,1,2].find(i=>!completedSuspects.has(i));
  if(nextIndex!==undefined){
   const next=document.querySelector('[data-suspect="'+nextIndex+'"]');
-  next.disabled=false;
-  openSuspect(nextIndex);
-  toast('انتهى الاستجواب · انتقل التحقيق إلى المشتبه '+suspectNames[nextIndex]);
+  next.disabled=false;next.querySelector('small').textContent='اضغطي لفتح الملف';
+  toast('أُغلق الملف الأول. اختاري المشتبه التالي لفتح ملفه.');
  }else{
   document.getElementById('suspectArea').style.display='none';
   document.getElementById('contradiction').style.display='block';
