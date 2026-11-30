@@ -53,7 +53,7 @@
 .office-title{position:absolute;z-index:3;bottom:34px;left:0;right:0;text-align:center;color:#e1c48e;font-size:11px;letter-spacing:2px}
 .suspects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
 .suspect{border:1px solid #566575;border-radius:12px;background:linear-gradient(145deg,#1a2938,#0d151f);color:#f0eadf;padding:12px 8px;min-height:128px;text-align:center}
-.suspect:active{border-color:#e4c68e}.suspect-figure{display:block;margin:0 auto 8px;width:44px;height:52px;position:relative}
+.suspect:active{border-color:#e4c68e}.suspect:disabled{opacity:.38;filter:saturate(.5)}.suspect-figure{display:block;margin:0 auto 8px;width:44px;height:52px;position:relative}
 .suspect-figure:before{content:"";position:absolute;top:0;left:13px;width:18px;height:18px;border-radius:50%;background:#101820;border:1px solid #9e8a6b}
 .suspect-figure:after{content:"";position:absolute;bottom:0;left:4px;width:36px;height:34px;background:linear-gradient(90deg,#0a1118,#46515a,#0a1118);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
 .suspect b{display:block;color:#e4c68e;font-size:13px}.suspect small{color:#aab7c2;font-size:10px}
@@ -88,8 +88,8 @@
    <div style="text-align:center;color:#d9e0e6;margin:14px 0 4px;font-size:13px">اختر الشخص الذي تريد استجوابه</div>
    <div class="suspects">
     <button class="suspect" data-suspect="0"><span class="suspect-figure"></span><b>المشتبه الأول</b><small>كان في محيط الحي</small></button>
-    <button class="suspect" data-suspect="1"><span class="suspect-figure"></span><b>المشتبه الثاني</b><small>لديه صلة بالمبنى</small></button>
-    <button class="suspect" data-suspect="2"><span class="suspect-figure"></span><b>المشتبه الثالث</b><small>شوهد قرب الموقع</small></button>
+    <button class="suspect" data-suspect="1" disabled><span class="suspect-figure"></span><b>المشتبه الثاني</b><small>لديه صلة بالمبنى</small></button>
+    <button class="suspect" data-suspect="2" disabled><span class="suspect-figure"></span><b>المشتبه الثالث</b><small>شوهد قرب الموقع</small></button>
    </div>
   </div>
   <div id="interrogation"><h3 id="suspectHeading">استجواب المشتبه الأول</h3><div id="questionText"></div><div id="answerText"></div><div class="inv-actions"><button id="questionNext">السؤال التالي</button><button class="secondary" id="finishSuspect" style="display:none">التالي · المشتبه التالي</button></div></div>
@@ -172,7 +172,7 @@ function openSuspect(index){activeSuspect=index;questionIndex=0;document.getElem
 function showQuestion(){const item=interrogationData[activeSuspect][questionIndex];document.getElementById('questionText').textContent='السؤال '+(questionIndex+1)+' · '+item.q;document.getElementById('answerText').textContent='الإجابة: '+item.a;document.getElementById('questionNext').style.display=questionIndex===0?'inline-block':'none';document.getElementById('finishSuspect').style.display=questionIndex===1?'inline-block':'none';}
 document.querySelectorAll('[data-suspect]').forEach(btn=>btn.addEventListener('click',()=>openSuspect(Number(btn.dataset.suspect))));
 document.getElementById('questionNext').onclick=()=>{questionIndex=1;showQuestion()};
-document.getElementById('finishSuspect').onclick=()=>{completedSuspects.add(activeSuspect);document.getElementById('interrogation').style.display='none';document.getElementById('suspectArea').style.display='block';const btn=document.querySelector('[data-suspect="'+activeSuspect+'"]');btn.disabled=true;btn.style.opacity='.42';btn.querySelector('small').textContent='اكتمل الاستجواب';if(completedSuspects.size===3){document.getElementById('suspectArea').style.display='none';document.getElementById('contradiction').style.display='block';document.getElementById('invStep').textContent='المرحلة 03 · مراجعة التناقضات'}};
+document.getElementById('finishSuspect').onclick=()=>{completedSuspects.add(activeSuspect);document.getElementById('interrogation').style.display='none';document.getElementById('suspectArea').style.display='block';const btn=document.querySelector('[data-suspect="'+activeSuspect+'"]');btn.disabled=true;btn.style.opacity='.42';btn.querySelector('small').textContent='اكتمل الاستجواب';const nextBtn=document.querySelector('[data-suspect="'+(activeSuspect+1)+'"]');if(nextBtn)nextBtn.disabled=false;if(completedSuspects.size===3){document.getElementById('suspectArea').style.display='none';document.getElementById('contradiction').style.display='block';document.getElementById('invStep').textContent='المرحلة 03 · مراجعة التناقضات'}};
 document.getElementById('reviewClues').onclick=()=>{document.getElementById('contradiction').querySelector('p').textContent='الأدلة المسجلة: '+clues.filter(c=>found.has(c.id)).map(c=>c.name).join(' · ')+'. قارن هذه الأدلة مع الإجابات الثلاث قبل اتخاذ قرارك.';document.getElementById('reviewClues').textContent='تمت مراجعة الأدلة'};
 window.addEventListener('resize',resize);
 })();
