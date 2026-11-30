@@ -2165,6 +2165,7 @@ document.body.appendChild(r00Curtain);
  document.body.appendChild(layer);
  const scenes=[
   {tag:'ROOM 00 · FINAL FILE',title:'الملف الذي انتظرتموه',text:'وصلتم إلى آخر الخيوط… بقي كشف الحقيقة.',image:()=>'https://oss.turtlenoir.com/blog/mystery_dossier_cover.jpg'},
+  {tag:'الخيط الأول · الممر المخفي',title:'الطريق الذي لم يكن موجودًا',text:'الممر خلف البئر يصل إلى مخزن متجر سالم… الاختفاءات الثلاثة مرتبطة بطريق واحد.',image:()=>D[3].places.find(p=>p.id==='lastHouse')?.pic||D[3].image},
   {tag:'ملف القضية · لحظة الكشف',title:'حان وقت كشف الأسماء',text:'سالم · نبيل · صالح — ثلاثة أسماء، وثلاث روايات.',image:()=>D[0].image},
   {tag:'انكشاف الحقيقة · الملف الأول',title:'سالم — صاحب الخطة',text:'سالم دبّر اختطاف النساء الثلاث، واستخدم الممر القديم لإخفائهن… والأسطورة كانت ستارًا لجريمته.',image:()=>people.find(p=>p.id==='salem')?.photo||D[3].image},
   {tag:'الخيط الثاني · ما أخفاه السجل',title:'نبيل — ما أخفاه السجل',text:'نبيل ساعد سالم وأخفى زيارة هدى من السجل. صمته كشف تورطه.',image:()=>people.find(p=>p.id==='nael')?.photo||D[3].image},
@@ -2181,7 +2182,7 @@ document.body.appendChild(r00Curtain);
   byId('r00Back').style.display=index>=1?'inline-flex':'none';
   byId('r00Back').disabled=index<=0;
   byId('r00Back').setAttribute('aria-label','العودة إلى الصفحة السابقة');byId('r00Back').textContent='';
-  const cinemaTransition=['suspect-salem','suspect-nael','suspect-rafed'][index-2]||'';
+  const cinemaTransition=['passage-reveal','suspect-salem','suspect-nael','suspect-rafed'][index-2]||'';
   layer.classList.remove('passage-reveal','suspect-salem','suspect-nael','suspect-rafed');
   const transitionImage=byId('r00Image');
   transitionImage.style.animation='none';void transitionImage.offsetWidth;
@@ -2197,7 +2198,7 @@ document.body.appendChild(r00Curtain);
   }
   byId('r00Image').style.backgroundImage='url("'+scene.image()+'")';
   byId('r00Image').innerHTML=scene.prelude?'<div class="r00-clue-inspect"><button type="button" id="r00InspectClue">افحص آخر دليل</button><div id="r00ClueStatus">افحص العلامة التي ظهرت على الدليل</div></div>':scene.rescue?'<div class="rescue-photo-actions" id="r00RescueSet"><button type="button" class="rescue-door-action" id="r00Knock">اضغط على الباب</button><div class="rescue-action-status" id="r00ActionStatus" aria-live="polite"></div><div class="rescue-open-light"></div></div>':scene.secret?'<div class="secret-photo-actions" id="r00SecretSet"><button type="button" class="secret-object drawer-object" data-secret="drawer"><span>درج حديدي</span></button><button type="button" class="secret-object ledger-object" data-secret="ledger" disabled><span>سجل قديم</span></button><button type="button" class="secret-object map-object" data-secret="map" disabled><span>خريطة الممر</span></button><button type="button" class="secret-object file-object" data-secret="file" disabled><span>ملف 009</span></button><div class="secret-action-status" id="r00SecretStatus">اسحب الدرج الحديدي</div></div>':'';
-  if(index===1){
+  if(index===2){
    const reveal=document.createElement('div');
    reveal.className='r00-name-reveal';
    reveal.innerHTML='<span>ROOM 00 · لحظة الكشف</span><strong>حان وقت كشف الأسماء</strong>';
@@ -2212,7 +2213,7 @@ document.body.appendChild(r00Curtain);
   byId('r00Extra').innerHTML=scene.stamp?'<div class="stamp">CASE CLOSED · 001</div>':'';
   byId('r00Progress').style.width=((index+1)/scenes.length*100)+'%';
   byId('r00Next').disabled=!!(scene.rescue||scene.secret||scene.prelude);
-  byId('r00Next').textContent=['افتح الملف ←','ابدأ الكشف ←','اكشف الخيط الأول ←','افتح ملف سالم ←','افتح ملف نبيل ←','افتح ملف صالح ←','تابع بعد فتح الباب ←','اكشف الحقيقة الأخيرة ←'][index]||'اختم القضية نهائيًا';
+  byId('r00Next').textContent=['افتح الملف ←','اكشف الخيط الأول ←','حان وقت كشف الأسماء ←','افتح ملف سالم ←','افتح ملف نبيل ←','افتح ملف صالح ←','تابع بعد فتح الباب ←','اكشف الحقيقة الأخيرة ←'][index]||'اختم القضية نهائيًا';
   byId('r00Close').style.display=index===0?'':'none';
  }
  function close(){
@@ -2284,7 +2285,7 @@ document.body.appendChild(r00Curtain);
 
  });
  byId('r00Next').addEventListener('click',()=>{
-  if(index===1){
+  if(index===2){
    byId('r00Next').disabled=true;layer.classList.add('r00-blackout-transition');
    setTimeout(()=>{index=2;draw();layer.classList.remove('r00-blackout-transition');layer.classList.add('r00-blackout-reveal');setTimeout(()=>layer.classList.remove('r00-blackout-reveal'),1800);},1650);
    return;
