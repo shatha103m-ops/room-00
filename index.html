@@ -1711,6 +1711,7 @@ function updateTabs(){
 function allCasePlaces(){return D[1]?.places||[]}
 function renderPlaces(){
  const grid=$('placeGrid');grid.innerHTML='';$('placeDetail').innerHTML='';
+ grid.parentNode?.querySelector('.place-jump-nav')?.remove();
  grid.classList.add('place-door-grid');
  const nav=document.createElement('div');nav.className='place-jump-nav';nav.setAttribute('aria-label','التنقل بين مواقع التفتيش');
  allCasePlaces().forEach((p,index)=>{
