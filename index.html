@@ -1996,14 +1996,14 @@ document.body.appendChild(r00Curtain);
  </div>`;
  document.body.appendChild(layer);
  const scenes=[
-  {tag:'ROOM 00 · FINAL FILE',title:'الملف الذي انتظرتموه',text:'اكتمل التحقيق. كل أثر قاد إلى مكان، وكل تناقض قاد إلى صاحبه. لم يبقَ إلا كشف الحقيقة كاملة.',image:()=>'https://oss.turtlenoir.com/blog/mystery_dossier_cover.jpg'},
-  {tag:'ROOM 00 · FIELD REVIEW',title:'لحظة أيها المحقق…',text:'قبل إغلاق الملف، راجع آخر دليل. هناك تفصيل صغير لم يتطابق مع بقية الأدلة.',image:()=>'https://detektivnastolki.ru/assets/hero-slide-4.png',prelude:true},
-  {tag:'THE HIDDEN PASSAGE',title:'الطريق الذي لم يكن موجودًا',text:'الممر يبدأ خلف البئر، ويمتد إلى المخزن السفلي المتصل بمستودع متجر الحلوى. لم تكن الاختفاءات حوادث منفصلة؛ كان هناك طريق واحد أخفى أثر النساء الثلاث.',image:()=>D[3].places.find(p=>p.id==='lastHouse')?.pic||D[3].image},
-  {tag:'IDENTITY CONFIRMED',title:'سالم — صاحب الخطة',text:'سالم، صاحب متجر الحلوى، هو من دبّر اختطاف مريم وهدى وليلى. استخدم الممر القديم لنقلهن إلى المخزن السفلي، واستغل معرفته بعادات القرية ومواعيد خروج النساء ليبقى بعيدًا عن الشبهات.',image:()=>people.find(p=>p.id==='salem')?.photo||D[3].image},
-  {tag:'THE ACCOMPLICE',title:'نبيل — ما أخفاه السجل',text:'نبيل ساعد سالم. أعطى هدى مهدئًا، ثم أخفى زيارتها من السجل خوفًا من انكشافه. لم يكن يعرف الخطة كاملة، لكنه أخفى جزءًا حاسمًا من الحقيقة.',image:()=>people.find(p=>p.id==='nael')?.photo||D[3].image},
-  {tag:'THE SILENT SECRET',title:'صالح — توقيع قديم',text:'صالح أخفى وجود الممر ووقّع على إغلاق بابه قديمًا، ثم كذب لحماية سمعته. لم يكن شريكًا في خطة الخطف، لكنه أخفى الحقيقة التي كان يجب أن يكشفها.',image:()=>people.find(p=>p.id==='rafed')?.photo||D[3].image},
-  {tag:'THE RESCUE',title:'عاجل: المحقق يفتح الباب وينقذ النساء الثلاث',text:'وصل المحقق إلى الباب الأخير. لم يعد يراقب ما يحدث من بعيد؛ أمسك بالمقبض وفتح الباب بنفسه، لتظهر مريم وهدى وليلى على قيد الحياة. خرجن من الممر إلى الأمان، وانتهت مطاردة الخوف أخيرًا.',image:()=>'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/71/41/b5/caption.jpg?h=1800&s=1&w=2400',rescue:true},
-  {tag:'THE FINAL TRUTH',title:'لم يكن هناك وحش',text:'مع طلوع الشمس انكشفت قرية الأون كما هي… لا خرافة ولا وحش يختطف أهلها. كان سالم يختبئ خلف حكاية الأسطورة، ويستخدم الممر القديم ليخفي جريمته. نبيل اختار الصمت والتستر، وصالح أخفى الحقيقة خوفًا على سمعته.\n\nلكن هذه المرة لم تعد القرية تصدّق الخوف؛ عادت مريم وهدى وليلى إلى أهلهن، وسقطت الحكاية التي أخفت الجريمة طويلًا. لم تنتصروا على وحش… بل كشفتم إنسانًا ظن أن أسراره ستبقى مدفونة إلى الأبد.',image:()=>'https://resource.myaiart.io/myaiart/generated/image/f4c797323f0447368aef9bcd1e634302.jpg',stamp:true}
+  {tag:'ROOM 00 · FINAL FILE',title:'الملف الذي انتظرتموه',text:'وصلتم إلى آخر الخيوط… بقي كشف الحقيقة.',image:()=>'https://oss.turtlenoir.com/blog/mystery_dossier_cover.jpg'},
+  {tag:'ROOM 00 · FIELD REVIEW',title:'لحظة أيها المحقق…',text:'تفصيل واحد لا يزال ناقصًا… افحص آخر دليل.',image:()=>'https://detektivnastolki.ru/assets/hero-slide-4.png',prelude:true},
+  {tag:'THE HIDDEN PASSAGE',title:'الطريق الذي لم يكن موجودًا',text:'الممر خلف البئر يصل إلى مخزن متجر سالم… الاختفاءات الثلاثة مرتبطة بطريق واحد.',image:()=>D[3].places.find(p=>p.id==='lastHouse')?.pic||D[3].image},
+  {tag:'IDENTITY CONFIRMED',title:'سالم — صاحب الخطة',text:'سالم دبّر اختطاف النساء الثلاث، واستخدم الممر القديم لإخفائهن… والأسطورة كانت ستارًا لجريمته.',image:()=>people.find(p=>p.id==='salem')?.photo||D[3].image},
+  {tag:'THE ACCOMPLICE',title:'نبيل — ما أخفاه السجل',text:'نبيل ساعد سالم وأخفى زيارة هدى من السجل. صمته كشف تورطه.',image:()=>people.find(p=>p.id==='nael')?.photo||D[3].image},
+  {tag:'THE SILENT SECRET',title:'صالح — توقيع قديم',text:'صالح أخفى الممر ومحضر إغلاقه… خوفًا على سمعته، لا لأنه شارك في الخطف.',image:()=>people.find(p=>p.id==='rafed')?.photo||D[3].image},
+  {tag:'THE RESCUE',title:'عاجل: المحقق يفتح الباب وينقذ النساء الثلاث',text:'فتح المحقق الباب… مريم وهدى وليلى على قيد الحياة! خرجن إلى الأمان، وانتهى الاختفاء.',image:()=>'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/71/41/b5/caption.jpg?h=1800&s=1&w=2400',rescue:true},
+  {tag:'THE FINAL TRUTH',title:'لم يكن هناك وحش',text:'لم يكن هناك وحش… سالم اختبأ خلف الأسطورة، ونبيل تستّر عليه، وصالح أخفى الممر. عادت النساء إلى أهلهن، وانكشفت الحقيقة.',image:()=>'https://resource.myaiart.io/myaiart/generated/image/f4c797323f0447368aef9bcd1e634302.jpg',stamp:true}
  ];
  let index=0,rescueStep=0,cluePhase=0;
  const byId=id=>document.getElementById(id);
@@ -2058,10 +2058,10 @@ document.body.appendChild(r00Curtain);
   teaser.innerHTML=`
    <div style="color:#c69a58;font-size:10px;letter-spacing:3px;font-weight:700;margin-bottom:12px">ROOM 00 · CASE 001</div>
    <h3 style="color:#f5d49e;font-size:clamp(21px,5vw,29px);margin:0 0 14px">انتصار الحقيقة… وأُغلقت القضية</h3>
-   <p style="color:#fff7ec;line-height:2.1;font-size:14px;margin:0 auto 18px;max-width:620px">لم تكتفوا بتجميع الأدلة؛ تتبعتم الطريق حتى نهايته، وواجهتم أصحاب الأسرار، ثم فتحتم الباب بأيديكم وأعدتم مريم وهدى وليلى إلى أهلهن.</p>
+   <p style="color:#fff7ec;line-height:2;font;font-size:14px;margin:0 auto 16px;max-width:620px">كشفتم الطريق، عرفتم الجاني، وأعدتم النساء الثلاث إلى الأمان.</p>
    <button type="button" id="r00RevealTruth" class="gold" style="width:100%;margin:10px 0 8px;padding:14px">الحقيقة ظهرت</button>
    <div id="r00TruthReveal" style="display:none;opacity:0;transform:translateY(12px);transition:opacity .8s,transform .8s">
-    <p style="color:#fff7ec;line-height:2.1;font-size:14px;margin:0 auto;max-width:620px">لم يكن هناك وحش. كان هناك إنسان اختبأ خلف الأسطورة، وقرية استعادت شجاعتها حين قررت أن تواجه الحقيقة.</p>
+    <p style="color:#fff7ec;line-height:2;font-size:14px;margin:0 auto 16px;max-width:620px">لم يكن وحشًا… بل إنسان ظن أن الحقيقة ستبقى مدفونة.</p>
     <button type="button" id="r00LightsOut" class="r00-lights-arrow" aria-label="إطفاء الأنوار" title="إطفاء الأنوار">←</button>
    </div>
    <div id="r00FinalBlackout" aria-live="polite">
