@@ -161,6 +161,14 @@
 .suspect small{color:#c2b69f!important}
 @media(max-width:560px){.room-wide{height:245px!important;min-height:245px!important}.suspect-figure{height:118px!important}.suspect{padding:7px 4px 10px!important}}
 
+
+/* ZERO HOUR refinements: auto-pickup, standing anonymous suspect portraits, question navigation */
+#interact{display:none!important}
+.suspect-figure{display:block!important;width:100%!important;height:clamp(150px,27vw,225px)!important;object-fit:cover!important;object-position:center 20%!important;border-radius:9px!important;filter:brightness(.66) contrast(1.18) saturate(.62)!important;border:1px solid #8b7654!important;background:#070c12!important}
+.suspect{overflow:hidden!important}
+#questionPrev,#questionNext,#finishSuspect{min-width:112px}
+#questionPrev{background:transparent!important;color:#e4c68e!important}
+@media(max-width:560px){.suspect-figure{height:155px!important}.inv-actions{gap:7px}.inv-actions button{padding:10px 13px}}
 </style>
 </head>
 <body>
@@ -193,15 +201,15 @@
   <div id="suspectArea">
    <div class="suspect-prompt">ملفات المشتبهين · اختاري ملف الرجل الذي تريدين استجوابه</div>
    <div class="suspects">
-    <button class="suspect" data-suspect="0"><img class="suspect-figure portrait-one" src="https://images.pexels.com/photos/14599188/pexels-photo-14599188.jpeg?auto=compress&cs=tinysrgb&w=600" alt="صورة المشتبه الأول" loading="lazy"><b>المشتبه الأول</b><small>اضغطي لفتح ملف الاستجواب</small></button>
-    <button class="suspect" data-suspect="1" disabled><img class="suspect-figure portrait-two" src="https://images.pexels.com/photos/12912940/pexels-photo-12912940.jpeg?auto=compress&cs=tinysrgb&w=600" alt="صورة المشتبه الثاني" loading="lazy"><b>المشتبه الثاني</b><small>ينتظر دوره</small></button>
-    <button class="suspect" data-suspect="2" disabled><img class="suspect-figure portrait-three" src="https://images.pexels.com/photos/8727528/pexels-photo-8727528.jpeg?auto=compress&cs=tinysrgb&w=600" alt="صورة المشتبه الثالث" loading="lazy"><b>المشتبه الثالث</b><small>ينتظر دوره</small></button>
+    <button class="suspect" data-suspect="0"><img class="suspect-figure portrait-one" src="https://images.pexels.com/photos/17325459/pexels-photo-17325459.jpeg?auto=compress&cs=tinysrgb&w=900" alt="صورة المشتبه الأول" loading="lazy"><b>المشتبه الأول</b><small>اضغطي لفتح ملف الاستجواب</small></button>
+    <button class="suspect" data-suspect="1" disabled><img class="suspect-figure portrait-two" src="https://images.pexels.com/photos/1291699/pexels-photo-1291699.jpeg?auto=compress&cs=tinysrgb&w=900" alt="صورة المشتبه الثاني" loading="lazy"><b>المشتبه الثاني</b><small>ينتظر دوره</small></button>
+    <button class="suspect" data-suspect="2" disabled><img class="suspect-figure portrait-three" src="https://images.pexels.com/photos/5820049/pexels-photo-5820049.jpeg?auto=compress&cs=tinysrgb&w=900" alt="صورة المشتبه الثالث" loading="lazy"><b>المشتبه الثالث</b><small>ينتظر دوره</small></button>
    </div>
   </div>
   <div id="interrogation">
    <div class="interrogation-top"><h3 id="suspectHeading">استجواب المشتبه الأول</h3><span id="questionCount">السؤال 1 من 2</span></div>
    <div id="questionText"></div><div id="answerText"></div>
-   <div class="inv-actions"><button id="questionNext">السؤال التالي</button><button class="secondary" id="finishSuspect" style="display:none">إنهاء الاستجواب</button></div>
+   <div class="inv-actions"><button class="secondary" id="questionPrev" style="display:none">رجوع للسابق</button><button id="questionNext">التالي</button><button class="secondary" id="finishSuspect" style="display:none">إنهاء الاستجواب</button></div>
   </div>
   <div id="contradiction"><h2>انتهت الاستجوابات</h2><p>انتهت المواجهات الثلاث. اجمع ما سمعته مع الأدلة التي عثرت عليها في الحي، فالتفاصيل الصغيرة قد تكشف التناقض.</p><button class="primary" id="reviewClues">مراجعة الأدلة والأقوال</button><div id="clueReview"></div></div>
  </div>
@@ -343,22 +351,37 @@ function draw(){
  ctx.fillStyle='#080d12';ctx.beginPath();ctx.ellipse(0,-27,13,3.5,0,0,Math.PI*2);ctx.fill();ctx.fillRect(-8,-33,16,7);
  ctx.strokeStyle='#5c5140';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-8,-27);ctx.lineTo(8,-27);ctx.stroke();
  ctx.restore();
- const near=clues.find(c=>!found.has(c.id)&&Math.hypot(c.x-player.x,c.y-player.y)<58);interact.disabled=!near;interact.textContent=near?'فحص':'اقترب';
+ interact.disabled=true;interact.textContent='جمع تلقائي';
  requestAnimationFrame(draw);
 }
 let audioCtx;function playCue(kind='open'){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const now=audioCtx.currentTime;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.setValueAtTime(kind==='close'?520:kind==='finish'?390:660,now);osc.frequency.exponentialRampToValueAtTime(kind==='close'?240:kind==='finish'?180:880,now+.12);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.055,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+.17);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+.18)}catch(e){}}
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
-function update(){if(!started)return;const speed=3.2;player.x=Math.max(-250,Math.min(1550,player.x+move.x*speed));player.y=Math.max(-250,Math.min(1250,player.y+move.y*speed));cam.x=player.x;cam.y=player.y}
+function collectClue(c){
+ if(!c||found.has(c.id))return;
+ found.add(c.id);saveProgress();
+ toast('تم جمع الدليل تلقائيًا · '+c.name);
+ document.getElementById('count').textContent=found.size+' / 3';
+ document.getElementById('missionText').textContent=found.size===3?'اكتملت مهمة التفتيش. انتقل الملف إلى غرفة التحقيق.':'واصل البحث عن الآثار المتبقية في الحي.';
+ renderEvidence();
+ if(found.size===3){interact.disabled=true;setTimeout(showInvestigation,1500)}
+}
+function update(){
+ if(!started)return;
+ const speed=3.2;
+ player.x=Math.max(-250,Math.min(1550,player.x+move.x*speed));
+ player.y=Math.max(-250,Math.min(1250,player.y+move.y*speed));
+ cam.x=player.x;cam.y=player.y;
+ const nearby=clues.find(c=>!found.has(c.id)&&Math.hypot(c.x-player.x,c.y-player.y)<42);
+ if(nearby)collectClue(nearby);
+}
 function loop(){update();requestAnimationFrame(loop)}loop();
-function inspect(){const c=clues.find(c=>!found.has(c.id)&&Math.hypot(c.x-player.x,c.y-player.y)<58);if(!c)return;found.add(c.id);saveProgress();toast('تم العثور على دليل جديد · '+c.name);document.getElementById('count').textContent=found.size+' / 3';document.getElementById('missionText').textContent=found.size===3?'اكتملت مهمة التفتيش. انتقل الملف إلى غرفة التحقيق.':'واصل البحث عن الآثار المتبقية في الحي.';renderEvidence();if(found.size===3){interact.disabled=true;setTimeout(showInvestigation,1500)}}
-interact.onclick=inspect;
 function renderEvidence(){const list=document.getElementById('evidenceList');const items=clues.filter(c=>found.has(c.id));list.innerHTML=items.length?items.map(c=>'<div class="evidence"><b>'+c.label+' — '+c.name+'</b><small>'+c.desc+'</small></div>').join(''):'لم تجمع أي دليل بعد.'}
 document.getElementById('inventoryBtn').onclick=()=>{document.getElementById('inventory').style.display='grid';renderEvidence()};document.getElementById('closeInv').onclick=()=>document.getElementById('inventory').style.display='none';
 document.getElementById('start').onclick=()=>{document.getElementById('intro').style.display='none';started=true;progressStage='explore';saveProgress();toast('المهمة 01 بدأت · ابحث عن أول أثر')};
 let joyPointer=null;function joystickMove(e){const r=joystick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=r.width*.29,len=Math.hypot(dx,dy),scale=len>max?max/len:1,px=dx*scale,py=dy*scale;stick.style.transform='translate('+px+'px,'+py+'px)';move.x=Math.max(-1,Math.min(1,px/max));move.y=Math.max(-1,Math.min(1,py/max));if(Math.abs(move.x)<.12)move.x=0;if(Math.abs(move.y)<.12)move.y=0}
 function resetJoystick(){joyPointer=null;move.x=0;move.y=0;stick.style.transform='translate(0,0)'}
 joystick.addEventListener('pointerdown',e=>{e.preventDefault();joyPointer=e.pointerId;joystick.setPointerCapture(e.pointerId);joystickMove(e)});joystick.addEventListener('pointermove',e=>{if(e.pointerId===joyPointer){e.preventDefault();joystickMove(e)}});joystick.addEventListener('pointerup',e=>{if(e.pointerId===joyPointer)resetJoystick()});joystick.addEventListener('pointercancel',resetJoystick);joystick.addEventListener('lostpointercapture',resetJoystick);
-window.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='w')move.y=-1;if(e.key==='ArrowDown'||e.key==='s')move.y=1;if(e.key==='ArrowLeft'||e.key==='a')move.x=-1;if(e.key==='ArrowRight'||e.key==='d')move.x=1;if(e.key==='e'||e.key==='Enter')inspect()});
+window.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='w')move.y=-1;if(e.key==='ArrowDown'||e.key==='s')move.y=1;if(e.key==='ArrowLeft'||e.key==='a')move.x=-1;if(e.key==='ArrowRight'||e.key==='d')move.x=1;/* الأدلة تُجمع تلقائيًا عند الاقتراب */});
 window.addEventListener('keyup',e=>{if(['ArrowUp','ArrowDown','w','s'].includes(e.key))move.y=0;if(['ArrowLeft','ArrowRight','a','d'].includes(e.key))move.x=0});
 
 function showInvestigation(){progressStage='transition';saveProgress();document.getElementById('controls').style.display='none';document.getElementById('mission').style.display='none';document.getElementById('inventoryBtn').style.display='none';document.getElementById('counter').style.display='none';document.getElementById('transition').style.display='grid';toast('اكتملت مهمة التفتيش · انتقل إلى غرفة التحقيق')}
@@ -386,9 +409,12 @@ function showQuestion(){
  document.getElementById('questionText').textContent='س: '+item.q;
  document.getElementById('answerText').textContent='الإجابة: '+item.a;
  document.getElementById('questionNext').style.display=questionIndex<interrogationData[activeSuspect].length-1?'inline-block':'none';
+ document.getElementById('questionPrev').style.display=questionIndex>0?'inline-block':'none';
+ document.getElementById('questionNext').style.display=questionIndex<interrogationData[activeSuspect].length-1?'inline-block':'none';
  document.getElementById('finishSuspect').style.display=questionIndex===interrogationData[activeSuspect].length-1?'inline-block':'none';
 }
 document.querySelectorAll('[data-suspect]').forEach(btn=>btn.addEventListener('click',()=>openSuspect(Number(btn.dataset.suspect))));
+document.getElementById('questionPrev').onclick=()=>{if(questionIndex>0){questionIndex--;showQuestion()}};
 document.getElementById('questionNext').onclick=()=>{if(questionIndex<interrogationData[activeSuspect].length-1){questionIndex++;showQuestion()}};
 document.getElementById('finishSuspect').onclick=()=>{
  completedSuspects.add(activeSuspect);saveProgress();playCue('finish');
