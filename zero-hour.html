@@ -182,7 +182,7 @@
 <div id="inventory"><div class="inv-card"><h2>حقيبة الأدلة</h2><div id="evidenceList">لم تجمع أي دليل بعد.</div><button class="close" id="closeInv">إغلاق</button></div></div>
 
 <div id="transition">
- <div class="transition-card">
+ <div class="transition-card"><button class="close" id="transitionPrev" style="margin:0 0 14px">← السابق</button>
   <div class="eyebrow">ZERO HOUR · CASE FILE 002</div>
   <h2>انتهى التفتيش</h2>
   <p>جُمعت الأدلة من موقع البلاغ.<br>الآن حان وقت مواجهة أصحاب الروايات الثلاث.<br>غرفة التحقيق بانتظارك.</p>
@@ -191,7 +191,7 @@
 </div>
 
 <div id="investigation">
- <div class="inv-head"><strong>ZERO HOUR · غرفة التحقيق</strong><span id="invStep">المرحلة 02 · الاستجواب</span></div>
+ <div class="inv-head"><button class="close" id="investigationPrev" style="margin:0">← السابق</button><strong>ZERO HOUR · غرفة التحقيق</strong><span id="invStep">المرحلة 02 · الاستجواب</span></div>
  <div class="office">
   <div class="office-scene room-wide">
    <img class="room-art" src="https://image.play.rakuten.co.jp/article/category/people/people0220.jpg?imwidth=1296" alt="محقق حقيقي يستجوب مشتبهًا به في غرفة تحقيق احترافية" loading="eager">
@@ -385,7 +385,7 @@ window.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='w')move.y=-
 window.addEventListener('keyup',e=>{if(['ArrowUp','ArrowDown','w','s'].includes(e.key))move.y=0;if(['ArrowLeft','ArrowRight','a','d'].includes(e.key))move.x=0});
 
 function showInvestigation(){progressStage='transition';saveProgress();document.getElementById('controls').style.display='none';document.getElementById('mission').style.display='none';document.getElementById('inventoryBtn').style.display='none';document.getElementById('counter').style.display='none';document.getElementById('transition').style.display='grid';toast('اكتملت مهمة التفتيش · انتقل إلى غرفة التحقيق')}
-document.getElementById('enterInvestigation').onclick=()=>{progressStage='investigation';saveProgress();document.getElementById('transition').style.display='none';document.getElementById('investigation').style.display='block';toast('بدأت المرحلة الثانية · غرفة التحقيق')};
+document.getElementById('enterInvestigation').onclick=()=>{progressStage='investigation';saveProgress();document.getElementById('transition').style.display='none';document.getElementById('investigation').style.display='block';toast('بدأت المرحلة الثانية · غرفة التحقيق')};\ndocument.getElementById('transitionPrev').onclick=()=>{progressStage='explore';saveProgress();document.getElementById('transition').style.display='none';document.getElementById('controls').style.display='flex';document.getElementById('mission').style.display='block';document.getElementById('inventoryBtn').style.display='block';document.getElementById('counter').style.display='block';toast('رجعتي إلى مرحلة التفتيش')};\ndocument.getElementById('investigationPrev').onclick=()=>{progressStage='transition';saveProgress();document.getElementById('investigation').style.display='none';document.getElementById('interrogation').style.display='none';document.getElementById('transition').style.display='grid';toast('رجعتي إلى الصفحة السابقة')};
 const interrogationData=[
  [{q:'أين كنت عند الساعة 11:48؟',a:'كنت أعبر الشارع المقابل، ولم أتوقف عند المبنى.'},{q:'هل لاحظت هاتفًا في المكان؟',a:'رأيت ضوءًا قرب الرصيف، لكنني لم أقترب منه.'}],
  [{q:'متى دخلت المبنى آخر مرة؟',a:'قبل منتصف الليل بقليل. سجل الدخول يثبت وقت مروري.'},{q:'هل تعرف صاحب الهاتف؟',a:'لا أعرفه شخصيًا، لكنني رأيته قرب المدخل.'}],
