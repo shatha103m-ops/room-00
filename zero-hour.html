@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080d15">
+<title>ZERO HOUR | ROOM 00</title>
+<style>
+:root{color-scheme:dark;--gold:#d8b779;--muted:#9ba8b7;--panel:#101a27}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d15;color:#f4f1e9;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}
+#lock{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 25%,#24364a,#080d15 65%)}
+.lock-card{width:min(420px,100%);padding:30px 24px;border:1px solid #9b8055;border-radius:20px;background:#0c1420ed;text-align:center;box-shadow:0 25px 90px #0009}
+.brand{font:800 clamp(34px,9vw,56px)/1 Arial,sans-serif;letter-spacing:5px;color:#e4c68e}.sub{font-size:11px;letter-spacing:3px;color:#91a3b5;margin:12px 0 28px}
+.lock-card p{color:#c0c9d2;line-height:1.9;font-size:14px}.lock-card input{width:100%;padding:14px;border-radius:10px;border:1px solid #45576b;background:#111e2d;color:white;text-align:center;letter-spacing:8px;font-size:22px;margin:12px 0}
+.primary{border:1px solid #e1c48d;background:linear-gradient(135deg,#d7b779,#967344);color:#10151b;padding:12px 20px;border-radius:10px;font-weight:800}.error{height:22px;color:#ff9a91;font-size:12px}
+#game{display:none;height:100%;position:relative}
+#world{display:block;width:100%;height:100%;touch-action:none;background:#17222c}
+.hud{position:absolute;z-index:2;top:12px;right:12px;left:12px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
+.hudbox{background:#08111cdd;border:1px solid #34485c;border-radius:12px;padding:10px 13px;backdrop-filter:blur(10px);max-width:65%}
+.hudbox b{display:block;color:var(--gold);font-size:12px;letter-spacing:1px}.hudbox span{display:block;color:#d7e0e7;font-size:12px;margin-top:4px}
+#counter{white-space:nowrap;text-align:center}
+#toast{position:absolute;z-index:5;top:88px;left:50%;transform:translateX(-50%);padding:11px 17px;border:1px solid #c7a66d;border-radius:10px;background:#101a27ed;color:#f6dfb3;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center;max-width:90%}
+#toast.show{opacity:1}
+#mission{position:absolute;z-index:2;bottom:16px;right:14px;max-width:min(330px,65%);background:#08111ce8;border:1px solid #34485c;border-radius:12px;padding:11px 14px}
+#mission small{color:#9ba8b7;font-size:10px;letter-spacing:2px}#mission b{display:block;color:#f0d49e;margin-top:4px;font-size:13px}
+#controls{position:absolute;z-index:4;bottom:18px;left:14px;display:flex;gap:12px;align-items:end}
+#stick{width:118px;height:118px;border:1px solid #8796a5aa;border-radius:50%;background:#101a27a8;position:relative;touch-action:none}
+#nub{position:absolute;width:48px;height:48px;border-radius:50%;background:#d8b779cc;border:2px solid #f2dfb9;left:34px;top:34px;box-shadow:0 3px 15px #0008}
+#interact{width:76px;height:76px;border-radius:50%;border:1px solid #f0d49e;background:#182638ed;color:#f4d9a7;font-size:12px;font-weight:800;box-shadow:0 6px 20px #0008}
+#interact:disabled{opacity:.45}
+#inventoryBtn{position:absolute;z-index:4;left:16px;top:84px;border:1px solid #53677c;border-radius:9px;background:#101a27e8;color:#e9d4ac;padding:9px 12px;font-size:12px}
+#inventory{position:absolute;z-index:8;inset:0;background:#050a10d9;display:none;place-items:center;padding:20px}
+.inv-card{width:min(440px,100%);max-height:80%;overflow:auto;background:#111c29;border:1px solid #8f784f;border-radius:16px;padding:20px}
+.inv-card h2{margin:0 0 12px;color:#e6c88f}.evidence{padding:12px 0;border-bottom:1px solid #344353;color:#e5e9ed;font-size:13px;line-height:1.7}.evidence small{display:block;color:#aab7c2;margin-top:3px}
+.close{margin-top:15px;background:transparent;color:#e7d1a8;border:1px solid #8f784f;border-radius:9px;padding:9px 16px}
+#intro{position:absolute;z-index:7;inset:0;background:#070d15eF;display:grid;place-items:center;padding:24px;text-align:center}
+.intro-card{max-width:470px}.intro-card h1{font-size:clamp(30px,8vw,48px);letter-spacing:4px;color:#e4c68e;margin:0}.intro-card p{color:#d0d8df;line-height:2;font-size:14px}.intro-card .primary{margin-top:12px}
+@media(min-width:800px){#controls{bottom:24px;left:24px}#stick{width:132px;height:132px}#nub{left:40px;top:40px}}
+</style>
+</head>
+<body>
+<div id="lock"><div class="lock-card"><div class="brand">ZERO HOUR</div><div class="sub">ROOM 00 · PRIVATE BUILD</div><p>هذه نسخة تجريبية خاصة أثناء التطوير.<br>أدخلي رمز الدخول للمتابعة.</p><input id="code" type="password" inputmode="numeric" maxlength="8" placeholder="•••" aria-label="رمز الدخول"><button class="primary" id="unlock">دخول اللعبة</button><div class="error" id="error"></div></div></div>
+<div id="game">
+<canvas id="world"></canvas>
+<div class="hud"><div class="hudbox"><b>ZERO HOUR</b><span>وسط المدينة · 11:48 مساءً</span></div><div class="hudbox" id="counter"><b>ملف الأدلة</b><span id="count">0 / 3</span></div></div>
+<button id="inventoryBtn">حقيبة الأدلة</button><div id="toast" role="status"></div>
+<div id="mission"><small>المهمة الحالية · 01</small><b id="missionText">تحرك نحو العلامة الذهبية وافحص الموقع.</b></div>
+<div id="controls"><div id="stick" aria-label="عصا تحكم"><div id="nub"></div></div><button id="interact" disabled>فحص</button></div>
+<div id="inventory"><div class="inv-card"><h2>حقيبة الأدلة</h2><div id="evidenceList">لم تجمع أي دليل بعد.</div><button class="close" id="closeInv">إغلاق</button></div></div>
+<div id="intro"><div class="intro-card"><h1>ZERO HOUR</h1><p>وصل بلاغ مجهول إلى غرفة العمليات.<br>آخر إشارة للهاتف ظهرت في هذا الحي.<br>تحرك في الشوارع، اقترب من الآثار، وسجّل ما تجده.</p><p style="color:#e2c48b;font-size:12px">حرّك الشخصية بعصا التحكم. اقترب من العلامة واضغط «فحص».</p><button class="primary" id="start">ابدأ المهمة</button></div></div>
+</div>
+<script>
+(()=>{
+const PASS='333',lock=document.getElementById('lock'),game=document.getElementById('game'),code=document.getElementById('code'),error=document.getElementById('error');
+function enter(){if(code.value===PASS){lock.style.display='none';game.style.display='block';resize();draw()}else{error.textContent='الرمز غير صحيح. حاولي مرة أخرى.';code.value=''}}
+document.getElementById('unlock').onclick=enter;code.addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
+const canvas=document.getElementById('world'),ctx=canvas.getContext('2d'),stick=document.getElementById('stick'),nub=document.getElementById('nub'),interact=document.getElementById('interact');
+let W=0,H=0,dpr=1,player={x:0,y:0},cam={x:0,y:0},move={x:0,y:0},active=false,started=false,found=new Set(),toastTimer;
+const clues=[
+ {id:'phone',x:360,y:280,name:'هاتف محمول مكسور',desc:'هاتف متوقف عند 11:48. آخر إشارة صادرة منه كانت من هذا الحي.',label:'دليل 01 · الهاتف'},
+ {id:'ticket',x:760,y:610,name:'إيصال موقف سيارات',desc:'إيصال يحمل توقيتًا بعد اختفاء صاحب البلاغ بدقائق.',label:'دليل 02 · الإيصال'},
+ {id:'key',x:1120,y:310,name:'بطاقة دخول ممغنطة',desc:'بطاقة دخول لمبنى قريب، وعليها أثر استخدام حديث.',label:'دليل 03 · البطاقة'}
+];
+const buildings=[
+ [80,60,220,140],[430,40,210,170],[760,55,260,180],[1120,55,230,155],
+ [60,430,210,210],[440,400,190,210],[790,390,230,230],[1130,420,220,200],
+ [300,760,250,150],[650,760,250,160],[1010,760,260,150]
+];
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);if(!player.x){player.x= W/2;player.y=H/2+100}}
+function worldPos(x,y){return{x:x-cam.x+W/2,y:y-cam.y+H/2}}
+function roundRect(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function draw(){
+ if(game.style.display!=='block')return;
+ ctx.clearRect(0,0,W,H);ctx.fillStyle='#24313a';ctx.fillRect(0,0,W,H);
+ // city blocks and asphalt
+ ctx.fillStyle='#303b42';ctx.fillRect(0,0,W,H);
+ const offset=worldPos(0,0);
+ // roads grid
+ ctx.fillStyle='#202a31';ctx.fillRect(-cam.x+W/2-90,-cam.y+H/2-300,180,1400);ctx.fillRect(-cam.x+W/2-500,-cam.y+H/2-90,1700,180);
+ ctx.strokeStyle='#667078';ctx.lineWidth=2;ctx.setLineDash([18,18]);ctx.beginPath();ctx.moveTo(W/2,-cam.y+H/2-300);ctx.lineTo(W/2,-cam.y+H/2+1200);ctx.moveTo(-cam.x+W/2-500,H/2);ctx.lineTo(-cam.x+W/2+1500,H/2);ctx.stroke();ctx.setLineDash([]);
+ // sidewalks
+ ctx.fillStyle='#46525a';ctx.fillRect(W/2-108,-cam.y+H/2-300,18,1400);ctx.fillRect(W/2+90,-cam.y+H/2-300,18,1400);
+ for(const b of buildings){const p=worldPos(b[0],b[1]);ctx.fillStyle='#18232d';ctx.fillRect(p.x+7,p.y+9,b[2],b[3]);roundRect(p.x,p.y,b[2],b[3],7,'#53616a');roundRect(p.x+8,p.y+8,b[2]-16,b[3]-16,4,'#35444e');ctx.fillStyle='#d4b77b';for(let xx=18;xx<b[2]-15;xx+=42)for(let yy=18;yy<b[3]-15;yy+=42){ctx.fillRect(p.x+xx,p.y+yy,13,9)}}
+ // street lamps
+ for(let i=-2;i<9;i++){const y=H/2+i*150-cam.y%150;ctx.fillStyle='#e6c98d';ctx.beginPath();ctx.arc(W/2-125,y,4,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(W/2+125,y+70,4,0,Math.PI*2);ctx.fill()}
+ // clues
+ for(const c of clues){if(found.has(c.id))continue;const p=worldPos(c.x,c.y);ctx.beginPath();ctx.arc(p.x,p.y,18+Math.sin(Date.now()/260)*3,0,Math.PI*2);ctx.fillStyle='#d8b77933';ctx.fill();ctx.strokeStyle='#f0d49e';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#f5dba8';ctx.font='bold 15px sans-serif';ctx.textAlign='center';ctx.fillText('!',p.x,p.y+5)}
+ // player
+ const pp=worldPos(player.x,player.y);ctx.fillStyle='#0008';ctx.beginPath();ctx.ellipse(pp.x,pp.y+13,13,6,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#d7b779';ctx.beginPath();ctx.arc(pp.x,pp.y,11,0,Math.PI*2);ctx.fill();ctx.fillStyle='#172431';ctx.beginPath();ctx.arc(pp.x,pp.y-2,5,0,Math.PI*2);ctx.fill();
+ const near=clues.find(c=>!found.has(c.id)&&Math.hypot(c.x-player.x,c.y-player.y)<58);interact.disabled=!near;interact.textContent=near?'فحص':'اقترب';
+ requestAnimationFrame(draw);
+}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
+function update(){if(!started)return;const speed=3.2;player.x=Math.max(-250,Math.min(1550,player.x+move.x*speed));player.y=Math.max(-250,Math.min(1250,player.y+move.y*speed));cam.x=player.x;cam.y=player.y}
+function loop(){update();requestAnimationFrame(loop)}loop();
+function inspect(){const c=clues.find(c=>!found.has(c.id)&&Math.hypot(c.x-player.x,c.y-player.y)<58);if(!c)return;found.add(c.id);toast('تم العثور على دليل جديد · '+c.name);document.getElementById('count').textContent=found.size+' / 3';document.getElementById('missionText').textContent=found.size===3?'اكتملت المهمة الأولى. تم تسجيل الأدلة الثلاثة.':'واصل البحث عن الآثار المتبقية في الحي.';renderEvidence()}
+interact.onclick=inspect;
+function renderEvidence(){const list=document.getElementById('evidenceList');const items=clues.filter(c=>found.has(c.id));list.innerHTML=items.length?items.map(c=>'<div class="evidence"><b>'+c.label+' — '+c.name+'</b><small>'+c.desc+'</small></div>').join(''):'لم تجمع أي دليل بعد.'}
+document.getElementById('inventoryBtn').onclick=()=>{document.getElementById('inventory').style.display='grid';renderEvidence()};document.getElementById('closeInv').onclick=()=>document.getElementById('inventory').style.display='none';
+document.getElementById('start').onclick=()=>{document.getElementById('intro').style.display='none';started=true;toast('المهمة 01 بدأت · ابحث عن أول أثر')};
+let pointer=null;
+stick.addEventListener('pointerdown',e=>{pointer=e.pointerId;stick.setPointerCapture(pointer);active=true;setStick(e)});
+stick.addEventListener('pointermove',e=>{if(active&&e.pointerId===pointer)setStick(e)});
+function setStick(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=37,len=Math.hypot(dx,dy)||1,k=Math.min(1,max/len);nub.style.left=(r.width/2-24+dx*k)+'px';nub.style.top=(r.height/2-24+dy*k)+'px';move.x=dx*k/max;move.y=dy*k/max}
+function resetStick(){active=false;pointer=null;move={x:0,y:0};nub.style.left='34px';nub.style.top='34px'}
+stick.addEventListener('pointerup',resetStick);stick.addEventListener('pointercancel',resetStick);stick.addEventListener('lostpointercapture',resetStick);
+window.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='w')move.y=-1;if(e.key==='ArrowDown'||e.key==='s')move.y=1;if(e.key==='ArrowLeft'||e.key==='a')move.x=-1;if(e.key==='ArrowRight'||e.key==='d')move.x=1;if(e.key==='e'||e.key==='Enter')inspect()});
+window.addEventListener('keyup',e=>{if(['ArrowUp','ArrowDown','w','s'].includes(e.key))move.y=0;if(['ArrowLeft','ArrowRight','a','d'].includes(e.key))move.x=0});
+window.addEventListener('resize',resize);
+})();
+</script>
+</body></html>
