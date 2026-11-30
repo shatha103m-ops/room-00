@@ -119,11 +119,6 @@ const hints=[
  'ابحث عن العلامة الذهبية التي تومض وبداخلها علامة تعجب.',
  'اقترب من العلامة حتى يتغير زر «اقترب» إلى «فحص»، ثم اضغطه لتسجيل الدليل.'
 ];
-let hintStep=0;
-function showHint(){const hs=found.size===3?['جمعت الأدلة الثلاثة. افتح حقيبة الأدلة لمراجعتها.','اقرأ وصف كل دليل؛ التوقيت والمكان يساعدانك على الربط.','أحسنت، انتهت مهمة البحث.']:hints;document.getElementById('hintTitle').textContent='مساعدة المحقق · '+(hintStep+1)+' من 3';document.getElementById('hintText').textContent=hs[Math.min(hintStep,2)];document.getElementById('hintPanel').style.display='block'}
-document.getElementById('hintBtn').onclick=()=>{hintStep=0;showHint()};
-document.getElementById('nextHint').onclick=()=>{hintStep=Math.min(2,hintStep+1);showHint()};
-document.getElementById('closeHint').onclick=()=>document.getElementById('hintPanel').style.display='none';
 
 function renderEvidence(){const list=document.getElementById('evidenceList');const items=clues.filter(c=>found.has(c.id));list.innerHTML=items.length?items.map(c=>'<div class="evidence"><b>'+c.label+' — '+c.name+'</b><small>'+c.desc+'</small></div>').join(''):'لم تجمع أي دليل بعد.'}
 document.getElementById('inventoryBtn').onclick=()=>{document.getElementById('inventory').style.display='grid';renderEvidence()};document.getElementById('closeInv').onclick=()=>document.getElementById('inventory').style.display='none';
