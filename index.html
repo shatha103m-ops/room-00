@@ -926,6 +926,10 @@ body.suspect-file-open{overflow:hidden!important}
 #cases .suspect-file-bottom{grid-template-columns:1fr}
 #cases .suspect-file-bottom button{width:100%}
 </style>
+<style id="r00-main-door-fix">#entrance:before{pointer-events:none!important}
+#entrance .r00EntranceVideo{pointer-events:none!important}
+#entrance .entrance{position:relative;z-index:5!important}
+#entrance .entrance button{position:relative;z-index:6!important;pointer-events:auto!important}</style>
 </head>
 <body>
 <header><div class="logo">الغرفة <span>00</span></div><small>كل باب يخفي حكاية ✦</small></header>
@@ -1137,7 +1141,7 @@ function go(id){
   if(curtain)curtain.classList.remove('show');
  },260);
 }
-function openDoor(){
+window.openDoor=function(){
  if(doorBusy)return;
  const door=document.querySelector('#entrance .door');
  if(!door){go('hallway');return;}
@@ -1146,7 +1150,7 @@ function openDoor(){
   go('hallway');
   setTimeout(()=>{door.classList.remove('opening');doorBusy=false;},280);
  },850);
-}
+};
 function enterRoom(id,el){
  const target=$(id);
  if(doorBusy||!target)return;
