@@ -371,6 +371,10 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #d7b77d;outli
 #cases .place-jump-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}
 #cases .place-jump-nav button{min-width:0;padding:10px 5px;border:1px solid #8b704b;border-radius:9px;background:#211a13;color:#f1d39e;font-size:11px;line-height:1.5}
 #cases .place-jump-nav button.active{background:linear-gradient(120deg,#b88e53,#74502d);color:#fff;border-color:#e0c18b}
+#cases .place-next-step{margin:14px 0 4px;padding:13px;border:1px solid #98764a;border-radius:11px;background:linear-gradient(135deg,#302519,#1d1812);text-align:center}
+#cases .place-next-step p{margin:0 0 10px;color:#f1d9b0;font-size:12px;line-height:1.7}
+#cases .place-next-button{width:100%;padding:12px;border:1px solid #e0c18b;border-radius:9px;background:linear-gradient(120deg,#b88e53,#74502d);color:#fff;font-size:13px;font-weight:700}
+#cases .place-all-done{display:inline-block;color:#e8ca91;font-size:12px;font-weight:700}
 #cases .place-dossier{scroll-margin-top:90px}
 @media(max-width:600px){#cases .exam-item .item-photo{width:48px;height:48px}#cases .exam-item{grid-template-columns:48px minmax(0,1fr);padding:5px}#cases .place-jump-nav button{font-size:10px;padding:9px 3px}}
 
@@ -1750,12 +1754,30 @@ function openPlace(id,fromNav=false){
   btn.onclick=()=>inspect(it[2],it[0],it[1],btn);
   row.append(left,btn);target.appendChild(row);
  });
+ refreshPlaceAdvance(id,detail);
  detail.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function refreshPlaceAdvance(placeId,detail){
+ detail=detail||$('place-exam-'+placeId);if(!detail)return;
+ detail.querySelector('.place-next-step')?.remove();
+ const places=allCasePlaces(),index=places.findIndex(x=>x.id===placeId),place=places[index];
+ if(!place||!place.items.every(it=>S.clues.includes(it[2])))return;
+ const next=places[index+1],box=document.createElement('div');box.className='place-next-step';
+ const msg=document.createElement('p');msg.textContent=next?'اكتمل فحص هذا الموقع… انتقل إلى الموقع التالي.':'اكتمل فحص جميع مواقع القضية.';
+ box.appendChild(msg);
+ if(next){
+  const go=document.createElement('button');go.type='button';go.className='place-next-button';go.textContent='انتقل إلى الموقع التالي ←';
+  go.onclick=()=>openPlace(next.id,true);box.appendChild(go);
+ }else{
+  const done=document.createElement('span');done.className='place-all-done';done.textContent='اكتمل التفتيش ✓';box.appendChild(done);
+ }
+ detail.appendChild(box);
 }
 function inspect(id,title,description,btn){
  if(S.clues.includes(id)){btn.textContent='تم فحصه ✓';return}
  S.clues.push(id);S.notes.push({title:'دليل: '+title,description,day:2});
  save();btn.textContent='تم فحصه ✓';playCaseSound('paper');
+ if(placeNow)refreshPlaceAdvance(placeNow);
  renderEvidence();renderNotes();
  const note=document.createElement('div');note.className='r00SoundToast show';note.textContent='تم حفظ الدليل في ملف القضية';document.body.appendChild(note);setTimeout(()=>note.remove(),1300)
 }
