@@ -2270,6 +2270,17 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
 (function(){
  const previousOpenProfile=window.openProfile;
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const originalRenderPeople=window.renderPeople;
+ window.renderPeople=function(){
+  originalRenderPeople();
+  if(dayNow===3){
+   people.forEach((p,i)=>{
+    const done=(day3Questions[p.id]||[]).every((_,qi)=>Array.isArray(S.interviewed)&&S.interviewed.includes('part3_'+p.id+'_'+qi));
+    const card=$('peopleGrid')?.children?.[i];
+    if(done&&card)card.hidden=true;
+   });
+  }
+ };
  window.openProfile=function(id){
   previousOpenProfile(id);
   const person=people.find(p=>p.id===id);
