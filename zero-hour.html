@@ -147,6 +147,20 @@
 @keyframes scanLight{0%,100%{opacity:.25;transform:translateX(-35%)}50%{opacity:1;transform:translateX(35%)}}
 @media(max-width:560px){.room-wide{height:235px;min-height:235px!important}.suspects{gap:7px}.suspect{padding:7px 4px 10px}.suspect-figure{height:112px;margin-bottom:7px}.suspect b{font-size:11px}.suspect small{font-size:9px}}
 
+
+/* ZERO HOUR — revised realistic interrogation scene and anonymous suspects */
+.room-wide{height:clamp(260px,46vh,440px)!important;min-height:260px!important;background:#05090e!important;border:1px solid #b69762!important}
+.room-art{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 48%!important;filter:brightness(.78) contrast(1.12) saturate(.72)!important;transform:none!important}
+.room-vignette{background:linear-gradient(0deg,#05080fe8 0%,transparent 38%,#06101b35 100%),linear-gradient(90deg,#05080f38,transparent 22%,transparent 78%,#05080f38)!important}
+.room-caption{bottom:12px!important}
+.suspect{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:#080d14!important;border-color:#786344!important}
+.suspect:before{content:""!important;position:absolute!important;z-index:1!important;inset:0!important;background:linear-gradient(180deg,#05090b20 0%,#05090b70 45%,#05090beF 100%),radial-gradient(ellipse at 50% 32%,#c4a36b20,transparent 68%)!important;pointer-events:none!important}
+.suspect-figure{position:relative!important;z-index:0!important;width:100%!important;height:clamp(125px,22vw,190px)!important;object-fit:cover!important;object-position:center 22%!important;filter:brightness(.22) contrast(1.45) saturate(.25) blur(1.2px)!important;border:0!important;border-radius:7px!important;transform:scale(1.04)!important}
+.suspect b,.suspect small{position:relative!important;z-index:2!important;text-shadow:0 2px 8px #000!important}
+.suspect b{font-size:13px!important;letter-spacing:1px!important}
+.suspect small{color:#c2b69f!important}
+@media(max-width:560px){.room-wide{height:245px!important;min-height:245px!important}.suspect-figure{height:118px!important}.suspect{padding:7px 4px 10px!important}}
+
 </style>
 </head>
 <body>
@@ -172,7 +186,7 @@
  <div class="inv-head"><strong>ZERO HOUR · غرفة التحقيق</strong><span id="invStep">المرحلة 02 · الاستجواب</span></div>
  <div class="office">
   <div class="office-scene room-wide">
-   <img class="room-art" src="https://images.pexels.com/photos/8382247/pexels-photo-8382247.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="محقق حقيقي يستجوب مشتبهًا به في غرفة تحقيق احترافية" loading="eager">
+   <img class="room-art" src="https://image.play.rakuten.co.jp/article/category/people/people0220.jpg?imwidth=1296" alt="محقق حقيقي يستجوب مشتبهًا به في غرفة تحقيق احترافية" loading="eager">
    <div class="room-vignette"></div>
    <div class="room-caption"><span>غرفة التحقيق الرئيسية</span><b>ZERO HOUR · INTERROGATION UNIT</b></div>
   </div>
