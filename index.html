@@ -2109,6 +2109,19 @@ document.body.appendChild(r00Curtain);
  `;
  document.head.appendChild(css);
  const clueStyle=document.createElement('style');clueStyle.textContent='.r00-clue-inspect{position:absolute;inset:auto 0 7%;display:flex;flex-direction:column;align-items:center;gap:9px;z-index:5;padding:12px}.r00-clue-inspect button{border:1px solid #c9a46b;border-radius:30px;background:#211a18eF;color:#f8e8cc;padding:10px 20px;font-weight:700;font-size:13px;box-shadow:0 4px 18px #0008}.r00-clue-inspect button:disabled{opacity:.65}.r00-clue-inspect div{background:#171411d9;color:#f7e9d3;border:1px solid #8f754d;border-radius:8px;padding:8px 12px;font-size:12px;text-align:center;max-width:90%}.r00-clue-inspect div.found{border-color:#c6a15e;color:#f5d59d}';document.head.appendChild(clueStyle);
+ const revealStyle=document.createElement('style');
+ revealStyle.textContent=`
+ #r00Cinema.r00-name-scene #r00Title{display:none}
+ #r00Cinema.r00-name-scene #r00Image{background-size:cover!important;background-position:center 48%!important;min-height:340px}
+ #r00Cinema .r00-name-reveal{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;background:linear-gradient(90deg,#080706a8,#08070635 50%,#080706a8);pointer-events:none}
+ #r00Cinema .r00-name-reveal span{font-size:10px;letter-spacing:4px;color:#f0d29a;text-shadow:0 2px 10px #000;margin-bottom:18px;animation:r00RevealFade 2.8s ease-in-out infinite}
+ #r00Cinema .r00-name-reveal strong{display:block;color:#fff1d1;font-size:clamp(25px,6vw,48px);line-height:1.65;text-shadow:0 3px 8px #000,0 0 24px #c99b5b;animation:r00NamePulse 2.4s ease-in-out infinite;transform-origin:center}
+ @keyframes r00NamePulse{0%,100%{transform:scale(.88);opacity:.78;filter:drop-shadow(0 0 2px #d8b477)}50%{transform:scale(1.12);opacity:1;filter:drop-shadow(0 0 16px #f1d49c)}}
+ @keyframes r00RevealFade{0%,100%{opacity:.55}50%{opacity:1}}
+ @media(max-width:600px){#r00Cinema.r00-name-scene #r00Image{min-height:280px}#r00Cinema .r00-name-reveal strong{font-size:clamp(23px,7vw,34px)}}
+ @media(prefers-reduced-motion:reduce){#r00Cinema .r00-name-reveal strong,#r00Cinema .r00-name-reveal span{animation:none}}
+ `;
+ document.head.appendChild(revealStyle);
  const layer=document.createElement('div');
  layer.id='r00Cinema';layer.setAttribute('aria-live','polite');
  layer.innerHTML=`
@@ -2130,7 +2143,7 @@ document.body.appendChild(r00Curtain);
  document.body.appendChild(layer);
  const scenes=[
   {tag:'ROOM 00 · FINAL FILE',title:'الملف الذي انتظرتموه',text:'وصلتم إلى آخر الخيوط… بقي كشف الحقيقة.',image:()=>'https://oss.turtlenoir.com/blog/mystery_dossier_cover.jpg'},
-  {tag:'ملف القضية · لحظة الكشف',title:'حان وقت كشف الأسماء',text:'ثلاثة أسماء… وثلاث روايات، لكن أحدهم لم يقل الحقيقة.',image:()=>'https://oss.turtlenoir.com/blog/mystery_dossier_cover.jpg'},
+  {tag:'ملف القضية · لحظة الكشف',title:'حان وقت كشف الأسماء',text:'ثلاثة أسماء… وثلاث روايات، لكن أحدهم لم يقل الحقيقة.',image:()=>D[0].image},
   {tag:'الخيط الأول · الممر المخفي',title:'الطريق الذي لم يكن موجودًا',text:'الممر خلف البئر يصل إلى مخزن متجر سالم… الاختفاءات الثلاثة مرتبطة بطريق واحد.',image:()=>D[3].places.find(p=>p.id==='lastHouse')?.pic||D[3].image},
   {tag:'انكشاف الحقيقة · الملف الأول',title:'سالم — صاحب الخطة',text:'سالم دبّر اختطاف النساء الثلاث، واستخدم الممر القديم لإخفائهن… والأسطورة كانت ستارًا لجريمته.',image:()=>people.find(p=>p.id==='salem')?.photo||D[3].image},
   {tag:'الخيط الثاني · ما أخفاه السجل',title:'نبيل — ما أخفاه السجل',text:'نبيل ساعد سالم وأخفى زيارة هدى من السجل. صمته كشف تورطه.',image:()=>people.find(p=>p.id==='nael')?.photo||D[3].image},
@@ -2163,6 +2176,13 @@ document.body.appendChild(r00Curtain);
   }
   byId('r00Image').style.backgroundImage='url("'+scene.image()+'")';
   byId('r00Image').innerHTML=scene.prelude?'<div class="r00-clue-inspect"><button type="button" id="r00InspectClue">افحص آخر دليل</button><div id="r00ClueStatus">افحص العلامة التي ظهرت على الدليل</div></div>':scene.rescue?'<div class="rescue-photo-actions" id="r00RescueSet"><button type="button" class="rescue-door-action" id="r00Knock">اضغط على الباب</button><div class="rescue-action-status" id="r00ActionStatus" aria-live="polite"></div><div class="rescue-open-light"></div></div>':scene.secret?'<div class="secret-photo-actions" id="r00SecretSet"><button type="button" class="secret-object drawer-object" data-secret="drawer"><span>درج حديدي</span></button><button type="button" class="secret-object ledger-object" data-secret="ledger" disabled><span>سجل قديم</span></button><button type="button" class="secret-object map-object" data-secret="map" disabled><span>خريطة الممر</span></button><button type="button" class="secret-object file-object" data-secret="file" disabled><span>ملف 009</span></button><div class="secret-action-status" id="r00SecretStatus">اسحب الدرج الحديدي</div></div>':'';
+  if(index===1){
+   const reveal=document.createElement('div');
+   reveal.className='r00-name-reveal';
+   reveal.innerHTML='<span>ROOM 00 · لحظة الكشف</span><strong>حان وقت كشف الأسماء</strong>';
+   byId('r00Image').appendChild(reveal);
+   layer.classList.add('r00-name-scene');
+  }else{layer.classList.remove('r00-name-scene');}
   if(scene.prelude){cluePhase=0;byId('r00Next').disabled=true;byId('r00Next').textContent='انتظر فحص الدليل';}
   if(scene.rescue){rescueStep=0;byId('r00Text').textContent='';byId('r00Next').textContent='تابع بعد فتح الباب';byId('r00Next').disabled=true;}
   if(scene.secret){window.r00SecretStep=0;byId('r00Text').textContent='أُنقذوا… لكن المكان لم ينتهِ من كشف أسراره. خلف الدرج أثر حديث، وعلى الجدار علامة لا تظهر إلا تحت الضوء.';byId('r00Next').textContent='تابع بعد فحص الملف';byId('r00Next').disabled=true;}
