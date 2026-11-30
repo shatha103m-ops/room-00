@@ -535,7 +535,7 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #d7b77d;outli
 @media(max-width:680px){
  #cases .case-sound-row{align-items:flex-start;flex-direction:column}
  #cases .place-door-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- #cases .exam-items,#cases #puzzleList,#cases #evidenceList{grid-template-columns:1fr!important}
+ #cases #puzzleList,#cases #evidenceList{grid-template-columns:1fr!important}#cases .exam-items{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 /* Specificity guard: legacy chapter grid rules must never expose locked chapters. */
 #cases #stageStory,#cases #stageEvidence,#cases #stageInvestigation,#cases #stageFinal{display:none!important}
