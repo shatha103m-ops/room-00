@@ -2137,7 +2137,7 @@ document.body.appendChild(r00Curtain);
  #r00Cinema.r00-name-scene #r00Image{background-size:cover!important;background-position:center 48%!important;min-height:340px}
  #r00Cinema .r00-name-reveal{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;background:linear-gradient(90deg,#080706a8,#08070635 50%,#080706a8);pointer-events:none}
  #r00Cinema .r00-name-reveal span{font-size:10px;letter-spacing:4px;color:#f0d29a;text-shadow:0 2px 10px #000;margin-bottom:18px;animation:r00RevealFade 2.8s ease-in-out infinite}
- #r00Cinema .r00-name-reveal em{font-style:normal;display:block;margin-top:15px;color:#f2d6a6;font-size:clamp(16px,4vw,26px);letter-spacing:2px;text-shadow:0 2px 9px #000;animation:r00RevealFade 2.4s ease-in-out infinite}\n #r00Cinema .r00-name-reveal strong{display:block;color:#fff1d1;font-size:clamp(25px,6vw,48px);line-height:1.65;text-shadow:0 3px 8px #000,0 0 24px #c99b5b;animation:r00NamePulse 2.4s ease-in-out infinite;transform-origin:center}
+ #r00Cinema .r00-name-reveal strong{display:block;color:#fff1d1;font-size:clamp(25px,6vw,48px);line-height:1.65;text-shadow:0 3px 8px #000,0 0 24px #c99b5b;animation:r00NamePulse 2.4s ease-in-out infinite;transform-origin:center}
  @keyframes r00NamePulse{0%,100%{transform:scale(.88);opacity:.78;filter:drop-shadow(0 0 2px #d8b477)}50%{transform:scale(1.12);opacity:1;filter:drop-shadow(0 0 16px #f1d49c)}}
  @keyframes r00RevealFade{0%,100%{opacity:.55}50%{opacity:1}}
  @media(max-width:600px){#r00Cinema.r00-name-scene #r00Image{min-height:280px}#r00Cinema .r00-name-reveal strong{font-size:clamp(23px,7vw,34px)}}
@@ -2166,7 +2166,6 @@ document.body.appendChild(r00Curtain);
  const scenes=[
   {tag:'ROOM 00 · FINAL FILE',title:'الملف الذي انتظرتموه',text:'وصلتم إلى آخر الخيوط… بقي كشف الحقيقة.',image:()=>'https://oss.turtlenoir.com/blog/mystery_dossier_cover.jpg'},
   {tag:'ملف القضية · لحظة الكشف',title:'حان وقت كشف الأسماء',text:'سالم · نبيل · صالح — ثلاثة أسماء، وثلاث روايات.',image:()=>D[0].image},
-  {tag:'الخيط الأول · الممر المخفي',title:'الطريق الذي لم يكن موجودًا',text:'الممر خلف البئر يصل إلى مخزن متجر سالم… الاختفاءات الثلاثة مرتبطة بطريق واحد.',image:()=>D[3].places.find(p=>p.id==='lastHouse')?.pic||D[3].image},
   {tag:'انكشاف الحقيقة · الملف الأول',title:'سالم — صاحب الخطة',text:'سالم دبّر اختطاف النساء الثلاث، واستخدم الممر القديم لإخفائهن… والأسطورة كانت ستارًا لجريمته.',image:()=>people.find(p=>p.id==='salem')?.photo||D[3].image},
   {tag:'الخيط الثاني · ما أخفاه السجل',title:'نبيل — ما أخفاه السجل',text:'نبيل ساعد سالم وأخفى زيارة هدى من السجل. صمته كشف تورطه.',image:()=>people.find(p=>p.id==='nael')?.photo||D[3].image},
   {tag:'الخيط الثالث · التوقيع القديم',title:'صالح — توقيع قديم',text:'صالح أخفى الممر ومحضر إغلاقه… خوفًا على سمعته، لا لأنه شارك في الخطف.',image:()=>people.find(p=>p.id==='rafed')?.photo||D[3].image},
@@ -2182,7 +2181,7 @@ document.body.appendChild(r00Curtain);
   byId('r00Back').style.display=index>=1?'inline-flex':'none';
   byId('r00Back').disabled=index<=0;
   byId('r00Back').setAttribute('aria-label','العودة إلى الصفحة السابقة');byId('r00Back').textContent='';
-  const cinemaTransition=['passage-reveal','suspect-salem','suspect-nael','suspect-rafed'][index-2]||'';
+  const cinemaTransition=['suspect-salem','suspect-nael','suspect-rafed'][index-2]||'';
   layer.classList.remove('passage-reveal','suspect-salem','suspect-nael','suspect-rafed');
   const transitionImage=byId('r00Image');
   transitionImage.style.animation='none';void transitionImage.offsetWidth;
@@ -2201,7 +2200,7 @@ document.body.appendChild(r00Curtain);
   if(index===1){
    const reveal=document.createElement('div');
    reveal.className='r00-name-reveal';
-   reveal.innerHTML='<span>ROOM 00 · لحظة الكشف</span><strong>حان وقت كشف الأسماء</strong><em>سالم · نبيل · صالح</em>';
+   reveal.innerHTML='<span>ROOM 00 · لحظة الكشف</span><strong>حان وقت كشف الأسماء</strong>';
    byId('r00Image').appendChild(reveal);
    layer.classList.add('r00-name-scene');
   }else{layer.classList.remove('r00-name-scene');}
@@ -2288,11 +2287,6 @@ document.body.appendChild(r00Curtain);
   if(index===1){
    byId('r00Next').disabled=true;layer.classList.add('r00-blackout-transition');
    setTimeout(()=>{index=2;draw();layer.classList.remove('r00-blackout-transition');layer.classList.add('r00-blackout-reveal');setTimeout(()=>layer.classList.remove('r00-blackout-reveal'),1800);},1650);
-   return;
-  }
-  if(index===2){
-   byId('r00Next').disabled=true;layer.classList.add('r00-blackout-transition');
-   setTimeout(()=>{index++;draw();layer.classList.remove('r00-blackout-transition');layer.classList.add('r00-blackout-reveal');setTimeout(()=>layer.classList.remove('r00-blackout-reveal'),1800);},1650);
    return;
   }
   if(index<scenes.length-1){index++;draw()}else finish()
