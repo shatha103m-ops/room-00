@@ -368,15 +368,12 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #d7b77d;outli
 #cases .exam-item .item-content b{font-size:10px}
 #cases .exam-item .item-content p{-webkit-line-clamp:1;font-size:9px;line-height:1.4}
 #cases .exam-item .inspect-btn{padding:6px 5px;font-size:9px}
-#cases .place-jump-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0}
-#cases .place-jump-nav button{min-width:0;padding:10px 5px;border:1px solid #8b704b;border-radius:9px;background:#211a13;color:#f1d39e;font-size:11px;line-height:1.5}
-#cases .place-jump-nav button.active{background:linear-gradient(120deg,#b88e53,#74502d);color:#fff;border-color:#e0c18b}
 #cases .place-next-step{margin:14px 0 4px;padding:13px;border:1px solid #98764a;border-radius:11px;background:linear-gradient(135deg,#302519,#1d1812);text-align:center}
 #cases .place-next-step p{margin:0 0 10px;color:#f1d9b0;font-size:12px;line-height:1.7}
 #cases .place-next-button{width:100%;padding:12px;border:1px solid #e0c18b;border-radius:9px;background:linear-gradient(120deg,#b88e53,#74502d);color:#fff;font-size:13px;font-weight:700}
 #cases .place-all-done{display:inline-block;color:#e8ca91;font-size:12px;font-weight:700}
 #cases .place-dossier{scroll-margin-top:90px}
-@media(max-width:600px){#cases .exam-item .item-photo{width:48px;height:48px}#cases .exam-item{grid-template-columns:48px minmax(0,1fr);padding:5px}#cases .place-jump-nav button{font-size:10px;padding:9px 3px}}
+@media(max-width:600px){#cases .exam-item .item-photo{width:48px;height:48px}#cases .exam-item{grid-template-columns:48px minmax(0,1fr);padding:5px}}
 
 #cases .exam-item{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-areas:'photo content' 'button button';align-items:center;gap:7px;padding:8px;background:#2a2119;border:1px solid #6d573a;border-radius:10px;min-width:0}
 #cases .exam-item .item-photo{grid-area:photo;width:64px;height:64px;object-fit:cover;border-radius:7px;margin:0}
@@ -545,13 +542,13 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #d7b77d;outli
 #cases .stage-card:disabled{pointer-events:none}
 #cases .stage-card em{display:block;margin-top:8px;color:#d1b77f;font-size:10px;font-style:normal}
 #cases .stage-continue{margin-top:8px}
-#cases .place-door-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#cases .place-door-grid{grid-template-columns:1fr!important}
 #cases .place-dossier{min-width:0}
 #cases .exam-items{grid-template-columns:repeat(2,minmax(0,1fr))}
 #cases .person.vanishing{transition:opacity .3s,transform .3s}
 @media(max-width:680px){
  #cases .case-sound-row{align-items:flex-start;flex-direction:column}
- #cases .place-door-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #cases .place-door-grid{grid-template-columns:1fr!important}
  #cases #puzzleList,#cases #evidenceList{grid-template-columns:1fr!important}#cases .exam-items{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 /* Specificity guard: legacy chapter grid rules must never expose locked chapters. */
@@ -1813,12 +1810,6 @@ function renderPlaces(){
  const grid=$('placeGrid');grid.innerHTML='';$('placeDetail').innerHTML='';
  grid.parentNode?.querySelector('.place-jump-nav')?.remove();
  grid.classList.add('place-door-grid');
- const nav=document.createElement('div');nav.className='place-jump-nav';nav.setAttribute('aria-label','التنقل بين مواقع التفتيش');
- allCasePlaces().forEach((p,index)=>{
-  const jump=document.createElement('button');jump.type='button';jump.textContent='0'+(index+1)+' · '+p.name;jump.dataset.target=p.id;
-  jump.onclick=()=>openPlace(p.id,true);nav.appendChild(jump);
- });
- grid.before(nav);
  allCasePlaces().forEach((p,index)=>{
   const wrap=document.createElement('article');wrap.className='place-dossier';wrap.dataset.place=p.id;
   const el=document.createElement('button');el.type='button';el.className='place place-door';el.style.setProperty('--pic','url("'+p.pic+'")');
@@ -1827,11 +1818,11 @@ function renderPlaces(){
   el.onclick=()=>openPlace(p.id);
   wrap.append(el,detail);grid.appendChild(wrap);
  });
+ if(allCasePlaces().length)openPlace(allCasePlaces()[0].id,true);
 }
 function openPlace(id,fromNav=false){
  const p=allCasePlaces().find(x=>x.id===id);if(!p)return;
  placeNow=id;
- document.querySelectorAll('.place-jump-nav button').forEach(b=>b.classList.toggle('active',b.dataset.target===id));
  document.querySelectorAll('.place-exam').forEach(x=>{if(x.id!=='place-exam-'+id){x.hidden=true;x.innerHTML=''}});
  document.querySelectorAll('.place-door').forEach(x=>x.classList.remove('opened'));
  const detail=$('place-exam-'+id),door=document.querySelector('.place-dossier[data-place="'+id+'"] .place-door');
