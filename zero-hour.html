@@ -1,152 +1,134 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080d15">
-<title>ZERO HOUR | ROOM 00</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#172b35"><title>ZERO HOUR | ROOM 00</title>
 <style>
-:root{color-scheme:dark;--gold:#d8b779;--muted:#9ba8b7;--panel:#101a27}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d15;color:#f4f1e9;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}
-#lock{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 25%,#24364a,#080d15 65%)}
-.lock-card{width:min(420px,100%);padding:30px 24px;border:1px solid #9b8055;border-radius:20px;background:#0c1420ed;text-align:center;box-shadow:0 25px 90px #0009}
-.brand{font:800 clamp(34px,9vw,56px)/1 Arial,sans-serif;letter-spacing:5px;color:#e4c68e}.sub{font-size:11px;letter-spacing:3px;color:#91a3b5;margin:12px 0 28px}
-.lock-card p{color:#c0c9d2;line-height:1.9;font-size:14px}.lock-card input{width:100%;padding:14px;border-radius:10px;border:1px solid #45576b;background:#111e2d;color:white;text-align:center;letter-spacing:8px;font-size:22px;margin:12px 0}
-.primary{border:1px solid #e1c48d;background:linear-gradient(135deg,#d7b779,#967344);color:#10151b;padding:12px 20px;border-radius:10px;font-weight:800}.error{height:22px;color:#ff9a91;font-size:12px}
-#game{display:none;height:100%;position:relative}
-#world{display:block;width:100%;height:100%;touch-action:none;background:#17222c}
-.hud{position:absolute;z-index:2;top:12px;right:12px;left:12px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
-.hudbox{background:#08111cdd;border:1px solid #34485c;border-radius:12px;padding:10px 13px;backdrop-filter:blur(10px);max-width:65%}
-.hudbox b{display:block;color:var(--gold);font-size:12px;letter-spacing:1px}.hudbox span{display:block;color:#d7e0e7;font-size:12px;margin-top:4px}
-#counter{white-space:nowrap;text-align:center}
-#toast{position:absolute;z-index:5;top:88px;left:50%;transform:translateX(-50%);padding:11px 17px;border:1px solid #c7a66d;border-radius:10px;background:#101a27ed;color:#f6dfb3;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center;max-width:90%}
-#toast.show{opacity:1}#guide{position:absolute;z-index:6;left:50%;top:42%;transform:translate(-50%,-50%);width:min(330px,86%);padding:14px 17px;border:1px solid #e2c48b;border-radius:14px;background:#091522ed;box-shadow:0 12px 45px #000b;text-align:center;color:#f5e2bd;font-size:14px;line-height:1.8;opacity:0;pointer-events:none;transition:opacity .3s}#guide.show{opacity:1}#guide small{display:block;color:#aebdca;font-size:11px;margin-top:4px}
-#mission{position:absolute;z-index:2;bottom:16px;right:14px;max-width:min(330px,65%);background:#08111ce8;border:1px solid #34485c;border-radius:12px;padding:11px 14px}
-#mission small{color:#9ba8b7;font-size:10px;letter-spacing:2px}#mission b{display:block;color:#f0d49e;margin-top:4px;font-size:13px}#hint{display:block;color:#c3ced7;font-size:11px;line-height:1.7;margin-top:6px;border-top:1px solid #34485c;padding-top:6px}
-#controls{position:absolute;z-index:4;bottom:18px;left:14px;display:flex;gap:12px;align-items:end}
-#stick{width:118px;height:118px;border:1px solid #8796a5aa;border-radius:50%;background:#101a27a8;position:relative;touch-action:none}
-#nub{position:absolute;width:48px;height:48px;border-radius:50%;background:#d8b779cc;border:2px solid #f2dfb9;left:34px;top:34px;box-shadow:0 3px 15px #0008}
-#interact{width:76px;height:76px;border-radius:50%;border:1px solid #f0d49e;background:#182638ed;color:#f4d9a7;font-size:12px;font-weight:800;box-shadow:0 6px 20px #0008}
-#interact:disabled{opacity:.45}
-#inventoryBtn{position:absolute;z-index:4;left:16px;top:84px;border:1px solid #53677c;border-radius:9px;background:#101a27e8;color:#e9d4ac;padding:9px 12px;font-size:12px}
-#inventory{position:absolute;z-index:8;inset:0;background:#050a10d9;display:none;place-items:center;padding:20px}
-.inv-card{width:min(440px,100%);max-height:80%;overflow:auto;background:#111c29;border:1px solid #8f784f;border-radius:16px;padding:20px}
-.inv-card h2{margin:0 0 12px;color:#e6c88f}.evidence{padding:12px 0;border-bottom:1px solid #344353;color:#e5e9ed;font-size:13px;line-height:1.7}.evidence small{display:block;color:#aab7c2;margin-top:3px}
-.close{margin-top:15px;background:transparent;color:#e7d1a8;border:1px solid #8f784f;border-radius:9px;padding:9px 16px}
-#intro{position:absolute;z-index:7;inset:0;background:#070d15eF;display:grid;place-items:center;padding:24px;text-align:center}
-.intro-card{max-width:470px}.intro-card h1{font-size:clamp(30px,8vw,48px);letter-spacing:4px;color:#e4c68e;margin:0}.intro-card p{color:#d0d8df;line-height:2;font-size:14px}.intro-card .primary{margin-top:12px}
-@media(min-width:800px){#controls{bottom:24px;left:24px}#stick{width:132px;height:132px}#nub{left:40px;top:40px}}
-</style>
-</head>
+:root{--ink:#18313b;--cream:#f5f0e4;--gold:#c99a50;--blue:#dcecf0;--muted:#667b80;--card:#fffdf7;--line:#d8ded8}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#d7e2df;color:var(--ink)}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #e3b35f;outline-offset:3px}
+#lock{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:linear-gradient(145deg,#b9d0d0,#e9e2ce 55%,#b4c8c2)}
+.lock-card{width:min(410px,100%);padding:30px 24px;border-radius:24px;background:#fdfbf4ed;border:1px solid #fff;box-shadow:0 24px 70px #18313b30;text-align:center}
+.brand{font:900 clamp(38px,10vw,58px)/1 Arial,sans-serif;letter-spacing:4px;color:#183943}.eyebrow{font-size:10px;letter-spacing:3px;color:#788b88;margin:12px 0 22px}.lock-card p{font-size:14px;line-height:1.9;color:#53696d}.lock-card input{width:100%;padding:14px;border:1px solid #bdc9c2;border-radius:12px;background:white;text-align:center;letter-spacing:9px;font-size:22px;margin:10px 0}
+.primary{border:0;border-radius:12px;padding:13px 21px;background:linear-gradient(135deg,#d8ad67,#b9853f);color:#182d33;font-weight:850;box-shadow:0 6px 16px #b9853f30}.secondary{border:1px solid #aebdb8;border-radius:11px;padding:10px 15px;background:#fffdf8;color:#29434a;font-weight:700}.error{height:20px;color:#ad5145;font-size:12px}
+#game{display:none;position:relative;width:100%;height:100%;overflow:hidden;background:#b6c9c3}#world{width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;z-index:3;top:12px;right:12px;left:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}.hudbox{padding:9px 12px;border-radius:13px;background:#fffdf0eF;border:1px solid #fff;box-shadow:0 4px 15px #16343a20;max-width:70%}.hudbox b{display:block;font-size:12px;color:#21434a}.hudbox span{display:block;font-size:11px;color:#687d7d;margin-top:3px}#counter{text-align:center;white-space:nowrap}
+#mission{position:absolute;z-index:3;right:12px;bottom:14px;width:min(310px,57%);padding:11px 13px;border:1px solid #fff;border-radius:14px;background:#fffdf0ed;box-shadow:0 5px 20px #18313b22}#mission small{font-size:9px;letter-spacing:1px;color:#7a8d87}#mission b{display:block;margin-top:4px;font-size:13px;color:#1b3c43}#hint{display:block;margin-top:5px;padding-top:5px;border-top:1px solid #dbe1d9;color:#607578;font-size:10px;line-height:1.65}
+#controls{position:absolute;z-index:4;bottom:15px;left:12px;display:flex;align-items:end;gap:10px}#stick{width:108px;height:108px;border-radius:50%;border:2px solid #fff9;background:#28464b55;position:relative;touch-action:none;box-shadow:0 4px 16px #18313b25}#nub{position:absolute;width:44px;height:44px;border-radius:50%;left:30px;top:30px;background:#e0b76f;border:2px solid #fff;box-shadow:0 3px 12px #18313b55}#interact{width:70px;height:70px;border-radius:50%;border:2px solid #fff;background:#24474deF;color:white;font-size:12px;font-weight:850;box-shadow:0 5px 15px #18313b44}#interact:disabled{opacity:.45}
+#bag{position:absolute;z-index:4;left:12px;top:78px;border:1px solid #fff;border-radius:10px;background:#fffdf0ed;color:#29434a;padding:8px 11px;font-size:11px;font-weight:750}
+#toast{position:absolute;z-index:8;top:88px;left:50%;transform:translateX(-50%);max-width:90%;padding:10px 15px;border-radius:12px;background:#183b42;color:#fff7e7;box-shadow:0 6px 22px #18313b35;font-size:12px;text-align:center;opacity:0;transition:.25s;pointer-events:none}#toast.show{opacity:1}
+.overlay{position:absolute;z-index:12;inset:0;display:none;place-items:center;padding:16px;background:#18313bbd;backdrop-filter:blur(5px);overflow:auto}.panel{width:min(560px,100%);max-height:92%;overflow:auto;padding:22px;border:1px solid #fff;border-radius:20px;background:var(--card);box-shadow:0 20px 60px #0b283455}.panel h2{margin:0 0 8px;color:#1d4148;font-size:22px}.panel p{color:#5c7072;font-size:13px;line-height:1.9}.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#e7efe8;color:#55716a;font-size:10px;font-weight:800;margin-bottom:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.actions button{flex:1;min-width:115px}
+#intro{display:grid}#intro .panel{text-align:center}#intro .brand{font-size:clamp(35px,9vw,54px)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}.step{padding:10px 5px;border-radius:12px;background:#edf2eb;font-size:11px;color:#496269}.step b{display:block;font-size:15px;color:#bd8a42;margin-bottom:4px}
+.evidence{padding:11px 0;border-bottom:1px solid var(--line)}.evidence b{display:block;font-size:13px;color:#29474c}.evidence small{display:block;margin-top:3px;color:#718182;font-size:11px;line-height:1.7}
+.choice{display:block;width:100%;margin:8px 0;padding:12px;border:1px solid #d5ded8;border-radius:12px;background:#f5f7f1;color:#28464b;text-align:right;font-size:13px;line-height:1.7}.choice:active{background:#e6eee7}
+.suspects{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.suspect{padding:13px 7px;border:1px solid #d7dfd8;border-radius:13px;background:#f5f7f1;text-align:center;color:#29474c}.suspect b{display:block;font-size:12px}.suspect small{display:block;margin-top:4px;color:#7a8985;font-size:10px}
+.progress{height:5px;border-radius:9px;background:#e7ebe5;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:#c99a50;transition:width .3s}
+@media(max-width:560px){.hudbox{padding:8px 9px}.hudbox span{font-size:10px}#mission{width:55%;bottom:12px;padding:9px}#controls{bottom:12px;gap:7px}#stick{width:100px;height:100px}#nub{left:28px;top:28px}#interact{width:64px;height:64px}.panel{padding:18px}.suspects{gap:5px}.suspect{padding:11px 4px}}
+</style></head>
 <body>
-<div id="lock"><div class="lock-card"><div class="brand">ZERO HOUR</div><div class="sub">ROOM 00 · PRIVATE BUILD</div><p>هذه نسخة تجريبية خاصة أثناء التطوير.<br>أدخلي رمز الدخول للمتابعة.</p><input id="code" type="password" inputmode="numeric" maxlength="8" placeholder="•••" aria-label="رمز الدخول"><button class="primary" id="unlock">دخول اللعبة</button><div class="error" id="error"></div></div></div>
-<div id="game">
-<canvas id="world"></canvas>
-<div class="hud"><div class="hudbox"><b>ZERO HOUR</b><span>وسط المدينة · 11:48 مساءً</span></div><div class="hudbox" id="counter"><b>ملف الأدلة</b><span id="count">0 / 3</span></div></div>
-<button id="inventoryBtn">حقيبة الأدلة</button><div id="toast" role="status"></div><div id="guide" role="status"></div>
-<div id="mission"><small>المهمة الحالية · 01</small><b id="missionText">تحرك نحو العلامة الذهبية وافحص الموقع.</b><span id="hint">تلميح: ابدأ من تقاطع الشارعين وابحث عن أثر قريب من الطريق.</span></div>
-<div id="controls"><div id="stick" aria-label="عصا تحكم"><div id="nub"></div></div><button id="interact" disabled>فحص</button></div>
-<div id="inventory"><div class="inv-card"><h2>حقيبة الأدلة</h2><div id="evidenceList">لم تجمع أي دليل بعد.</div><button class="close" id="closeInv">إغلاق</button></div></div>
-<div id="intro"><div class="intro-card"><h1>ZERO HOUR</h1><p>وصل بلاغ مجهول إلى غرفة العمليات.<br>آخر إشارة للهاتف ظهرت في هذا الحي.<br>تحرك في الشوارع، اقترب من الآثار، وسجّل ما تجده.</p><p style="color:#e2c48b;font-size:12px">حرّك الشخصية بعصا التحكم. اقترب من العلامة واضغط «فحص».</p><button class="primary" id="start">ابدأ المهمة</button></div></div>
+<div id="lock"><div class="lock-card"><div class="brand">ZERO HOUR</div><div class="eyebrow">ROOM 00 · CASE FILE 002</div><p>ملف خاص قيد الإعداد.<br>أدخلي رمز الدخول للمتابعة.</p><input id="code" type="password" inputmode="numeric" maxlength="8" placeholder="•••" aria-label="رمز الدخول"><button class="primary" id="unlock">دخول الملف</button><div class="error" id="error"></div></div></div>
+<div id="game"><canvas id="world"></canvas>
+<div class="hud"><div class="hudbox"><b>ZERO HOUR</b><span>وسط المدينة · 11:48 مساءً</span></div><div class="hudbox" id="counter"><b>الأدلة</b><span id="count">0 / 3</span></div></div>
+<button id="bag">حقيبة الأدلة</button><div id="toast"></div>
+<div id="mission"><small>المهمة 01 · محقق مبتدئ</small><b id="missionText">ابدأ من تقاطع الشوارع.</b><span id="hint">اتبع العلامة الذهبية. اقترب منها ثم اضغط «فحص».</span></div>
+<div id="controls"><div id="stick" aria-label="عصا التحكم"><div id="nub"></div></div><button id="interact" disabled>فحص</button></div>
+<div class="overlay" id="intro"><div class="panel"><div class="brand">ZERO HOUR</div><div class="tag">المرحلة الأولى · محقق مبتدئ</div><h2>بلاغ عند منتصف الليل</h2><p>اختفى إيثان كول بعد أن أرسل رسالة قصيرة إلى غرفة العمليات. آخر إشارة له ظهرت في هذا الحي، وثلاثة أشخاص كانوا على صلة به في ليلة اختفائه.</p><div class="steps"><div class="step"><b>01</b>استكشف الحي</div><div class="step"><b>02</b>اجمع الأدلة</div><div class="step"><b>03</b>اكشف الحقيقة</div></div><p>حرّك مايكل بعصا التحكم أسفل الشاشة. اقترب من العلامة الذهبية واضغط «فحص». وعلى الكمبيوتر استخدم الأسهم أو WASD.</p><button class="primary" id="start">ابدأ التحقيق</button></div></div>
+<div class="overlay" id="clueModal"><div class="panel"><div class="tag" id="clueTag">دليل جديد</div><h2 id="clueTitle"></h2><p id="clueDesc"></p><div class="actions"><button class="primary" id="clueContinue">تسجيل الدليل</button></div></div></div>
+<div class="overlay" id="inventory"><div class="panel"><div class="tag">ملف التحقيق</div><h2>حقيبة الأدلة</h2><div id="evidenceList">لم تجمع أي دليل بعد.</div><div class="actions"><button class="secondary" id="closeBag">عودة للمدينة</button></div></div></div>
+<div class="overlay" id="interviews"><div class="panel"><div class="tag">المرحلة الثانية · الاستجواب</div><h2>ثلاث روايات… ووقت واحد</h2><p>الأدلة التي جمعتها كشفت أن روايات الشهود لا تتفق. استجوب الأشخاص الثلاثة، سؤالان فقط لكل شخص، ثم قرر من المسؤول.</p><div class="suspects"><button class="suspect" data-person="ryan"><b>Ryan Blake</b><small>زميل إيثان</small></button><button class="suspect" data-person="alex"><b>Alex Morgan</b><small>مسؤول الأمن</small></button><button class="suspect" data-person="daniel"><b>Daniel Hayes</b><small>مدير الشركة</small></button></div><p id="interviewStatus">لم يبدأ الاستجواب بعد.</p><div class="actions"><button class="primary" id="toAccuse" disabled>الانتقال إلى القرار</button></div></div></div>
+<div class="overlay" id="question"><div class="panel"><div class="tag" id="qTag">استجواب</div><h2 id="qName"></h2><div class="progress"><i id="qProgress" style="width:0%"></i></div><p id="qText"></p><div id="qChoices"></div><p id="qFeedback" aria-live="polite"></p><div class="actions"><button class="primary" id="qNext" style="display:none">السؤال التالي</button></div></div></div>
+<div class="overlay" id="accusation"><div class="panel"><div class="tag">القرار الأخير</div><h2>من أخفى إيثان؟</h2><p>اجمع بين توقيت الهاتف، وإيصال الموقف، وسجل الدخول. اختر الشخص الذي ترى أن الأدلة تدينه.</p><div class="suspects"><button class="suspect" data-accuse="ryan"><b>Ryan Blake</b><small>زميل إيثان</small></button><button class="suspect" data-accuse="alex"><b>Alex Morgan</b><small>مسؤول الأمن</small></button><button class="suspect" data-accuse="daniel"><b>Daniel Hayes</b><small>مدير الشركة</small></button></div><p id="accuseFeedback" aria-live="polite"></p><div class="actions"><button class="secondary" id="backInterviews">مراجعة الاستجوابات</button></div></div></div>
+<div class="overlay" id="ending"><div class="panel"><div class="tag">تم حل القضية · CASE 002</div><h2>انكشفت الحقيقة</h2><p id="endingText"></p><div class="actions"><button class="primary" id="finish">إنهاء المهمة</button></div></div></div>
+<div class="overlay" id="epilogue"><div class="panel" style="text-align:center"><div class="brand">ZERO HOUR</div><div class="tag">المرحلة الأولى · مكتملة</div><h2>أحسنت، أيها المحقق.</h2><p>كانت هذه مهمتك الأولى… وقد نجحت فيها. لكن عالم التحقيق أكبر مما تتخيل، والقضايا القادمة لن تكون بهذه السهولة. استعد، أيها المحقق… فالمهمة التالية تنتظرك.</p><button class="primary" id="returnHome">العودة إلى ملف القضية</button></div></div>
 </div>
 <script>
 (()=>{
-const PASS='333',lock=document.getElementById('lock'),game=document.getElementById('game'),code=document.getElementById('code'),error=document.getElementById('error');
-function enter(){if(code.value===PASS){lock.style.display='none';game.style.display='block';resize();draw()}else{error.textContent='الرمز غير صحيح. حاولي مرة أخرى.';code.value=''}}
-document.getElementById('unlock').onclick=enter;code.addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
-const canvas=document.getElementById('world'),ctx=canvas.getContext('2d'),stick=document.getElementById('stick'),nub=document.getElementById('nub'),interact=document.getElementById('interact');
-let W=0,H=0,dpr=1,player={x:0,y:0},cam={x:0,y:0},move={x:0,y:0},velocity={x:0,y:0},facing={x:0,y:1},active=false,started=false,found=new Set(),toastTimer,guideTimer;const skyline=new Image();skyline.src='https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1600&q=80';
+const PASS='333',el=id=>document.getElementById(id),lock=el('lock'),game=el('game'),code=el('code');
+function enter(){if(code.value===PASS){lock.style.display='none';game.style.display='block';resize();draw();el('intro').style.display='grid'}else{el('error').textContent='الرمز غير صحيح. حاولي مرة أخرى.';code.value=''}}
+el('unlock').onclick=enter;code.addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
+const canvas=el('world'),ctx=canvas.getContext('2d'),stick=el('stick'),nub=el('nub'),interact=el('interact');
+let W=0,H=0,dpr=1,player={x:145,y:590},cam={x:145,y:590},move={x:0,y:0},velocity={x:0,y:0},facing={x:0,y:-1},active=false,started=false,near=null,toastTimer,questionIndex=0,currentPerson='',answers={},donePeople=new Set(),selectedAccusation='';
 const clues=[
- {id:'phone',x:360,y:280,name:'هاتف محمول مكسور',desc:'هاتف متوقف عند 11:48. آخر إشارة صادرة منه كانت من هذا الحي.',label:'دليل 01 · الهاتف'},
- {id:'ticket',x:760,y:610,name:'إيصال موقف سيارات',desc:'إيصال يحمل توقيتًا بعد اختفاء صاحب البلاغ بدقائق.',label:'دليل 02 · الإيصال'},
- {id:'key',x:1120,y:310,name:'بطاقة دخول ممغنطة',desc:'بطاقة دخول لمبنى قريب، وعليها أثر استخدام حديث.',label:'دليل 03 · البطاقة'}
+{id:'phone',x:480,y:520,building:'برج النخيل',name:'هاتف إيثان المكسور',desc:'الهاتف متوقف عند 11:48. آخر رسالة لم تُرسل: «إذا حدث لي شيء، راجعوا سجل الدخول». توجد بصمة حديثة على الشاشة.',label:'الدليل الأول · الهاتف'},
+{id:'receipt',x:940,y:330,building:'مقهى المحطة',name:'إيصال موقف السيارات',desc:'إيصال موقف يحمل توقيت 11:56 مساءً، بعد اختفاء إيثان بثماني دقائق. السيارة المسجلة ليست سيارة إيثان.',label:'الدليل الثاني · الإيصال'},
+{id:'card',x:1320,y:760,building:'مبنى الشركة',name:'بطاقة دخول ممغنطة',desc:'سجل البطاقة يثبت فتح مدخل الموظفين الساعة 12:04 بعد منتصف الليل، باستخدام صلاحية إدارية لا يملكها إيثان.',label:'الدليل الثالث · البطاقة'}
 ];
 const buildings=[
- [80,60,220,140],[430,40,210,170],[760,55,260,180],[1120,55,230,155],
- [60,430,210,210],[440,400,190,210],[790,390,230,230],[1130,420,220,200],
- [300,760,250,150],[650,760,250,160],[1010,760,260,150]
+{x:70,y:100,w:250,h:210,name:'برج النخيل',color:'#d4c6a7'},
+{x:390,y:100,w:250,h:210,name:'مركز الواحة',color:'#a9c4bd'},
+{x:760,y:70,w:260,h:190,name:'مقهى المحطة',color:'#d8b58b'},
+{x:1130,y:100,w:300,h:230,name:'مبنى الشركة',color:'#9fb6c1'},
+{x:60,y:850,w:260,h:210,name:'مجمع النور',color:'#c4c7ad'},
+{x:450,y:850,w:250,h:190,name:'مركز المدينة',color:'#c5b6a2'},
+{x:850,y:850,w:260,h:220,name:'عمارة الندى',color:'#abc1b4'},
+{x:1240,y:880,w:240,h:180,name:'مكاتب الميناء',color:'#b5c3c5'}
 ];
-function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);if(!player.x){player.x= W/2;player.y=H/2+100}}
+const persons={
+ryan:{name:'Ryan Blake',role:'زميل إيثان',intro:'كان آخر من تحدث إلى إيثان في مقر العمل. يبدو متوترًا، لكنه يصر على أنه غادر مبكرًا.',questions:[
+{q:'قلت إنك غادرت قبل منتصف الليل. لماذا يظهر اسمك في رسالة إيثان الأخيرة؟',opts:['كان يطلب مني أن أقابله، لكنني لم أذهب.','لا أتذكر أي رسالة.'],feedback:['إجابتك تتفق مع سجل الرسائل، لكنه لم يثبت مكانك بعد.','تتجنب السؤال. تدوّن أن روايته غير مكتملة.']},
+{q:'هل كنت تعرف أن إيثان يحتفظ بنسخة من ملفات الشركة؟',opts:['نعم، قال إنه يخشى ضياعها.','لا، لم أسمع عن أي ملفات.'],feedback:['يبدو أنك تعرف أكثر مما قلت، لكنك لا تملك صلاحية الدخول الإدارية.','إنكارك لا يفسر الرسالة التي أرسلها إيثان.']}
+]},
+alex:{name:'Alex Morgan',role:'مسؤول الأمن',intro:'يتولى مراقبة مداخل الشركة. يقول إن نظام البطاقات يعمل تلقائيًا وإنه لم يغادر غرفة الأمن.',questions:[
+{q:'من يستطيع فتح مدخل الموظفين بعد إغلاق المبنى؟',opts:['أنا والمدير فقط نملك الصلاحية.','كل الموظفين يستطيعون الدخول ببطاقاتهم.'],feedback:['هذه معلومة مهمة: صلاحية المدير أعلى من صلاحية الموظفين.','هذا لا يطابق سجل الصلاحيات الذي وجدته.']},
+{q:'هل راجعت كاميرات الموقف ليلة اختفاء إيثان؟',opts:['نعم، لكن هناك فجوة تسجيل قصيرة عند 11:56.','لا، لم أراجع التسجيلات.'],feedback:['فجوة التسجيل تفسر غياب الصورة، لكنها لا تثبت أنك أوقفتها.','تبدو غير متعاون، لكن لا يوجد دليل يربطك بالاختفاء.']}
+]},
+daniel:{name:'Daniel Hayes',role:'مدير الشركة',intro:'مدير الشركة وصاحب أعلى صلاحية دخول. يقول إنه لم يرَ إيثان بعد انتهاء الدوام.',questions:[
+{q:'لماذا استُخدمت صلاحية إدارية عند 12:04 بعد منتصف الليل؟',opts:['ربما استخدمها أحد الموظفين.','كانت بطاقتي في مكتبي طوال الليل.'],feedback:['لكن سجل النظام يحدد بطاقتك الإدارية أنت، لا بطاقة موظف.','سجل الدخول يثبت استخدام صلاحيتك بعد منتصف الليل.']},
+{q:'هل كنت تعلم أن إيثان يحتفظ بنسخة من ملفات الشركة؟',opts:['لم يكن لديه شيء يخص الشركة.','كان يجب أن يعيد الملفات قبل مغادرته.'],feedback:['إجابتك تتعارض مع الرسالة التي تركها إيثان.','إذن كنت تعرف بوجود الملفات، رغم قولك إنك لم تره.']}
+]}
+};
+const overlayIds=['intro','clueModal','inventory','interviews','question','accusation','ending','epilogue'];
+function show(id){overlayIds.forEach(x=>el(x).style.display='none');if(id)el(id).style.display='grid'}
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
 function worldPos(x,y){return{x:x-cam.x+W/2,y:y-cam.y+H/2}}
-function roundRect(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function rr(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
 function draw(){
  if(game.style.display!=='block')return;
- ctx.clearRect(0,0,W,H);ctx.fillStyle='#24313a';ctx.fillRect(0,0,W,H);if(skyline.complete&&skyline.naturalWidth){ctx.save();ctx.globalAlpha=.34;ctx.drawImage(skyline,0,0,W,H);ctx.restore()}
- // city blocks and asphalt
- ctx.fillStyle='#303b42';ctx.fillRect(0,0,W,H);
- // حي مرسوم بتفاصيل سطحية: بلاط الأرصفة، رقع الأسفلت، ظلال المدينة
- for(let gy=0;gy<H;gy+=42){for(let gx=0;gx<W;gx+=42){ctx.fillStyle=((gx/42+gy/42)%2===0)?'#354148':'#323d43';ctx.fillRect(gx,gy,40,40);ctx.fillStyle='#455158';ctx.fillRect(gx+3,gy+3,1,1)}}
- // ملمس خفيف للأسفلت
- for(let n=0;n<140;n++){let rx=(n*73)%W,ry=(n*131)%H;ctx.fillStyle=n%3?'#3b454b':'#28343b';ctx.fillRect(rx,ry,2,2)}
- const offset=worldPos(0,0);
- // شوارع المدينة: أسفلت، أرصفة، مسارات وممرات مشاة
- const roadX=W/2-105,roadY=H/2-95;
- ctx.fillStyle='#69747a';ctx.fillRect(roadX-19,-cam.y+H/2-500,248,1900);ctx.fillRect(-cam.x+W/2-700,roadY-19,2100,228);
- ctx.fillStyle='#252e35';ctx.fillRect(roadX,-cam.y+H/2-500,210,1900);ctx.fillRect(-cam.x+W/2-700,roadY,2100,190);
- ctx.strokeStyle='#c5a96f';ctx.lineWidth=2;ctx.setLineDash([24,25]);ctx.beginPath();ctx.moveTo(roadX+105,-cam.y+H/2-500);ctx.lineTo(roadX+105,-cam.y+H/2+1400);ctx.moveTo(-cam.x+W/2-700,roadY+95);ctx.lineTo(-cam.x+W/2+1500,roadY+95);ctx.stroke();ctx.setLineDash([]);
- // خطوط حواف الطريق وممرات المشاة
- ctx.strokeStyle='#879096';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(roadX+12,-cam.y+H/2-500);ctx.lineTo(roadX+12,-cam.y+H/2+1400);ctx.moveTo(roadX+198,-cam.y+H/2-500);ctx.lineTo(roadX+198,-cam.y+H/2+1400);ctx.stroke();
- for(let i=-4;i<8;i++){let yy=roadY-5+i*24;ctx.fillStyle='#d6dadd';ctx.fillRect(W/2-7,yy,12,12);ctx.fillRect(W/2+7,yy,12,12)}
- // مواقف سيارات جانبية وأشجار على الأرصفة
- for(let i=-3;i<8;i++){let yy=H/2+i*175-cam.y%175;ctx.fillStyle='#1c2928';ctx.beginPath();ctx.arc(W/2-155,yy,16,0,Math.PI*2);ctx.fill();ctx.fillStyle='#536c58';ctx.beginPath();ctx.arc(W/2-155,yy-4,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#71876b';ctx.beginPath();ctx.arc(W/2-159,yy-8,5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#1c2928';ctx.beginPath();ctx.arc(W/2+260,yy+62,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#61775d';ctx.beginPath();ctx.arc(W/2+260,yy+59,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#7b906f';ctx.beginPath();ctx.arc(W/2+255,yy+54,5,0,Math.PI*2);ctx.fill()}
- // سيارات متوقفة على جانبي الشارع
- for(let i=-2;i<5;i++){let yy=H/2+i*220-cam.y%220;roundRect(W/2-82,yy,28,58,7,'#71818a');roundRect(W/2+226,yy+95,28,58,7,'#8b6558');ctx.fillStyle='#b8c7cc';ctx.fillRect(W/2-77,yy+8,18,13);ctx.fillRect(W/2+231,yy+103,18,13)}
- for(let bi=0;bi<buildings.length;bi++){const b=buildings[bi],p=worldPos(b[0],b[1]);ctx.fillStyle='#101820';ctx.fillRect(p.x+10,p.y+13,b[2],b[3]);roundRect(p.x,p.y,b[2],b[3],8,['#59666b','#62605b','#4d6069'][bi%3]);roundRect(p.x+7,p.y+7,b[2]-14,b[3]-14,5,['#303e46','#3d4144','#34444b'][bi%3]);
- // تفاصيل سطح المبنى: وحدات تكييف، فتحات سطح، خزانات صغيرة
- roundRect(p.x+18,p.y+38,28,20,3,'#202a30');roundRect(p.x+b[2]-52,p.y+40,34,22,3,'#202a30');
- ctx.fillStyle='#66757b';ctx.fillRect(p.x+22,p.y+42,20,3);ctx.fillRect(p.x+b[2]-48,p.y+44,25,3);
- ctx.fillStyle='#242e35';ctx.fillRect(p.x+b[2]/2-18,p.y+42,36,18);ctx.fillStyle='#78858a';ctx.fillRect(p.x+b[2]/2-14,p.y+46,28,2);ctx.fillStyle='#1c2931';ctx.fillRect(p.x+13,p.y+13,b[2]-26,20);ctx.fillStyle='#d7bd88';ctx.font='10px sans-serif';ctx.textAlign='right';ctx.fillText(['برج النخيل','مركز الواحة','مبنى الرواد','عمارة الياسمين','مجمع النور','مبنى الساحة','مركز المدينة','برج الشرق','عمارة الندى','مكاتب الميناء','مبنى الفيصل'][bi],p.x+b[2]-17,p.y+27);for(let xx=20;xx<b[2]-18;xx+=39)for(let yy=48;yy<b[3]-16;yy+=38){ctx.fillStyle=(Math.floor(xx/39+yy/38+bi)%3===0)?'#d9b978':'#9ab0b5';ctx.fillRect(p.x+xx,p.y+yy,17,12);ctx.fillStyle='#26343b';ctx.fillRect(p.x+xx+2,p.y+yy+2,13,8)}ctx.fillStyle='#222d34';ctx.fillRect(p.x+b[2]/2-13,p.y+b[3]-24,26,24);ctx.fillStyle='#b6a07a';ctx.fillRect(p.x+b[2]/2-9,p.y+b[3]-20,18,5)}
- // street lamps
- for(let i=-2;i<9;i++){const y=H/2+i*150-cam.y%150;ctx.fillStyle='#e6c98d';ctx.beginPath();ctx.arc(W/2-125,y,4,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(W/2+125,y+70,4,0,Math.PI*2);ctx.fill()}
- // ضوء إرشادي بعيد للدليل التالي
- const target=clues.find(c=>!found.has(c.id));if(target&&found.size>0){const bp=worldPos(target.x,target.y),pulse=.55+Math.sin(Date.now()/240)*.18;ctx.save();ctx.globalAlpha=pulse;ctx.strokeStyle='#f2cf83';ctx.lineWidth=3;ctx.setLineDash([7,8]);ctx.beginPath();ctx.moveTo(W/2,H/2);ctx.lineTo(bp.x,bp.y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#f6d58e33';ctx.beginPath();ctx.arc(bp.x,bp.y,30+Math.sin(Date.now()/220)*7,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffe4a8';ctx.beginPath();ctx.arc(bp.x,bp.y,6,0,Math.PI*2);ctx.fill();ctx.restore()}
- // clues
- for(const c of clues){if(found.has(c.id))continue;const p=worldPos(c.x,c.y);ctx.beginPath();ctx.arc(p.x,p.y,18+Math.sin(Date.now()/260)*3,0,Math.PI*2);ctx.fillStyle='#d8b77933';ctx.fill();ctx.strokeStyle='#f0d49e';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#f5dba8';ctx.font='bold 15px sans-serif';ctx.textAlign='center';ctx.fillText('!',p.x,p.y+5)}
- // شخصية المحقق من الأعلى بدل النقطة: ظل، جسم، أطراف ورأس بملامح واضحة
- const pp=worldPos(player.x,player.y),ang=Math.atan2(facing.y,facing.x);
- ctx.save();ctx.translate(pp.x,pp.y);ctx.rotate(ang+Math.PI/2);
- ctx.fillStyle='#0009';ctx.beginPath();ctx.ellipse(1,15,14,7,0,0,Math.PI*2);ctx.fill();
- // الساقان والحذاء
- roundRect(-8,5,6,13,3,'#202a34');roundRect(3,5,6,13,3,'#202a34');
- roundRect(-9,14,8,5,2,'#111820');roundRect(2,14,8,5,2,'#111820');
- // الذراعان
- roundRect(-13,-7,6,17,3,'#c49b78');roundRect(8,-7,6,17,3,'#c49b78');
- // سترة المحقق
- roundRect(-10,-11,20,21,6,'#c49a5d');roundRect(-6,-8,12,15,3,'#263b4b');
- ctx.fillStyle='#e6d3aa';ctx.fillRect(-1,-6,2,12);
- // الرأس والشعر
- ctx.fillStyle='#c99b78';ctx.beginPath();ctx.arc(0,-15,8,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#25211f';ctx.beginPath();ctx.arc(0,-18,8,Math.PI,Math.PI*2);ctx.fill();ctx.fillRect(-7,-18,14,4);
- // ياقة ولمعة صغيرة على الكتف
- ctx.fillStyle='#e6d0a4';ctx.fillRect(-4,-10,8,3);
- ctx.restore();
- const near=clues.find(c=>!found.has(c.id)&&Math.hypot(c.x-player.x,c.y-player.y)<58);interact.disabled=!near;interact.textContent=near?'فحص':'اقترب';
- requestAnimationFrame(draw);
+ ctx.clearRect(0,0,W,H);ctx.fillStyle='#b9c9bb';ctx.fillRect(0,0,W,H);
+ // blocks, planted trees and neighborhood texture
+ for(let y=-200;y<1450;y+=78)for(let x=-200;x<1800;x+=78){let p=worldPos(x,y);ctx.fillStyle=((x+y)/78%2===0)?'#b8c8b8':'#afc1b4';ctx.fillRect(p.x,p.y,74,74)}
+ // roads
+ let road=worldPos(0,620);ctx.fillStyle='#78888a';ctx.fillRect(road.x-65,0,150,H);ctx.fillRect(0,road.y-55,W,125);ctx.fillStyle='#43565b';ctx.fillRect(road.x-48,0,116,H);ctx.fillRect(0,road.y-39,W,92);
+ ctx.strokeStyle='#e9d9a7';ctx.lineWidth=2;ctx.setLineDash([22,20]);ctx.beginPath();ctx.moveTo(road.x+10,0);ctx.lineTo(road.x+10,H);ctx.moveTo(0,road.y+6);ctx.lineTo(W,road.y+6);ctx.stroke();ctx.setLineDash([]);
+ // building shadows and buildings
+ buildings.forEach((b,i)=>{let p=worldPos(b.x,b.y);rr(p.x+8,p.y+12,b.w,b.h,12,'#34474a33');rr(p.x,p.y,b.w,b.h,12,b.color);rr(p.x+10,p.y+10,b.w-20,32,7,'#ffffff66');ctx.fillStyle='#425a5b';ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText(b.name,p.x+b.w/2,p.y+31);
+ for(let xx=20;xx<b.w-20;xx+=44)for(let yy=60;yy<b.h-25;yy+=42){rr(p.x+xx,p.y+yy,25,19,4,i%2?'#5d8587':'#7b9b9b');ctx.fillStyle='#dce9df';ctx.fillRect(p.x+xx+4,p.y+yy+4,17,2)}
+ rr(p.x+b.w/2-16,p.y+b.h-35,32,35,4,'#647b75')});
+ // trees and cars
+ for(let i=0;i<13;i++){let p=worldPos(350+i*105,420+(i%2)*340);ctx.fillStyle='#5e8068';ctx.beginPath();ctx.arc(p.x,p.y,16,0,Math.PI*2);ctx.fill();ctx.fillStyle='#8fae7d';ctx.beginPath();ctx.arc(p.x-4,p.y-5,10,0,Math.PI*2);ctx.fill()}
+ for(let i=0;i<5;i++){let p=worldPos(170+i*280,690);rr(p.x,p.y,44,23,7,['#718d9a','#c28e6d','#e0c17d'][i%3]);rr(p.x+7,p.y+4,28,8,3,'#d9e5df')}
+ // clue markers
+ clues.forEach(c=>{if(found.has(c.id))return;let p=worldPos(c.x,c.y),pulse=1+Math.sin(Date.now()/240)*.15;ctx.beginPath();ctx.arc(p.x,p.y,19*pulse,0,Math.PI*2);ctx.fillStyle='#e2b45b55';ctx.fill();ctx.strokeStyle='#a86e29';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#fff5d7';ctx.font='bold 16px system-ui';ctx.textAlign='center';ctx.fillText('!',p.x,p.y+6);ctx.fillStyle='#29464a';ctx.font='bold 10px system-ui';ctx.fillText(c.building,p.x,p.y+34)});
+ // investigator avatar
+ let pp=worldPos(player.x,player.y),a=Math.atan2(facing.y,facing.x);ctx.save();ctx.translate(pp.x,pp.y);ctx.rotate(a+Math.PI/2);ctx.fillStyle='#23383b66';ctx.beginPath();ctx.ellipse(0,16,14,7,0,0,Math.PI*2);ctx.fill();rr(-9,-9,18,25,6,'#314e5a');rr(-6,-5,12,15,3,'#d2a35d');ctx.fillStyle='#d9ad8d';ctx.beginPath();ctx.arc(0,-15,8,0,Math.PI*2);ctx.fill();ctx.fillStyle='#4a3a32';ctx.beginPath();ctx.arc(0,-18,8,Math.PI,Math.PI*2);ctx.fill();ctx.restore();
+ near=clues.find(c=>!found.has(c.id)&&Math.hypot(c.x-player.x,c.y-player.y)<72);interact.disabled=!near;interact.textContent=near?'فحص':'اقترب';requestAnimationFrame(draw)
 }
-function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}function guide(title,msg){const el=document.getElementById('guide');el.innerHTML='<b>'+title+'</b><small>'+msg+'</small>';el.classList.add('show');clearTimeout(guideTimer);guideTimer=setTimeout(()=>el.classList.remove('show'),4200)}
-function update(){if(!started)return;const smoothing=.32;velocity.x+=(move.x-velocity.x)*smoothing;velocity.y+=(move.y-velocity.y)*smoothing;const speed=5.1;if(Math.hypot(velocity.x,velocity.y)>.04)facing={x:velocity.x,y:velocity.y};player.x=Math.max(-250,Math.min(1550,player.x+velocity.x*speed));player.y=Math.max(-250,Math.min(1250,player.y+velocity.y*speed));cam.x=player.x;cam.y=player.y}
+function toast(msg){el('toast').textContent=msg;el('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el('toast').classList.remove('show'),2200)}
+function update(){if(!started)return;let s=.3;velocity.x+=(move.x-velocity.x)*s;velocity.y+=(move.y-velocity.y)*s;let speed=4.5;player.x=Math.max(30,Math.min(1500,player.x+velocity.x*speed));player.y=Math.max(30,Math.min(1150,player.y+velocity.y*speed));if(Math.hypot(velocity.x,velocity.y)>.05)facing={x:velocity.x,y:velocity.y};cam.x=player.x;cam.y=player.y}
 function loop(){update();requestAnimationFrame(loop)}loop();
-function refreshHint(){
- const hint=document.getElementById('hint'),mission=document.getElementById('missionText');
- if(found.size===0){mission.textContent='ابحث عن أول أثر في الحي.';hint.textContent='تلميح: ابدأ من تقاطع الشارعين؛ قرب برج النخيل.'}
- else if(found.size===1){mission.textContent='تم تسجيل الدليل الأول. تابع البحث.';hint.textContent='تلميح الدليل التالي: قد يكون الإيصال خلف مركز الواحة. راقب الضوء البعيد.';guide('تم تسجيل الدليل الأول','ابحث خلف مركز الواحة واتبع الوميض البعيد.')}
- else if(found.size===2){mission.textContent='بقي أثر واحد لإكمال ملف الأدلة.';hint.textContent='تلميح الدليل الأخير: بطاقة الدخول قرب برج الشرق. اتبع إشارة النور.';guide('اقتربت من الحقيقة','الدليل الأخير قرب برج الشرق. راقب إشارة النور.')}
- else {mission.textContent='اكتملت المهمة الأولى. تم تسجيل الأدلة الثلاثة.';hint.textContent='تم جمع كل الأدلة. راجع حقيبتك لمراجعة ما عثرت عليه.';guide('اكتملت المهمة الأولى','تم تسجيل الأدلة الثلاثة في حقيبتك.')}
-}
-function inspect(){const c=clues.find(c=>!found.has(c.id)&&Math.hypot(c.x-player.x,c.y-player.y)<58);if(!c)return;found.add(c.id);toast('تم العثور على دليل جديد · '+c.name);document.getElementById('count').textContent=found.size+' / 3';refreshHint();renderEvidence()}
-interact.onclick=inspect;
-function renderEvidence(){const list=document.getElementById('evidenceList');const items=clues.filter(c=>found.has(c.id));list.innerHTML=items.length?items.map(c=>'<div class="evidence"><b>'+c.label+' — '+c.name+'</b><small>'+c.desc+'</small></div>').join(''):'لم تجمع أي دليل بعد.'}
-document.getElementById('inventoryBtn').onclick=()=>{document.getElementById('inventory').style.display='grid';renderEvidence()};document.getElementById('closeInv').onclick=()=>document.getElementById('inventory').style.display='none';
-document.getElementById('start').onclick=()=>{document.getElementById('intro').style.display='none';started=true;refreshHint();toast('المهمة 01 بدأت · ابحث عن أول أثر')};
+let found=new Set();
+function inspect(){if(!near)return;let c=near;el('clueTag').textContent=c.label;el('clueTitle').textContent=c.name;el('clueDesc').textContent=c.desc;el('clueModal').dataset.id=c.id;show('clueModal')}
+el('interact').onclick=inspect;
+el('clueContinue').onclick=()=>{let id=el('clueModal').dataset.id;if(id&&!found.has(id)){found.add(id);let c=clues.find(x=>x.id===id);toast('تم تسجيل '+c.name);el('count').textContent=found.size+' / 3';renderEvidence()}show(null);if(found.size===1){el('missionText').textContent='الدليل الأول معك. اتجه إلى مقهى المحطة.';el('hint').textContent='ابحث عن العلامة الذهبية التالية قرب المقهى.'}else if(found.size===2){el('missionText').textContent='بقي دليل واحد.';el('hint').textContent='البطاقة الأخيرة قرب مبنى الشركة.'}else{el('missionText').textContent='اكتملت الأدلة الثلاثة.';el('hint').textContent='افتح حقيبة الأدلة ثم انتقل إلى الاستجواب.';setTimeout(()=>{show('interviews');updateInterviewStatus()},550)}};
+function renderEvidence(){el('evidenceList').innerHTML=clues.filter(c=>found.has(c.id)).map(c=>'<div class="evidence"><b>'+c.label+' · '+c.name+'</b><small>'+c.desc+'</small></div>').join('')||'لم تجمع أي دليل بعد.'}
+el('bag').onclick=()=>{renderEvidence();show('inventory')};el('closeBag').onclick=()=>show(null);
+el('start').onclick=()=>{show(null);started=true;el('missionText').textContent='ابحث عن الهاتف قرب برج النخيل.';toast('بدأ التحقيق · تحرك نحو العلامة الذهبية')};
 let pointer=null;
 stick.addEventListener('pointerdown',e=>{pointer=e.pointerId;stick.setPointerCapture(pointer);active=true;setStick(e)});
 stick.addEventListener('pointermove',e=>{if(active&&e.pointerId===pointer)setStick(e)});
-function setStick(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=43,len=Math.hypot(dx,dy)||1,k=Math.min(1,max/len);nub.style.left=(r.width/2-24+dx*k)+'px';nub.style.top=(r.height/2-24+dy*k)+'px';move.x=dx*k/max;move.y=dy*k/max}
-function resetStick(){active=false;pointer=null;move={x:0,y:0};nub.style.left=(stick.clientWidth/2-24)+'px';nub.style.top=(stick.clientHeight/2-24)+'px'}
+function setStick(e){let r=stick.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,max=39,len=Math.hypot(dx,dy)||1,k=Math.min(1,max/len);nub.style.left=(r.width/2-22+dx*k)+'px';nub.style.top=(r.height/2-22+dy*k)+'px';move={x:dx*k/max,y:dy*k/max}}
+function resetStick(){active=false;pointer=null;move={x:0,y:0};nub.style.left=(stick.clientWidth/2-22)+'px';nub.style.top=(stick.clientHeight/2-22)+'px'}
 stick.addEventListener('pointerup',resetStick);stick.addEventListener('pointercancel',resetStick);stick.addEventListener('lostpointercapture',resetStick);
-window.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='w')move.y=-1;if(e.key==='ArrowDown'||e.key==='s')move.y=1;if(e.key==='ArrowLeft'||e.key==='a')move.x=-1;if(e.key==='ArrowRight'||e.key==='d')move.x=1;if(e.key==='e'||e.key==='Enter')inspect()});
-window.addEventListener('keyup',e=>{if(['ArrowUp','ArrowDown','w','s'].includes(e.key))move.y=0;if(['ArrowLeft','ArrowRight','a','d'].includes(e.key))move.x=0});
+window.addEventListener('keydown',e=>{if(['ArrowUp','w','W'].includes(e.key))move.y=-1;if(['ArrowDown','s','S'].includes(e.key))move.y=1;if(['ArrowLeft','a','A'].includes(e.key))move.x=-1;if(['ArrowRight','d','D'].includes(e.key))move.x=1;if(e.key==='e'||e.key==='Enter')inspect()});
+window.addEventListener('keyup',e=>{if(['ArrowUp','ArrowDown','w','W','s','S'].includes(e.key))move.y=0;if(['ArrowLeft','ArrowRight','a','A','d','D'].includes(e.key))move.x=0});
 window.addEventListener('resize',resize);
+function updateInterviewStatus(){el('interviewStatus').textContent='تم استجواب '+donePeople.size+' من 3 أشخاص.';el('toAccuse').disabled=donePeople.size!==3}
+document.querySelectorAll('[data-person]').forEach(btn=>btn.onclick=()=>startQuestions(btn.dataset.person));
+function startQuestions(person){currentPerson=person;questionIndex=0;show('question');renderQuestion()}
+function renderQuestion(){let p=persons[currentPerson],q=p.questions[questionIndex];el('qTag').textContent=p.role+' · السؤال '+(questionIndex+1)+' من 2';el('qName').textContent=p.name;el('qText').textContent=q.q;el('qFeedback').textContent='';el('qNext').style.display='none';el('qProgress').style.width=((questionIndex+1)/2*100)+'%';el('qChoices').innerHTML='';q.opts.forEach((opt,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=opt;b.onclick=()=>{answers[currentPerson+'-'+questionIndex]=i;el('qFeedback').textContent=q.feedback[i];el('qChoices').querySelectorAll('button').forEach(x=>x.disabled=true);el('qNext').style.display='block'};el('qChoices').appendChild(b)})}
+el('qNext').onclick=()=>{if(questionIndex===0){questionIndex=1;renderQuestion()}else{donePeople.add(currentPerson);updateInterviewStatus();show('interviews');toast('اكتمل استجواب '+persons[currentPerson].name)}};
+el('toAccuse').onclick=()=>show('accusation');
+document.querySelectorAll('[data-accuse]').forEach(btn=>btn.onclick=()=>{selectedAccusation=btn.dataset.accuse;if(selectedAccusation!=='daniel'){el('accuseFeedback').textContent='هناك تفصيل لا ينسجم مع هذا الاتهام. راجع صلاحية الدخول الإدارية وسجل البطاقة، ثم حاول مجددًا.';return}show('ending');el('endingText').textContent='واجهت دانيال بسجل الدخول الإداري ورسالة إيثان. حاول إنكار الأمر، لكن توقيت البطاقة كشف أنه عاد إلى المبنى بعد منتصف الليل واحتجز إيثان ليستعيد ملفات الشركة. عثرت الشرطة على إيثان في غرفة أرشيف مغلقة، وأُخرج سالمًا. القضية حُلّت.'});
+el('backInterviews').onclick=()=>{updateInterviewStatus();show('interviews')};
+el('finish').onclick=()=>show('epilogue');el('returnHome').onclick=()=>{show('intro');started=false;player={x:145,y:590};cam={x:145,y:590};move={x:0,y:0};velocity={x:0,y:0};found.clear();donePeople.clear();answers={};el('count').textContent='0 / 3';el('missionText').textContent='ابدأ من تقاطع الشوارع.';el('hint').textContent='اتبع العلامة الذهبية. اقترب منها ثم اضغط «فحص».';updateInterviewStatus()};
 })();
-</script>
-</body></html>
+</script></body></html>
