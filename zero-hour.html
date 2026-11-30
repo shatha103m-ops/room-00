@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#080d15">
-<title>ZERO HOUR | ROOM 00</title>
-<meta name="description" content="ZERO HOUR — تجربة تحقيق واقعية في حيّ ليلي.">
+<title>THE LAST GAME | ROOM 00</title>
+<meta name="description" content="THE LAST GAME — تجربة تحقيق واقعية في حيّ ليلي.">
 <style>
 :root{color-scheme:dark;--gold:#d8b779;--muted:#9ba8b7;--panel:#101a27}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d15;color:#f4f1e9;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}
@@ -148,7 +148,7 @@
 @media(max-width:560px){.room-wide{height:235px;min-height:235px!important}.suspects{gap:7px}.suspect{padding:7px 4px 10px}.suspect-figure{height:112px;margin-bottom:7px}.suspect b{font-size:11px}.suspect small{font-size:9px}}
 
 
-/* ZERO HOUR — revised realistic interrogation scene and anonymous suspects */
+/* THE LAST GAME — revised realistic interrogation scene and anonymous suspects */
 .room-wide{height:clamp(260px,46vh,440px)!important;min-height:260px!important;background:#05090e!important;border:1px solid #b69762!important}
 .room-art{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 48%!important;filter:brightness(.78) contrast(1.12) saturate(.72)!important;transform:none!important}
 .room-vignette{background:linear-gradient(0deg,#05080fe8 0%,transparent 38%,#06101b35 100%),linear-gradient(90deg,#05080f38,transparent 22%,transparent 78%,#05080f38)!important}
@@ -162,7 +162,7 @@
 @media(max-width:560px){.room-wide{height:245px!important;min-height:245px!important}.suspect-figure{height:118px!important}.suspect{padding:7px 4px 10px!important}}
 
 
-/* ZERO HOUR refinements: auto-pickup, standing anonymous suspect portraits, question navigation */
+/* THE LAST GAME refinements: auto-pickup, standing anonymous suspect portraits, question navigation */
 #interact{display:none!important}
 .suspect-figure{display:block!important;width:100%!important;height:clamp(150px,27vw,225px)!important;object-fit:cover!important;object-position:center 20%!important;border-radius:9px!important;filter:brightness(.66) contrast(1.18) saturate(.62)!important;border:1px solid #8b7654!important;background:#070c12!important}
 .suspect{overflow:hidden!important}
@@ -170,7 +170,7 @@
 #questionPrev{background:transparent!important;color:#e4c68e!important}
 @media(max-width:560px){.suspect-figure{height:155px!important}.inv-actions{gap:7px}.inv-actions button{padding:10px 13px}}
 
-/* ZERO HOUR — final deduction and cinematic reveal */
+/* THE LAST GAME — final deduction and cinematic reveal */
 .case-stage{display:none;position:relative;overflow:hidden;margin:22px auto 12px;padding:clamp(20px,4vw,36px);max-width:850px;border:1px solid #a88a5b;border-radius:16px;background:radial-gradient(ellipse at 50% 0%,#29394a,#0a121c 68%);box-shadow:0 20px 65px #000b;text-align:center;animation:interrogationEnter .7s ease both}
 .case-stage h2{color:#e7c88f;font-size:clamp(24px,5vw,36px);margin:9px 0 12px}
 .case-stage p{color:#d3dce4;line-height:2;max-width:680px;margin:10px auto}
@@ -191,7 +191,7 @@
 @keyframes endingSweep{to{transform:rotate(360deg)}}@keyframes revealName{from{opacity:0;transform:scale(.82);filter:blur(8px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
 @media(max-width:560px){.suspect-choices{gap:6px}.suspect-choices span{padding:14px 4px;font-size:12px}.case-stage{padding:18px 12px}}
 
-/* ZERO HOUR · tactile evidence-deduction scene */
+/* THE LAST GAME · tactile evidence-deduction scene */
 .deduction-room{text-align:right!important;background:radial-gradient(ellipse at 50% 0%,#344354,#0b131d 68%)!important}
 .deduction-room>h2,.deduction-room>.stage-kicker,.deduction-room>p{text-align:center}
 .evidence-table{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 12px;padding:30px 12px 14px;border:1px solid #806c4d;border-radius:12px;background:linear-gradient(145deg,#182431,#0a1119);box-shadow:inset 0 0 35px #0009,0 12px 28px #0007}
@@ -222,64 +222,77 @@
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media(max-width:560px){.evidence-table,.suspect-files{gap:6px}.evidence-table{padding:28px 7px 10px}.evidence-piece{min-height:100px;padding:7px 2px}.evidence-piece b{font-size:10px}.evidence-piece small{font-size:8px}.suspect-file{min-height:150px;padding:6px 3px}.file-photo{height:78px}.suspect-file b{font-size:10px}.suspect-file small,.suspect-file i{font-size:8px}}
 
-</style>
+
+#cinematic{display:none;position:fixed;z-index:40;inset:0;background:#020509;align-items:center;justify-content:center;text-align:center;padding:28px;opacity:0}
+#cinematic.active{display:flex;animation:cinematicIn .45s ease forwards}
+.cinematic-shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,#24384a55,transparent 58%),linear-gradient(180deg,#020509,#101923 48%,#020509)}
+.cinematic-copy{position:relative;max-width:620px;z-index:1;animation:cinematicText 1s ease both}
+.cinematic-copy span{font-size:10px;letter-spacing:4px;color:#c6a66e}
+.cinematic-copy h2{font-size:clamp(30px,8vw,54px);letter-spacing:2px;color:#f0d7a7;margin:20px 0 10px;text-shadow:0 0 28px #d8b77955}
+.cinematic-copy p{font-size:15px;line-height:2;color:#d7e0e7}
+@keyframes cinematicIn{0%{opacity:0}35%{opacity:1}70%{opacity:1}100%{opacity:1}}
+@keyframes cinematicText{from{opacity:0;transform:translateY(18px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+body.blackout #game{filter:brightness(.08);transition:filter .35s}
+\n</style>
 </head>
 <body>
-<div id="lock"><div class="lock-card"><div class="brand">ZERO HOUR</div><div class="sub">ROOM 00 · PRIVATE BUILD</div><p>ملف تحقيق خاص · نسخة قيد التطوير.<br>أدخلي رمز الدخول للمتابعة.</p><input id="code" type="password" inputmode="numeric" maxlength="8" placeholder="•••" aria-label="رمز الدخول"><button class="primary" id="unlock">دخول اللعبة</button><div class="error" id="error"></div></div></div>
-<div id="game">
+<div id="lock"><div class="lock-card"><div class="brand">THE LAST GAME</div><div class="sub">ROOM 00 · PRIVATE BUILD</div><p>وصلتنا لعبة قديمة من منزل مهجور.<br>لكن آخر من لعبها لم يعد.<br>أدخلي رمز الدخول للمتابعة.</p><input id="code" type="password" inputmode="numeric" maxlength="8" placeholder="•••" aria-label="رمز الدخول"><button class="primary" id="unlock">دخول اللعبة</button><div class="error" id="error"></div></div></div>
+
+<div id="cinematic" aria-live="polite"><div class="cinematic-shade"></div><div class="cinematic-copy"><span>ROOM 00 · THE LAST GAME</span><h2 id="cinematicTitle"></h2><p id="cinematicText"></p></div></div>
+\n<div id="game">
 <canvas id="world"></canvas>
-<div class="hud"><div class="hudbox"><b>ZERO HOUR</b><span>حيّ المدينة · 11:48 مساءً</span></div><div class="hudbox" id="counter"><b>ملف الأدلة</b><span id="count">0 / 3</span></div></div>
+<div class="hud"><div class="hudbox"><b>THE LAST GAME</b><span>البيت المهجور · بعد منتصف الليل</span></div><div class="hudbox" id="counter"><b>ملف الأدلة</b><span id="count">0 / 3</span></div></div>
 <button id="inventoryBtn">حقيبة الأدلة</button><div id="toast" role="status"></div>
-<div id="mission"><small>المهمة الحالية · 01</small><b id="missionText">استكشف الحي. المتجر على اليسار، ومقر الشركة أمامك.</b></div>
+<div id="mission"><small>المهمة الحالية · 01</small><b id="missionText">ابحث عن قطع اللعبة الثلاث قبل أن تبدأ الجولة التالية.</b></div>
 <div id="controls"><div id="joystick" role="application" aria-label="عصا تحكم دائرية: اسحب باتجاه الحركة"><span id="stick"></span></div><button id="interact" disabled>فحص</button></div>
 <div id="inventory"><div class="inv-card"><h2>حقيبة الأدلة</h2><div id="evidenceList">لم تجمع أي دليل بعد.</div><button class="close" id="closeInv">إغلاق</button></div></div>
 
 <div id="transition">
  <div class="transition-card"><button class="close" id="transitionPrev" style="margin:0 0 14px">← السابق</button>
-  <div class="eyebrow">ZERO HOUR · CASE FILE 002</div>
-  <h2>انتهى التفتيش</h2>
-  <p>جُمعت الأدلة من موقع البلاغ.<br>الآن حان وقت مواجهة أصحاب الروايات الثلاث.<br>غرفة التحقيق بانتظارك.</p>
+  <div class="eyebrow">THE LAST GAME · CASE FILE 002</div>
+  <h2>اكتملت الجولة الأولى</h2>
+  <p>وجدت القطع الثلاث، لكن اللعبة لم تتوقف.<br>ثلاثة أشخاص كانوا هنا ليلة اختفاء اللاعب الرابع.<br>اسمع رواياتهم واكتشف من كذب.</p>
   <button class="primary" id="enterInvestigation">التالي → دخول غرفة التحقيق</button>
  </div>
 </div>
 
 <div id="investigation">
- <div class="inv-head"><button class="close" id="investigationPrev" style="margin:0">← السابق</button><button class="primary" id="investigationNext" style="margin:0;padding:9px 14px">التالي →</button><strong>ZERO HOUR · غرفة التحقيق</strong><span id="invStep">المرحلة 02 · الاستجواب</span></div>
+ <div class="inv-head"><button class="close" id="investigationPrev" style="margin:0">← السابق</button><button class="primary" id="investigationNext" style="margin:0;padding:9px 14px">التالي →</button><strong>THE LAST GAME · غرفة مراقبة اللعبة</strong><span id="invStep">المرحلة 02 · الاستجواب</span></div>
  <div class="office">
   <div class="office-scene room-wide">
    <img class="room-art" src="https://image.play.rakuten.co.jp/article/category/people/people0220.jpg?imwidth=1296" alt="محقق حقيقي يستجوب مشتبهًا به في غرفة تحقيق احترافية" loading="eager">
    <div class="room-vignette"></div>
-   <div class="room-caption"><span>غرفة التحقيق الرئيسية</span><b>ZERO HOUR · INTERROGATION UNIT</b></div>
+   <div class="room-caption"><span>غرفة مراقبة اللعبة</span><b>THE LAST GAME · INTERROGATION UNIT</b></div>
   </div>
   <div id="suspectArea">
-   <div class="suspect-prompt">ملفات المشتبهين · اختاري ملف الرجل الذي تريدين استجوابه</div>
+   <div class="suspect-prompt">ثلاثة لاعبين · افتحي الملفات بالترتيب واكتشفي اختلاف رواياتهم</div>
    <div class="suspects">
-    <button class="suspect" data-suspect="0"><img class="suspect-figure portrait-one" src="https://images.pexels.com/photos/17325459/pexels-photo-17325459.jpeg?auto=compress&cs=tinysrgb&w=900" alt="صورة المشتبه الأول" loading="lazy"><b>المشتبه الأول</b><small>اضغطي لفتح ملف الاستجواب</small></button>
-    <button class="suspect" data-suspect="1" disabled><img class="suspect-figure portrait-two" src="https://images.pexels.com/photos/1291699/pexels-photo-1291699.jpeg?auto=compress&cs=tinysrgb&w=900" alt="صورة المشتبه الثاني" loading="lazy"><b>المشتبه الثاني</b><small>ينتظر دوره</small></button>
-    <button class="suspect" data-suspect="2" disabled><img class="suspect-figure portrait-three" src="https://images.pexels.com/photos/5820049/pexels-photo-5820049.jpeg?auto=compress&cs=tinysrgb&w=900" alt="صورة المشتبه الثالث" loading="lazy"><b>المشتبه الثالث</b><small>ينتظر دوره</small></button>
+    <button class="suspect" data-suspect="0"><img class="suspect-figure portrait-one" src="https://images.pexels.com/photos/17325459/pexels-photo-17325459.jpeg?auto=compress&cs=tinysrgb&w=900" alt="صورة اللاعب الأول" loading="lazy"><b>اللاعب الأول</b><small>اضغطي لفتح ملف الاستجواب</small></button>
+    <button class="suspect" data-suspect="1" disabled><img class="suspect-figure portrait-two" src="https://images.pexels.com/photos/1291699/pexels-photo-1291699.jpeg?auto=compress&cs=tinysrgb&w=900" alt="صورة اللاعب الثاني" loading="lazy"><b>اللاعب الثاني</b><small>ينتظر دوره</small></button>
+    <button class="suspect" data-suspect="2" disabled><img class="suspect-figure portrait-three" src="https://images.pexels.com/photos/5820049/pexels-photo-5820049.jpeg?auto=compress&cs=tinysrgb&w=900" alt="صورة اللاعب الثالث" loading="lazy"><b>اللاعب الثالث</b><small>ينتظر دوره</small></button>
    </div>
   </div>
   <div id="interrogation">
-   <div class="interrogation-top"><h3 id="suspectHeading">استجواب المشتبه الأول</h3><span id="questionCount">السؤال 1 من 2</span></div>
+   <div class="interrogation-top"><h3 id="suspectHeading">استجواب اللاعب الأول</h3><span id="questionCount">السؤال 1 من 2</span></div>
    <div id="questionText"></div><div id="answerText"></div>
    <div class="inv-actions"><button class="secondary" id="questionPrev" style="display:none">رجوع للسابق</button><button id="questionNext">التالي</button><button class="secondary" id="finishSuspect" style="display:none">إنهاء الاستجواب</button></div>
   </div>
   <div id="contradiction"><h2>انتهت الاستجوابات</h2><p>ثلاث روايات، وثلاثة ملفات. راجعي الأدلة والتوقيتات؛ هناك تفصيل واحد لا يتفق مع ما قيل داخل الغرفة.</p><button class="primary" id="reviewClues">فتح ملف التناقضات</button><div id="clueReview"></div></div>
   <section id="decisionPanel" class="case-stage deduction-room">
-   <div class="stage-kicker">ZERO HOUR · EVIDENCE ROOM</div>
-   <h2>غرفة مطابقة الأدلة</h2>
-   <p>أعيدي فتح الدليل الذي ترينه حاسمًا، ثم ضعيه أمام ملف صاحبه. لا توجد إجابة مكتوبة هنا؛ الدليل وحده يتكلم.</p>
+   <div class="stage-kicker">THE LAST GAME · EVIDENCE ROOM</div>
+   <h2>طاولة اللعبة الأخيرة</h2>
+   <p>اختاري القطعة التي تكشف الكذبة، ثم ضعيها أمام ملف اللاعب الذي تناقضت روايته معها.</p>
    <div class="evidence-table">
-    <div class="evidence-stamp">محفوظات مسرح البلاغ · 11:48 PM</div>
-    <button class="evidence-piece" data-evidence="phone"><span class="piece-icon">▣</span><b>الهاتف المكسور</b><small>آخر إشارة · 11:48</small></button>
-    <button class="evidence-piece" data-evidence="ticket"><span class="piece-icon">▤</span><b>إيصال الموقف</b><small>توقيت بعد البلاغ</small></button>
-    <button class="evidence-piece" data-evidence="key"><span class="piece-icon">▥</span><b>بطاقة الدخول</b><small>أثر استخدام حديث</small></button>
+    <div class="evidence-stamp">صندوق اللعبة · الجولة الأخيرة</div>
+    <button class="evidence-piece" data-evidence="phone"><span class="piece-icon">▣</span><b>النرد المشقوق</b><small>الوجه الظاهر · ستة</small></button>
+    <button class="evidence-piece" data-evidence="ticket"><span class="piece-icon">▤</span><b>بطاقة القواعد</b><small>قاعدة الجولة الأخيرة</small></button>
+    <button class="evidence-piece" data-evidence="key"><span class="piece-icon">▥</span><b>قطعة اللاعب</b><small>أثر طين حديث</small></button>
    </div>
    <div class="evidence-instruction" id="evidenceInstruction">اختاري دليلًا من الطاولة أولًا.</div>
    <div class="suspect-files">
-    <button class="suspect-file" data-accuse="0"><span class="file-photo file-one"></span><b>ملف المشتبه الأول</b><small>رواية الشارع</small><i>وضع الدليل على الملف</i></button>
-    <button class="suspect-file" data-accuse="1"><span class="file-photo file-two"></span><b>ملف المشتبه الثاني</b><small>سجل المبنى</small><i>وضع الدليل على الملف</i></button>
-    <button class="suspect-file" data-accuse="2"><span class="file-photo file-three"></span><b>ملف المشتبه الثالث</b><small>إنكار بطاقة الدخول</small><i>وضع الدليل على الملف</i></button>
+    <button class="suspect-file" data-accuse="0"><span class="file-photo file-one"></span><b>ملف اللاعب الأول</b><small>سمع النرد</small><i>وضع الدليل على الملف</i></button>
+    <button class="suspect-file" data-accuse="1"><span class="file-photo file-two"></span><b>ملف اللاعب الثاني</b><small>قرأ القواعد</small><i>وضع الدليل على الملف</i></button>
+    <button class="suspect-file" data-accuse="2"><span class="file-photo file-three"></span><b>ملف اللاعب الثالث</b><small>إنكار لمس القطعة</small><i>وضع الدليل على الملف</i></button>
    </div>
    <div id="accusationFeedback" role="status">حددي قطعة من الأدلة ثم واجهي بها أحد الملفات.</div>
    <button class="close" id="resetEvidence">إعادة ترتيب الأدلة</button>
@@ -288,13 +301,13 @@
    <div class="ending-light"></div><div class="stage-kicker">CASE FILE 002 · FINAL REVEAL</div>
    <h2>انطفأت أضواء الغرفة…</h2>
    <p class="ending-prelude">صوت جهاز التسجيل يتوقف. ثم يعود صوت المحقق من الظلام:</p>
-   <div class="ending-reveal"><span>الرواية التي انهارت أمام الدليل</span><strong>المشتبه الثالث</strong></div>
-   <p>على الطاولة بقيت بطاقة الدخول. أثر الاستخدام الحديث لا ينسجم مع إنكاره القاطع بأنه لم يستخدمها، وأنه لم يحمل سوى هاتفه. لم يعد أمامه تفسير يطابق الدليل.</p>
+   <div class="ending-reveal"><span>الرواية التي انهارت أمام الدليل</span><strong>اللاعب الثالث</strong></div>
+   <p>على الطاولة بقيت قطعة اللاعب. أثر الاستخدام الحديث لا ينسجم مع إنكاره القاطع بأنه لم يستخدمها، وأنه لم يحمل سوى هاتفه. لم يعد أمامه تفسير يطابق الدليل.</p>
    <p class="ending-last">لكن سجل الدخول يحتوي على حركة أخرى… شخصٌ ما فتح الباب قبل وصوله بدقائق.</p>
    <button class="close" id="endingBack">العودة إلى لوحة الأدلة</button>
   </section>
  </div>
-</div><div id="intro"><div class="intro-card"><h1>ZERO HOUR</h1><p>وصل بلاغ مجهول إلى غرفة العمليات.<br>آخر إشارة للهاتف ظهرت في هذا الحي.<br>تحرك في الشوارع، اقترب من الآثار، وسجّل ما تجده.</p><button class="primary" id="start">ابدأ المهمة</button></div></div>
+</div><div id="intro"><div class="intro-card"><h1>THE LAST GAME</h1><p>وصل صندوق خشبي إلى ROOM 00.<br>داخله لعبة قديمة وثلاث قطع مبعثرة.<br>يقول صاحب الرسالة: لا تبدأوا الجولة الأخيرة.</p><button class="primary" id="start">ابدأ المهمة</button></div></div>
 </div>
 <script>
 (()=>{
@@ -324,7 +337,7 @@ function restoreProgress(){
   completedSuspects=new Set(Array.isArray(saved.completed)?saved.completed.filter(n=>[0,1,2].includes(n)) : []);
   progressStage=['explore','transition','investigation','review','decision','ending'].includes(saved.stage)?saved.stage:'explore';
   document.getElementById('count').textContent=found.size+' / 3';
-  document.getElementById('missionText').textContent=found.size===3?'اكتملت مهمة التفتيش. انتقل الملف إلى غرفة التحقيق.':'واصل البحث عن الآثار المتبقية في الحي.';
+  document.getElementById('missionText').textContent=found.size===3?'وجدت القطع الثلاث. حان وقت كشف من بدأ اللعبة.':'ابحث عن القطع المخبأة حول المنزل القديم.';
   renderEvidence();
   if(!started)return;
   document.getElementById('intro').style.display='none';
@@ -355,9 +368,9 @@ function restoreProgress(){
 }
 
 const clues=[
- {id:'phone',x:360,y:280,name:'هاتف محمول مكسور',desc:'هاتف متوقف عند 11:48. آخر إشارة صادرة منه كانت من هذا الحي.',label:'دليل 01 · الهاتف'},
- {id:'ticket',x:760,y:610,name:'إيصال موقف سيارات',desc:'إيصال يحمل توقيتًا بعد اختفاء صاحب البلاغ بدقائق.',label:'دليل 02 · الإيصال'},
- {id:'key',x:1120,y:310,name:'بطاقة دخول ممغنطة',desc:'بطاقة دخول لمبنى قريب، وعليها أثر استخدام حديث.',label:'دليل 03 · البطاقة'}
+ {id:'phone',x:360,y:280,name:'نرد خشبي مشقوق',desc:'عليه خدش عميق، والرقم الظاهر على وجهه هو ستة.',label:'قطعة 01 · النرد'},
+ {id:'ticket',x:760,y:610,name:'بطاقة قواعد ممزقة',desc:'بقيت منها جملة واحدة: لا تنهِ الجولة قبل عودة القطعة.',label:'قطعة 02 · القواعد'},
+ {id:'key',x:1120,y:310,name:'قطعة لاعب خشبية',desc:'قطعة صغيرة عليها أثر طين حديث، كأن أحدهم حرّكها خارج اللوحة.',label:'قطعة 03 · اللاعب'}
 ];
 const buildings=[
  [80,60,220,140],[430,40,210,170],[760,55,260,180],[1120,55,230,155],
@@ -413,10 +426,10 @@ function draw(){
  ctx.strokeStyle='#667078';ctx.lineWidth=2;ctx.setLineDash([18,18]);ctx.beginPath();ctx.moveTo(W/2,-cam.y+H/2-300);ctx.lineTo(W/2,-cam.y+H/2+1200);ctx.moveTo(-cam.x+W/2-500,H/2);ctx.lineTo(-cam.x+W/2+1500,H/2);ctx.stroke();ctx.setLineDash([]);
  // sidewalks
  ctx.fillStyle='#46525a';ctx.fillRect(W/2-108,-cam.y+H/2-300,18,1400);ctx.fillRect(W/2+90,-cam.y+H/2-300,18,1400);
- for(let i=0;i<buildings.length;i++){const b=buildings[i],p=worldPos(b[0],b[1]);ctx.fillStyle='#111820';ctx.fillRect(p.x+8,p.y+12,b[2],b[3]);ctx.save();ctx.shadowColor='#0009';ctx.shadowBlur=18;ctx.shadowOffsetY=9;roundRect(p.x,p.y,b[2],b[3],4,'#27343d');ctx.restore();const photo=facades[i%facades.length];if(photo.complete&&photo.naturalWidth){ctx.save();ctx.beginPath();ctx.rect(p.x+5,p.y+5,b[2]-10,b[3]-10);ctx.clip();ctx.drawImage(photo,p.x+5,p.y+5,b[2]-10,b[3]-10);ctx.fillStyle='#07111a55';ctx.fillRect(p.x+5,p.y+5,b[2]-10,b[3]-10);ctx.restore()}else{roundRect(p.x+5,p.y+5,b[2]-10,b[3]-10,3,'#45545c')}ctx.fillStyle='#0a1219';ctx.fillRect(p.x+8,p.y+b[3]-27,b[2]-16,19);ctx.strokeStyle='#c6a66e';ctx.lineWidth=1;ctx.strokeRect(p.x+8,p.y+b[3]-27,b[2]-16,19);ctx.fillStyle='#f2e4c7';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText(i===0?'متجر الحي':i===1?'شركة النور':i===2?'مقهى المحطة':'مبنى سكني',p.x+b[2]/2,p.y+b[3]-14)}
+ for(let i=0;i<buildings.length;i++){const b=buildings[i],p=worldPos(b[0],b[1]);ctx.fillStyle='#111820';ctx.fillRect(p.x+8,p.y+12,b[2],b[3]);ctx.save();ctx.shadowColor='#0009';ctx.shadowBlur=18;ctx.shadowOffsetY=9;roundRect(p.x,p.y,b[2],b[3],4,'#27343d');ctx.restore();const photo=facades[i%facades.length];if(photo.complete&&photo.naturalWidth){ctx.save();ctx.beginPath();ctx.rect(p.x+5,p.y+5,b[2]-10,b[3]-10);ctx.clip();ctx.drawImage(photo,p.x+5,p.y+5,b[2]-10,b[3]-10);ctx.fillStyle='#07111a55';ctx.fillRect(p.x+5,p.y+5,b[2]-10,b[3]-10);ctx.restore()}else{roundRect(p.x+5,p.y+5,b[2]-10,b[3]-10,3,'#45545c')}ctx.fillStyle='#0a1219';ctx.fillRect(p.x+8,p.y+b[3]-27,b[2]-16,19);ctx.strokeStyle='#c6a66e';ctx.lineWidth=1;ctx.strokeRect(p.x+8,p.y+b[3]-27,b[2]-16,19);ctx.fillStyle='#f2e4c7';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText(i===0?'متجر الحي':i===1?'المخزن':i===2?'الحديقة':'البوابة',p.x+b[2]/2,p.y+b[3]-14)}
  // street lamps
  for(let i=-2;i<9;i++){const y=H/2+i*150-cam.y%150;ctx.fillStyle='#e6c98d';ctx.beginPath();ctx.arc(W/2-125,y,4,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(W/2+125,y+70,4,0,Math.PI*2);ctx.fill()}
- // أدلة مادية على الأرض — هاتف محطم، إيصال ورقي، وبطاقة دخول ممغنطة
+ // أدلة مادية على الأرض — هاتف محطم، إيصال ورقي، وقطعة لاعب خشبية
  for(const c of clues){if(found.has(c.id))continue;const p=worldPos(c.x,c.y);drawEvidenceObject(c,p)}
  // Adult detective silhouette, seen from behind: long coat, broad shoulders, no cartoon face
  const pp=worldPos(player.x,player.y),walking=Math.sin(Date.now()/125)*2.4;
@@ -439,12 +452,20 @@ function draw(){
 }
 let audioCtx;function playCue(kind='open'){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const now=audioCtx.currentTime;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.setValueAtTime(kind==='close'?520:kind==='finish'?390:660,now);osc.frequency.exponentialRampToValueAtTime(kind==='close'?240:kind==='finish'?180:880,now+.12);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.055,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+.17);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+.18)}catch(e){}}
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
+function cinematic(title,description,callback){
+ const layer=document.getElementById('cinematic');
+ document.getElementById('cinematicTitle').textContent=title;
+ document.getElementById('cinematicText').textContent=description;
+ document.body.classList.add('blackout');
+ layer.classList.remove('active');void layer.offsetWidth;layer.classList.add('active');
+ setTimeout(()=>{layer.classList.remove('active');document.body.classList.remove('blackout');if(callback)callback()},2300);
+}
 function collectClue(c){
  if(!c||found.has(c.id))return;
  found.add(c.id);saveProgress();
  toast('تم جمع الدليل تلقائيًا · '+c.name);
  document.getElementById('count').textContent=found.size+' / 3';
- document.getElementById('missionText').textContent=found.size===3?'اكتملت مهمة التفتيش. انتقل الملف إلى غرفة التحقيق.':'واصل البحث عن الآثار المتبقية في الحي.';
+ document.getElementById('missionText').textContent=found.size===3?'وجدت القطع الثلاث. حان وقت كشف من بدأ اللعبة.':'ابحث عن القطع المخبأة حول المنزل القديم.';
  renderEvidence();
  if(found.size===3){interact.disabled=true;setTimeout(showInvestigation,1500)}
 }
@@ -460,7 +481,7 @@ function update(){
 function loop(){update();requestAnimationFrame(loop)}loop();
 function renderEvidence(){const list=document.getElementById('evidenceList');const items=clues.filter(c=>found.has(c.id));list.innerHTML=items.length?items.map(c=>'<div class="evidence"><b>'+c.label+' — '+c.name+'</b><small>'+c.desc+'</small></div>').join(''):'لم تجمع أي دليل بعد.'}
 document.getElementById('inventoryBtn').onclick=()=>{document.getElementById('inventory').style.display='grid';renderEvidence()};document.getElementById('closeInv').onclick=()=>document.getElementById('inventory').style.display='none';
-document.getElementById('start').onclick=()=>{document.getElementById('intro').style.display='none';started=true;progressStage='explore';saveProgress();toast('المهمة 01 بدأت · ابحث عن أول أثر')};
+document.getElementById('start').onclick=()=>{document.getElementById('intro').style.display='none';started=true;progressStage='explore';saveProgress();cinematic('بدأت الجولة','لا أحد يغادر المنزل قبل أن تعود القطعة الأخيرة إلى مكانها.',()=>toast('الجولة 01 بدأت · ابحث عن قطع اللعبة الثلاث'))};
 let joyPointer=null;function joystickMove(e){const r=joystick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=r.width*.29,len=Math.hypot(dx,dy),scale=len>max?max/len:1,px=dx*scale,py=dy*scale;stick.style.transform='translate('+px+'px,'+py+'px)';move.x=Math.max(-1,Math.min(1,px/max));move.y=Math.max(-1,Math.min(1,py/max));if(Math.abs(move.x)<.12)move.x=0;if(Math.abs(move.y)<.12)move.y=0}
 function resetJoystick(){joyPointer=null;move.x=0;move.y=0;stick.style.transform='translate(0,0)'}
 joystick.addEventListener('pointerdown',e=>{e.preventDefault();joyPointer=e.pointerId;joystick.setPointerCapture(e.pointerId);joystickMove(e)});joystick.addEventListener('pointermove',e=>{if(e.pointerId===joyPointer){e.preventDefault();joystickMove(e)}});joystick.addEventListener('pointerup',e=>{if(e.pointerId===joyPointer)resetJoystick()});joystick.addEventListener('pointercancel',resetJoystick);joystick.addEventListener('lostpointercapture',resetJoystick);
@@ -468,7 +489,7 @@ window.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='w')move.y=-
 window.addEventListener('keyup',e=>{if(['ArrowUp','ArrowDown','w','s'].includes(e.key))move.y=0;if(['ArrowLeft','ArrowRight','a','d'].includes(e.key))move.x=0});
 
 function showInvestigation(){progressStage='transition';saveProgress();document.getElementById('controls').style.display='none';document.getElementById('mission').style.display='none';document.getElementById('inventoryBtn').style.display='none';document.getElementById('counter').style.display='none';document.getElementById('transition').style.display='grid';toast('اكتملت مهمة التفتيش · انتقل إلى غرفة التحقيق')}
-document.getElementById('enterInvestigation').onclick=()=>{progressStage='investigation';saveProgress();document.getElementById('transition').style.display='none';document.getElementById('investigation').style.display='block';toast('بدأت المرحلة الثانية · غرفة التحقيق')};
+document.getElementById('enterInvestigation').onclick=()=>{progressStage='investigation';saveProgress();document.getElementById('transition').style.display='none';cinematic('انطفأت الأنوار','حين عادت الإضاءة… كانت قطعة اللاعب في مكان مختلف.',()=>{document.getElementById('investigation').style.display='block';toast('المرحلة الثانية · استجواب اللاعبين')})};
 document.getElementById('transitionPrev').onclick=()=>{progressStage='explore';saveProgress();document.getElementById('transition').style.display='none';document.getElementById('controls').style.display='flex';document.getElementById('mission').style.display='block';document.getElementById('inventoryBtn').style.display='block';document.getElementById('counter').style.display='block';toast('رجعتي إلى مرحلة التفتيش')};
 document.getElementById('investigationPrev').onclick=()=>{progressStage='transition';saveProgress();document.getElementById('investigation').style.display='none';document.getElementById('interrogation').style.display='none';document.getElementById('transition').style.display='grid';toast('رجعتي إلى الصفحة السابقة')};
 document.getElementById('investigationNext').onclick=()=>{
@@ -476,15 +497,15 @@ document.getElementById('investigationNext').onclick=()=>{
  else{document.getElementById('suspectArea').scrollIntoView({behavior:'smooth',block:'start'});toast('ملفات المشتبهين · تابعي التحقيق')}
 };
 const interrogationData=[
- [{q:'أين كنت عند الساعة 11:48؟',a:'كنت أعبر الشارع المقابل، ولم أتوقف عند المبنى.'},{q:'هل لاحظت هاتفًا في المكان؟',a:'رأيت ضوءًا قرب الرصيف، لكنني لم أقترب منه.'}],
- [{q:'متى دخلت المبنى آخر مرة؟',a:'قبل منتصف الليل بقليل. سجل الدخول يثبت وقت مروري.'},{q:'هل تعرف صاحب الهاتف؟',a:'لا أعرفه شخصيًا، لكنني رأيته قرب المدخل.'}],
- [{q:'لماذا كنت قرب موقف السيارات؟',a:'كنت أنتظر شخصًا، وغادرت قبل وصول أي أحد.'},{q:'هل استخدمت بطاقة دخول؟',a:'لم أستخدم بطاقة. كنت أحمل هاتفي فقط.'}]
+ [{q:'متى توقفت اللعبة في رأيك؟',a:'سمعت النرد يسقط، ثم انطفأت الأنوار. لم ألمس اللوحة.'},{q:'هل رأيت اللاعب الرابع قبل اختفائه؟',a:'كان واقفًا قرب الباب، والقطعة الخشبية أمامه.'}],
+ [{q:'من الذي قرأ قواعد اللعبة بصوت مرتفع؟',a:'أنا. وتوقفت عند السطر الذي يقول إن الجولة لا تنتهي إلا بعودة القطعة.'},{q:'هل حرّكت أي قطعة بعد انطفاء الأنوار؟',a:'لا. بقيت مكاني حتى عادت الإضاءة.'}],
+ [{q:'لماذا كنت قرب باب الحديقة؟',a:'كنت أبحث عن مخرج. لم أعد إلى اللوحة.'},{q:'هل لمست قطعة اللاعب الخشبية؟',a:'مستحيل. لم أقترب منها بعد انطفاء الأنوار.'}]
 ];
 let activeSuspect=-1,questionIndex=0,completedSuspects=new Set();
 const suspectNames=['الأول','الثاني','الثالث'];
 function openSuspect(index){
  if(index!==completedSuspects.size)return;
- activeSuspect=index;questionIndex=0;playCue('open');
+ activeSuspect=index;questionIndex=0;playCue('open');cinematic('ملف جديد','كل لاعب يتذكر ليلة مختلفة… لكن واحدًا منهم لا يقول الحقيقة.');
  document.getElementById('suspectArea').style.display='block';
  document.getElementById('interrogation').style.display='block';
  const file=document.getElementById('interrogation');file.classList.remove('file-open');void file.offsetWidth;file.classList.add('file-open');
@@ -527,9 +548,9 @@ document.getElementById('reviewClues').onclick=()=>{
  const review=document.getElementById('clueReview');
  const items=clues.filter(c=>found.has(c.id));
  review.innerHTML=items.map(c=>'<div class="evidence"><b>'+c.label+' — '+c.name+'</b><small>'+c.desc+'</small></div>').join('')+
- '<div class="evidence"><b>محضر المواجهات</b><small>الأول: قال إنه لم يتوقف عند المبنى، لكنه شاهد ضوءًا قرب الهاتف عند 11:48.</small><small>الثاني: أقرّ بدخول المبنى قبل منتصف الليل، وقال إنه يعرف صاحب الهاتف من رؤيته قرب المدخل.</small><small>الثالث: نفى استخدام بطاقة دخول، وقال إنه لم يحمل سوى هاتفه.</small></div>'+
- '<div class="evidence"><b>موضع التناقض</b><small>بطاقة الدخول الممغنطة تحمل أثر استخدام حديث في موقع البلاغ. قارن هذا الأثر بإنكار المشتبه الثالث.</small></div>'+
- '<p>لا يكفي وجود الشخص قرب الموقع؛ الدليل الذي يناقض روايته هو ما يحسم القرار.</p>';
+ '<div class="evidence"><b>محضر المواجهات</b><small>الأول: قال إنه لم يلمس اللوحة، لكنه سمع النرد يسقط ورأى القطعة قرب الباب.</small><small>الثاني: قرأ القاعدة التي تؤكد أن الجولة لا تنتهي إلا بعودة القطعة، لكنه قال إنه لم يحرّكها.</small><small>الثالث: أنكر لمس قطعة اللاعب، رغم وجود أثر طين حديث عليها.</small></div>'+
+ '<div class="evidence"><b>موضع التناقض</b><small>قطعة اللاعب الممغنطة تحمل أثر طين حديث في موقع البلاغ. قارن هذا الأثر بإنكار اللاعب الثالث.</small></div>'+
+ '<p>اللعبة لا تكذب. قطعة اللاعب تحركت بعد انطفاء الأنوار، وشخص واحد فقط أنكر لمسها.</p>';
  review.style.display='block';
  document.getElementById('decisionPanel').style.display='block';
  progressStage='decision';saveProgress();
@@ -550,7 +571,7 @@ document.querySelectorAll('[data-accuse]').forEach(file=>file.onclick=()=>{
  if(!selectedEvidence){feedback.textContent='لم تختاري دليلًا بعد. عودي إلى طاولة الأدلة.';return}
  const suspect=Number(file.dataset.accuse);
  if(selectedEvidence!=='key'){
-  feedback.textContent='هذا الأثر يثبت وجودًا أو توقيتًا، لكنه لا يواجه الإنكار المتعلق باستخدام بطاقة الدخول. جرّبي دليلًا آخر.';
+  feedback.textContent='هذا الأثر يثبت وجودًا أو توقيتًا، لكنه لا يواجه الإنكار المتعلق باستخدام قطعة اللاعب. جرّبي دليلًا آخر.';
   file.classList.add('file-reject');setTimeout(()=>file.classList.remove('file-reject'),650);playCue('close');return;
  }
  if(suspect!==2){
