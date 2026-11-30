@@ -620,7 +620,10 @@ body.suspect-file-open{overflow:hidden!important}
 
 /* Three-page suspect file: compact side-by-side cards, no long vertical question list. */
 #cases #suspectProfile.suspect-file-modal.active{position:fixed!important;inset:76px 10px 10px!important;z-index:120!important;max-width:820px!important;margin:0 auto!important;padding:10px!important;overflow:auto!important;background:#111514!important;border:1px solid #9b8054!important;border-radius:16px!important;box-shadow:0 24px 90px #000e!important}
-#cases .suspect-dossier{display:flex;flex-direction:column;gap:12px;min-height:100%}
+#cases .suspect-dossier.suspect-finished{animation:suspectExit .65s ease forwards}
+.suspect-transition-status{color:#f3d59f;text-align:center;font-size:13px;line-height:1.9;padding:12px;border:1px solid #8d7148;border-radius:10px;margin-top:12px}
+@keyframes suspectExit{to{opacity:.25;transform:translateY(-8px) scale(.985)}}
+.suspect-dossier{display:flex;flex-direction:column;gap:12px;min-height:100%}
 #cases .suspect-dossier-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid #5c513d;color:#d9bf8c;font-size:11px}
 #cases .suspect-dossier-top span{letter-spacing:1.5px}
 #cases .suspect-page{min-height:300px;padding:12px;background:linear-gradient(145deg,#242a27,#171b1a);border:1px solid #5d594b;border-radius:12px}
@@ -2280,6 +2283,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   const qs=day3Questions[id]||[];
   box.innerHTML='<div class="suspect-dossier"><div class="suspect-dossier-top"><span>ROOM 00 · SUSPECT DOSSIER</span><b>'+esc(person.name)+' / ملف التحقيق</b></div><div class="suspect-page" data-page="0"><div class="suspect-profile-grid"><div class="suspect-profile-photo" style="background-image:linear-gradient(#0002,#0005),url(&quot;'+esc(person.photo)+'&quot;)"></div><div class="suspect-profile-copy"><small>الملف الشخصي</small><h2>'+esc(person.name)+' · '+esc(person.role)+'</h2><p>'+esc(person.desc)+'</p><p class="suspect-file-note">اقرأ الملف، ثم ابدأ الاستجواب.</p><button type="button" class="gold" data-goto="1">ابدأ الاستجواب ←</button></div></div></div><div class="suspect-page" data-page="1" hidden><div class="suspect-page-heading"><small>غرفة الاستجواب</small><h3>اختر سؤالًا وراقب الإجابة</h3></div><div class="suspect-question-grid"></div><div class="suspect-answer-panel" aria-live="polite">اختر أحد السؤالين لعرض إجابة المشتبه به.</div></div><div class="suspect-page-footer"><button type="button" class="soft" data-prev>→ السابقة</button><span class="suspect-page-count">1 / 2</span><button type="button" class="gold" data-next>الاستجواب ←</button></div><div class="suspect-file-bottom"><button type="button" class="soft" data-close>إغلاق الملف والعودة للقائمة</button><button type="button" class="gold" data-next-person>إغلاق والانتقال للمشتبه التالي ←</button></div></div>';
   const dossier=box.querySelector('.suspect-dossier');
+  dossier.querySelector('[data-next-person]')?.setAttribute('hidden','');
   const pageEls=[...dossier.querySelectorAll('.suspect-page')];
   const questionGrid=dossier.querySelector('.suspect-question-grid');
   const answerPanel=dossier.querySelector('.suspect-answer-panel');
@@ -2305,6 +2309,27 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
       save();renderNotes();
      }
      saveBtn.textContent='تم حفظ الإجابة في ملف القضية ✓';saveBtn.disabled=true;
+     const personDone=qs.every((_,qi)=>S.interviewed.includes('part3_'+id+'_'+qi));
+     if(personDone){
+      dossier.classList.add('suspect-finished');
+      const nextPerson=people.find(candidate=>candidate.id!==id&&
+       !(day3Questions[candidate.id]||[]).every((_,qi)=>S.interviewed.includes('part3_'+candidate.id+'_'+qi)));
+      const status=document.createElement('p');
+      status.className='suspect-transition-status';
+      status.textContent=nextPerson?'اكتمل استجواب '+person.name+' · يجري استدعاء المشتبه التالي…':'اكتملت استجوابات جميع المشتبه بهم ✓';
+      answerPanel.appendChild(status);
+      setTimeout(()=>{
+       if(nextPerson){
+        modal.classList.remove('active','suspect-file-modal');document.body.classList.remove('suspect-file-open');
+        box.innerHTML='';openProfile(nextPerson.id);
+       }else{
+        modal.classList.remove('active','suspect-file-modal');document.body.classList.remove('suspect-file-open');
+        box.innerHTML='';renderPeople();showSec('suspects');
+        const grid=$('peopleGrid');
+        if(grid){const note=document.createElement('div');note.className='suspect-transition-status';note.textContent='اكتمل استجواب المشتبه بهم الثلاثة · جميع الإفادات محفوظة في ملف القضية.';grid.before(note);}
+       }
+      },1100);
+     }
     });
     answerPanel.append(h,p,saveBtn);
    });
