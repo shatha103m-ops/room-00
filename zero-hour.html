@@ -25,12 +25,12 @@
 #mission{position:absolute;z-index:2;bottom:16px;right:14px;max-width:min(330px,65%);background:#08111ce8;border:1px solid #34485c;border-radius:12px;padding:11px 14px}
 #mission small{color:#9ba8b7;font-size:10px;letter-spacing:2px}#mission b{display:block;color:#f0d49e;margin-top:4px;font-size:13px}
 #controls{position:absolute;z-index:4;bottom:max(14px,env(safe-area-inset-bottom));left:14px;right:14px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
-#movePad{display:flex;gap:10px;align-items:center;pointer-events:auto}
-.ctrl{width:64px;height:64px;border-radius:18px;border:1px solid #e4c995;background:#111d2bed;color:#f3d9a7;font-size:28px;font-weight:800;box-shadow:0 6px 20px #0009;touch-action:none;user-select:none}
-#walk{width:76px;height:76px;border-radius:50%;font-size:30px;background:linear-gradient(145deg,#d8b779,#987548);color:#10151b}
+#joystick{width:clamp(112px,22vw,148px);height:clamp(112px,22vw,148px);border-radius:50%;border:2px solid #d8bd8b88;background:radial-gradient(circle at 35% 28%,#33485ccc,#101a28ee 72%);box-shadow:0 8px 28px #000a,inset 0 0 22px #d8b77922;position:relative;pointer-events:auto;touch-action:none;user-select:none}
+#stick{position:absolute;width:43%;height:43%;left:28.5%;top:28.5%;border-radius:50%;border:2px solid #ead3a7;background:linear-gradient(145deg,#d8bd8b,#806644);box-shadow:0 4px 16px #000b;pointer-events:none}
 #interact{width:66px;height:66px;border-radius:50%;border:1px solid #f0d49e;background:#182638ed;color:#f4d9a7;font-size:11px;font-weight:800;box-shadow:0 6px 20px #0008;pointer-events:auto}
 #interact:disabled{opacity:.45}
-@media(orientation:landscape) and (max-height:520px){#controls{bottom:8px;left:10px;right:10px}#movePad{gap:7px}.ctrl{width:52px;height:52px}#walk{width:60px;height:60px}#interact{width:54px;height:54px}#mission{bottom:8px;right:10px}#inventoryBtn{top:68px}}
+@media(orientation:landscape) and (max-height:520px){#controls{bottom:8px;left:10px;right:10px}#joystick{width:94px;height:94px}#interact{width:54px;height:54px}#mission{bottom:8px;right:10px}#inventoryBtn{top:68px}}
+@media(orientation:portrait){#joystick{width:clamp(112px,30vw,140px);height:clamp(112px,30vw,140px)}}
 #inventoryBtn{position:absolute;z-index:4;left:16px;top:84px;border:1px solid #53677c;border-radius:9px;background:#101a27e8;color:#e9d4ac;padding:9px 12px;font-size:12px}
 #inventory{position:absolute;z-index:8;inset:0;background:#050a10d9;display:none;place-items:center;padding:20px}
 .inv-card{width:min(440px,100%);max-height:80%;overflow:auto;background:#111c29;border:1px solid #8f784f;border-radius:16px;padding:20px}
@@ -78,7 +78,7 @@
 <div class="hud"><div class="hudbox"><b>ZERO HOUR</b><span>حيّ المدينة · 11:48 مساءً</span></div><div class="hudbox" id="counter"><b>ملف الأدلة</b><span id="count">0 / 3</span></div></div>
 <button id="inventoryBtn">حقيبة الأدلة</button><div id="toast" role="status"></div>
 <div id="mission"><small>المهمة الحالية · 01</small><b id="missionText">استكشف الحي. المتجر على اليسار، ومقر الشركة أمامك.</b></div>
-<div id="controls"><div id="movePad"><button class="ctrl" id="moveLeft" aria-label="تحرك يسار">←</button><button class="ctrl" id="moveRight" aria-label="تحرك يمين">→</button></div><button class="ctrl" id="walk" aria-label="امش للأمام">↑</button><button id="interact" disabled>فحص</button></div>
+<div id="controls"><div id="joystick" role="application" aria-label="عصا الحركة متعددة الاتجاهات"><div id="stick"></div></div><button id="interact" disabled>فحص</button></div>
 <div id="inventory"><div class="inv-card"><h2>حقيبة الأدلة</h2><div id="evidenceList">لم تجمع أي دليل بعد.</div><button class="close" id="closeInv">إغلاق</button></div></div>
 <div id="investigation">
  <div class="inv-head"><strong>ZERO HOUR · غرفة التحقيق</strong><span id="invStep">المرحلة 02 · الاستجواب</span></div>
@@ -102,7 +102,7 @@
 const PASS='333',lock=document.getElementById('lock'),game=document.getElementById('game'),code=document.getElementById('code'),error=document.getElementById('error');
 function enter(){if(code.value===PASS){lock.style.display='none';game.style.display='block';resize();draw()}else{error.textContent='الرمز غير صحيح. حاولي مرة أخرى.';code.value=''}}
 document.getElementById('unlock').onclick=enter;code.addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
-const canvas=document.getElementById('world'),ctx=canvas.getContext('2d'),interact=document.getElementById('interact'),moveLeft=document.getElementById('moveLeft'),moveRight=document.getElementById('moveRight'),walk=document.getElementById('walk');
+const canvas=document.getElementById('world'),ctx=canvas.getContext('2d'),interact=document.getElementById('interact'),joystick=document.getElementById('joystick'),stick=document.getElementById('stick');
 let W=0,H=0,dpr=1,player={x:0,y:0},cam={x:0,y:0},move={x:0,y:0},active=false,started=false,found=new Set(),toastTimer;
 const clues=[
  {id:'phone',x:360,y:280,name:'هاتف محمول مكسور',desc:'هاتف متوقف عند 11:48. آخر إشارة صادرة منه كانت من هذا الحي.',label:'دليل 01 · الهاتف'},
@@ -149,7 +149,7 @@ function draw(){
  requestAnimationFrame(draw);
 }
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
-function update(){if(!started)return;const speed=3.2;player.x=Math.max(-250,Math.min(1550,player.x+move.x*speed));player.y=Math.max(-250,Math.min(1250,player.y+move.y*speed));cam.x=player.x;cam.y=player.y}
+function update(){if(!started)return;const speed=4.6;player.x=Math.max(-250,Math.min(1550,player.x+move.x*speed));player.y=Math.max(-250,Math.min(1250,player.y+move.y*speed));cam.x=player.x;cam.y=player.y}
 function loop(){update();requestAnimationFrame(loop)}loop();
 function inspect(){const c=clues.find(c=>!found.has(c.id)&&Math.hypot(c.x-player.x,c.y-player.y)<58);if(!c)return;found.add(c.id);toast('تم العثور على دليل جديد · '+c.name);document.getElementById('count').textContent=found.size+' / 3';document.getElementById('missionText').textContent=found.size===3?'اكتملت مهمة التفتيش. انتقل الملف إلى غرفة التحقيق.':'واصل البحث عن الآثار المتبقية في الحي.';renderEvidence();if(found.size===3){interact.disabled=true;setTimeout(showInvestigation,1500)}}
 interact.onclick=inspect;
@@ -174,7 +174,7 @@ document.querySelectorAll('[data-suspect]').forEach(btn=>btn.addEventListener('c
 document.getElementById('questionNext').onclick=()=>{questionIndex=1;showQuestion()};
 document.getElementById('finishSuspect').onclick=()=>{completedSuspects.add(activeSuspect);document.getElementById('interrogation').style.display='none';document.getElementById('suspectArea').style.display='block';const btn=document.querySelector('[data-suspect="'+activeSuspect+'"]');btn.disabled=true;btn.style.opacity='.42';btn.querySelector('small').textContent='اكتمل الاستجواب';const nextBtn=document.querySelector('[data-suspect="'+(activeSuspect+1)+'"]');if(nextBtn)nextBtn.disabled=false;if(completedSuspects.size===3){document.getElementById('suspectArea').style.display='none';document.getElementById('contradiction').style.display='block';document.getElementById('invStep').textContent='المرحلة 03 · مراجعة التناقضات'}};
 document.getElementById('reviewClues').onclick=()=>{document.getElementById('contradiction').querySelector('p').textContent='الأدلة المسجلة: '+clues.filter(c=>found.has(c.id)).map(c=>c.name).join(' · ')+'. قارن هذه الأدلة مع الإجابات الثلاث قبل اتخاذ قرارك.';document.getElementById('reviewClues').textContent='تمت مراجعة الأدلة'};
-window.addEventListener('resize',resize);
+window.addEventListener('resize',resize);window.addEventListener('orientationchange',()=>setTimeout(resize,120));
 })();
 </script>
 </body></html>
