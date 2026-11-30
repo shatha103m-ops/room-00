@@ -74,6 +74,10 @@ function draw(){
  ctx.clearRect(0,0,W,H);ctx.fillStyle='#24313a';ctx.fillRect(0,0,W,H);
  // city blocks and asphalt
  ctx.fillStyle='#303b42';ctx.fillRect(0,0,W,H);
+ // حي مرسوم بتفاصيل سطحية: بلاط الأرصفة، رقع الأسفلت، ظلال المدينة
+ for(let gy=0;gy<H;gy+=42){for(let gx=0;gx<W;gx+=42){ctx.fillStyle=((gx/42+gy/42)%2===0)?'#354148':'#323d43';ctx.fillRect(gx,gy,40,40);ctx.fillStyle='#455158';ctx.fillRect(gx+3,gy+3,1,1)}}
+ // ملمس خفيف للأسفلت
+ for(let n=0;n<140;n++){let rx=(n*73)%W,ry=(n*131)%H;ctx.fillStyle=n%3?'#3b454b':'#28343b';ctx.fillRect(rx,ry,2,2)}
  const offset=worldPos(0,0);
  // شوارع المدينة: أسفلت، أرصفة، مسارات وممرات مشاة
  const roadX=W/2-105,roadY=H/2-95;
@@ -84,10 +88,14 @@ function draw(){
  ctx.strokeStyle='#879096';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(roadX+12,-cam.y+H/2-500);ctx.lineTo(roadX+12,-cam.y+H/2+1400);ctx.moveTo(roadX+198,-cam.y+H/2-500);ctx.lineTo(roadX+198,-cam.y+H/2+1400);ctx.stroke();
  for(let i=-4;i<8;i++){let yy=roadY-5+i*24;ctx.fillStyle='#d6dadd';ctx.fillRect(W/2-7,yy,12,12);ctx.fillRect(W/2+7,yy,12,12)}
  // مواقف سيارات جانبية وأشجار على الأرصفة
- for(let i=-3;i<8;i++){let yy=H/2+i*175-cam.y%175;ctx.fillStyle='#1c2928';ctx.beginPath();ctx.arc(W/2-155,yy,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#536c58';ctx.beginPath();ctx.arc(W/2-155,yy-3,10,0,Math.PI*2);ctx.fill();ctx.fillStyle='#1c2928';ctx.beginPath();ctx.arc(W/2+260,yy+62,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#61775d';ctx.beginPath();ctx.arc(W/2+260,yy+59,10,0,Math.PI*2);ctx.fill()}
+ for(let i=-3;i<8;i++){let yy=H/2+i*175-cam.y%175;ctx.fillStyle='#1c2928';ctx.beginPath();ctx.arc(W/2-155,yy,16,0,Math.PI*2);ctx.fill();ctx.fillStyle='#536c58';ctx.beginPath();ctx.arc(W/2-155,yy-4,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#71876b';ctx.beginPath();ctx.arc(W/2-159,yy-8,5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#1c2928';ctx.beginPath();ctx.arc(W/2+260,yy+62,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#61775d';ctx.beginPath();ctx.arc(W/2+260,yy+59,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#7b906f';ctx.beginPath();ctx.arc(W/2+255,yy+54,5,0,Math.PI*2);ctx.fill()}
  // سيارات متوقفة على جانبي الشارع
  for(let i=-2;i<5;i++){let yy=H/2+i*220-cam.y%220;roundRect(W/2-82,yy,28,58,7,'#71818a');roundRect(W/2+226,yy+95,28,58,7,'#8b6558');ctx.fillStyle='#b8c7cc';ctx.fillRect(W/2-77,yy+8,18,13);ctx.fillRect(W/2+231,yy+103,18,13)}
- for(let bi=0;bi<buildings.length;bi++){const b=buildings[bi],p=worldPos(b[0],b[1]);ctx.fillStyle='#101820';ctx.fillRect(p.x+10,p.y+13,b[2],b[3]);roundRect(p.x,p.y,b[2],b[3],8,['#59666b','#62605b','#4d6069'][bi%3]);roundRect(p.x+7,p.y+7,b[2]-14,b[3]-14,5,['#303e46','#3d4144','#34444b'][bi%3]);ctx.fillStyle='#1c2931';ctx.fillRect(p.x+13,p.y+13,b[2]-26,20);ctx.fillStyle='#d7bd88';ctx.font='10px sans-serif';ctx.textAlign='right';ctx.fillText(['مبنى سكني','مركز تجاري','مكاتب'][bi%3],p.x+b[2]-17,p.y+27);for(let xx=20;xx<b[2]-18;xx+=39)for(let yy=48;yy<b[3]-16;yy+=38){ctx.fillStyle=(Math.floor(xx/39+yy/38+bi)%3===0)?'#d9b978':'#9ab0b5';ctx.fillRect(p.x+xx,p.y+yy,17,12);ctx.fillStyle='#26343b';ctx.fillRect(p.x+xx+2,p.y+yy+2,13,8)}ctx.fillStyle='#222d34';ctx.fillRect(p.x+b[2]/2-13,p.y+b[3]-24,26,24);ctx.fillStyle='#b6a07a';ctx.fillRect(p.x+b[2]/2-9,p.y+b[3]-20,18,5)}
+ for(let bi=0;bi<buildings.length;bi++){const b=buildings[bi],p=worldPos(b[0],b[1]);ctx.fillStyle='#101820';ctx.fillRect(p.x+10,p.y+13,b[2],b[3]);roundRect(p.x,p.y,b[2],b[3],8,['#59666b','#62605b','#4d6069'][bi%3]);roundRect(p.x+7,p.y+7,b[2]-14,b[3]-14,5,['#303e46','#3d4144','#34444b'][bi%3]);
+ // تفاصيل سطح المبنى: وحدات تكييف، فتحات سطح، خزانات صغيرة
+ roundRect(p.x+18,p.y+38,28,20,3,'#202a30');roundRect(p.x+b[2]-52,p.y+40,34,22,3,'#202a30');
+ ctx.fillStyle='#66757b';ctx.fillRect(p.x+22,p.y+42,20,3);ctx.fillRect(p.x+b[2]-48,p.y+44,25,3);
+ ctx.fillStyle='#242e35';ctx.fillRect(p.x+b[2]/2-18,p.y+42,36,18);ctx.fillStyle='#78858a';ctx.fillRect(p.x+b[2]/2-14,p.y+46,28,2);ctx.fillStyle='#1c2931';ctx.fillRect(p.x+13,p.y+13,b[2]-26,20);ctx.fillStyle='#d7bd88';ctx.font='10px sans-serif';ctx.textAlign='right';ctx.fillText(['مبنى سكني','مركز تجاري','مكاتب'][bi%3],p.x+b[2]-17,p.y+27);for(let xx=20;xx<b[2]-18;xx+=39)for(let yy=48;yy<b[3]-16;yy+=38){ctx.fillStyle=(Math.floor(xx/39+yy/38+bi)%3===0)?'#d9b978':'#9ab0b5';ctx.fillRect(p.x+xx,p.y+yy,17,12);ctx.fillStyle='#26343b';ctx.fillRect(p.x+xx+2,p.y+yy+2,13,8)}ctx.fillStyle='#222d34';ctx.fillRect(p.x+b[2]/2-13,p.y+b[3]-24,26,24);ctx.fillStyle='#b6a07a';ctx.fillRect(p.x+b[2]/2-9,p.y+b[3]-20,18,5)}
  // street lamps
  for(let i=-2;i<9;i++){const y=H/2+i*150-cam.y%150;ctx.fillStyle='#e6c98d';ctx.beginPath();ctx.arc(W/2-125,y,4,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(W/2+125,y+70,4,0,Math.PI*2);ctx.fill()}
  // clues
