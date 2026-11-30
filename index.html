@@ -928,8 +928,8 @@ body.suspect-file-open{overflow:hidden!important}
 </style>
 <style id="r00-main-door-fix">#entrance:before{pointer-events:none!important}
 #entrance .r00EntranceVideo{pointer-events:none!important}
-#entrance .entrance{position:relative;z-index:5!important}
-#entrance .entrance button{position:relative;z-index:6!important;pointer-events:auto!important}</style>
+#entrance .entrance{position:relative;z-index:5!important;pointer-events:auto!important}
+#entrance .entrance button{position:relative;z-index:10!important;pointer-events:auto!important;touch-action:manipulation;cursor:pointer}</style>
 </head>
 <body>
 <header><div class="logo">الغرفة <span>00</span></div><small>كل باب يخفي حكاية ✦</small></header>
@@ -943,7 +943,7 @@ body.suspect-file-open{overflow:hidden!important}
   <h1>هناك حكاية تنتظرك<br><span>خلف هذا الباب</span></h1>
   <p>بعض الأسرار لا تظهر من الزيارة الأولى.<br>هل تجرؤ على الدخول؟</p>
   <div class="door"><strong>00</strong></div>
-  <button class="gold" onclick="openDoor()">افتح الباب وابدأ الرحلة</button>
+  <button class="gold" type="button" onclick="document.getElementById('entrance').classList.remove('active');document.getElementById('hallway').classList.add('active');window.scrollTo(0,0)">افتح الباب وابدأ الرحلة</button>
  </div>
 </section>
 
