@@ -362,12 +362,14 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #d7b77d;outli
 #cases .exam-heading span{color:#d8b77c;font-size:10px;letter-spacing:2px}
 #cases .exam-heading h3{color:#f3d8a8;margin:8px 0}
 #cases .exam-heading p{color:#e3d8c8}
-#cases .exam-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#cases .exam-item{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:12px;background:#2a2119;border:1px solid #6d573a;border-radius:12px;min-width:0}
-#cases .exam-item .item-photo{width:100%;height:125px;object-fit:cover;border-radius:8px;margin:0}
-#cases .exam-item .item-content small{display:block;color:#d7b77d;font-size:10px;margin-bottom:6px}
-#cases .exam-item .item-content b{color:#f3d8a8}
-#cases .exam-item .item-content p{color:#f1e8dc;font-size:12px;line-height:1.8}
+#cases .exam-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#cases .exam-item{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-areas:'photo content' 'button button';align-items:center;gap:7px;padding:8px;background:#2a2119;border:1px solid #6d573a;border-radius:10px;min-width:0}
+#cases .exam-item .item-photo{grid-area:photo;width:64px;height:64px;object-fit:cover;border-radius:7px;margin:0}
+#cases .exam-item .item-content{grid-area:content;min-width:0}
+#cases .exam-item .item-content small{display:block;color:#d7b77d;font-size:9px;margin-bottom:3px}
+#cases .exam-item .item-content b{color:#f3d8a8;font-size:11px;line-height:1.45;display:block}
+#cases .exam-item .item-content p{color:#f1e8dc;font-size:10px;line-height:1.5;margin:3px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#cases .exam-item .inspect-btn{grid-area:button;padding:7px 6px;font-size:10px;border-radius:7px}
 #cases .inspect-btn{width:100%;background:linear-gradient(120deg,#b88e53,#74502d);color:#fff;border:1px solid #e0c18b;border-radius:9px;padding:10px;font-weight:700}
 #cases #evidenceList.evidence-board,#cases #puzzleList.question-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #cases .clue,#cases .puzzle{margin:0;padding:16px;background:linear-gradient(145deg,#292117,#17130f);border:1px solid #816744;border-radius:13px;min-width:0;box-shadow:0 8px 20px #0002}
@@ -389,7 +391,7 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #d7b77d;outli
 #cases #notebook h3,#cases #accuse h3{color:#f4d49b}
 #cases .end{background:linear-gradient(145deg,#241b14,#100e0c);border:1px solid #b18b54;color:#f6ead8}
 #cases .end h3{color:#f4d49b}
-@media(max-width:600px){#cases .exam-items,#cases #evidenceList.evidence-board,#cases #puzzleList.question-board{grid-template-columns:1fr}#cases #peopleGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#cases #peopleGrid .person-photo{height:112px}#cases #peopleGrid .person-info{padding:8px}#cases #peopleGrid .person-info h4{font-size:12px}#cases #peopleGrid .person-info p{font-size:9px;line-height:1.55}#cases #interviewBox .choice{width:100%;margin:5px 0}#cases .place-door{min-height:135px}}
+@media(max-width:600px){#cases .exam-items{grid-template-columns:repeat(2,minmax(0,1fr))}#cases #evidenceList.evidence-board,#cases #puzzleList.question-board{grid-template-columns:1fr}#cases #peopleGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#cases #peopleGrid .person-photo{height:112px}#cases #peopleGrid .person-info{padding:8px}#cases #peopleGrid .person-info h4{font-size:12px}#cases #peopleGrid .person-info p{font-size:9px;line-height:1.55}#cases #interviewBox .choice{width:100%;margin:5px 0}#cases .place-door{min-height:135px}}
 
 
 /* ROOM 00 — تحسينات تجربة التحقيق */
