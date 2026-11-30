@@ -42,36 +42,50 @@
 .intro-card{max-width:470px}.intro-card h1{font-size:clamp(30px,8vw,48px);letter-spacing:4px;color:#e4c68e;margin:0}.intro-card p{color:#d0d8df;line-height:2;font-size:14px}.intro-card .primary{margin-top:12px}
 
  
-#investigation{display:none;position:absolute;z-index:12;inset:0;overflow:auto;background:radial-gradient(ellipse at 50% 20%,#344454 0,#111c29 48%,#070c12 100%);padding:clamp(12px,3vw,28px);align-content:start}
-.inv-head{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1100px;margin:0 auto 14px}
+#investigation{display:none;position:absolute;z-index:12;inset:0;overflow:auto;background:radial-gradient(ellipse at 50% 8%,#344454 0,#111c29 48%,#070c12 100%);padding:clamp(10px,2.5vw,26px);align-content:start}
+.inv-head{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1120px;margin:0 auto 12px}
 .inv-head strong{font-size:clamp(18px,4vw,27px);color:#e4c68e;letter-spacing:2px}.inv-head span{font-size:11px;color:#aab8c5}
-.office{max-width:1100px;margin:auto;border:1px solid #6f624c;border-radius:16px;background:linear-gradient(180deg,#263442,#111b26 58%,#080e15);padding:clamp(12px,2.5vw,24px);box-shadow:0 20px 60px #0009}
-.office-scene{position:relative;min-height:clamp(155px,27vh,245px);border:1px solid #536274;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#263847 0%,#182532 72%,#0d151e 73%);display:flex;justify-content:center;align-items:flex-end}
-.office-window{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:min(44%,330px);height:48%;border:7px solid #101923;background:linear-gradient(180deg,#111d2a,#344351);box-shadow:inset 0 0 30px #0009}
-.office-window:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:3px solid #101923}.detective{z-index:1;width:105px;height:125px;position:relative;margin-bottom:4px}
-.detective:before{content:"";position:absolute;top:5px;left:36px;width:34px;height:35px;border-radius:50% 50% 42% 42%;background:#111820;border-top:8px solid #05090d;box-shadow:0 0 0 2px #8b7859}
-.detective:after{content:"";position:absolute;top:38px;left:15px;width:76px;height:84px;background:linear-gradient(90deg,#080e15,#34404a 48%,#0a1119);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
-.office-desk{position:absolute;bottom:0;left:7%;right:7%;height:29px;background:linear-gradient(#6d5238,#30251d);border-top:3px solid #b08b5c;z-index:2;box-shadow:0 -5px 20px #0007}
-.office-title{position:absolute;z-index:3;bottom:34px;left:0;right:0;text-align:center;color:#e1c48e;font-size:11px;letter-spacing:2px}
-.suspects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
-.suspect{border:1px solid #566575;border-radius:12px;background:linear-gradient(145deg,#1a2938,#0d151f);color:#f0eadf;padding:12px 8px;min-height:128px;text-align:center}
-.suspect:active{border-color:#e4c68e}.suspect:disabled{opacity:.38;filter:saturate(.5)}.suspect-figure{display:block;margin:0 auto 8px;width:44px;height:52px;position:relative}
-.suspect-figure:before{content:"";position:absolute;top:0;left:13px;width:18px;height:18px;border-radius:50%;background:#101820;border:1px solid #9e8a6b}
-.suspect-figure:after{content:"";position:absolute;bottom:0;left:4px;width:36px;height:34px;background:linear-gradient(90deg,#0a1118,#46515a,#0a1118);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
-.suspect b{display:block;color:#e4c68e;font-size:13px}.suspect small{color:#aab7c2;font-size:10px}
-#interrogation{display:none;border-top:1px solid #465466;margin-top:12px;padding-top:15px}
-#interrogation h3{margin:0 0 8px;color:#e4c68e;font-size:18px}
-#questionText{font-size:15px;line-height:1.9;color:#f1eee7;min-height:54px}
-#answerText{border-right:2px solid #c5a46d;padding:9px 12px;background:#0a121c;color:#cbd5de;line-height:1.8;margin:10px 0;min-height:52px}
+.office{max-width:1120px;margin:auto;border:1px solid #756448;border-radius:17px;background:linear-gradient(180deg,#263442,#111b26 58%,#080e15);padding:clamp(10px,2.2vw,22px);box-shadow:0 22px 70px #000b}
+.office-scene{position:relative;min-height:clamp(180px,30vh,270px);border:1px solid #536274;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#172838 0%,#293744 62%,#111a23 63%,#0a1118 100%);display:flex;justify-content:center;align-items:flex-end;isolation:isolate}
+.office-scene:before{content:"";position:absolute;inset:0 0 36% 0;background:repeating-linear-gradient(90deg,transparent 0 18%,#0a111855 18.3% 18.8%),linear-gradient(180deg,#26394a,#172432);opacity:.9;z-index:-1}
+.office-window{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:min(38%,310px);height:48%;border:7px solid #0c141d;background:linear-gradient(180deg,#101d2a,#53606a);box-shadow:inset 0 0 35px #000b,0 0 24px #91a9ba22}
+.office-window:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:3px solid #101923;box-shadow:-42px 0 0 -1px #101923,42px 0 0 -1px #101923}
+.detective{z-index:2;width:128px;height:142px;position:relative;margin-bottom:10px;filter:drop-shadow(0 8px 8px #0009)}
+.detective:before{content:"";position:absolute;top:4px;left:46px;width:37px;height:39px;border-radius:48% 48% 42% 42%;background:linear-gradient(90deg,#090f15,#27313a,#080d12);border-top:9px solid #05090d;box-shadow:0 0 0 2px #9a805b}
+.detective:after{content:"";position:absolute;top:42px;left:17px;width:96px;height:96px;background:linear-gradient(90deg,#080e15,#394550 48%,#0a1119);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
+.office-desk{position:absolute;bottom:0;left:4%;right:4%;height:35px;background:linear-gradient(#866342,#38291e 35%,#1d1713);border-top:4px solid #c09a65;z-index:3;box-shadow:0 -7px 25px #0009}
+.office-desk:before{content:"";position:absolute;left:50%;top:-22px;transform:translateX(-50%);width:56px;height:17px;border-radius:4px 4px 0 0;background:linear-gradient(90deg,#151d25,#5a6470,#151d25);box-shadow:-72px 5px 0 -4px #d8b779,72px 5px 0 -4px #d8b779}
+.office-title{position:absolute;z-index:4;bottom:42px;left:0;right:0;text-align:center;color:#e1c48e;font-size:11px;letter-spacing:2px;text-shadow:0 2px 5px #000}
+.suspect-prompt{text-align:center;color:#d9e0e6;margin:14px 0 5px;font-size:13px}
+.suspects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.suspect{position:relative;overflow:hidden;border:1px solid #566575;border-radius:13px;background:linear-gradient(145deg,#1a2938,#0d151f);color:#f0eadf;padding:12px 8px 14px;min-height:154px;text-align:center;transition:transform .2s,border-color .2s,opacity .2s}
+.suspect:not(:disabled):active{transform:translateY(2px);border-color:#e4c68e}
+.suspect:disabled{display:none}
+.suspect:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%,#d8b77912,transparent 65%);pointer-events:none}
+.suspect-figure{display:block;margin:3px auto 10px;width:66px;height:78px;position:relative;filter:drop-shadow(0 8px 6px #0009)}
+.suspect-figure:before{content:"";position:absolute;top:0;left:23px;width:21px;height:25px;border-radius:48% 48% 42% 42%;background:linear-gradient(90deg,#080e14,#39434b,#080e14);border-top:5px solid #070b10}
+.suspect-figure:after{content:"";position:absolute;bottom:0;left:7px;width:52px;height:54px;background:linear-gradient(90deg,#080e15,#46515a,#0a1119);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
+.suspect:nth-child(1) .suspect-figure:after{background:linear-gradient(90deg,#101a24,#52616b,#101a24);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%)}
+.suspect:nth-child(2) .suspect-figure:after{background:linear-gradient(90deg,#17131a,#5a4c49,#17131a);clip-path:polygon(18% 0,82% 0,92% 100%,8% 100%)}
+.suspect:nth-child(3) .suspect-figure:after{background:linear-gradient(90deg,#121b18,#526054,#121b18);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
+.suspect b{display:block;color:#e4c68e;font-size:13px}.suspect small{display:block;color:#aab7c2;font-size:10px;margin-top:4px}
+#interrogation{display:none;border:1px solid #465466;border-radius:14px;margin-top:13px;padding:clamp(14px,3vw,22px);background:linear-gradient(145deg,#152333,#0b131d);box-shadow:inset 0 1px #ffffff0a}
+.interrogation-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+#suspectHeading{margin:0;color:#e4c68e;font-size:clamp(17px,4vw,22px)}
+#questionCount{font-size:11px;color:#aab8c5;border:1px solid #526171;border-radius:20px;padding:5px 10px}
+#questionText{font-size:clamp(14px,2.8vw,17px);line-height:1.9;color:#f1eee7;min-height:54px;padding:12px 14px;border-radius:10px;background:#202f3e}
+#answerText{border-right:3px solid #c5a46d;padding:12px 14px;background:#0a121c;color:#d6dfe6;line-height:1.9;margin:10px 0 14px;min-height:60px;border-radius:8px}
 .inv-actions{display:flex;gap:10px;justify-content:flex-start;flex-wrap:wrap}
-.inv-actions button{border:1px solid #c6a66e;border-radius:9px;padding:10px 18px;background:#c6a66e;color:#10151b;font-weight:800}
+.inv-actions button{border:1px solid #c6a66e;border-radius:9px;padding:11px 19px;background:#c6a66e;color:#10151b;font-weight:800}
 .inv-actions .secondary{background:transparent;color:#e4c68e}
-#contradiction{display:none;text-align:center;padding:24px 10px}
+#contradiction{display:none;text-align:center;padding:clamp(18px,4vw,32px) 10px}
 #contradiction h2{color:#e4c68e;font-size:clamp(22px,5vw,34px)}
-#contradiction p{color:#d6dfe6;line-height:2;max-width:620px;margin:12px auto}
-@media(max-width:560px){.suspects{gap:7px}.suspect{padding:10px 4px;min-height:115px}.suspect b{font-size:11px}.suspect small{font-size:9px}.office-scene{min-height:150px}}
-@media(orientation:landscape) and (max-height:520px){#investigation{padding:8px 14px}.inv-head{margin-bottom:7px}.office{padding:10px}.office-scene{min-height:105px;height:105px}.detective{transform:scale(.72);transform-origin:bottom center}.suspects{margin:8px 0}.suspect{min-height:88px;padding:6px}.suspect-figure{transform:scale(.72);margin-bottom:2px}#interrogation{padding-top:8px;margin-top:7px}#questionText{min-height:30px}}
-
+#contradiction p{color:#d6dfe6;line-height:2;max-width:650px;margin:12px auto}
+#clueReview{display:none;text-align:right;margin-top:18px;padding:14px;border:1px solid #465466;border-radius:12px;background:#0b141f;color:#dce3e9;line-height:1.9}
+#clueReview .evidence{padding:9px 0}
+@media(max-width:560px){.suspects{gap:7px}.suspect{padding:9px 4px;min-height:140px}.suspect b{font-size:11px}.suspect small{font-size:9px}.suspect-figure{transform:scale(.88);margin-bottom:4px}.office-scene{min-height:170px}}
+@media(orientation:landscape) and (max-height:520px){#investigation{padding:7px 12px}.inv-head{margin-bottom:6px}.office{padding:9px}.office-scene{min-height:100px;height:100px}.detective{transform:scale(.62);transform-origin:bottom center}.suspects{margin:6px 0}.suspect{min-height:90px;padding:4px}.suspect-figure{transform:scale(.65);margin:0 auto}.suspect small{display:none}#interrogation{padding:9px;margin-top:6px}#questionText{min-height:35px;padding:7px 10px}#answerText{min-height:35px;padding:7px 10px;margin:6px 0}
+}
 #transition{display:none;position:absolute;z-index:13;inset:0;overflow:auto;place-items:center;padding:22px;text-align:center;background:linear-gradient(#07101bd9,#07101bf2),url('https://images.unsplash.com/photo-1590725175111-1c7c9b7e3f0a?auto=format&fit=crop&w=1600&q=85') center/cover}
 .transition-card{width:min(620px,100%);padding:clamp(22px,5vw,42px);border:1px solid #9c8054;border-radius:18px;background:#0a1421ed;box-shadow:0 24px 80px #000b}
 .transition-card .eyebrow{color:#bca274;font-size:11px;letter-spacing:3px}
@@ -105,15 +119,19 @@
  <div class="office">
   <div class="office-scene"><div class="office-window"></div><div class="detective"></div><div class="office-title">المحقق · غرفة العمليات</div><div class="office-desk"></div></div>
   <div id="suspectArea">
-   <div style="text-align:center;color:#d9e0e6;margin:14px 0 4px;font-size:13px">اختر الشخص الذي تريد استجوابه</div>
+   <div class="suspect-prompt">ثلاثة أشخاص · ثلاث روايات · اختر أول من ستواجهه</div>
    <div class="suspects">
-    <button class="suspect" data-suspect="0"><span class="suspect-figure"></span><b>المشتبه الأول</b><small>كان في محيط الحي</small></button>
-    <button class="suspect" data-suspect="1" disabled><span class="suspect-figure"></span><b>المشتبه الثاني</b><small>لديه صلة بالمبنى</small></button>
-    <button class="suspect" data-suspect="2" disabled><span class="suspect-figure"></span><b>المشتبه الثالث</b><small>شوهد قرب الموقع</small></button>
+    <button class="suspect" data-suspect="0"><span class="suspect-figure"></span><b>المشتبه الأول</b><small>ملف الشخص · 01</small></button>
+    <button class="suspect" data-suspect="1" disabled><span class="suspect-figure"></span><b>المشتبه الثاني</b><small>ملف الشخص · 02</small></button>
+    <button class="suspect" data-suspect="2" disabled><span class="suspect-figure"></span><b>المشتبه الثالث</b><small>ملف الشخص · 03</small></button>
    </div>
   </div>
-  <div id="interrogation"><h3 id="suspectHeading">استجواب المشتبه الأول</h3><div id="questionText"></div><div id="answerText"></div><div class="inv-actions"><button id="questionNext">السؤال التالي</button><button class="secondary" id="finishSuspect" style="display:none">التالي · المشتبه التالي</button></div></div>
-  <div id="contradiction"><h2>انتهت الاستجوابات</h2><p>ثلاث روايات أمامك، وثلاثة أدلة من موقع البلاغ. راجع أقوالهم وقارن التوقيتات والتفاصيل؛ التناقض يبدأ من هنا.</p><button class="primary" id="reviewClues">مراجعة الأدلة والأقوال</button></div>
+  <div id="interrogation">
+   <div class="interrogation-top"><h3 id="suspectHeading">استجواب المشتبه الأول</h3><span id="questionCount">السؤال 1 من 2</span></div>
+   <div id="questionText"></div><div id="answerText"></div>
+   <div class="inv-actions"><button id="questionNext">السؤال التالي</button><button class="secondary" id="finishSuspect" style="display:none">إنهاء الاستجواب</button></div>
+  </div>
+  <div id="contradiction"><h2>انتهت الاستجوابات</h2><p>انتهت المواجهات الثلاث. اجمع ما سمعته مع الأدلة التي عثرت عليها في الحي، فالتفاصيل الصغيرة قد تكشف التناقض.</p><button class="primary" id="reviewClues">مراجعة الأدلة والأقوال</button><div id="clueReview"></div></div>
  </div>
 </div><div id="intro"><div class="intro-card"><h1>ZERO HOUR</h1><p>وصل بلاغ مجهول إلى غرفة العمليات.<br>آخر إشارة للهاتف ظهرت في هذا الحي.<br>تحرك في الشوارع، اقترب من الآثار، وسجّل ما تجده.</p><button class="primary" id="start">ابدأ المهمة</button></div></div>
 </div>
@@ -194,12 +212,49 @@ const interrogationData=[
  [{q:'لماذا كنت قرب موقف السيارات؟',a:'كنت أنتظر شخصًا، وغادرت قبل وصول أي أحد.'},{q:'هل استخدمت بطاقة دخول؟',a:'لم أستخدم بطاقة. كنت أحمل هاتفي فقط.'}]
 ];
 let activeSuspect=-1,questionIndex=0,completedSuspects=new Set();
-function openSuspect(index){activeSuspect=index;questionIndex=0;document.getElementById('suspectArea').style.display='none';document.getElementById('interrogation').style.display='block';document.getElementById('suspectHeading').textContent='استجواب المشتبه '+['الأول','الثاني','الثالث'][index];showQuestion()}
-function showQuestion(){const item=interrogationData[activeSuspect][questionIndex];document.getElementById('questionText').textContent='السؤال '+(questionIndex+1)+' · '+item.q;document.getElementById('answerText').textContent='الإجابة: '+item.a;document.getElementById('questionNext').style.display=questionIndex===0?'inline-block':'none';document.getElementById('finishSuspect').style.display=questionIndex===1?'inline-block':'none';}
+const suspectNames=['الأول','الثاني','الثالث'];
+function openSuspect(index){
+ activeSuspect=index;questionIndex=0;
+ document.getElementById('suspectArea').style.display='none';
+ document.getElementById('interrogation').style.display='block';
+ document.getElementById('suspectHeading').textContent='استجواب المشتبه '+suspectNames[index];
+ showQuestion();
+}
+function showQuestion(){
+ const item=interrogationData[activeSuspect][questionIndex];
+ document.getElementById('questionCount').textContent='السؤال '+(questionIndex+1)+' من '+interrogationData[activeSuspect].length;
+ document.getElementById('questionText').textContent='س: '+item.q;
+ document.getElementById('answerText').textContent='الإجابة: '+item.a;
+ document.getElementById('questionNext').style.display=questionIndex<interrogationData[activeSuspect].length-1?'inline-block':'none';
+ document.getElementById('finishSuspect').style.display=questionIndex===interrogationData[activeSuspect].length-1?'inline-block':'none';
+}
 document.querySelectorAll('[data-suspect]').forEach(btn=>btn.addEventListener('click',()=>openSuspect(Number(btn.dataset.suspect))));
-document.getElementById('questionNext').onclick=()=>{questionIndex=1;showQuestion()};
-document.getElementById('finishSuspect').onclick=()=>{completedSuspects.add(activeSuspect);document.getElementById('interrogation').style.display='none';document.getElementById('suspectArea').style.display='block';const btn=document.querySelector('[data-suspect="'+activeSuspect+'"]');btn.disabled=true;btn.style.opacity='.42';btn.querySelector('small').textContent='اكتمل الاستجواب';const nextBtn=document.querySelector('[data-suspect="'+(activeSuspect+1)+'"]');if(nextBtn)nextBtn.disabled=false;if(completedSuspects.size===3){document.getElementById('suspectArea').style.display='none';document.getElementById('contradiction').style.display='block';document.getElementById('invStep').textContent='المرحلة 03 · مراجعة التناقضات'}};
-document.getElementById('reviewClues').onclick=()=>{document.getElementById('contradiction').querySelector('p').textContent='الأدلة المسجلة: '+clues.filter(c=>found.has(c.id)).map(c=>c.name).join(' · ')+'. قارن هذه الأدلة مع الإجابات الثلاث قبل اتخاذ قرارك.';document.getElementById('reviewClues').textContent='تمت مراجعة الأدلة'};
+document.getElementById('questionNext').onclick=()=>{if(questionIndex<interrogationData[activeSuspect].length-1){questionIndex++;showQuestion()}};
+document.getElementById('finishSuspect').onclick=()=>{
+ completedSuspects.add(activeSuspect);
+ const finished=document.querySelector('[data-suspect="'+activeSuspect+'"]');
+ finished.disabled=true;finished.setAttribute('aria-label','اكتمل الاستجواب');
+ finished.querySelector('small').textContent='اكتمل الاستجواب';
+ document.getElementById('interrogation').style.display='none';
+ const nextIndex=[0,1,2].find(i=>!completedSuspects.has(i));
+ if(nextIndex!==undefined){
+  const next=document.querySelector('[data-suspect="'+nextIndex+'"]');
+  next.disabled=false;
+  openSuspect(nextIndex);
+  toast('انتهى الاستجواب · انتقل التحقيق إلى المشتبه '+suspectNames[nextIndex]);
+ }else{
+  document.getElementById('suspectArea').style.display='none';
+  document.getElementById('contradiction').style.display='block';
+  document.getElementById('invStep').textContent='المرحلة 03 · مراجعة التناقضات';
+ }
+};
+document.getElementById('reviewClues').onclick=()=>{
+ const review=document.getElementById('clueReview');
+ const items=clues.filter(c=>found.has(c.id));
+ review.innerHTML=items.map(c=>'<div class="evidence"><b>'+c.label+' — '+c.name+'</b><small>'+c.desc+'</small></div>').join('')+'<p>تم جمع الأدلة الثلاثة والاستماع إلى أقوال المشتبهين. قارن التوقيتات قبل اتخاذ قرارك.</p>';
+ review.style.display='block';
+ document.getElementById('reviewClues').textContent='تم عرض ملف الأدلة';
+};
 window.addEventListener('resize',resize);
 })();
 </script>
