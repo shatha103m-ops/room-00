@@ -20,7 +20,7 @@
 .hudbox b{display:block;color:var(--gold);font-size:12px;letter-spacing:1px}.hudbox span{display:block;color:#d7e0e7;font-size:12px;margin-top:4px}
 #counter{white-space:nowrap;text-align:center}
 #toast{position:absolute;z-index:5;top:88px;left:50%;transform:translateX(-50%);padding:11px 17px;border:1px solid #c7a66d;border-radius:10px;background:#101a27ed;color:#f6dfb3;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center;max-width:90%}
-#toast.show{opacity:1}
+#toast.show{opacity:1}#guide{position:absolute;z-index:6;left:50%;top:42%;transform:translate(-50%,-50%);width:min(330px,86%);padding:14px 17px;border:1px solid #e2c48b;border-radius:14px;background:#091522ed;box-shadow:0 12px 45px #000b;text-align:center;color:#f5e2bd;font-size:14px;line-height:1.8;opacity:0;pointer-events:none;transition:opacity .3s}#guide.show{opacity:1}#guide small{display:block;color:#aebdca;font-size:11px;margin-top:4px}
 #mission{position:absolute;z-index:2;bottom:16px;right:14px;max-width:min(330px,65%);background:#08111ce8;border:1px solid #34485c;border-radius:12px;padding:11px 14px}
 #mission small{color:#9ba8b7;font-size:10px;letter-spacing:2px}#mission b{display:block;color:#f0d49e;margin-top:4px;font-size:13px}#hint{display:block;color:#c3ced7;font-size:11px;line-height:1.7;margin-top:6px;border-top:1px solid #34485c;padding-top:6px}
 #controls{position:absolute;z-index:4;bottom:18px;left:14px;display:flex;gap:12px;align-items:end}
@@ -43,7 +43,7 @@
 <div id="game">
 <canvas id="world"></canvas>
 <div class="hud"><div class="hudbox"><b>ZERO HOUR</b><span>وسط المدينة · 11:48 مساءً</span></div><div class="hudbox" id="counter"><b>ملف الأدلة</b><span id="count">0 / 3</span></div></div>
-<button id="inventoryBtn">حقيبة الأدلة</button><div id="toast" role="status"></div>
+<button id="inventoryBtn">حقيبة الأدلة</button><div id="toast" role="status"></div><div id="guide" role="status"></div>
 <div id="mission"><small>المهمة الحالية · 01</small><b id="missionText">تحرك نحو العلامة الذهبية وافحص الموقع.</b><span id="hint">تلميح: ابدأ من تقاطع الشارعين وابحث عن أثر قريب من الطريق.</span></div>
 <div id="controls"><div id="stick" aria-label="عصا تحكم"><div id="nub"></div></div><button id="interact" disabled>فحص</button></div>
 <div id="inventory"><div class="inv-card"><h2>حقيبة الأدلة</h2><div id="evidenceList">لم تجمع أي دليل بعد.</div><button class="close" id="closeInv">إغلاق</button></div></div>
@@ -55,7 +55,7 @@ const PASS='333',lock=document.getElementById('lock'),game=document.getElementBy
 function enter(){if(code.value===PASS){lock.style.display='none';game.style.display='block';resize();draw()}else{error.textContent='الرمز غير صحيح. حاولي مرة أخرى.';code.value=''}}
 document.getElementById('unlock').onclick=enter;code.addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
 const canvas=document.getElementById('world'),ctx=canvas.getContext('2d'),stick=document.getElementById('stick'),nub=document.getElementById('nub'),interact=document.getElementById('interact');
-let W=0,H=0,dpr=1,player={x:0,y:0},cam={x:0,y:0},move={x:0,y:0},facing={x:0,y:1},active=false,started=false,found=new Set(),toastTimer;
+let W=0,H=0,dpr=1,player={x:0,y:0},cam={x:0,y:0},move={x:0,y:0},velocity={x:0,y:0},facing={x:0,y:1},active=false,started=false,found=new Set(),toastTimer,guideTimer;const skyline=new Image();skyline.src='https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1600&q=80';
 const clues=[
  {id:'phone',x:360,y:280,name:'هاتف محمول مكسور',desc:'هاتف متوقف عند 11:48. آخر إشارة صادرة منه كانت من هذا الحي.',label:'دليل 01 · الهاتف'},
  {id:'ticket',x:760,y:610,name:'إيصال موقف سيارات',desc:'إيصال يحمل توقيتًا بعد اختفاء صاحب البلاغ بدقائق.',label:'دليل 02 · الإيصال'},
@@ -71,7 +71,7 @@ function worldPos(x,y){return{x:x-cam.x+W/2,y:y-cam.y+H/2}}
 function roundRect(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
 function draw(){
  if(game.style.display!=='block')return;
- ctx.clearRect(0,0,W,H);ctx.fillStyle='#24313a';ctx.fillRect(0,0,W,H);
+ ctx.clearRect(0,0,W,H);ctx.fillStyle='#24313a';ctx.fillRect(0,0,W,H);if(skyline.complete&&skyline.naturalWidth){ctx.save();ctx.globalAlpha=.34;ctx.drawImage(skyline,0,0,W,H);ctx.restore()}
  // city blocks and asphalt
  ctx.fillStyle='#303b42';ctx.fillRect(0,0,W,H);
  // حي مرسوم بتفاصيل سطحية: بلاط الأرصفة، رقع الأسفلت، ظلال المدينة
@@ -95,9 +95,11 @@ function draw(){
  // تفاصيل سطح المبنى: وحدات تكييف، فتحات سطح، خزانات صغيرة
  roundRect(p.x+18,p.y+38,28,20,3,'#202a30');roundRect(p.x+b[2]-52,p.y+40,34,22,3,'#202a30');
  ctx.fillStyle='#66757b';ctx.fillRect(p.x+22,p.y+42,20,3);ctx.fillRect(p.x+b[2]-48,p.y+44,25,3);
- ctx.fillStyle='#242e35';ctx.fillRect(p.x+b[2]/2-18,p.y+42,36,18);ctx.fillStyle='#78858a';ctx.fillRect(p.x+b[2]/2-14,p.y+46,28,2);ctx.fillStyle='#1c2931';ctx.fillRect(p.x+13,p.y+13,b[2]-26,20);ctx.fillStyle='#d7bd88';ctx.font='10px sans-serif';ctx.textAlign='right';ctx.fillText(['مبنى سكني','مركز تجاري','مكاتب'][bi%3],p.x+b[2]-17,p.y+27);for(let xx=20;xx<b[2]-18;xx+=39)for(let yy=48;yy<b[3]-16;yy+=38){ctx.fillStyle=(Math.floor(xx/39+yy/38+bi)%3===0)?'#d9b978':'#9ab0b5';ctx.fillRect(p.x+xx,p.y+yy,17,12);ctx.fillStyle='#26343b';ctx.fillRect(p.x+xx+2,p.y+yy+2,13,8)}ctx.fillStyle='#222d34';ctx.fillRect(p.x+b[2]/2-13,p.y+b[3]-24,26,24);ctx.fillStyle='#b6a07a';ctx.fillRect(p.x+b[2]/2-9,p.y+b[3]-20,18,5)}
+ ctx.fillStyle='#242e35';ctx.fillRect(p.x+b[2]/2-18,p.y+42,36,18);ctx.fillStyle='#78858a';ctx.fillRect(p.x+b[2]/2-14,p.y+46,28,2);ctx.fillStyle='#1c2931';ctx.fillRect(p.x+13,p.y+13,b[2]-26,20);ctx.fillStyle='#d7bd88';ctx.font='10px sans-serif';ctx.textAlign='right';ctx.fillText(['برج النخيل','مركز الواحة','مبنى الرواد','عمارة الياسمين','مجمع النور','مبنى الساحة','مركز المدينة','برج الشرق','عمارة الندى','مكاتب الميناء','مبنى الفيصل'][bi],p.x+b[2]-17,p.y+27);for(let xx=20;xx<b[2]-18;xx+=39)for(let yy=48;yy<b[3]-16;yy+=38){ctx.fillStyle=(Math.floor(xx/39+yy/38+bi)%3===0)?'#d9b978':'#9ab0b5';ctx.fillRect(p.x+xx,p.y+yy,17,12);ctx.fillStyle='#26343b';ctx.fillRect(p.x+xx+2,p.y+yy+2,13,8)}ctx.fillStyle='#222d34';ctx.fillRect(p.x+b[2]/2-13,p.y+b[3]-24,26,24);ctx.fillStyle='#b6a07a';ctx.fillRect(p.x+b[2]/2-9,p.y+b[3]-20,18,5)}
  // street lamps
  for(let i=-2;i<9;i++){const y=H/2+i*150-cam.y%150;ctx.fillStyle='#e6c98d';ctx.beginPath();ctx.arc(W/2-125,y,4,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(W/2+125,y+70,4,0,Math.PI*2);ctx.fill()}
+ // ضوء إرشادي بعيد للدليل التالي
+ const target=clues.find(c=>!found.has(c.id));if(target&&found.size>0){const bp=worldPos(target.x,target.y),pulse=.55+Math.sin(Date.now()/240)*.18;ctx.save();ctx.globalAlpha=pulse;ctx.strokeStyle='#f2cf83';ctx.lineWidth=3;ctx.setLineDash([7,8]);ctx.beginPath();ctx.moveTo(W/2,H/2);ctx.lineTo(bp.x,bp.y);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#f6d58e33';ctx.beginPath();ctx.arc(bp.x,bp.y,30+Math.sin(Date.now()/220)*7,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffe4a8';ctx.beginPath();ctx.arc(bp.x,bp.y,6,0,Math.PI*2);ctx.fill();ctx.restore()}
  // clues
  for(const c of clues){if(found.has(c.id))continue;const p=worldPos(c.x,c.y);ctx.beginPath();ctx.arc(p.x,p.y,18+Math.sin(Date.now()/260)*3,0,Math.PI*2);ctx.fillStyle='#d8b77933';ctx.fill();ctx.strokeStyle='#f0d49e';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#f5dba8';ctx.font='bold 15px sans-serif';ctx.textAlign='center';ctx.fillText('!',p.x,p.y+5)}
  // شخصية المحقق من الأعلى بدل النقطة: ظل، جسم، أطراف ورأس بملامح واضحة
@@ -121,15 +123,15 @@ function draw(){
  const near=clues.find(c=>!found.has(c.id)&&Math.hypot(c.x-player.x,c.y-player.y)<58);interact.disabled=!near;interact.textContent=near?'فحص':'اقترب';
  requestAnimationFrame(draw);
 }
-function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
-function update(){if(!started)return;const speed=3.2;if(Math.hypot(move.x,move.y)>.08)facing={x:move.x,y:move.y};player.x=Math.max(-250,Math.min(1550,player.x+move.x*speed));player.y=Math.max(-250,Math.min(1250,player.y+move.y*speed));cam.x=player.x;cam.y=player.y}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}function guide(title,msg){const el=document.getElementById('guide');el.innerHTML='<b>'+title+'</b><small>'+msg+'</small>';el.classList.add('show');clearTimeout(guideTimer);guideTimer=setTimeout(()=>el.classList.remove('show'),4200)}
+function update(){if(!started)return;const smoothing=.32;velocity.x+=(move.x-velocity.x)*smoothing;velocity.y+=(move.y-velocity.y)*smoothing;const speed=5.1;if(Math.hypot(velocity.x,velocity.y)>.04)facing={x:velocity.x,y:velocity.y};player.x=Math.max(-250,Math.min(1550,player.x+velocity.x*speed));player.y=Math.max(-250,Math.min(1250,player.y+velocity.y*speed));cam.x=player.x;cam.y=player.y}
 function loop(){update();requestAnimationFrame(loop)}loop();
 function refreshHint(){
  const hint=document.getElementById('hint'),mission=document.getElementById('missionText');
- if(found.size===0){mission.textContent='ابحث عن أول أثر في الحي.';hint.textContent='تلميح: ابدأ من تقاطع الشارعين؛ هناك شيء سقط قرب الطريق.'}
- else if(found.size===1){mission.textContent='تم تسجيل الدليل الأول. تابع البحث.';hint.textContent='تلميح الدليل التالي: فتّش بمحاذاة المباني في الجهة السفلية من الحي.'}
- else if(found.size===2){mission.textContent='بقي أثر واحد لإكمال ملف الأدلة.';hint.textContent='تلميح الدليل الأخير: اتجه إلى صف المباني في الطرف الشرقي من الحي.'}
- else {mission.textContent='اكتملت المهمة الأولى. تم تسجيل الأدلة الثلاثة.';hint.textContent='تم جمع كل الأدلة. راجع حقيبتك لمراجعة ما عثرت عليه.'}
+ if(found.size===0){mission.textContent='ابحث عن أول أثر في الحي.';hint.textContent='تلميح: ابدأ من تقاطع الشارعين؛ قرب برج النخيل.'}
+ else if(found.size===1){mission.textContent='تم تسجيل الدليل الأول. تابع البحث.';hint.textContent='تلميح الدليل التالي: قد يكون الإيصال خلف مركز الواحة. راقب الضوء البعيد.';guide('تم تسجيل الدليل الأول','ابحث خلف مركز الواحة واتبع الوميض البعيد.')}
+ else if(found.size===2){mission.textContent='بقي أثر واحد لإكمال ملف الأدلة.';hint.textContent='تلميح الدليل الأخير: بطاقة الدخول قرب برج الشرق. اتبع إشارة النور.';guide('اقتربت من الحقيقة','الدليل الأخير قرب برج الشرق. راقب إشارة النور.')}
+ else {mission.textContent='اكتملت المهمة الأولى. تم تسجيل الأدلة الثلاثة.';hint.textContent='تم جمع كل الأدلة. راجع حقيبتك لمراجعة ما عثرت عليه.';guide('اكتملت المهمة الأولى','تم تسجيل الأدلة الثلاثة في حقيبتك.')}
 }
 function inspect(){const c=clues.find(c=>!found.has(c.id)&&Math.hypot(c.x-player.x,c.y-player.y)<58);if(!c)return;found.add(c.id);toast('تم العثور على دليل جديد · '+c.name);document.getElementById('count').textContent=found.size+' / 3';refreshHint();renderEvidence()}
 interact.onclick=inspect;
@@ -139,8 +141,8 @@ document.getElementById('start').onclick=()=>{document.getElementById('intro').s
 let pointer=null;
 stick.addEventListener('pointerdown',e=>{pointer=e.pointerId;stick.setPointerCapture(pointer);active=true;setStick(e)});
 stick.addEventListener('pointermove',e=>{if(active&&e.pointerId===pointer)setStick(e)});
-function setStick(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=37,len=Math.hypot(dx,dy)||1,k=Math.min(1,max/len);nub.style.left=(r.width/2-24+dx*k)+'px';nub.style.top=(r.height/2-24+dy*k)+'px';move.x=dx*k/max;move.y=dy*k/max}
-function resetStick(){active=false;pointer=null;move={x:0,y:0};nub.style.left='34px';nub.style.top='34px'}
+function setStick(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=43,len=Math.hypot(dx,dy)||1,k=Math.min(1,max/len);nub.style.left=(r.width/2-24+dx*k)+'px';nub.style.top=(r.height/2-24+dy*k)+'px';move.x=dx*k/max;move.y=dy*k/max}
+function resetStick(){active=false;pointer=null;move={x:0,y:0};nub.style.left=(stick.clientWidth/2-24)+'px';nub.style.top=(stick.clientHeight/2-24)+'px'}
 stick.addEventListener('pointerup',resetStick);stick.addEventListener('pointercancel',resetStick);stick.addEventListener('lostpointercapture',resetStick);
 window.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='w')move.y=-1;if(e.key==='ArrowDown'||e.key==='s')move.y=1;if(e.key==='ArrowLeft'||e.key==='a')move.x=-1;if(e.key==='ArrowRight'||e.key==='d')move.x=1;if(e.key==='e'||e.key==='Enter')inspect()});
 window.addEventListener('keyup',e=>{if(['ArrowUp','ArrowDown','w','s'].includes(e.key))move.y=0;if(['ArrowLeft','ArrowRight','a','d'].includes(e.key))move.x=0});
