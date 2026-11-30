@@ -55,7 +55,7 @@ const PASS='333',lock=document.getElementById('lock'),game=document.getElementBy
 function enter(){if(code.value===PASS){lock.style.display='none';game.style.display='block';resize();draw()}else{error.textContent='الرمز غير صحيح. حاولي مرة أخرى.';code.value=''}}
 document.getElementById('unlock').onclick=enter;code.addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
 const canvas=document.getElementById('world'),ctx=canvas.getContext('2d'),stick=document.getElementById('stick'),nub=document.getElementById('nub'),interact=document.getElementById('interact');
-let W=0,H=0,dpr=1,player={x:0,y:0},cam={x:0,y:0},move={x:0,y:0},active=false,started=false,found=new Set(),toastTimer;
+let W=0,H=0,dpr=1,player={x:0,y:0},cam={x:0,y:0},move={x:0,y:0},facing={x:0,y:1},active=false,started=false,found=new Set(),toastTimer;
 const clues=[
  {id:'phone',x:360,y:280,name:'هاتف محمول مكسور',desc:'هاتف متوقف عند 11:48. آخر إشارة صادرة منه كانت من هذا الحي.',label:'دليل 01 · الهاتف'},
  {id:'ticket',x:760,y:610,name:'إيصال موقف سيارات',desc:'إيصال يحمل توقيتًا بعد اختفاء صاحب البلاغ بدقائق.',label:'دليل 02 · الإيصال'},
@@ -75,23 +75,46 @@ function draw(){
  // city blocks and asphalt
  ctx.fillStyle='#303b42';ctx.fillRect(0,0,W,H);
  const offset=worldPos(0,0);
- // roads grid
- ctx.fillStyle='#202a31';ctx.fillRect(-cam.x+W/2-90,-cam.y+H/2-300,180,1400);ctx.fillRect(-cam.x+W/2-500,-cam.y+H/2-90,1700,180);
- ctx.strokeStyle='#667078';ctx.lineWidth=2;ctx.setLineDash([18,18]);ctx.beginPath();ctx.moveTo(W/2,-cam.y+H/2-300);ctx.lineTo(W/2,-cam.y+H/2+1200);ctx.moveTo(-cam.x+W/2-500,H/2);ctx.lineTo(-cam.x+W/2+1500,H/2);ctx.stroke();ctx.setLineDash([]);
- // sidewalks
- ctx.fillStyle='#46525a';ctx.fillRect(W/2-108,-cam.y+H/2-300,18,1400);ctx.fillRect(W/2+90,-cam.y+H/2-300,18,1400);
- for(const b of buildings){const p=worldPos(b[0],b[1]);ctx.fillStyle='#18232d';ctx.fillRect(p.x+7,p.y+9,b[2],b[3]);roundRect(p.x,p.y,b[2],b[3],7,'#53616a');roundRect(p.x+8,p.y+8,b[2]-16,b[3]-16,4,'#35444e');ctx.fillStyle='#d4b77b';for(let xx=18;xx<b[2]-15;xx+=42)for(let yy=18;yy<b[3]-15;yy+=42){ctx.fillRect(p.x+xx,p.y+yy,13,9)}}
+ // شوارع المدينة: أسفلت، أرصفة، مسارات وممرات مشاة
+ const roadX=W/2-105,roadY=H/2-95;
+ ctx.fillStyle='#69747a';ctx.fillRect(roadX-19,-cam.y+H/2-500,248,1900);ctx.fillRect(-cam.x+W/2-700,roadY-19,2100,228);
+ ctx.fillStyle='#252e35';ctx.fillRect(roadX,-cam.y+H/2-500,210,1900);ctx.fillRect(-cam.x+W/2-700,roadY,2100,190);
+ ctx.strokeStyle='#c5a96f';ctx.lineWidth=2;ctx.setLineDash([24,25]);ctx.beginPath();ctx.moveTo(roadX+105,-cam.y+H/2-500);ctx.lineTo(roadX+105,-cam.y+H/2+1400);ctx.moveTo(-cam.x+W/2-700,roadY+95);ctx.lineTo(-cam.x+W/2+1500,roadY+95);ctx.stroke();ctx.setLineDash([]);
+ // خطوط حواف الطريق وممرات المشاة
+ ctx.strokeStyle='#879096';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(roadX+12,-cam.y+H/2-500);ctx.lineTo(roadX+12,-cam.y+H/2+1400);ctx.moveTo(roadX+198,-cam.y+H/2-500);ctx.lineTo(roadX+198,-cam.y+H/2+1400);ctx.stroke();
+ for(let i=-4;i<8;i++){let yy=roadY-5+i*24;ctx.fillStyle='#d6dadd';ctx.fillRect(W/2-7,yy,12,12);ctx.fillRect(W/2+7,yy,12,12)}
+ // مواقف سيارات جانبية وأشجار على الأرصفة
+ for(let i=-3;i<8;i++){let yy=H/2+i*175-cam.y%175;ctx.fillStyle='#1c2928';ctx.beginPath();ctx.arc(W/2-155,yy,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#536c58';ctx.beginPath();ctx.arc(W/2-155,yy-3,10,0,Math.PI*2);ctx.fill();ctx.fillStyle='#1c2928';ctx.beginPath();ctx.arc(W/2+260,yy+62,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#61775d';ctx.beginPath();ctx.arc(W/2+260,yy+59,10,0,Math.PI*2);ctx.fill()}
+ // سيارات متوقفة على جانبي الشارع
+ for(let i=-2;i<5;i++){let yy=H/2+i*220-cam.y%220;roundRect(W/2-82,yy,28,58,7,'#71818a');roundRect(W/2+226,yy+95,28,58,7,'#8b6558');ctx.fillStyle='#b8c7cc';ctx.fillRect(W/2-77,yy+8,18,13);ctx.fillRect(W/2+231,yy+103,18,13)}
+ for(let bi=0;bi<buildings.length;bi++){const b=buildings[bi],p=worldPos(b[0],b[1]);ctx.fillStyle='#101820';ctx.fillRect(p.x+10,p.y+13,b[2],b[3]);roundRect(p.x,p.y,b[2],b[3],8,['#59666b','#62605b','#4d6069'][bi%3]);roundRect(p.x+7,p.y+7,b[2]-14,b[3]-14,5,['#303e46','#3d4144','#34444b'][bi%3]);ctx.fillStyle='#1c2931';ctx.fillRect(p.x+13,p.y+13,b[2]-26,20);ctx.fillStyle='#d7bd88';ctx.font='10px sans-serif';ctx.textAlign='right';ctx.fillText(['مبنى سكني','مركز تجاري','مكاتب'][bi%3],p.x+b[2]-17,p.y+27);for(let xx=20;xx<b[2]-18;xx+=39)for(let yy=48;yy<b[3]-16;yy+=38){ctx.fillStyle=(Math.floor(xx/39+yy/38+bi)%3===0)?'#d9b978':'#9ab0b5';ctx.fillRect(p.x+xx,p.y+yy,17,12);ctx.fillStyle='#26343b';ctx.fillRect(p.x+xx+2,p.y+yy+2,13,8)}ctx.fillStyle='#222d34';ctx.fillRect(p.x+b[2]/2-13,p.y+b[3]-24,26,24);ctx.fillStyle='#b6a07a';ctx.fillRect(p.x+b[2]/2-9,p.y+b[3]-20,18,5)}
  // street lamps
  for(let i=-2;i<9;i++){const y=H/2+i*150-cam.y%150;ctx.fillStyle='#e6c98d';ctx.beginPath();ctx.arc(W/2-125,y,4,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(W/2+125,y+70,4,0,Math.PI*2);ctx.fill()}
  // clues
  for(const c of clues){if(found.has(c.id))continue;const p=worldPos(c.x,c.y);ctx.beginPath();ctx.arc(p.x,p.y,18+Math.sin(Date.now()/260)*3,0,Math.PI*2);ctx.fillStyle='#d8b77933';ctx.fill();ctx.strokeStyle='#f0d49e';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#f5dba8';ctx.font='bold 15px sans-serif';ctx.textAlign='center';ctx.fillText('!',p.x,p.y+5)}
- // player
- const pp=worldPos(player.x,player.y);ctx.fillStyle='#0008';ctx.beginPath();ctx.ellipse(pp.x,pp.y+13,13,6,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#d7b779';ctx.beginPath();ctx.arc(pp.x,pp.y,11,0,Math.PI*2);ctx.fill();ctx.fillStyle='#172431';ctx.beginPath();ctx.arc(pp.x,pp.y-2,5,0,Math.PI*2);ctx.fill();
+ // شخصية المحقق من الأعلى بدل النقطة: ظل، جسم، أطراف ورأس بملامح واضحة
+ const pp=worldPos(player.x,player.y),ang=Math.atan2(facing.y,facing.x);
+ ctx.save();ctx.translate(pp.x,pp.y);ctx.rotate(ang+Math.PI/2);
+ ctx.fillStyle='#0009';ctx.beginPath();ctx.ellipse(1,15,14,7,0,0,Math.PI*2);ctx.fill();
+ // الساقان والحذاء
+ roundRect(-8,5,6,13,3,'#202a34');roundRect(3,5,6,13,3,'#202a34');
+ roundRect(-9,14,8,5,2,'#111820');roundRect(2,14,8,5,2,'#111820');
+ // الذراعان
+ roundRect(-13,-7,6,17,3,'#c49b78');roundRect(8,-7,6,17,3,'#c49b78');
+ // سترة المحقق
+ roundRect(-10,-11,20,21,6,'#c49a5d');roundRect(-6,-8,12,15,3,'#263b4b');
+ ctx.fillStyle='#e6d3aa';ctx.fillRect(-1,-6,2,12);
+ // الرأس والشعر
+ ctx.fillStyle='#c99b78';ctx.beginPath();ctx.arc(0,-15,8,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#25211f';ctx.beginPath();ctx.arc(0,-18,8,Math.PI,Math.PI*2);ctx.fill();ctx.fillRect(-7,-18,14,4);
+ // ياقة ولمعة صغيرة على الكتف
+ ctx.fillStyle='#e6d0a4';ctx.fillRect(-4,-10,8,3);
+ ctx.restore();
  const near=clues.find(c=>!found.has(c.id)&&Math.hypot(c.x-player.x,c.y-player.y)<58);interact.disabled=!near;interact.textContent=near?'فحص':'اقترب';
  requestAnimationFrame(draw);
 }
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
-function update(){if(!started)return;const speed=3.2;player.x=Math.max(-250,Math.min(1550,player.x+move.x*speed));player.y=Math.max(-250,Math.min(1250,player.y+move.y*speed));cam.x=player.x;cam.y=player.y}
+function update(){if(!started)return;const speed=3.2;if(Math.hypot(move.x,move.y)>.08)facing={x:move.x,y:move.y};player.x=Math.max(-250,Math.min(1550,player.x+move.x*speed));player.y=Math.max(-250,Math.min(1250,player.y+move.y*speed));cam.x=player.x;cam.y=player.y}
 function loop(){update();requestAnimationFrame(loop)}loop();
 function inspect(){const c=clues.find(c=>!found.has(c.id)&&Math.hypot(c.x-player.x,c.y-player.y)<58);if(!c)return;found.add(c.id);toast('تم العثور على دليل جديد · '+c.name);document.getElementById('count').textContent=found.size+' / 3';document.getElementById('missionText').textContent=found.size===3?'اكتملت المهمة الأولى. تم تسجيل الأدلة الثلاثة.':'واصل البحث عن الآثار المتبقية في الحي.';renderEvidence()}
 interact.onclick=inspect;
