@@ -156,8 +156,11 @@ interact.onclick=inspect;
 function renderEvidence(){const list=document.getElementById('evidenceList');const items=clues.filter(c=>found.has(c.id));list.innerHTML=items.length?items.map(c=>'<div class="evidence"><b>'+c.label+' — '+c.name+'</b><small>'+c.desc+'</small></div>').join(''):'لم تجمع أي دليل بعد.'}
 document.getElementById('inventoryBtn').onclick=()=>{document.getElementById('inventory').style.display='grid';renderEvidence()};document.getElementById('closeInv').onclick=()=>document.getElementById('inventory').style.display='none';
 document.getElementById('start').onclick=()=>{document.getElementById('intro').style.display='none';started=true;toast('المهمة 01 بدأت · ابحث عن أول أثر')};
-function hold(button,axis,value){const down=e=>{e.preventDefault();button.setPointerCapture?.(e.pointerId);move[axis]=value},up=e=>{e.preventDefault();move[axis]=0};button.addEventListener('pointerdown',down);button.addEventListener('pointerup',up);button.addEventListener('pointercancel',up);button.addEventListener('lostpointercapture',up)}
-hold(moveLeft,'x',-1);hold(moveRight,'x',1);hold(walk,'y',-1);
+function setStick(e){const r=joystick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=r.width*.31,len=Math.hypot(dx,dy)||1,k=Math.min(1,max/len),x=dx*k,y=dy*k;move.x=x/max;move.y=y/max;stick.style.transform='translate('+x+'px,'+y+'px)'}
+function releaseStick(){active=false;move.x=0;move.y=0;stick.style.transform='translate(0,0)'}
+joystick.addEventListener('pointerdown',e=>{e.preventDefault();active=true;joystick.setPointerCapture(e.pointerId);setStick(e)});
+joystick.addEventListener('pointermove',e=>{if(active)setStick(e)});
+joystick.addEventListener('pointerup',releaseStick);joystick.addEventListener('pointercancel',releaseStick);joystick.addEventListener('lostpointercapture',releaseStick);
 window.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='w')move.y=-1;if(e.key==='ArrowDown'||e.key==='s')move.y=1;if(e.key==='ArrowLeft'||e.key==='a')move.x=-1;if(e.key==='ArrowRight'||e.key==='d')move.x=1;if(e.key==='e'||e.key==='Enter')inspect()});
 window.addEventListener('keyup',e=>{if(['ArrowUp','ArrowDown','w','s'].includes(e.key))move.y=0;if(['ArrowLeft','ArrowRight','a','d'].includes(e.key))move.x=0});
 
@@ -174,7 +177,7 @@ document.querySelectorAll('[data-suspect]').forEach(btn=>btn.addEventListener('c
 document.getElementById('questionNext').onclick=()=>{questionIndex=1;showQuestion()};
 document.getElementById('finishSuspect').onclick=()=>{completedSuspects.add(activeSuspect);document.getElementById('interrogation').style.display='none';document.getElementById('suspectArea').style.display='block';const btn=document.querySelector('[data-suspect="'+activeSuspect+'"]');btn.disabled=true;btn.style.opacity='.42';btn.querySelector('small').textContent='اكتمل الاستجواب';const nextBtn=document.querySelector('[data-suspect="'+(activeSuspect+1)+'"]');if(nextBtn)nextBtn.disabled=false;if(completedSuspects.size===3){document.getElementById('suspectArea').style.display='none';document.getElementById('contradiction').style.display='block';document.getElementById('invStep').textContent='المرحلة 03 · مراجعة التناقضات'}};
 document.getElementById('reviewClues').onclick=()=>{document.getElementById('contradiction').querySelector('p').textContent='الأدلة المسجلة: '+clues.filter(c=>found.has(c.id)).map(c=>c.name).join(' · ')+'. قارن هذه الأدلة مع الإجابات الثلاث قبل اتخاذ قرارك.';document.getElementById('reviewClues').textContent='تمت مراجعة الأدلة'};
-window.addEventListener('resize',resize);window.addEventListener('orientationchange',()=>setTimeout(resize,120));
+window.addEventListener('resize',resize);window.addEventListener('orientationchange',()=>setTimeout(resize,120));window.addEventListener('orientationchange',()=>setTimeout(resize,120));
 })();
 </script>
 </body></html>
