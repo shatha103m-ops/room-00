@@ -907,31 +907,6 @@ body.suspect-file-open{overflow:hidden!important}
  #whisperRoom.revealed:before{animation:none;opacity:.9}
 }
 </style>
-
-<style id="r00-case-lighten">
-#cases .story{font-size:14px;line-height:2.05;max-width:760px;margin-inline:auto}
-#cases .field-question{padding:12px;margin:9px 0}
-#cases .field-question p{line-height:1.8;margin:6px 0 10px}
-#cases .suspect-dossier{gap:8px}
-#cases .suspect-dossier .suspect-profile-grid{grid-template-columns:minmax(95px,.55fr) minmax(0,1.45fr);gap:10px}
-#cases .suspect-dossier .suspect-profile-photo{min-height:145px;max-height:170px;border-radius:10px;background-size:cover;background-position:center}
-#cases .suspect-dossier .suspect-profile-copy h2{font-size:18px;margin:4px 0}
-#cases .suspect-dossier .suspect-profile-copy p{font-size:12px;line-height:1.7;margin:5px 0}
-#cases .suspect-dossier .suspect-page-heading{margin:4px 0}
-#cases .suspect-dossier .suspect-page-heading h3{font-size:15px;color:#f0d7a8}
-#cases .suspect-dossier .suspect-question-grid{grid-template-columns:1fr;gap:7px}
-#cases .suspect-dossier .suspect-question{min-height:44px;padding:9px 11px;font-size:13px}
-#cases .suspect-dossier .suspect-answer-panel{min-height:70px;margin-top:8px;padding:10px;font-size:13px}
-#cases .suspect-progress{color:#d9bf8c;font-size:11px;text-align:center}
-#cases .suspect-file-bottom{grid-template-columns:1fr}
-#cases .suspect-file-bottom button{width:100%}
-</style>
-<style id="r00-main-door-fix">#hallway .doors{position:relative;z-index:2}
-#hallway .door-card{position:relative;z-index:3;pointer-events:auto!important;touch-action:manipulation;cursor:pointer}
-#entrance:before{pointer-events:none!important}#entrance:before{pointer-events:none!important}
-#entrance .r00EntranceVideo{pointer-events:none!important}
-#entrance .entrance{position:relative;z-index:5!important;pointer-events:auto!important}
-#entrance .entrance button{position:relative;z-index:10!important;pointer-events:auto!important;touch-action:manipulation;cursor:pointer}</style>
 </head>
 <body>
 <header><div class="logo">الغرفة <span>00</span></div><small>كل باب يخفي حكاية ✦</small></header>
@@ -945,7 +920,7 @@ body.suspect-file-open{overflow:hidden!important}
   <h1>هناك حكاية تنتظرك<br><span>خلف هذا الباب</span></h1>
   <p>بعض الأسرار لا تظهر من الزيارة الأولى.<br>هل تجرؤ على الدخول؟</p>
   <div class="door"><strong>00</strong></div>
-  <button class="gold" type="button" onclick="document.getElementById('entrance').classList.remove('active');document.getElementById('hallway').classList.add('active');window.scrollTo(0,0)">افتح الباب وابدأ الرحلة</button>
+  <button class="gold" onclick="openDoor()">افتح الباب وابدأ الرحلة</button>
  </div>
 </section>
 
@@ -955,10 +930,10 @@ body.suspect-file-open{overflow:hidden!important}
   <h2>ما تراه ليس سوى البداية…</h2>
   <p>ما تخفيه الأبواب أعظم، والحقيقة تنتظر من يجرؤ على اكتشافها.</p>
   <div class="doors">
-   <div class="door-card" style="--pic:url('https://www.paololecce.com/images/blog/WhatsApp%20Image%202025-02-23%20at%2021.00.04.jpeg')" onclick="window.enterRoom('cases',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ ملف 001</span><h3>القضايا</h3><p>ملفات غامضة تنتظر من يكشف حقيقتها.</p></div>
-   <div class="door-card" style="--pic:url('https://static-1.ivoox.com/audios/c/5/0/6/c506770377b08aa5b0208add1a84e1aa_XXL.jpg')" onclick="window.enterRoom('archive',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ ما لم يُقَل</span><h3>ما لم يُقَل</h3><p>بعض الكلمات لا تضيع… بل تنتظر من يسمعها.</p></div>
-   <div class="door-card" style="--pic:url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800')" onclick="window.enterRoom('messages',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ بلا اسم</span><h3>رسالة من مجهول</h3><p>رسالة تنتظرك… وربما تترك أنت رسالة لا يعرف صاحبها من كتبها.</p></div>
-   <div class="door-card" style="--pic:url('https://hiddendoorstreet.com/wp-content/uploads/2025/08/Secret-Doors-in-History_-Castles-Palaces-and-Hidden-Tunnels-scaled.jpg')" onclick="window.enterRoom('hiddenRoom',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ 009</span><h3>الغرفة السرية</h3><p>باب لا يظهر ما خلفه إلا لمن يعرف الرمز.</p></div>
+   <div class="door-card" style="--pic:url('https://www.paololecce.com/images/blog/WhatsApp%20Image%202025-02-23%20at%2021.00.04.jpeg')" onclick="enterRoom('cases',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ ملف 001</span><h3>القضايا</h3><p>ملفات غامضة تنتظر من يكشف حقيقتها.</p></div>
+   <div class="door-card" style="--pic:url('https://static-1.ivoox.com/audios/c/5/0/6/c506770377b08aa5b0208add1a84e1aa_XXL.jpg')" onclick="enterRoom('archive',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ ما لم يُقَل</span><h3>ما لم يُقَل</h3><p>بعض الكلمات لا تضيع… بل تنتظر من يسمعها.</p></div>
+   <div class="door-card" style="--pic:url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800')" onclick="enterRoom('messages',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ بلا اسم</span><h3>رسالة من مجهول</h3><p>رسالة تنتظرك… وربما تترك أنت رسالة لا يعرف صاحبها من كتبها.</p></div>
+   <div class="door-card" style="--pic:url('https://hiddendoorstreet.com/wp-content/uploads/2025/08/Secret-Doors-in-History_-Castles-Palaces-and-Hidden-Tunnels-scaled.jpg')" onclick="enterRoom('hiddenRoom',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ 009</span><h3>الغرفة السرية</h3><p>باب لا يظهر ما خلفه إلا لمن يعرف الرمز.</p></div>
   </div>
   <button class="back" onclick="go('entrance')">العودة إلى المدخل</button>
  </div>
@@ -1143,7 +1118,7 @@ function go(id){
   if(curtain)curtain.classList.remove('show');
  },260);
 }
-window.openDoor=function(){
+function openDoor(){
  if(doorBusy)return;
  const door=document.querySelector('#entrance .door');
  if(!door){go('hallway');return;}
@@ -1152,27 +1127,33 @@ window.openDoor=function(){
   go('hallway');
   setTimeout(()=>{door.classList.remove('opening');doorBusy=false;},280);
  },850);
-};
-function enterRoom(id,el){
- const target=$(id),room=$('room');
- if(!target||!room)return;
- document.querySelectorAll('.scene').forEach(x=>x.classList.remove('active'));
- room.classList.add('active');
- document.querySelectorAll('.panel').forEach(x=>x.classList.remove('show'));
- target.classList.add('show');
- const titles={cases:['مرحبًا بك أيها المحقق','كل قضية تخفي حقيقة… فهل تملك عين المحقق؟'],archive:['الأرشيف المحظور','همسة اليوم تنتظرك.'],messages:['الرسائل المجهولة','اترك أثرًا دون أن تترك اسمك.'],hiddenRoom:['الباب الأسود','ملف مستقل لم يُكشف سره بعد.']};
- if(titles[id]){
-  $('roomTitle').textContent=titles[id][0];
-  $('roomDesc').textContent=titles[id][1];
-  $('roomDesc').classList.toggle('cases-intro-motion',id==='cases');
-  $('roomDesc').style.color=id==='cases'?'#ffe7b5':'';
- }
- if(id==='cases'){ $('caseLibrary').hidden=false; $('caseWorkspace').hidden=true; }
- if(id==='archive')resetWhisperRoom();else stopWhisperSound();
- document.querySelectorAll('.door-card').forEach(d=>d.classList.remove('opening'));
- window.scrollTo(0,0);
 }
-window.enterRoom=enterRoom;
+function enterRoom(id,el){
+ const target=$(id);
+ if(doorBusy||!target)return;
+ doorBusy=true;
+ if(el)el.classList.add('opening');
+ const curtain=$('r00Curtain');
+ if(curtain)curtain.classList.add('show');
+ setTimeout(()=>{
+  document.querySelectorAll('.scene').forEach(x=>x.classList.remove('active'));
+  $('room').classList.add('active');
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('show'));
+  target.classList.add('show');
+  const titles={cases:['مرحبًا بك أيها المحقق','كل قضية تخفي حقيقة… فهل تملك عين المحقق؟'],archive:['الأرشيف المحظور','همسة اليوم تنتظرك.'],messages:['الرسائل المجهولة','اترك أثرًا دون أن تترك اسمك.'],hiddenRoom:['الباب الأسود','ملف مستقل لم يُكشف سره بعد.']};
+  if(titles[id]){
+   $('roomTitle').textContent=titles[id][0];
+   $('roomDesc').textContent=titles[id][1];
+   $('roomDesc').classList.toggle('cases-intro-motion',id==='cases');
+   $('roomDesc').style.color=id==='cases'?'#ffe7b5':'';
+  }
+  if(id==='cases'){ $('caseLibrary').hidden=false; $('caseWorkspace').hidden=true; }
+  if(id==='archive')resetWhisperRoom();else stopWhisperSound();
+  if(el)el.classList.remove('opening');
+  if(curtain)curtain.classList.remove('show');
+  doorBusy=false;
+ },650);
+}
 let whisperAudioContext=null;
 function playWhisperAppearanceSound(){
  // صوت فتح ورقة/رسالة قصير وناعم، يعمل مرة واحدة عند ضغط زر كشف الهمسة فقط.
@@ -1401,11 +1382,23 @@ const people=[
 const D=[
 {
  title:'القرية التي لا تنام',sub:'كل شيء بدأ باختفاء امرأة واحدة.',image:'https://film.sa/images/J_9EVQurTb5CjmilltXBDhIZ8Z4%3D/3727/original/rrrrr2.jpg',
- story:`ثلاث نساء اختفين في قرية الأون: مريم في طريق عودتها من المخبز، وهدى قرب البئر، وليلى من منزل أُغلق بابه من الداخل.
+ story:`لم تكن قرية الأون مكانًا يلفت الانتباه. بيوت متقاربة، طرق ضيقة، وأناس يعرف بعضهم بعضًا منذ سنوات طويلة. كانت القرية هادئة إلى درجة أن صوت إغلاق باب في آخر الشارع يصل إلى البيوت البعيدة.
 
-انتشرت حكاية عن وحش يخطف أهل القرية، لكن لا أحد يملك دليلًا عليها. صالح شيخ القرية يطلب الهدوء، ونبيل الطبيب يتجنب الحديث، وسالم صاحب متجر الحلوى يصرّ على أن الأسطورة حقيقية.
+لكن الهدوء لم يكن يعني أن أهلها لم يعرفوا الخوف.
 
-مهمتك: تتبّع الآثار، وافحص المحضر، واكتشف ما حدث للنساء الثلاث.`,
+منذ سنوات، تتناقل الألسن حكاية قديمة عن كائن لا يشبه البشر. يقولون إنه يظهر عند أطراف القرية، يختار ضحيته، ثم يختفي تاركًا خلفه فراغًا لا يفسره أحد. لم يأخذ أهل القرية الأسطورة على محمل الجد. كانوا يقولون إنها حكاية اخترعها الكبار لتخويف الأطفال.
+
+ثم اختفت مريم.
+
+كانت عائدة من المخبز، ولم تصل إلى منزلها. في البداية ظنوا أنها ذهبت إلى بيت إحدى قريباتها، لكن الليل مرّ ولم تعد.
+
+وبعد أيام، اختفت هدى قرب البئر.
+
+ثم جاءت الحادثة التي جعلت القرية كلها تصمت: ليلى اختفت من منزلها، والباب كان مغلقًا من الداخل. بقي فنجانها على الطاولة دافئًا، وكأنها قامت من مكانها للحظة وستعود.
+
+شيخ القرية صالح طلب من الناس ألا يثيروا الذعر. الطبيب نبيل قال إن الخوف يجعل الناس يتخيلون أشياء لا وجود لها. أما سالم، صاحب متجر الحلوى، فظل يكرر أن الأسطورة قديمة ولا علاقة لها بما يحدث.
+
+وصلت إلى الأون بعد أن أصبح الصمت أثقل من أن يحتمله أهلها. لم يطلبوا منك أن تصدق الأسطورة. طلبوا منك أن تعرف أين ذهبت النساء الثلاث.`,
  quote:'«مريم لم تكن لتترك بيتها دون أن تخبر أحدًا... وهدى كانت تخاف الاقتراب من البئر ليلًا. أما ليلى، فلم يخرج أحد من منزلها ذلك المساء. على الأقل، هذا ما يقوله الجميع.»',
  places:[
   {id:'bakery',name:'المخبز القديم',desc:'آخر مكان شوهدت فيه مريم قبل اختفائها.',pic:'https://images.mta.tv/124131/5e825c2a-9df3-46e2-8e0b-467e673b8047/thumbnails/84cae677-7606-4147-be8e-6e5618e2f14c_thumb.0000010.jpg',items:[['دفتر الطلبات','اسم مريم مكتوب في صفحة ذلك المساء، لكن بجانبه علامة صغيرة لم يذكرها صاحب المخبز.','clue_bakery'],['قطعة قماش','قطعة عالقة بمسمار خلف الباب. لا تبدو من ملابس العاملين.','clue_fabric']]},
@@ -1700,33 +1693,389 @@ function renderCaseBookPage(index){
  }
 }
 const caseQuestions=[
-  {id:'field_q1',title:'الخيط المشترك',text:'ما الرابط الأقوى بين اختفاء النساء الثلاث؟',options:['توقيت الاختفاء','طريق قديم يربط الأماكن','شخص يعرف عادات القرية']},
-  {id:'field_q3',title:'زلة سالم',text:'سالم سأل عن الباب قبل أن تخبره بوجوده. ماذا تكشف زلته؟',options:['معرفة سابقة بالمكان','تخمين عابر','سمع شيئًا من أحد أهل القرية']}
- ];
+ {id:'field_q1',title:'الخيط المشترك',text:'اختفت مريم قرب المخبز، وهدى قرب البئر، وليلى من منزل مغلق. ما أول رابط تريد اختباره بين الحوادث؟',options:['توقيت الاختفاء','طريق قديم يربط الأماكن','شخص يعرف عادات القرية']},
+ {id:'field_q2',title:'الصورة القديمة',text:'ما التفصيلة التي لفتت انتباهك في صورة البئر؟ وما الذي تريد فحصه بنفسك؟'},
+ {id:'field_q3',title:'زلة سالم',text:'سالم سأل عن الباب قبل أن تخبره بوجوده. كيف تفسّر هذه الزلة؟',options:['معرفة سابقة بالمكان','تخمين عابر','سمع شيئًا من أحد أهل القرية']},
+ {id:'field_q4',title:'السجل الناقص',text:'ما العلاقة التي تتوقعها بين سجل العيادة والباب المغلق خلف البئر؟ اكتب فرضيتك.'}
+];
+function renderPuzzles(){
+ if(!S.fieldAnswers)S.fieldAnswers={};
+ const list=$('puzzleList');list.innerHTML='';
+ caseQuestions.forEach((q,index)=>{
+  const box=document.createElement('div');box.className='puzzle field-question';
+  const label=document.createElement('span');label.className='field-q-number';label.textContent='ملاحظة المحقق 0'+(index+1);
+  const title=document.createElement('h4');title.textContent=q.title;
+  const desc=document.createElement('p');desc.textContent=q.text;
+  box.append(label,title,desc);
+  if(q.options){
+   const opts=document.createElement('div');opts.className='field-options';
+   q.options.forEach(option=>{
+    const b=document.createElement('button');b.type='button';b.className='soft field-option'+(S.fieldAnswers[q.id]===option?' selected':'');b.textContent=option;
+    b.onclick=()=>{S.fieldAnswers[q.id]=option;opts.querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b));saveFieldAnswer(q.id,option,status)};
+    opts.appendChild(b);
+   });
+   box.appendChild(opts);
+  }else{
+   const input=document.createElement('textarea');input.rows=3;input.placeholder='اكتب ما استنتجته من الأدلة…';input.value=S.fieldAnswers[q.id]||'';
+   box.appendChild(input);
+   input.addEventListener('input',()=>{S.fieldAnswers[q.id]=input.value});
+  }
+  const status=document.createElement('small');status.className='field-answer-status';status.textContent=S.solved.includes(q.id)?'تم حفظ ملاحظتك في ملف القضية ✓':'لم تُسجّل الملاحظة بعد';
+  const saveBtn=document.createElement('button');saveBtn.className='gold';saveBtn.textContent=S.solved.includes(q.id)?'تحديث الملاحظة':'حفظ ملاحظة المحقق';
+  saveBtn.onclick=()=>{
+   const value=q.options?S.fieldAnswers[q.id]:(box.querySelector('textarea')?.value||'').trim();
+   if(!value){status.textContent='اكتب ملاحظتك أولًا.';return}
+   S.fieldAnswers[q.id]=value;
+   if(!S.solved.includes(q.id))S.solved.push(q.id);
+   const old=S.notes.find(n=>n.title==='استنتاج: '+q.title);
+   if(old)old.description=value;else S.notes.push({title:'استنتاج: '+q.title,description:value,day:2});
+   save();status.textContent='تم حفظ ملاحظتك في ملف القضية ✓';saveBtn.textContent='تحديث الملاحظة';
+   if(q.options)box.querySelectorAll('.field-option').forEach(b=>b.classList.toggle('selected',b.textContent===value));
+  };
+  box.append(status,saveBtn);list.appendChild(box);
+ });
+}
+function saveFieldAnswer(id,value,status){
+ if(!S.fieldAnswers)S.fieldAnswers={};
+ S.fieldAnswers[id]=value;
+ if(status)status.textContent='اخترت إجابة — اضغط حفظ لتسجيلها في الملف';
+}
+function renderPeople(){
+ $('peopleGrid').innerHTML='';
+ people.forEach(p=>{
+  let el=document.createElement('div');el.className='person';
+  let photo=document.createElement('div');photo.className='person-photo';
+  photo.style.backgroundImage='linear-gradient(#21152c22,#21152c66),url("'+p.photo+'")';
+  let info=document.createElement('div');info.className='person-info';
+  info.innerHTML='<h4>'+p.name+' · '+p.role+'</h4><p>'+p.desc+'</p><button class="soft">افتح ملف المشتبه ←</button>';
+  el.append(photo,info);
+  el.onclick=()=>openProfile(p.id);
+  $('peopleGrid').appendChild(el)
+ })
+}
+function openProfile(id){
+ currentPersonId=id;
+ let p=people.find(x=>x.id===id);if(!p)return;
+ let box=$('profileBox');box.innerHTML='';
+ let profile=document.createElement('div');profile.className='profile';
+ let photo=document.createElement('div');photo.className='profile-photo';
+ photo.style.backgroundImage='linear-gradient(#21152c22,#21152c66),url("'+p.photo+'")';
+ let kicker=document.createElement('div');kicker.className='kicker';kicker.textContent='SUSPECT FILE · ROOM 00';
+ let title=document.createElement('h2');title.textContent=p.name+' · '+p.role;
+ let desc=document.createElement('p');desc.textContent=p.desc;
+ let warning=document.createElement('div');warning.className='quote';
+ warning.textContent='هذا الملف لا يحتوي على الحقيقة كاملة. اقرأ التفاصيل، ثم ابدأ الاستجواب بنفسك.';
+ let start=document.createElement('button');start.className='gold';start.textContent='ابدأ الاستجواب ←';
+ let interview=document.createElement('div');interview.id='inlineInterviewBox';interview.className='inline-interview';interview.hidden=true;
+ start.onclick=()=>{interview.hidden=!interview.hidden;start.textContent=interview.hidden?'ابدأ الاستجواب ←':'إغلاق الاستجواب ×';if(!interview.hidden)renderInterview()};
+ const closeFile=document.createElement('button');closeFile.className='soft';closeFile.textContent='إغلاق الملف والعودة إلى قائمة المشتبه بهم';
+ closeFile.onclick=()=>{box.innerHTML='';renderPeople();showSec('suspects')};
+ profile.append(photo,kicker,title,desc,warning,start,interview,closeFile);
+ box.appendChild(profile);
+ showSec('suspectProfile')
+}
+
+const questions={
+ rafed:[
+  ['متى عرفت باختفاء مريم؟','أبلغوني في الصباح. لم يصلني شيء في الليلة نفسها.','سجّل: صالح يقول إن البلاغ وصله صباحًا.'],
+  ['لماذا طلبت من الناس عدم الحديث عن الأسطورة؟','لأن الخوف يجعل الناس يتصرفون بلا عقل. لا أريد أن تتحول القرية إلى فوضى.','سجّل: صالح يربط الحديث عن الأسطورة بالفوضى.'],
+  ['هل تعرف الطرق التي سلكتها النساء؟','أنا شيخ القرية. أعرف طرق القرية كلها، لكنني لا أراقب الناس.','سجّل: صالح يؤكد معرفته بطرق القرية.']
+ ],
+ nael:[
+  ['هل زارتك هدى قبل اختفائها؟','الناس يزورون العيادة لأسباب كثيرة. لا أتذكر كل اسم.','سجّل: نبيل لم ينفِ زيارة هدى بشكل قاطع.'],
+  ['هل تعرف حالة ليلى الصحية؟','كانت تبدو بخير في آخر مرة رأيتها فيها.','سجّل: نبيل يذكر أنه رأى ليلى آخر مرة.'],
+  ['لماذا سجل المواعيد ناقص؟','الملفات القديمة تتلف أحيانًا. هذا أمر طبيعي.','سجّل: نبيل يصف نقص السجل بأنه تلف عادي.']
+ ],
+ salem:[
+  ['هل رأيت مريم في ليلة اختفائها؟','مرّ كثير من الناس على المتجر. لا أستطيع تذكر الجميع.','سجّل: سالم لا يؤكد ولا ينفي رؤية مريم.'],
+  ['هل كان متجرك مفتوحًا ليلًا؟','أحيانًا أتأخر في ترتيب البضائع. لا شيء غريب في ذلك.','سجّل: سالم يعترف بأنه قد يبقى في المتجر بعد الإغلاق.'],
+  ['ما رأيك في الأسطورة؟','سمعت بها منذ كنت طفلًا. الناس ينسون أن الحكايات القديمة قد تكون لها جذور.','سجّل: سالم لا يسخر من الأسطورة مثل بقية أهل القرية.']
+ ]
+};
+
+/* استجوابات الجزء الثالث: المواجهة */
+const day3Questions={
+ rafed:[
+  ['هل وقّعت على إغلاق الباب خلف البئر؟','نعم. وصلني طلب قديم بإغلاقه، ووقّعت المحضر. لم أطلب من أحد تفتيش ما وراءه.','سجّل: صالح اعترف بتوقيع محضر إغلاق الممر دون تفتيشه.'],
+  ['هل كنت تعرف أن الممر ما زال مستخدمًا؟','لا. كنت أظن أن الباب أُغلق إلى الأبد.','سجّل: صالح ينفي علمه باستخدام الممر بعد إغلاقه.'],
+  ['لماذا أخفيت المحضر؟','خشيت أن يقال إنني أهملت أمرًا خطيرًا في القرية.','سجّل: صالح اعترف بأنه أخفى المحضر خوفًا على سمعته.']
+ ],
+ nael:[
+  ['هل زارتك هدى ليلة اختفائها؟','نعم، جاءت مضطربة. أعطيتها مهدئًا، ثم غادرت.','سجّل: نبيل أكد زيارة هدى وأقرّ بإعطائها مهدئًا.'],
+  ['لماذا حذفت صفحة السجل؟','خفت أن يُساء فهم الدواء الذي أعطيتها إياه.','سجّل: نبيل اعترف بإزالة صفحة السجل لإخفاء زيارة هدى.'],
+  ['هل كنت تعرف سالمًا؟','كان يمر بالعيادة أحيانًا، لكنه لم يخبرني بما ينوي فعله.','سجّل: نبيل أقرّ بمعرفته بسالم لكنه ينفي معرفته بخطة الاختطاف.']
+ ],
+ salem:[
+  ['كيف عرفت بوجود الباب في الصورة القديمة؟','قلت لك، كنت أعرف المكان منذ طفولتي.','سجّل: سالم كرر أنه يعرف المكان القديم، لكنه لم يفسر معرفته بتفاصيل الباب.'],
+  ['لماذا ظهر إيصال الحبل والمصباح في ليلة اختفاء مريم؟','ربما أخطأت في التاريخ. لا أحتفظ بكل الإيصالات.','سجّل: سالم لم يقدم تفسيرًا واضحًا لإيصال ليلة الاختفاء.'],
+  ['ما الموجود تحت المخزن القديم؟','لا شيء. مجرد أساسات قديمة لا تصلح للدخول.','سجّل: سالم أنكر وجود مساحة تحت المخزن رغم تطابقها مع الخريطة القديمة.']
+ ]
+};
+
+/* استجوابات الجزء الرابع: المواجهة الأخيرة */
+const day4Questions={
+ rafed:[
+  ['هل تستطيع تحديد موقع الممر على الخريطة؟','نعم. يبدأ خلف البئر ويمتد إلى المستودع القديم قرب متجر سالم.','سجّل: صالح حدد الطريق الذي يربط البئر بمستودع سالم.'],
+  ['لماذا لم تبلغ عن استخدام الممر؟','لم أكن أعلم أنه فُتح من جديد.','سجّل: صالح يصر على أنه لم يعلم بإعادة فتح الممر.']
+ ],
+ nael:[
+  ['هل كان المهدئ كافيًا لجعل هدى عاجزة عن المقاومة؟','الجرعة التي أعطيتها لها كانت ستسبب النعاس والدوار، ولم يكن ينبغي أن تغادر وحدها.','سجّل: نبيل أكد أن الدواء قد يجعل هدى ضعيفة ونعسانة.'],
+  ['هل تعرف أين ذهبت بعد العيادة؟','لا. لم أرها بعد خروجها.','سجّل: نبيل لا يملك دليلًا على وجهة هدى بعد العيادة.']
+ ],
+ salem:[
+  ['كيف تفسر وجود قماش النساء في مخزنك؟','لا أعرف كيف وصل إلى هناك.','سجّل: سالم لم يستطع تفسير وجود القماش في مخزنه.'],
+  ['أين مريم وهدى وليلى؟','لا أعرف عمّن تتحدث.','سجّل: سالم أنكر معرفته بمكان النساء رغم تراكم الأدلة.'],
+  ['هل استخدمت الممر خلف البئر؟','ذلك الممر مغلق منذ سنوات.','سجّل: سالم كرر رواية صالح القديمة، رغم أن آثار العجلات تثبت استخدام الطريق حديثًا.']
+ ]
+};
+
+/* استجوابات خاصة بالجزء الثاني */
+const day2Questions={
+ rafed:[
+  ['هل كان هناك باب خلف البئر؟','كان هناك باب قديم، نعم. أُغلق منذ سنوات، ولا أرى سببًا لإعادة فتح موضوع انتهى.','سجّل: صالح أقرّ بوجود باب قديم خلف البئر، رغم قوله سابقًا إن المكان لم يتغير.'],
+  ['من طلب إغلاق الباب؟','لا أتذكر اسم صاحب الطلب. كانت أعمال صيانة كثيرة في تلك الفترة.','سجّل: صالح لا يتذكر صاحب طلب إغلاق الباب.'],
+  ['لماذا أعدت الصورة بسرعة عندما رأيتها؟','لأنها صورة قديمة، ولا أريد أن يتحول كل حجر في القرية إلى دليل اتهام.','سجّل: صالح حاول إنهاء الحديث عن الصورة بسرعة.']
+ ],
+ nael:[
+  ['لماذا يظهر اسم هدى في سجل العيادة؟','ربما مرت للسؤال عن شيء. لا يعني ذلك أنها كانت مريضة أو أنها أخبرتني بشيء مهم.','سجّل: نبيل لم ينكر ظهور اسم هدى في السجل.'],
+  ['أين الصفحة المفقودة من السجل؟','لا أعرف. الملفات قديمة، وقد تضيع منها أوراق مع الوقت.','سجّل: نبيل نسب اختفاء الصفحة إلى قدم الملفات.'],
+  ['ما علاقة الرقم 03 بالتاريخ الموجود في السجل؟','لا أستطيع الإجابة عن رقم لا أعرف مصدره. هل وجدته في مكان آخر؟','سجّل: نبيل سأل عن مصدر الرقم قبل أن يوضح معناه.']
+ ],
+ salem:[
+  ['كيف عرفت أن الصورة تُظهر بابًا؟','رأيت البئر قديمًا مرات كثيرة. من الطبيعي أن أتذكر ما كان حوله.','سجّل: سالم قال إنه يتذكر شكل المكان القديم.'],
+  ['هل بعت حبلًا ومصباحًا في تلك الليلة؟','أبيع الحبال والمصابيح طوال الوقت. لا أحتفظ بذاكرة لكل عملية بيع.','سجّل: سالم لم ينفِ عملية البيع، لكنه لم يتذكرها.'],
+  ['هل تعرف المفتاح الذي وصل في الظرف؟','المفاتيح القديمة تتشابه. لا أستطيع أن أقول لك شيئًا من مجرد النظر إليه.','سجّل: سالم وصف المفتاح بأنه قديم دون أن يسألك عن مكان العثور عليه.']
+ ]
+};
+
+function renderInterview(){
+ let p=people.find(x=>x.id===currentPersonId);
+ if(!p){$('interviewBox').innerHTML='<p>اختر مشتبهًا به لفتح ملفه.</p>';return}
+ const qs=[...(questions[currentPersonId]||[]),...(day3Questions[currentPersonId]||[])];
+ let box=document.createElement('div');
+ let head=document.createElement('div');head.className='interview-head';
+ head.innerHTML='<h3>استجواب '+p.name+'</h3><p>'+p.role+' · اختر سؤالًا، استمع إلى إجابته، ثم قرّر ما يستحق التسجيل في دفتر المحقق.</p>';
+ box.appendChild(head);
+ qs.forEach((q,i)=>{
+  let b=document.createElement('button');b.className='choice';b.textContent='؟ '+q[0];
+  b.onclick=()=>{
+   box.querySelectorAll('.answer,.save-answer').forEach(x=>x.remove());
+   let ans=document.createElement('div');ans.className='quote answer';
+   ans.innerHTML='<b>إجابة '+p.name+':</b><br>«'+q[1]+'»';
+   let saveBtn=document.createElement('button');saveBtn.className='soft save-answer';
+   let key='part3_'+currentPersonId+'_'+i;
+   let already=S.interviewed.includes(key);
+   saveBtn.textContent=already?'الملاحظة محفوظة ✓':'سجّل هذه الإفادة في دفتر المحقق';
+   saveBtn.disabled=already;
+   saveBtn.onclick=()=>{
+    if(!S.interviewed.includes(key)){
+     S.interviewed.push(key);
+     S.notes.push({title:'إفادة '+p.name,description:q[2]+' الإجابة: '+q[1],day:3});
+     save();renderNotes();
+    }
+    saveBtn.textContent='تم حفظ الإفادة ✓';saveBtn.disabled=true;
+   };
+   box.append(ans,saveBtn);playCaseSound('paper');
+  };
+  box.appendChild(b);
+ });
+ let target=$('inlineInterviewBox')||$('interviewBox');target.innerHTML='';target.appendChild(box);
+}
+function renderAccuse(){
+ $('accuseBox').innerHTML='';
+ let label=document.createElement('p');label.className='decision-prompt';label.textContent='بمن تشك؟ وما سبب اشتباهك؟';
+ $('accuseBox').appendChild(label);
+ let grid=document.createElement('div');grid.className='decision-suspects';
+ people.forEach(p=>{
+  let b=document.createElement('button');b.className='choice decision-suspect'+(S.suspicions[dayNow]===p.id?' selected':'');
+  b.textContent=p.name+'\n'+p.role+(S.suspicions[dayNow]===p.id?'  ✓':'');
+  b.onclick=()=>{S.suspicions[dayNow]=p.id;save();renderAccuse()};
+  grid.appendChild(b)
+ });
+ $('accuseBox').appendChild(grid);
+ let txt=document.createElement('textarea');txt.rows=3;
+ txt.placeholder='دوّن سبب الاشتباه، واربطه بالدليل الذي يدعمه…';
+ txt.value=S.suspicions['reason'+dayNow]||'';
+ txt.onchange=()=>{S.suspicions['reason'+dayNow]=txt.value;save()};
+ $('accuseBox').appendChild(txt);
+ let msg=document.createElement('div');msg.className='feedback';
+ msg.textContent=S.suspicions[dayNow]?'تم حفظ اختيارك في ملف المحقق. هذا ليس الحكم النهائي بعد.':'لم تحدد المشتبه به بعد.';
+ $('accuseBox').appendChild(msg)
+}
+
+function dayIsSolved(index){
+ if(index===0)return !!S.completedAt[0];
+ if(index===1){
+  const allIds=allCasePlaces().flatMap(place=>place.items.map(item=>item[2]));
+  const found=allIds.filter(id=>S.clues.includes(id)).length;
+  return found>=6&&caseQuestions.every(q=>S.solved.includes(q.id));
+ }
+ if(index===2)return people.every(p=>S.interviewed.some(key=>key.startsWith('part3_'+p.id+'_')||key.startsWith('suspectfile_'+p.id+'_')));
+ if(index===3)return !!S.suspicions[3]&&String(S.suspicions.reason3||'').trim().length>=8;
+ return false;
+}
+function dayRequirements(){
+ if(dayNow===0)return{missingClues:[],missingPuzzles:[],missingInterviews:[],hasChoice:true,hasReason:true,complete:true};
+ if(dayNow===1){
+  const allIds=allCasePlaces().flatMap(place=>place.items.map(item=>item[2]));
+  const found=allIds.filter(id=>S.clues.includes(id)).length;
+  const missingClues=found>=6?[]:['اجمع 6 أدلة على الأقل ('+found+'/12)'];
+  const missingPuzzles=caseQuestions.filter(q=>!S.solved.includes(q.id));
+  return{missingClues,missingPuzzles,missingInterviews:[],hasChoice:true,hasReason:true,complete:!missingClues.length&&!missingPuzzles.length};
+ }
+ if(dayNow===2){
+  const missingInterviews=people.filter(p=>!S.interviewed.some(key=>key.startsWith('part3_'+p.id+'_')||key.startsWith('suspectfile_'+p.id+'_'))).map(p=>p.name);
+  return{missingClues:[],missingPuzzles:[],missingInterviews,hasChoice:true,hasReason:true,complete:!missingInterviews.length};
+ }
+ const hasChoice=!!S.suspicions[3],hasReason=String(S.suspicions.reason3||'').trim().length>=8,hasBook=!!S.caseBookOpened;
+ return{missingClues:[],missingPuzzles:[],missingInterviews:[],hasChoice,hasReason,hasBook,complete:hasBook&&hasChoice&&hasReason};
+}
+function finishDay(){
+ const oldFilm=$('dayEnd').querySelector('.r00FinalFilm');if(oldFilm)oldFilm.remove();
+ const req=dayRequirements();
+ $('dayEnd').style.display='block';
+ const next=dayNow+1,oldButton=$('nextDayAction');if(oldButton)oldButton.remove();
+ if(!req.complete){
+  $('endTitle').textContent='التحقيق لم يكتمل بعد…';
+  $('endText').textContent='لا يُفتح الباب التالي حتى تنتهي من المطلوب في هذا الجزء.';
+  const todo=[];
+  if(req.missingClues.length)todo.push(...req.missingClues);
+  if(req.missingPuzzles.length)todo.push('أجب عن '+req.missingPuzzles.length+' من أسئلة المحقق الأربعة');
+  if(req.missingInterviews.length)todo.push('استجوب: '+req.missingInterviews.join('، '));
+  if(!req.hasBook)todo.push('افتح ملف القضية وراجع ما جمعته');
+  if(!req.hasChoice)todo.push('اختر المشتبه به الذي تشك فيه');
+  if(!req.hasReason)todo.push('اكتب سبب اشتباهك بتفصيل كافٍ');
+  $('unlockText').textContent=todo.join(' · ');
+  $('endTitle').scrollIntoView({behavior:'smooth',block:'center'});return;
+ }
+ if(!S.completedAt[dayNow])S.completedAt[dayNow]=Date.now();
+ if(dayNow<3){
+  S.unlocked[next]=true;if(!S.times[next])S.times[next]=Date.now();
+  $('endTitle').textContent=['تم استلام القضية','اكتمل التفتيش الميداني','اكتملت الاستجوابات'][dayNow];
+  $('endText').textContent=['وصل المحضر إلى يدك. الباب التالي ينتظرك.','سجّلت الآثار والإجابات. حان وقت مواجهة أصحاب الروايات.','أغلقت ملفات المشتبه بهم. بقي أن تجمع الخيوط وتقرر.'][dayNow];
+  $('unlockText').textContent='';
+  const btn=document.createElement('button');btn.id='nextDayAction';btn.className='gold';btn.style.marginTop='12px';
+  btn.textContent=['تابع التحقيق','ابدأ الاستجواب','اجمع خيوط القضية'][dayNow];
+  btn.onclick=()=>{
+   if(document.getElementById('r00StageTransition'))return;
+   const names=['التفتيش الميداني','استجواب المشتبه بهم','ملف تجميع الخيوط'];
+   const transition=document.createElement('div');transition.id='r00StageTransition';
+   transition.innerHTML='<div class="r00st-frame"><div class="r00st-mark">ROOM 00 <span>· ملف التحقيق</span></div><div class="r00st-line"></div><div class="r00st-title">'+names[dayNow]+'</div><div class="r00st-sub">يُعاد ترتيب أوراق القضية…</div><div class="r00st-paper">✦</div></div>';
+   document.body.appendChild(transition);
+   const style=document.createElement('style');style.id='r00StageTransitionStyle';style.textContent='#r00StageTransition{position:fixed;inset:0;z-index:10002;display:grid;place-items:center;background:#08090b;opacity:0;animation:r00stFade .35s ease forwards;color:#e6d6b7;text-align:center}#r00StageTransition .r00st-frame{width:min(90vw,520px);padding:34px 22px;position:relative;border:1px solid #8c775244;background:radial-gradient(ellipse,#202124,#090a0c 75%);box-shadow:0 0 80px #000}#r00StageTransition .r00st-mark{font-size:11px;letter-spacing:4px;color:#b49b70}#r00StageTransition .r00st-mark span{letter-spacing:1px;opacity:.65}#r00StageTransition .r00st-line{height:1px;background:linear-gradient(90deg,transparent,#c6a36b,transparent);margin:24px 0;animation:r00stLine 1s ease both}#r00StageTransition .r00st-title{font-size:clamp(23px,6vw,34px);font-weight:700;letter-spacing:1px;animation:r00stText .6s .25s both}#r00StageTransition .r00st-sub{margin-top:12px;font-size:13px;color:#aaa397;animation:r00stText .6s .45s both}#r00StageTransition .r00st-paper{margin:25px auto 0;width:35px;height:35px;border:1px solid #b49b70;border-radius:50%;display:grid;place-items:center;color:#c5a66d;animation:r00stPulse 1.2s infinite}@keyframes r00stFade{to{opacity:1}}@keyframes r00stLine{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}@keyframes r00stText{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes r00stPulse{50%{box-shadow:0 0 22px #c5a66d66;transform:scale(1.08)}}';
+   document.head.appendChild(style);
+   setTimeout(()=>{selectDay(next);transition.remove();style.remove();},1250);
+  };
+  $('dayEnd').appendChild(btn);
+ }else{
+  $('endTitle').textContent='تم اعتماد قرار المحقق';
+  $('endText').textContent='الملف جاهز للكشف النهائي.';
+  $('unlockText').textContent='ستُفتح الحقيقة الآن.';
+ }
+ save();updateTabs();renderStepNav();
+ if(dayNow<3)$('dayEnd').scrollIntoView({behavior:'smooth',block:'center'});
+}
+/* Cinematic transition curtain */
+const r00Curtain=document.createElement('div');
+r00Curtain.id='r00Curtain';
+document.body.appendChild(r00Curtain);
+
+/* ROOM 00 — final cinematic reveal */
+(function(){
+ const css=document.createElement('style');
+ css.textContent=`
+ #r00Cinema{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;padding:14px;background:radial-gradient(ellipse at center,#392844,#09080d 72%);color:#f7efe5}
+ #r00Cinema.open{display:flex;animation:r00CinemaIn .65s both}
+ #r00Cinema.r00-blackout-transition:after,#r00Cinema.r00-blackout-reveal:after{content:'';position:fixed;inset:0;background:#000;z-index:10002;pointer-events:none}
+ #r00Cinema.r00-blackout-transition:after{animation:r00NewsBlackout 1.6s ease-in forwards}
+ #r00Cinema.r00-blackout-reveal:after{animation:r00NewsReveal 1.7s ease-out forwards}
+ @keyframes r00NewsBlackout{from{opacity:0}to{opacity:1}}
+ @keyframes r00NewsReveal{from{opacity:1}to{opacity:0}}
+  #r00Cinema.r00-door-opening .image{animation:r00FinalDoor .42s ease both}
+  @keyframes r00FinalDoor{0%{filter:brightness(1);transform:scale(1)}45%{filter:brightness(1.8);transform:scale(1.035)}100%{filter:brightness(.72);transform:scale(1.01)}}
+ @keyframes r00CinemaIn{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
+ #r00Cinema .frame{width:min(920px,100%);max-height:94vh;overflow:auto;border:1px solid #a78350;background:linear-gradient(145deg,#1c1721,#0c0a0f);box-shadow:0 30px 100px #000c;position:relative}
+ #r00Cinema .frame:before{content:"";position:absolute;inset:9px;border:1px solid #c6a36b44;pointer-events:none}
+ #r00Cinema .image{height:clamp(190px,38vh,360px);background:#08070a center/cover;position:relative}
+ #r00Cinema .image:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#100d14,transparent 65%),linear-gradient(90deg,#100d1466,transparent,#100d1466)}
+ #r00Cinema .copy{padding:22px clamp(18px,5vw,48px) 28px;text-align:center;position:relative}
+ #r00Cinema .tag{font-size:10px;letter-spacing:4px;color:#c8a46c}
+ #r00Cinema h2{font-size:clamp(23px,4vw,38px);color:#f0d7a9;margin:12px 0}
+ #r00Cinema .text{font-size:15px;line-height:2.2;color:#e8dfe9;white-space:pre-line;max-width:700px;margin:0 auto 20px}
+ #r00Cinema .controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+ #r00Cinema button{min-width:150px;border-radius:28px;padding:12px 20px;cursor:pointer;font:inherit}
+ #r00Cinema .next{background:linear-gradient(120deg,#886343,#59402f);color:white;border:1px solid #d2ad72}
+ #r00Cinema .close{background:#211a27;color:#eee;border:1px solid #69546f}
+ #r00Cinema .progress{height:2px;background:#4c3a50;margin:0 22px 18px}
+ #r00Cinema .progress span{display:block;height:100%;background:#d2ad72;transition:width .4s}
+ #r00Cinema .stamp{font:700 11px Georgia;letter-spacing:4px;color:#d2ad72;border:1px solid #94734c;padding:10px 18px;display:inline-block;transform:rotate(-4deg);margin:8px}
+ #r00Cinema .rescue-set{position:absolute;inset:0;display:grid;place-items:center;perspective:900px;overflow:hidden;background:radial-gradient(ellipse at 50% 75%,#5b171b,#160d13 70%)}
+ #r00Cinema .rescue-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 72% 55%,#ffbd7044,transparent 48%);opacity:0;transition:opacity 1.2s}
+ #r00Cinema .rescue-door{position:absolute;width:min(48%,260px);height:88%;left:50%;top:6%;transform:translateX(-50%);transform-origin:left center;background:linear-gradient(90deg,#34251e,#62452f 18%,#2b1d18 23%,#503725 85%,#241915);border:7px solid #1b1413;box-shadow:0 0 0 2px #a8875c, inset 0 0 20px #000;transition:transform 1.35s cubic-bezier(.2,.7,.1,1);z-index:3}
+ #r00Cinema .rescue-door:before{content:"";position:absolute;inset:12px;border:2px solid #92704a;box-shadow:inset 0 0 0 5px #241a16}
+ #r00Cinema .rescue-door:after{content:"";position:absolute;right:13px;top:48%;width:13px;height:13px;border-radius:50%;background:#d0ad70;box-shadow:0 0 12px #e2bd7d}
+ #r00Cinema .rescue-latch{position:absolute;z-index:5;left:calc(50% + min(21%,112px));top:49%;width:48px;height:8px;background:#b69a68;box-shadow:0 2px 4px #000;transition:transform .45s}
+ #r00Cinema .rescue-figures{position:absolute;left:50%;top:25%;transform:translateX(-50%);display:flex;gap:13px;opacity:0;transition:opacity 1.2s;z-index:1}
+ #r00Cinema .rescue-figures i{display:block;width:35px;height:92px;border-radius:45% 45% 15% 15%;background:linear-gradient(#2b2020 0 25%,#aa8c73 26% 34%,#4b3b37 35%);filter:drop-shadow(0 0 12px #ffc98b66)}
+ #r00Cinema .rescue-figures i:before{content:"";display:block;width:23px;height:23px;margin:-16px auto 0;border-radius:50%;background:#a98972}
+ #r00Cinema .rescue-steps{position:absolute;bottom:9%;left:12%;display:flex;gap:26px;opacity:0;transition:opacity .8s}
+ #r00Cinema .rescue-steps i{width:12px;height:24px;border-radius:60% 40%;background:#e6c99a;transform:rotate(28deg);box-shadow:0 0 12px #e6c99a88}
+ #r00Cinema .rescue-set.knock .rescue-door{animation:r00Knock .45s 2}
+ #r00Cinema .rescue-set.opened{background:radial-gradient(ellipse at 50% 50%,#7c5534,#201b1a 76%)}
+ #r00Cinema .rescue-set.opened .rescue-glow{opacity:1}
+ #r00Cinema .rescue-set.opened .rescue-door{transform:translateX(-50%) rotateY(-76deg)}
+ #r00Cinema .rescue-set.opened .rescue-latch{transform:rotate(-35deg) translateX(8px)}
+ #r00Cinema .rescue-set.opened .rescue-figures,#r00Cinema .rescue-set.opened .rescue-steps{opacity:1}
+ @keyframes r00Knock{0%,100%{translate:0 0}25%{translate:3px 0}50%{translate:-3px 0}75%{translate:2px 0}}
+ @media(max-width:600px){#r00Cinema .copy{padding:18px 16px 24px}#r00Cinema .text{font-size:13px}#r00Cinema .rescue-door{width:58%}#r00Cinema .rescue-latch{left:calc(50% + 25%)}}
+ `;
+ document.head.appendChild(css);
+ const clueStyle=document.createElement('style');clueStyle.textContent='.r00-clue-inspect{position:absolute;inset:auto 0 7%;display:flex;flex-direction:column;align-items:center;gap:9px;z-index:5;padding:12px}.r00-clue-inspect button{border:1px solid #c9a46b;border-radius:30px;background:#211a18eF;color:#f8e8cc;padding:10px 20px;font-weight:700;font-size:13px;box-shadow:0 4px 18px #0008}.r00-clue-inspect button:disabled{opacity:.65}.r00-clue-inspect div{background:#171411d9;color:#f7e9d3;border:1px solid #8f754d;border-radius:8px;padding:8px 12px;font-size:12px;text-align:center;max-width:90%}.r00-clue-inspect div.found{border-color:#c6a15e;color:#f5d59d}';document.head.appendChild(clueStyle);
+ const layer=document.createElement('div');
+ layer.id='r00Cinema';layer.setAttribute('aria-live','polite');
+ layer.innerHTML=`
+ <div class="frame">
+  <div class="image" id="r00Image"></div>
+  <div class="copy">
+   <div class="tag" id="r00Tag">ROOM 00 · FINAL FILE</div>
+   <h2 id="r00Title"></h2>
+   <div class="text" id="r00Text"></div>
+   <div id="r00Extra"></div>
+   <div class="controls">
+    <button class="back" id="r00Back" type="button" style="display:none">→ الرجوع للخلف</button>
+    <button class="next" id="r00Next">تابع المشهد ←</button>
+    <button class="close" id="r00Close">العودة للتحقيق</button>
+   </div>
+  </div>
+  <div class="progress"><span id="r00Progress"></span></div>
+ </div>`;
+ document.body.appendChild(layer);
  const scenes=[
-  {tag:'ROOM 00 · FINAL FILE',title:'الملف الأخير',text:'جمعت الأدلة. بقي أن تكشف الطريق وتعرف من يقف خلف الاختفاءات.',image:()=>'https://oss.turtlenoir.com/blog/mystery_dossier_cover.jpg'},
-  {tag:'ROOM 00 · FIELD REVIEW',title:'الدليل الأخير',text:'افحص العلامة خلف البئر؛ إنها تقود إلى المدخل المخفي.',image:()=>'https://detektivnastolki.ru/assets/hero-slide-4.png',prelude:true},
-  {tag:'THE HIDDEN PASSAGE',title:'الممر السري',text:'الممر يبدأ خلف البئر وينتهي في مخزن أسفل متجر سالم. الاختفاءات الثلاثة ارتبطت بطريق واحد.',image:()=>D[3].places.find(p=>p.id==='lastHouse')?.pic||D[3].image},
-  {tag:'IDENTITY CONFIRMED',title:'انكشفت الحقيقة: سالم',text:'سالم دبّر الاختطاف واستخدم الممر لنقل النساء إلى مخزنه. نبيل أعطى هدى مهدئًا وأخفى زيارتها، وصالح أخفى محضر الممر خوفًا على سمعته.',image:()=>people.find(p=>p.id==='salem')?.photo||D[3].image},
-  {tag:'THE RESCUE',title:'تم إنقاذ مريم وهدى وليلى',text:'وصلت إلى الباب المخفي وفتحته بنفسك. النساء الثلاث على قيد الحياة، وعُدن إلى الأمان.',image:()=>'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/71/41/b5/caption.jpg?h=1800&s=1&w=2400',rescue:true},
-  {tag:'THE FINAL TRUTH',title:'لم يكن هناك وحش',text:'سقطت أسطورة الوحش، وانكشفت جريمة سالم وتستر نبيل وصالح. عادت النساء إلى أهلهن، وعادت الحقيقة إلى قرية الأون.',image:()=>'https://resource.myaiart.io/myaiart/generated/image/f4c797323f0447368aef9bcd1e634302.jpg',stamp:true}
+  {tag:'ROOM 00 · FINAL FILE',title:'الملف الذي انتظرتموه',text:'اكتمل التحقيق. كل أثر قاد إلى مكان، وكل تناقض قاد إلى صاحبه. لم يبقَ إلا كشف الحقيقة كاملة.',image:()=>'https://oss.turtlenoir.com/blog/mystery_dossier_cover.jpg'},
+  {tag:'ROOM 00 · FIELD REVIEW',title:'لحظة أيها المحقق…',text:'قبل إغلاق الملف، راجع آخر دليل. هناك تفصيل صغير لم يتطابق مع بقية الأدلة.',image:()=>'https://detektivnastolki.ru/assets/hero-slide-4.png',prelude:true},
+  {tag:'THE HIDDEN PASSAGE',title:'الطريق الذي لم يكن موجودًا',text:'الممر يبدأ خلف البئر، ويمتد إلى المخزن السفلي المتصل بمستودع متجر الحلوى. لم تكن الاختفاءات حوادث منفصلة؛ كان هناك طريق واحد أخفى أثر النساء الثلاث.',image:()=>D[3].places.find(p=>p.id==='lastHouse')?.pic||D[3].image},
+  {tag:'IDENTITY CONFIRMED',title:'سالم — صاحب الخطة',text:'سالم، صاحب متجر الحلوى، هو من دبّر اختطاف مريم وهدى وليلى. استخدم الممر القديم لنقلهن إلى المخزن السفلي، واستغل معرفته بعادات القرية ومواعيد خروج النساء ليبقى بعيدًا عن الشبهات.',image:()=>people.find(p=>p.id==='salem')?.photo||D[3].image},
+  {tag:'THE ACCOMPLICE',title:'نبيل — ما أخفاه السجل',text:'نبيل ساعد سالم. أعطى هدى مهدئًا، ثم أخفى زيارتها من السجل خوفًا من انكشافه. لم يكن يعرف الخطة كاملة، لكنه أخفى جزءًا حاسمًا من الحقيقة.',image:()=>people.find(p=>p.id==='nael')?.photo||D[3].image},
+  {tag:'THE SILENT SECRET',title:'صالح — توقيع قديم',text:'صالح أخفى وجود الممر ووقّع على إغلاق بابه قديمًا، ثم كذب لحماية سمعته. لم يكن شريكًا في خطة الخطف، لكنه أخفى الحقيقة التي كان يجب أن يكشفها.',image:()=>people.find(p=>p.id==='rafed')?.photo||D[3].image},
+  {tag:'THE RESCUE',title:'عاجل: المحقق يفتح الباب وينقذ النساء الثلاث',text:'وصل المحقق إلى الباب الأخير. لم يعد يراقب ما يحدث من بعيد؛ أمسك بالمقبض وفتح الباب بنفسه، لتظهر مريم وهدى وليلى على قيد الحياة. خرجن من الممر إلى الأمان، وانتهت مطاردة الخوف أخيرًا.',image:()=>'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/71/41/b5/caption.jpg?h=1800&s=1&w=2400',rescue:true},
+  {tag:'THE FINAL TRUTH',title:'لم يكن هناك وحش',text:'مع طلوع الشمس انكشفت قرية الأون كما هي… لا خرافة ولا وحش يختطف أهلها. كان سالم يختبئ خلف حكاية الأسطورة، ويستخدم الممر القديم ليخفي جريمته. نبيل اختار الصمت والتستر، وصالح أخفى الحقيقة خوفًا على سمعته.\n\nلكن هذه المرة لم تعد القرية تصدّق الخوف؛ عادت مريم وهدى وليلى إلى أهلهن، وسقطت الحكاية التي أخفت الجريمة طويلًا. لم تنتصروا على وحش… بل كشفتم إنسانًا ظن أن أسراره ستبقى مدفونة إلى الأبد.',image:()=>'https://resource.myaiart.io/myaiart/generated/image/f4c797323f0447368aef9bcd1e634302.jpg',stamp:true}
  ];
  let index=0,rescueStep=0,cluePhase=0;
  const byId=id=>document.getElementById(id);
  function draw(){
   const scene=scenes[index];
-  const isNews=index>=2&&index<=4;
+  const isNews=index>=2&&index<=6;
   layer.classList.toggle('r00-news-bulletin',isNews);
   byId('r00Back').style.display=index>=1?'inline-flex':'none';
   byId('r00Back').disabled=index<=0;
   byId('r00Back').setAttribute('aria-label','العودة إلى الصفحة السابقة');byId('r00Back').textContent='';
-  const cinemaTransition=['passage-reveal','suspect-salem'][index-2]||'';
+  const cinemaTransition=['passage-reveal','suspect-salem','suspect-nael','suspect-rafed'][index-2]||'';
   layer.classList.remove('passage-reveal','suspect-salem','suspect-nael','suspect-rafed');
   const transitionImage=byId('r00Image');
   transitionImage.style.animation='none';void transitionImage.offsetWidth;
   if(cinemaTransition)layer.classList.add(cinemaTransition);
   byId('r00Tag').textContent=isNews?'● بث مباشر · عاجل الآن  |  ROOM 00 NEWS':scene.tag;
-  byId('r00Title').textContent=isNews?({2:'عاجل: اكتشاف الممر السري',3:'تم كشف المسؤول عن الاختفاءات',4:'عاجل: إنقاذ النساء الثلاث'}[index]):scene.title;
+  byId('r00Title').textContent=isNews?({2:'عاجل: اكتشاف ممرّ سري خلف البئر',3:'تم كشف العقل المدبّر: سالم',4:'عاجل: الطبيب نبيل متورط في التستر',5:'آخر المستجدات: صالح أخفى الممر',6:'عاجل: المحقق يفتح الباب وينقذ النساء الثلاث'}[index]):scene.title;
   byId('r00Text').textContent=scene.text;
   if(index===0&&window.r00InvestigationFailed){
    const chosen=people.find(p=>p.id===S.suspicions[3]);
@@ -1744,7 +2093,7 @@ const caseQuestions=[
   byId('r00Extra').innerHTML=scene.stamp?'<div class="stamp">CASE CLOSED · 001</div>':'';
   byId('r00Progress').style.width=((index+1)/scenes.length*100)+'%';
   byId('r00Next').disabled=!!(scene.rescue||scene.secret||scene.prelude);
-  byId('r00Next').textContent=['افتح سجل الأدلة ←','افحص آخر دليل ←','اكتشف الممر خلف البئر ←','واجه سالم بالدليل ←','تابع بعد فتح الباب ←','اكشف الحقيقة الأخيرة ←'][index]||'اختم القضية نهائيًا';
+  byId('r00Next').textContent=['افتح سجل الأدلة ←','افحص آخر دليل ←','اكتشف الممر خلف البئر ←','واجه سالم بالدليل ←','افتح سجل نبيل ←','اكشف محضر صالح ←','تابع بعد فتح الباب ←','اكشف الحقيقة الأخيرة ←'][index]||'اختم القضية نهائيًا';
   byId('r00Close').style.display=index===0?'':'none';
  }
  function close(){
@@ -1756,18 +2105,18 @@ const caseQuestions=[
   const end=byId('dayEnd');
   end.style.display='block';
   byId('endTitle').textContent=window.r00InvestigationFailed?'انكشفت ملابسات القضية':'تم إغلاق محضر القضية رقم 001';
-  byId('endText').textContent='عادت مريم وهدى وليلى إلى الأمان. كُشف سالم، وانفضح تستر نبيل، وظهرت حقيقة الممر الذي أخفاه صالح.';
-  byId('unlockText').textContent='محضر القضية 001 · تم إنقاذ النساء الثلاث.';
+  byId('endText').textContent='عادت مريم وهدى وليلى إلى الأمان. كُشف سالم صاحب الخطة، وانفضح تستر نبيل، وظهرت حقيقة الممر الذي أخفاه صالح. لم تعد الأسطورة قادرة على إخافة القرية؛ فقد صار لكل أثر تفسير ولكل جريمة مسؤول.';
+  byId('unlockText').textContent='محضر القضية رقم 001 · قرية الأون — تم إنقاذ المفقودات، وكشف الجناة، وإغلاق الملف نهائيًا.';
   const old=byId('caseTeaser');if(old)old.remove();
   const teaser=document.createElement('div');teaser.id='caseTeaser';
   teaser.style.cssText='margin-top:26px;padding:22px 18px;border:1px solid #c69a58;border-radius:12px;background:linear-gradient(145deg,#21182c,#382640);text-align:center;box-shadow:0 12px 35px #120b1c66;overflow:hidden';
   teaser.innerHTML=`
    <div style="color:#c69a58;font-size:10px;letter-spacing:3px;font-weight:700;margin-bottom:12px">ROOM 00 · CASE 001</div>
    <h3 style="color:#f5d49e;font-size:clamp(21px,5vw,29px);margin:0 0 14px">انتصار الحقيقة… وأُغلقت القضية</h3>
-   <p style="color:#fff7ec;line-height:2.1;font-size:14px;margin:0 auto 18px;max-width:620px">جمعت الأدلة، وكشفت الحقيقة، وأنقذت مريم وهدى وليلى.</p>
-   <button type="button" id="r00RevealTruth" class="gold" style="width:100%;margin:10px 0 8px;padding:14px">الحقيقة انكشفت · إنهاء التحقيق</button>
+   <p style="color:#fff7ec;line-height:2.1;font-size:14px;margin:0 auto 18px;max-width:620px">لم تكتفوا بتجميع الأدلة؛ تتبعتم الطريق حتى نهايته، وواجهتم أصحاب الأسرار، ثم فتحتم الباب بأيديكم وأعدتم مريم وهدى وليلى إلى أهلهن.</p>
+   <button type="button" id="r00RevealTruth" class="gold" style="width:100%;margin:10px 0 8px;padding:14px">الحقيقة ظهرت</button>
    <div id="r00TruthReveal" style="display:none;opacity:0;transform:translateY(12px);transition:opacity .8s,transform .8s">
-    <p style="color:#fff7ec;line-height:2.1;font-size:14px;margin:0 auto;max-width:620px">لم يكن هناك وحش؛ كان سالم يختبئ خلف الأسطورة. عادت النساء، وانتهى الخوف.</p>
+    <p style="color:#fff7ec;line-height:2.1;font-size:14px;margin:0 auto;max-width:620px">لم يكن هناك وحش. كان هناك إنسان اختبأ خلف الأسطورة، وقرية استعادت شجاعتها حين قررت أن تواجه الحقيقة.</p>
     <button type="button" id="r00LightsOut" class="r00-lights-arrow" aria-label="إطفاء الأنوار" title="إطفاء الأنوار">←</button>
    </div>
    <div id="r00FinalBlackout" aria-live="polite">
@@ -1781,8 +2130,14 @@ const caseQuestions=[
     </div>
    </div>`;
   end.appendChild(teaser);
-  const reveal=teaser.querySelector('#r00TruthReveal');
-  if(reveal){reveal.style.display='block';reveal.style.opacity='1';reveal.style.transform='translateY(0)'}
+  const revealButton=teaser.querySelector('#r00RevealTruth');
+  revealButton?.addEventListener('click',()=>{
+   const reveal=teaser.querySelector('#r00TruthReveal');
+   revealButton.disabled=true;revealButton.textContent='الحقيقة ظهرت ✓';
+   reveal.style.display='block';
+   requestAnimationFrame(()=>{reveal.style.opacity='1';reveal.style.transform='translateY(0)';});
+   setTimeout(()=>reveal.querySelector('#r00LightsOut')?.scrollIntoView({behavior:'smooth',block:'center'}),180);
+  });
   const lightsButton=teaser.querySelector('#r00LightsOut');
   teaser.querySelector('#r00ExitRoom')?.addEventListener('click',()=>{
    teaser.style.transition='opacity .6s ease';teaser.style.opacity='0';
@@ -1796,15 +2151,15 @@ const caseQuestions=[
     teaser.classList.add('r00-lights-off');
     teaser.querySelector('#r00FinalBlackout')?.classList.add('show-title');
     lightsButton.remove();
-    setTimeout(()=>teaser.querySelector('#r00ExitRoom')?.classList.add('ready'),700);
-   },550);
+    setTimeout(()=>teaser.querySelector('#r00ExitRoom')?.classList.add('ready'),5200);
+   },1250);
   });
   S.finished=true;save();updateTabs();
   end.scrollIntoView({behavior:'smooth',block:'center'});
  }
  byId('r00Image').addEventListener('click',e=>{
   if(index===1&&e.target.closest('#r00InspectClue')){byId('r00ClueStatus').textContent='وجدت علامة محفورة… إنها تشير إلى موضع خلف البئر لم يظهر في خريطة القرية.';byId('r00ClueStatus').classList.add('found');byId('r00InspectClue').textContent='تم فحص الدليل ✓';byId('r00InspectClue').disabled=true;byId('r00Next').disabled=true;byId('r00Next').textContent='جارٍ تسجيل الملاحظة…';setTimeout(()=>{byId('r00Next').disabled=false;byId('r00Next').textContent='عرض صورة الدليل ←';},4500);return;}
-  if(index===4&&e.target.closest('#r00Knock')){
+  if(index===6&&e.target.closest('#r00Knock')){
    const set=byId('r00RescueSet');if(rescueStep===0){rescueStep=2;set.classList.add('opened');byId('r00Title').textContent='عاجل: المحقق يفتح الباب وينقذ النساء الثلاث';byId('r00Text').textContent='أنا المحقق… فتحت الباب بنفسي. وجدتهن أحياء؛ مريم وهدى وليلى. أخرجتهن من الممر إلى الأمان، وها هي القرية تشهد نهاية الاختفاءات الثلاثة.';byId('r00ActionStatus').innerHTML='<span>عاجل | تم إنقاذ مريم وهدى وليلى | انتهت عملية الإنقاذ بنجاح</span>';byId('r00ActionStatus').classList.add('complete');byId('r00Knock').disabled=true;byId('r00Next').disabled=false;byId('r00Next').textContent='اكشف الحقيقة الأخيرة ←';}return;
   }
 
@@ -1831,12 +2186,10 @@ const caseQuestions=[
    setTimeout(()=>{index++;draw();layer.classList.remove('r00-blackout-transition');layer.classList.add('r00-blackout-reveal');setTimeout(()=>layer.classList.remove('r00-blackout-reveal'),1800);},1650);
    return;
   }
-  if(index===3){index=4;draw();return;}
   if(index<scenes.length-1){index++;draw()}else finish()
  });
  byId('r00Back').addEventListener('click',()=>{
-  if(index===4){index=3;draw();return;}
-  if(index>0&&index<=5){index--;draw();}
+  if(index>0&&index<=7){index--;draw();}
  });
  byId('r00Close').addEventListener('click',close);
  const originalFinishDay=finishDay;
@@ -1968,38 +2321,86 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
 
 
 
-/* ROOM 00 — short, single-screen suspect interview */
+/* ROOM 00 — suspect dossier rebuilt as three compact two-column pages */
 (function(){
  const previousOpenProfile=window.openProfile;
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  window.openProfile=function(id){
   previousOpenProfile(id);
-  const person=people.find(p=>p.id===id);if(!person)return;
+  const person=people.find(p=>p.id===id);
+  if(!person)return;
   currentPersonId=id;
-  const modal=$('suspectProfile'),box=$('profileBox');if(!modal||!box)return;
-  modal.classList.add('active','suspect-file-modal');document.body.classList.add('suspect-file-open');
-  const all=questions[id]||[],follow=day3Questions[id]||[];
-  const qs=id==='rafed'?[all[1],follow[0]]:id==='nael'?[all[0],follow[1]]:[all[1],follow[0]];
-  box.innerHTML='<div class="suspect-dossier"><div class="suspect-dossier-top"><span>ROOM 00 · ملف الاستجواب</span><b>'+esc(person.name)+' · '+esc(person.role)+'</b></div><div class="suspect-profile-grid"><div class="suspect-profile-photo" style="background-image:linear-gradient(#0002,#0005),url(&quot;'+esc(person.photo)+'&quot;)"></div><div class="suspect-profile-copy"><small>ملف المشتبه به</small><h2>'+esc(person.name)+'</h2><p>'+esc(person.desc)+'</p><p class="suspect-file-note">سؤالان مهمان فقط، دون صفحات أو تنقلات إضافية.</p></div></div><div class="suspect-page-heading"><small>المواجهة · سؤالان</small><h3>اختر سؤالًا</h3></div><div class="suspect-question-grid"></div><div class="suspect-answer-panel" aria-live="polite">اضغط على أحد السؤالين لسماع الإجابة.</div><div class="suspect-progress"></div><div class="suspect-file-bottom"><button type="button" class="soft" data-close>إغلاق الملف والعودة للمشتبه بهم</button></div></div>';
-  const dossier=box.querySelector('.suspect-dossier'),grid=dossier.querySelector('.suspect-question-grid'),answer=dossier.querySelector('.suspect-answer-panel'),progress=dossier.querySelector('.suspect-progress');
+  const modal=$('suspectProfile'),box=$('profileBox');
+  if(!modal||!box)return;
+  modal.classList.add('active','suspect-file-modal');
+  document.body.classList.add('suspect-file-open');
+  let page=0,activeAnswer=null;
+  const qs=[...(questions[id]||[]),...(day3Questions[id]||[])];
+  box.innerHTML='<div class="suspect-dossier"><div class="suspect-dossier-top"><span>ROOM 00 · SUSPECT DOSSIER</span><b>'+esc(person.name)+' / ملف التحقيق</b></div><div class="suspect-page" data-page="0"><div class="suspect-profile-grid"><div class="suspect-profile-photo" style="background-image:linear-gradient(#0002,#0005),url(&quot;'+esc(person.photo)+'&quot;)"></div><div class="suspect-profile-copy"><small>الصفحة 01 · بيانات المشتبه به</small><h2>'+esc(person.name)+' · '+esc(person.role)+'</h2><p>'+esc(person.desc)+'</p><p class="suspect-file-note">اقرأ الملف، ثم انتقل إلى غرفة الاستجواب.</p><button type="button" class="gold" data-goto="1">فتح صفحة الاستجواب ←</button></div></div></div><div class="suspect-page" data-page="1" hidden><div class="suspect-page-heading"><small>الصفحة 02 · المواجهة</small><h3>اختر سؤالًا وراقب الإجابة</h3></div><div class="suspect-question-grid"></div><div class="suspect-answer-panel" aria-live="polite">اختر أحد الأسئلة لعرض إجابة المشتبه به هنا.</div></div><div class="suspect-page" data-page="2" hidden><div class="suspect-page-heading"><small>الصفحة 03 · محضر الاستجواب</small><h3>الإفادات التي سجلتها</h3></div><div class="suspect-record-grid"></div></div><div class="suspect-page-footer"><button type="button" class="soft" data-prev>→ السابقة</button><span class="suspect-page-count">1 / 3</span><button type="button" class="gold" data-next>التالية ←</button></div><div class="suspect-file-bottom"><button type="button" class="soft" data-close>إغلاق الملف والعودة للقائمة</button><button type="button" class="gold" data-next-person>إغلاق والانتقال للمشتبه التالي ←</button></div></div>';
+  const dossier=box.querySelector('.suspect-dossier');
+  const pageEls=[...dossier.querySelectorAll('.suspect-page')];
+  const questionGrid=dossier.querySelector('.suspect-question-grid');
+  const answerPanel=dossier.querySelector('.suspect-answer-panel');
+  const recordGrid=dossier.querySelector('.suspect-record-grid');
   qs.forEach((q,i)=>{
-   if(!q)return;const key='suspectfile_'+id+'_'+i;
    const b=document.createElement('button');b.type='button';b.className='suspect-question';b.textContent=(i+1)+'. '+q[0];
    b.addEventListener('click',()=>{
-    grid.querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b));answer.innerHTML='';
+    activeAnswer=i;
+    questionGrid.querySelectorAll('.suspect-question').forEach(x=>x.classList.toggle('selected',x===b));
+    answerPanel.innerHTML='';
     const h=document.createElement('b');h.textContent='إجابة '+person.name;
     const p=document.createElement('p');p.textContent='«'+q[1]+'»';
-    if(!Array.isArray(S.interviewed))S.interviewed=[];if(!Array.isArray(S.notes))S.notes=[];
-    if(!S.interviewed.includes(key)){S.interviewed.push(key);S.notes.push({title:'إفادة '+person.name,description:q[2]+' الإجابة: '+q[1],day:3});save();renderNotes();}
-    const saved=document.createElement('small');saved.className='suspect-saved-note';saved.textContent='حُفظت الإفادة تلقائيًا في ملف القضية ✓';
-    answer.append(h,p,saved);
-    progress.textContent='تم تسجيل الإفادة ✓';
-   });grid.appendChild(b);
+    const saveBtn=document.createElement('button');saveBtn.type='button';saveBtn.className='soft';
+    const key='suspectfile_'+id+'_'+i;
+    const already=Array.isArray(S.interviewed)&&S.interviewed.includes(key);
+    saveBtn.textContent=already?'الإفادة محفوظة ✓':'حفظ الإفادة في المحضر';
+    saveBtn.disabled=already;
+    saveBtn.addEventListener('click',()=>{
+     if(!Array.isArray(S.interviewed))S.interviewed=[];
+     if(!Array.isArray(S.notes))S.notes=[];
+     if(!S.interviewed.includes(key)){
+      S.interviewed.push(key);
+      S.notes.push({title:'إفادة '+person.name,description:q[2]+' الإجابة: '+q[1],day:dayNow});
+      save();renderNotes();
+     }
+     saveBtn.textContent='تم حفظ الإفادة ✓';saveBtn.disabled=true;drawRecords();
+    });
+    answerPanel.append(h,p,saveBtn);
+   });
+   questionGrid.appendChild(b);
   });
-  progress.textContent='حُفظ '+S.interviewed.filter(x=>x.startsWith('suspectfile_'+id+'_')).length+' من 2';
-  dossier.querySelector('[data-close]').addEventListener('click',()=>{modal.classList.remove('active','suspect-file-modal');document.body.classList.remove('suspect-file-open');box.innerHTML='';renderPeople();showSec('suspects');});
+  function drawRecords(){
+   recordGrid.innerHTML='';
+   const records=(S.notes||[]).filter(n=>n.title==='إفادة '+person.name);
+   if(!records.length){recordGrid.innerHTML='<p class="suspect-empty">لم تسجل أي إفادة بعد. ارجع لصفحة الاستجواب واحفظ الإجابات المهمة.</p>';return}
+   records.forEach(n=>{const card=document.createElement('article');card.className='suspect-record';const h=document.createElement('b');h.textContent=n.title;const p=document.createElement('p');p.textContent=n.description;card.append(h,p);recordGrid.appendChild(card)});
+  }
+  function go(n){
+   page=Math.max(0,Math.min(2,n));
+   pageEls.forEach((el,i)=>el.hidden=i!==page);
+   dossier.querySelector('.suspect-page-count').textContent=(page+1)+' / 3';
+   dossier.querySelector('[data-prev]').disabled=page===0;
+   dossier.querySelector('[data-next]').hidden=page===2;
+   dossier.querySelector('[data-next]').textContent=page===0?'الاستجواب ←':'محضر الإفادات ←';
+   if(page===2)drawRecords();
+  }
+  dossier.querySelector('[data-goto="1"]').addEventListener('click',()=>go(1));
+  dossier.querySelector('[data-prev]').addEventListener('click',()=>go(page-1));
+  dossier.querySelector('[data-next]').addEventListener('click',()=>go(page+1));
+  dossier.querySelector('[data-close]').addEventListener('click',()=>{
+   modal.classList.remove('active','suspect-file-modal');document.body.classList.remove('suspect-file-open');
+   box.innerHTML='';renderPeople();showSec('suspects');
+  });
+  dossier.querySelector('[data-next-person]').addEventListener('click',()=>{
+   const next=people[(people.findIndex(p=>p.id===id)+1)%people.length];
+   modal.classList.remove('active','suspect-file-modal');document.body.classList.remove('suspect-file-open');
+   box.innerHTML='';openProfile(next.id);
+  });
+  go(0);
+  setTimeout(()=>{modal.scrollTop=0;dossier.scrollTop=0},220);
  };
 })();
+
 </script>
 <!-- Atmospheric stock footage: Pexels video pages 33476208 and 29102566. -->
 </body>
