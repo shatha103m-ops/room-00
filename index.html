@@ -1224,6 +1224,26 @@ body.suspect-file-open{overflow:hidden!important}
 @keyframes caseBookFlash{0%,100%{filter:brightness(1)}50%{filter:brightness(1.28)}}
 @keyframes caseBookHalo{0%,100%{opacity:.3;transform:scale(.99)}50%{opacity:1;transform:scale(1.015)}}
 @media(prefers-reduced-motion:reduce){.case-book-cover:not([aria-expanded="true"]),.case-book-cover:not([aria-expanded="true"]):after{animation:none}}
+
+/* SALEM INTERROGATION — preserve readable answer space on mobile */
+@media(max-width:600px){
+ #cases .suspect-dossier[data-suspect="salem"]{gap:12px!important;min-height:max-content!important}
+ #cases .suspect-dossier[data-suspect="salem"] .suspect-page[data-page="1"]{min-height:470px!important;padding:14px!important;display:block!important}
+ #cases .suspect-dossier[data-suspect="salem"] .suspect-page-heading{margin-bottom:13px!important;gap:8px!important}
+ #cases .suspect-dossier[data-suspect="salem"] .suspect-page-heading h3{font-size:17px!important}
+ #cases .suspect-dossier[data-suspect="salem"] .suspect-question-grid{grid-template-columns:1fr!important;gap:9px!important}
+ #cases .suspect-dossier[data-suspect="salem"] .suspect-question{min-height:62px!important;padding:12px!important;font-size:13px!important;line-height:1.8!important}
+ #cases .suspect-dossier[data-suspect="salem"] .suspect-answer-panel{min-height:155px!important;padding:15px!important;margin-top:12px!important;font-size:14px!important;line-height:2!important;overflow:visible!important}
+ #cases .suspect-dossier[data-suspect="salem"] .suspect-answer-panel p{font-size:14px!important;line-height:2!important;margin:10px 0 14px!important;white-space:normal!important}
+ #cases .suspect-dossier[data-suspect="salem"] .suspect-answer-panel button{min-height:46px!important;padding:11px 16px!important;font-size:13px!important}
+ #cases .suspect-dossier[data-suspect="salem"] .suspect-page-footer{gap:10px!important;margin-top:8px!important}
+ #cases .suspect-dossier[data-suspect="salem"] .suspect-page-footer button{min-height:43px!important;font-size:12px!important}
+}
+@media(min-width:601px){
+ #cases .suspect-dossier[data-suspect="salem"] .suspect-page[data-page="1"]{min-height:430px!important;padding:18px!important}
+ #cases .suspect-dossier[data-suspect="salem"] .suspect-answer-panel{min-height:145px!important;padding:16px!important;font-size:14px!important;line-height:2!important}
+}
+
 </style>
 </head>
 <body>
