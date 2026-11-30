@@ -1673,52 +1673,35 @@ function renderCaseBookPage(index){
  }
 }
 const caseQuestions=[
- {id:'field_q1',title:'الخيط المشترك',text:'اختفت مريم قرب المخبز، وهدى قرب البئر، وليلى من منزل مغلق. ما أول رابط تريد اختباره بين الحوادث؟',options:['توقيت الاختفاء','طريق قديم يربط الأماكن','شخص يعرف عادات القرية']},
- {id:'field_q2',title:'الصورة القديمة',text:'ما التفصيلة التي لفتت انتباهك في صورة البئر؟ وما الذي تريد فحصه بنفسك؟'},
- {id:'field_q3',title:'زلة سالم',text:'سالم سأل عن الباب قبل أن تخبره بوجوده. كيف تفسّر هذه الزلة؟',options:['معرفة سابقة بالمكان','تخمين عابر','سمع شيئًا من أحد أهل القرية']},
- {id:'field_q4',title:'السجل الناقص',text:'ما العلاقة التي تتوقعها بين سجل العيادة والباب المغلق خلف البئر؟ اكتب فرضيتك.'}
+ {id:'field_link',title:'ما الذي يربط البئر بمتجر سالم؟',text:'راجِع الخريطة وأثر البلاط في متجر سالم. أي تفسير تدعمه الأدلة؟',options:['ممر قديم يصل بين البئر والمخزن','لا توجد صلة بين المكانين','مجرد طريق عادي في القرية']},
+ {id:'field_salem',title:'لماذا أصبحت رواية سالم موضع شك؟',text:'في دفتر المتجر ظهر شراء حبل ومصباح ليلة اختفاء مريم، رغم قوله إن المتجر كان مغلقًا. ما الذي يعنيه ذلك؟',options:['قد يكون أخفى تحركاته تلك الليلة','نسي موعد إغلاق المتجر فقط','لا علاقة للإيصال بالاختفاء']}
 ];
 function renderPuzzles(){
  if(!S.fieldAnswers)S.fieldAnswers={};
  const list=$('puzzleList');list.innerHTML='';
  caseQuestions.forEach((q,index)=>{
   const box=document.createElement('div');box.className='puzzle field-question';
-  const label=document.createElement('span');label.className='field-q-number';label.textContent='ملاحظة المحقق 0'+(index+1);
+  const label=document.createElement('span');label.className='field-q-number';label.textContent='سؤال المحقق 0'+(index+1);
   const title=document.createElement('h4');title.textContent=q.title;
   const desc=document.createElement('p');desc.textContent=q.text;
-  box.append(label,title,desc);
-  if(q.options){
-   const opts=document.createElement('div');opts.className='field-options';
-   q.options.forEach(option=>{
-    const b=document.createElement('button');b.type='button';b.className='soft field-option'+(S.fieldAnswers[q.id]===option?' selected':'');b.textContent=option;
-    b.onclick=()=>{S.fieldAnswers[q.id]=option;opts.querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b));saveFieldAnswer(q.id,option,status)};
-    opts.appendChild(b);
-   });
-   box.appendChild(opts);
-  }else{
-   const input=document.createElement('textarea');input.rows=3;input.placeholder='اكتب ما استنتجته من الأدلة…';input.value=S.fieldAnswers[q.id]||'';
-   box.appendChild(input);
-   input.addEventListener('input',()=>{S.fieldAnswers[q.id]=input.value});
-  }
-  const status=document.createElement('small');status.className='field-answer-status';status.textContent=S.solved.includes(q.id)?'تم حفظ ملاحظتك في ملف القضية ✓':'لم تُسجّل الملاحظة بعد';
-  const saveBtn=document.createElement('button');saveBtn.className='gold';saveBtn.textContent=S.solved.includes(q.id)?'تحديث الملاحظة':'حفظ ملاحظة المحقق';
-  saveBtn.onclick=()=>{
-   const value=q.options?S.fieldAnswers[q.id]:(box.querySelector('textarea')?.value||'').trim();
-   if(!value){status.textContent='اكتب ملاحظتك أولًا.';return}
-   S.fieldAnswers[q.id]=value;
-   if(!S.solved.includes(q.id))S.solved.push(q.id);
-   const old=S.notes.find(n=>n.title==='استنتاج: '+q.title);
-   if(old)old.description=value;else S.notes.push({title:'استنتاج: '+q.title,description:value,day:2});
-   save();status.textContent='تم حفظ ملاحظتك في ملف القضية ✓';saveBtn.textContent='تحديث الملاحظة';
-   if(q.options)box.querySelectorAll('.field-option').forEach(b=>b.classList.toggle('selected',b.textContent===value));
-  };
-  box.append(status,saveBtn);list.appendChild(box);
+  const opts=document.createElement('div');opts.className='field-options';
+  const status=document.createElement('small');status.className='field-answer-status';status.textContent=S.solved.includes(q.id)?'تم تسجيل إجابتك في ملف القضية ✓':'اختر الإجابة الأقرب إلى الأدلة';
+  q.options.forEach(option=>{
+   const b=document.createElement('button');b.type='button';b.className='soft field-option'+(S.fieldAnswers[q.id]===option?' selected':'');b.textContent=option;
+   b.setAttribute('aria-pressed',String(S.fieldAnswers[q.id]===option));
+   b.onclick=()=>{
+    S.fieldAnswers[q.id]=option;
+    if(!S.solved.includes(q.id))S.solved.push(q.id);
+    const old=S.notes.find(n=>n.title==='استنتاج: '+q.title);
+    if(old)old.description=option;else S.notes.push({title:'استنتاج: '+q.title,description:option,day:2});
+    opts.querySelectorAll('button').forEach(x=>{const selected=x===b;x.classList.toggle('selected',selected);x.setAttribute('aria-pressed',String(selected))});
+    save();renderNotes();
+    status.textContent='تم تسجيل إجابتك ✓ ويمكنك تغييرها متى شئت';
+   };
+   opts.appendChild(b);
+  });
+  box.append(label,title,desc,opts,status);list.appendChild(box);
  });
-}
-function saveFieldAnswer(id,value,status){
- if(!S.fieldAnswers)S.fieldAnswers={};
- S.fieldAnswers[id]=value;
- if(status)status.textContent='اخترت إجابة — اضغط حفظ لتسجيلها في الملف';
 }
 function renderPeople(){
  $('peopleGrid').innerHTML='';
@@ -1920,7 +1903,7 @@ function finishDay(){
   $('endText').textContent='لا يُفتح الباب التالي حتى تنتهي من المطلوب في هذا الجزء.';
   const todo=[];
   if(req.missingClues.length)todo.push(...req.missingClues);
-  if(req.missingPuzzles.length)todo.push('أجب عن '+req.missingPuzzles.length+' من أسئلة المحقق الأربعة');
+  if(req.missingPuzzles.length)todo.push('أجب عن السؤالين في لوحة المحقق');
   if(req.missingInterviews.length)todo.push('استجوب: '+req.missingInterviews.join('، '));
   if(!req.hasBook)todo.push('افتح ملف القضية وراجع ما جمعته');
   if(!req.hasChoice)todo.push('اختر المشتبه به الذي تشك فيه');
