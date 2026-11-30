@@ -16,20 +16,22 @@
 .primary{border:1px solid #e1c48d;background:linear-gradient(135deg,#d7b779,#967344);color:#10151b;padding:12px 20px;border-radius:10px;font-weight:800}.error{height:22px;color:#ff9a91;font-size:12px}
 #game{display:none;height:100%;position:relative}
 #world{display:block;width:100%;height:100%;touch-action:none;background:#17222c}
-.hud{position:absolute;z-index:2;top:12px;right:12px;left:12px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
-.hudbox{background:#08111cdd;border:1px solid #34485c;border-radius:12px;padding:10px 13px;backdrop-filter:blur(10px);max-width:65%}
-.hudbox b{display:block;color:var(--gold);font-size:12px;letter-spacing:1px}.hudbox span{display:block;color:#d7e0e7;font-size:12px;margin-top:4px}
-#counter{white-space:nowrap;text-align:center}
+.hud{position:absolute;z-index:6;top:max(10px,env(safe-area-inset-top));right:12px;left:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+.hudbox{background:#08111cf2;border:1px solid #53677c;border-radius:12px;padding:9px 11px;backdrop-filter:blur(10px);min-width:0;max-width:calc(100% - 112px);box-shadow:0 4px 16px #0008}
+.hudbox b{display:block;color:var(--gold);font-size:12px;letter-spacing:1px}.hudbox span{display:block;color:#f1f3f5;font-size:12px;line-height:1.5;margin-top:5px;white-space:normal}
+#counter{white-space:normal;text-align:center;flex:0 0 auto;min-width:92px;max-width:112px}
+#counter span{font-size:14px;font-weight:800;color:#f3d9a7}
 #toast{position:absolute;z-index:5;top:88px;left:50%;transform:translateX(-50%);padding:11px 17px;border:1px solid #c7a66d;border-radius:10px;background:#101a27ed;color:#f6dfb3;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center;max-width:90%}
 #toast.show{opacity:1}
 #mission{position:absolute;z-index:2;bottom:16px;right:14px;max-width:min(330px,65%);background:#08111ce8;border:1px solid #34485c;border-radius:12px;padding:11px 14px}
 #mission small{color:#9ba8b7;font-size:10px;letter-spacing:2px}#mission b{display:block;color:#f0d49e;margin-top:4px;font-size:13px}
 #controls{position:absolute;z-index:4;bottom:max(14px,env(safe-area-inset-bottom));left:14px;right:14px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
 #movePad{display:flex;gap:10px;align-items:center;pointer-events:auto}
-.ctrl{width:64px;height:64px;border-radius:18px;border:1px solid #e4c995;background:#111d2bed;color:#f3d9a7;font-size:28px;font-weight:800;box-shadow:0 6px 20px #0009;touch-action:none;user-select:none}
-#walk{width:76px;height:76px;border-radius:50%;font-size:30px;background:linear-gradient(145deg,#d8b779,#987548);color:#10151b}
+.ctrl{pointer-events:auto;width:64px;height:64px;border-radius:18px;border:1px solid #e4c995;background:#111d2bed;color:#f3d9a7;font-size:28px;font-weight:800;box-shadow:0 6px 20px #0009;touch-action:none;user-select:none}
+#walk{pointer-events:auto;width:76px;height:76px;border-radius:50%;font-size:30px;background:linear-gradient(145deg,#d8b779,#987548);color:#10151b}
 #interact{width:66px;height:66px;border-radius:50%;border:1px solid #f0d49e;background:#182638ed;color:#f4d9a7;font-size:11px;font-weight:800;box-shadow:0 6px 20px #0008;pointer-events:auto}
 #interact:disabled{opacity:.45}
+@media(max-width:420px){.hud{gap:6px;left:8px;right:8px}.hudbox{padding:8px 9px}.hudbox:first-child{flex:1}#counter{min-width:82px;max-width:96px}#mission{max-width:54%;right:8px;bottom:8px;padding:8px 10px}#mission b{font-size:11px;line-height:1.45}#controls{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom))}}
 @media(orientation:landscape) and (max-height:520px){#controls{bottom:8px;left:10px;right:10px}#movePad{gap:7px}.ctrl{width:52px;height:52px}#walk{width:60px;height:60px}#interact{width:54px;height:54px}#mission{bottom:8px;right:10px}#inventoryBtn{top:68px}}
 #inventoryBtn{position:absolute;z-index:4;left:16px;top:84px;border:1px solid #53677c;border-radius:9px;background:#101a27e8;color:#e9d4ac;padding:9px 12px;font-size:12px}
 #inventory{position:absolute;z-index:8;inset:0;background:#050a10d9;display:none;place-items:center;padding:20px}
@@ -134,16 +136,21 @@ function draw(){
  for(let i=-2;i<9;i++){const y=H/2+i*150-cam.y%150;ctx.fillStyle='#e6c98d';ctx.beginPath();ctx.arc(W/2-125,y,4,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(W/2+125,y+70,4,0,Math.PI*2);ctx.fill()}
  // clues
  for(const c of clues){if(found.has(c.id))continue;const p=worldPos(c.x,c.y);ctx.beginPath();ctx.arc(p.x,p.y,18+Math.sin(Date.now()/260)*3,0,Math.PI*2);ctx.fillStyle='#d8b77933';ctx.fill();ctx.strokeStyle='#f0d49e';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#f5dba8';ctx.font='bold 15px sans-serif';ctx.textAlign='center';ctx.fillText('!',p.x,p.y+5)}
- // Michael: calm, adult detective in a dark coat and cap
- const pp=worldPos(player.x,player.y),walking=Math.sin(Date.now()/105)*2.2;
- ctx.fillStyle='#0009';ctx.beginPath();ctx.ellipse(pp.x,pp.y+20,15,6,0,0,Math.PI*2);ctx.fill();
+ // Adult detective silhouette, seen from behind: long coat, broad shoulders, no cartoon face
+ const pp=worldPos(player.x,player.y),walking=Math.sin(Date.now()/125)*2.4;
+ ctx.fillStyle='#000b';ctx.beginPath();ctx.ellipse(pp.x,pp.y+25,20,7,0,0,Math.PI*2);ctx.fill();
  ctx.save();ctx.translate(pp.x,pp.y);
- ctx.strokeStyle='#b7a28a';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-5,12);ctx.lineTo(-7+walking,20);ctx.moveTo(5,12);ctx.lineTo(7-walking,20);ctx.stroke();
- ctx.fillStyle='#18222b';ctx.beginPath();ctx.moveTo(-10,-1);ctx.lineTo(-8,13);ctx.lineTo(0,17);ctx.lineTo(9,13);ctx.lineTo(10,-1);ctx.closePath();ctx.fill();
- ctx.fillStyle='#34424a';ctx.fillRect(-4,-4,8,13);
- ctx.fillStyle='#d4b18b';ctx.beginPath();ctx.arc(0,-9,6.5,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#101820';ctx.beginPath();ctx.ellipse(0,-14,8,3.5,0,0,Math.PI*2);ctx.fill();ctx.fillRect(-5,-18,10,4);
- ctx.fillStyle='#e4c995';ctx.fillRect(2,-9,1.5,1.5);
+ // legs and polished dark shoes
+ ctx.strokeStyle='#111820';ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-7,15);ctx.lineTo(-9+walking,26);ctx.moveTo(7,15);ctx.lineTo(9-walking,26);ctx.stroke();
+ // long tailored coat with wide shoulders
+ ctx.fillStyle='#101820';ctx.beginPath();ctx.moveTo(-12,-10);ctx.lineTo(-18,2);ctx.lineTo(-14,21);ctx.lineTo(-8,23);ctx.lineTo(0,19);ctx.lineTo(8,23);ctx.lineTo(14,21);ctx.lineTo(18,2);ctx.lineTo(12,-10);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#46515a';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(0,-8);ctx.lineTo(0,18);ctx.moveTo(-12,-7);ctx.lineTo(-7,2);ctx.moveTo(12,-7);ctx.lineTo(7,2);ctx.stroke();
+ // neck and head fully in shadow, no facial features
+ ctx.fillStyle='#090f15';ctx.fillRect(-4,-15,8,8);
+ ctx.fillStyle='#111820';ctx.beginPath();ctx.ellipse(0,-20,8.5,10,0,0,Math.PI*2);ctx.fill();
+ // understated fedora silhouette
+ ctx.fillStyle='#080d12';ctx.beginPath();ctx.ellipse(0,-27,13,3.5,0,0,Math.PI*2);ctx.fill();ctx.fillRect(-8,-33,16,7);
+ ctx.strokeStyle='#5c5140';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-8,-27);ctx.lineTo(8,-27);ctx.stroke();
  ctx.restore();
  const near=clues.find(c=>!found.has(c.id)&&Math.hypot(c.x-player.x,c.y-player.y)<58);interact.disabled=!near;interact.textContent=near?'فحص':'اقترب';
  requestAnimationFrame(draw);
