@@ -377,41 +377,31 @@ const buildings=[
  [60,430,210,210],[440,400,190,210],[790,390,230,230],[1130,420,220,200],
  [300,760,250,150],[650,760,250,160],[1010,760,260,150]
 ];
-const facades=['https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=82','https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=82','https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=700&q=82','https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=82'].map(src=>{const im=new Image();im.src=src;return im});
+const facades=['https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=700&q=82','https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=700&q=82','https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=700&q=82','https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=82'].map(src=>{const im=new Image();im.src=src;return im});
 function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);if(!player.x){player.x= W/2;player.y=H/2+100}}
 function worldPos(x,y){return{x:x-cam.x+W/2,y:y-cam.y+H/2}}
 function roundRect(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
 
 function drawEvidenceObject(c,p){
  ctx.save();ctx.translate(p.x,p.y);
- // ظل واقعي ملاصق للأرض
- ctx.fillStyle='#000b';ctx.beginPath();ctx.ellipse(4,13,c.id==='phone'?24:22,7,.08,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#000b';ctx.beginPath();ctx.ellipse(4,13,23,7,.08,0,Math.PI*2);ctx.fill();
  if(c.id==='phone'){
-  ctx.rotate(-.24);
-  roundRect(-13,-25,27,49,5,'#080d12');
-  roundRect(-10,-22,21,42,3,'#26323a');
-  ctx.fillStyle='#0b1118';ctx.fillRect(-8,-19,17,35);
-  ctx.strokeStyle='#b8c4c8';ctx.lineWidth=1.15;ctx.beginPath();ctx.moveTo(-7,-17);ctx.lineTo(2,-4);ctx.lineTo(-3,5);ctx.lineTo(8,17);ctx.moveTo(2,-4);ctx.lineTo(9,-12);ctx.moveTo(-3,5);ctx.lineTo(-8,13);ctx.moveTo(2,-4);ctx.lineTo(7,2);ctx.stroke();
-  ctx.fillStyle='#a9b6bd';ctx.beginPath();ctx.arc(0,21,1.4,0,Math.PI*2);ctx.fill();
-  ctx.strokeStyle='#5b6870';ctx.lineWidth=1;ctx.strokeRect(-13,-25,27,49);
+  ctx.rotate(.18);
+  roundRect(-14,-14,28,28,4,'#8d7650');
+  ctx.strokeStyle='#e5d3a7';ctx.lineWidth=1.5;ctx.strokeRect(-14,-14,28,28);
+  ctx.fillStyle='#f2e5c6';ctx.font='bold 17px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('6',0,1);
+  ctx.strokeStyle='#2a2118';ctx.beginPath();ctx.moveTo(-10,-8);ctx.lineTo(-3,-1);ctx.lineTo(5,-9);ctx.stroke();
  }else if(c.id==='ticket'){
-  ctx.rotate(.13);
-  ctx.fillStyle='#c9c0a8';ctx.beginPath();ctx.moveTo(-16,-26);ctx.lineTo(14,-24);ctx.lineTo(16,24);ctx.lineTo(-14,26);ctx.closePath();ctx.fill();
+  ctx.rotate(-.12);
+  ctx.fillStyle='#c9c0a8';ctx.beginPath();ctx.moveTo(-17,-25);ctx.lineTo(13,-25);ctx.lineTo(17,-18);ctx.lineTo(14,25);ctx.lineTo(-14,25);ctx.lineTo(-17,17);ctx.closePath();ctx.fill();
   ctx.strokeStyle='#756b58';ctx.lineWidth=1;ctx.stroke();
-  ctx.fillStyle='#30312d';ctx.font='bold 5px system-ui';ctx.textAlign='center';ctx.fillText('PARKING RECEIPT',0,-15);
-  ctx.strokeStyle='#77715f';ctx.lineWidth=.7;
-  for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(-10,-8+i*6);ctx.lineTo(10,-8+i*6);ctx.stroke()}
-  ctx.fillStyle='#37362f';ctx.font='bold 6px monospace';ctx.fillText('23:48',0,18);
-  ctx.fillStyle='#8b8069';ctx.fillRect(-16,-26,3,52);
+  ctx.fillStyle='#37362f';ctx.font='bold 5px system-ui';ctx.textAlign='center';ctx.fillText('LAST TURN',0,-15);
+  ctx.strokeStyle='#77715f';ctx.lineWidth=.8;for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(-10,-8+i*6);ctx.lineTo(10,-8+i*6);ctx.stroke()}
+  ctx.fillStyle='#6e5337';ctx.font='bold 5px system-ui';ctx.fillText('RETURN THE PIECE',0,20);
  }else{
-  ctx.rotate(-.18);
-  roundRect(-20,-13,40,26,4,'#aeb9bb');
-  roundRect(-17,-10,34,20,2,'#354b59');
-  ctx.fillStyle='#101a22';ctx.fillRect(-16,-8,32,5);
-  ctx.fillStyle='#c5ad7c';ctx.fillRect(-12,1,8,7);
-  ctx.strokeStyle='#c2cbd0';ctx.lineWidth=.7;ctx.strokeRect(-20,-13,40,26);
-  ctx.fillStyle='#d7dfe0';ctx.font='bold 5px system-ui';ctx.textAlign='right';ctx.fillText('ACCESS',14,10);
-  ctx.fillStyle='#8e9b9d';ctx.fillRect(-16,11,32,1);
+  ctx.fillStyle='#8a603d';ctx.beginPath();ctx.moveTo(-13,18);ctx.lineTo(-11,-5);ctx.quadraticCurveTo(-10,-19,0,-20);ctx.quadraticCurveTo(10,-19,11,-5);ctx.lineTo(13,18);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#c59a68';ctx.beginPath();ctx.ellipse(0,-19,9,7,0,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#e0c08c';ctx.lineWidth=1.2;ctx.stroke();
  }
  ctx.restore();
 }
@@ -419,13 +409,13 @@ function draw(){
  if(game.style.display!=='block')return;
  ctx.clearRect(0,0,W,H);ctx.fillStyle='#24313a';ctx.fillRect(0,0,W,H);
  // city blocks and asphalt
- ctx.fillStyle='#303b42';ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#1e3027';ctx.fillRect(0,0,W,H);
  const offset=worldPos(0,0);
  // roads grid
- ctx.fillStyle='#202a31';ctx.fillRect(-cam.x+W/2-90,-cam.y+H/2-300,180,1400);ctx.fillRect(-cam.x+W/2-500,-cam.y+H/2-90,1700,180);
- ctx.strokeStyle='#667078';ctx.lineWidth=2;ctx.setLineDash([18,18]);ctx.beginPath();ctx.moveTo(W/2,-cam.y+H/2-300);ctx.lineTo(W/2,-cam.y+H/2+1200);ctx.moveTo(-cam.x+W/2-500,H/2);ctx.lineTo(-cam.x+W/2+1500,H/2);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle='#62543c';ctx.fillRect(-cam.x+W/2-90,-cam.y+H/2-300,180,1400);ctx.fillRect(-cam.x+W/2-500,-cam.y+H/2-90,1700,180);
+ ctx.strokeStyle='#9b8965';ctx.lineWidth=2;ctx.setLineDash([18,18]);ctx.beginPath();ctx.moveTo(W/2,-cam.y+H/2-300);ctx.lineTo(W/2,-cam.y+H/2+1200);ctx.moveTo(-cam.x+W/2-500,H/2);ctx.lineTo(-cam.x+W/2+1500,H/2);ctx.stroke();ctx.setLineDash([]);
  // sidewalks
- ctx.fillStyle='#46525a';ctx.fillRect(W/2-108,-cam.y+H/2-300,18,1400);ctx.fillRect(W/2+90,-cam.y+H/2-300,18,1400);
+ ctx.fillStyle='#526044';ctx.fillRect(W/2-108,-cam.y+H/2-300,18,1400);ctx.fillRect(W/2+90,-cam.y+H/2-300,18,1400);
  for(let i=0;i<buildings.length;i++){const b=buildings[i],p=worldPos(b[0],b[1]);ctx.fillStyle='#111820';ctx.fillRect(p.x+8,p.y+12,b[2],b[3]);ctx.save();ctx.shadowColor='#0009';ctx.shadowBlur=18;ctx.shadowOffsetY=9;roundRect(p.x,p.y,b[2],b[3],4,'#27343d');ctx.restore();const photo=facades[i%facades.length];if(photo.complete&&photo.naturalWidth){ctx.save();ctx.beginPath();ctx.rect(p.x+5,p.y+5,b[2]-10,b[3]-10);ctx.clip();ctx.drawImage(photo,p.x+5,p.y+5,b[2]-10,b[3]-10);ctx.fillStyle='#07111a55';ctx.fillRect(p.x+5,p.y+5,b[2]-10,b[3]-10);ctx.restore()}else{roundRect(p.x+5,p.y+5,b[2]-10,b[3]-10,3,'#45545c')}ctx.fillStyle='#0a1219';ctx.fillRect(p.x+8,p.y+b[3]-27,b[2]-16,19);ctx.strokeStyle='#c6a66e';ctx.lineWidth=1;ctx.strokeRect(p.x+8,p.y+b[3]-27,b[2]-16,19);ctx.fillStyle='#f2e4c7';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText(i===0?'متجر الحي':i===1?'المخزن':i===2?'الحديقة':'البوابة',p.x+b[2]/2,p.y+b[3]-14)}
  // street lamps
  for(let i=-2;i<9;i++){const y=H/2+i*150-cam.y%150;ctx.fillStyle='#e6c98d';ctx.beginPath();ctx.arc(W/2-125,y,4,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(W/2+125,y+70,4,0,Math.PI*2);ctx.fill()}
@@ -549,7 +539,7 @@ document.getElementById('reviewClues').onclick=()=>{
  const items=clues.filter(c=>found.has(c.id));
  review.innerHTML=items.map(c=>'<div class="evidence"><b>'+c.label+' — '+c.name+'</b><small>'+c.desc+'</small></div>').join('')+
  '<div class="evidence"><b>محضر المواجهات</b><small>الأول: قال إنه لم يلمس اللوحة، لكنه سمع النرد يسقط ورأى القطعة قرب الباب.</small><small>الثاني: قرأ القاعدة التي تؤكد أن الجولة لا تنتهي إلا بعودة القطعة، لكنه قال إنه لم يحرّكها.</small><small>الثالث: أنكر لمس قطعة اللاعب، رغم وجود أثر طين حديث عليها.</small></div>'+
- '<div class="evidence"><b>موضع التناقض</b><small>قطعة اللاعب الممغنطة تحمل أثر طين حديث في موقع البلاغ. قارن هذا الأثر بإنكار اللاعب الثالث.</small></div>'+
+ '<div class="evidence"><b>موضع التناقض</b><small>قطعة اللاعب الخشبية تحمل أثر طين حديثًا. قارن الأثر بإنكار اللاعب الثالث.</small></div>'+
  '<p>اللعبة لا تكذب. قطعة اللاعب تحركت بعد انطفاء الأنوار، وشخص واحد فقط أنكر لمسها.</p>';
  review.style.display='block';
  document.getElementById('decisionPanel').style.display='block';
@@ -571,11 +561,11 @@ document.querySelectorAll('[data-accuse]').forEach(file=>file.onclick=()=>{
  if(!selectedEvidence){feedback.textContent='لم تختاري دليلًا بعد. عودي إلى طاولة الأدلة.';return}
  const suspect=Number(file.dataset.accuse);
  if(selectedEvidence!=='key'){
-  feedback.textContent='هذا الأثر يثبت وجودًا أو توقيتًا، لكنه لا يواجه الإنكار المتعلق باستخدام قطعة اللاعب. جرّبي دليلًا آخر.';
+  feedback.textContent='هذه القطعة لا تواجه إنكار اللاعب الثالث. اختاري قطعة اللاعب الخشبية.';
   file.classList.add('file-reject');setTimeout(()=>file.classList.remove('file-reject'),650);playCue('close');return;
  }
  if(suspect!==2){
-  feedback.textContent='لا يطابق هذا الملف إنكار استخدام البطاقة. راجعي محضر الاستجواب مرة أخرى.';
+  feedback.textContent='هذه ليست رواية اللاعب الذي أنكر لمس القطعة. راجعي المحضر مرة أخرى.';
   file.classList.add('file-reject');setTimeout(()=>file.classList.remove('file-reject'),650);playCue('close');return;
  }
  progressStage='ending';saveProgress();
