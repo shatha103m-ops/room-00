@@ -190,6 +190,38 @@
 .ending-last{color:#e4c68e!important;font-size:16px}
 @keyframes endingSweep{to{transform:rotate(360deg)}}@keyframes revealName{from{opacity:0;transform:scale(.82);filter:blur(8px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
 @media(max-width:560px){.suspect-choices{gap:6px}.suspect-choices span{padding:14px 4px;font-size:12px}.case-stage{padding:18px 12px}}
+
+/* ZERO HOUR · tactile evidence-deduction scene */
+.deduction-room{text-align:right!important;background:radial-gradient(ellipse at 50% 0%,#344354,#0b131d 68%)!important}
+.deduction-room>h2,.deduction-room>.stage-kicker,.deduction-room>p{text-align:center}
+.evidence-table{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 12px;padding:30px 12px 14px;border:1px solid #806c4d;border-radius:12px;background:linear-gradient(145deg,#182431,#0a1119);box-shadow:inset 0 0 35px #0009,0 12px 28px #0007}
+.evidence-stamp{position:absolute;top:9px;right:13px;color:#bca77e;font-size:9px;letter-spacing:1.5px}
+.evidence-piece{min-width:0;min-height:112px;border:1px solid #746448;border-radius:8px;background:linear-gradient(150deg,#d1c5a6,#80775f 48%,#393a35);color:#171b1d;padding:10px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 5px 12px #0008;transition:.2s}
+.evidence-piece .piece-icon{font-size:27px;color:#202a30}
+.evidence-piece b{font-size:12px}.evidence-piece small{font-size:9px;color:#343a3b}
+.evidence-piece.selected{outline:2px solid #f0d49e;transform:translateY(-5px);box-shadow:0 0 22px #e5c68c55}
+.evidence-instruction{text-align:center;color:#e6d2a8;font-size:12px;min-height:24px;margin:10px 0}
+.suspect-files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.suspect-file{min-width:0;min-height:168px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;padding:9px 5px;border:1px solid #756447;border-radius:10px;background:linear-gradient(160deg,#1b2b39,#080e15);color:#f0e8d8;overflow:hidden;position:relative}
+.file-photo{width:100%;height:90px;border-radius:6px;background-size:cover;background-position:center 25%;filter:brightness(.48) saturate(.55);border:1px solid #766344}
+.file-one{background-image:url('https://images.pexels.com/photos/17325459/pexels-photo-17325459.jpeg?auto=compress&cs=tinysrgb&w=500')}
+.file-two{background-image:url('https://images.pexels.com/photos/1291699/pexels-photo-1291699.jpeg?auto=compress&cs=tinysrgb&w=500')}
+.file-three{background-image:url('https://images.pexels.com/photos/5820049/pexels-photo-5820049.jpeg?auto=compress&cs=tinysrgb&w=500')}
+.suspect-file b{font-size:11px;color:#e4c68e}.suspect-file small{font-size:9px;color:#b8c2c9}.suspect-file i{font-style:normal;font-size:9px;color:#d9c18f;margin-top:4px}
+.suspect-file:active{border-color:#f1d39a;transform:scale(.985)}
+.suspect-file.file-reject{animation:fileShake .35s ease;border-color:#b87970}
+#accusationFeedback{text-align:center;min-height:35px;color:#e6c98f;line-height:1.7;font-size:12px;padding:8px}
+#resetEvidence{display:block;margin:8px auto 0}
+#ending{overflow:hidden;position:relative}
+.ending-prelude{font-size:14px;color:#d8dfe4}
+#ending.reveal-now{animation:darkReveal 1.2s ease both}
+#ending.reveal-now .ending-reveal{animation:revealName 1.6s .7s both}
+#ending.reveal-now h2{animation:fadeUp 1s .25s both}
+@keyframes fileShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes darkReveal{0%{opacity:0;filter:brightness(0)}45%{opacity:1;filter:brightness(.35)}100%{opacity:1;filter:brightness(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:560px){.evidence-table,.suspect-files{gap:6px}.evidence-table{padding:28px 7px 10px}.evidence-piece{min-height:100px;padding:7px 2px}.evidence-piece b{font-size:10px}.evidence-piece small{font-size:8px}.suspect-file{min-height:150px;padding:6px 3px}.file-photo{height:78px}.suspect-file b{font-size:10px}.suspect-file small,.suspect-file i{font-size:8px}}
+
 </style>
 </head>
 <body>
@@ -233,28 +265,33 @@
    <div class="inv-actions"><button class="secondary" id="questionPrev" style="display:none">رجوع للسابق</button><button id="questionNext">التالي</button><button class="secondary" id="finishSuspect" style="display:none">إنهاء الاستجواب</button></div>
   </div>
   <div id="contradiction"><h2>انتهت الاستجوابات</h2><p>ثلاث روايات، وثلاثة ملفات. راجعي الأدلة والتوقيتات؛ هناك تفصيل واحد لا يتفق مع ما قيل داخل الغرفة.</p><button class="primary" id="reviewClues">فتح ملف التناقضات</button><div id="clueReview"></div></div>
-  <section id="decisionPanel" class="case-stage">
-   <div class="stage-kicker">ZERO HOUR · FINAL REVIEW</div>
-   <h2>لحظة اتخاذ القرار</h2>
-   <p>أيّ الروايات الثلاث لا تصمد أمام الدليل؟ اختاري المشتبه به الذي تعتقدين أنه استخدم بطاقة الدخول، ثم ثبّتي قرارك.</p>
-   <div class="suspect-choices">
-    <label><input type="radio" name="accused" value="0"><span>المشتبه الأول</span></label>
-    <label><input type="radio" name="accused" value="1"><span>المشتبه الثاني</span></label>
-    <label><input type="radio" name="accused" value="2"><span>المشتبه الثالث</span></label>
+  <section id="decisionPanel" class="case-stage deduction-room">
+   <div class="stage-kicker">ZERO HOUR · EVIDENCE ROOM</div>
+   <h2>غرفة مطابقة الأدلة</h2>
+   <p>أعيدي فتح الدليل الذي ترينه حاسمًا، ثم ضعيه أمام ملف صاحبه. لا توجد إجابة مكتوبة هنا؛ الدليل وحده يتكلم.</p>
+   <div class="evidence-table">
+    <div class="evidence-stamp">محفوظات مسرح البلاغ · 11:48 PM</div>
+    <button class="evidence-piece" data-evidence="phone"><span class="piece-icon">▣</span><b>الهاتف المكسور</b><small>آخر إشارة · 11:48</small></button>
+    <button class="evidence-piece" data-evidence="ticket"><span class="piece-icon">▤</span><b>إيصال الموقف</b><small>توقيت بعد البلاغ</small></button>
+    <button class="evidence-piece" data-evidence="key"><span class="piece-icon">▥</span><b>بطاقة الدخول</b><small>أثر استخدام حديث</small></button>
    </div>
-   <label class="reason-label" for="accusationReason">ما الدليل الذي حسم شكّك؟</label>
-   <textarea id="accusationReason" rows="3" placeholder="اكتبي ملاحظتك كمحققة..."></textarea>
-   <div id="accusationFeedback" role="status"></div>
-   <button class="primary" id="submitAccusation">تثبيت قرار المحقق</button>
+   <div class="evidence-instruction" id="evidenceInstruction">اختاري دليلًا من الطاولة أولًا.</div>
+   <div class="suspect-files">
+    <button class="suspect-file" data-accuse="0"><span class="file-photo file-one"></span><b>ملف المشتبه الأول</b><small>رواية الشارع</small><i>وضع الدليل على الملف</i></button>
+    <button class="suspect-file" data-accuse="1"><span class="file-photo file-two"></span><b>ملف المشتبه الثاني</b><small>سجل المبنى</small><i>وضع الدليل على الملف</i></button>
+    <button class="suspect-file" data-accuse="2"><span class="file-photo file-three"></span><b>ملف المشتبه الثالث</b><small>إنكار بطاقة الدخول</small><i>وضع الدليل على الملف</i></button>
+   </div>
+   <div id="accusationFeedback" role="status">حددي قطعة من الأدلة ثم واجهي بها أحد الملفات.</div>
+   <button class="close" id="resetEvidence">إعادة ترتيب الأدلة</button>
   </section>
   <section id="ending" class="case-stage">
-   <div class="ending-light"></div>
-   <div class="stage-kicker">CASE FILE 002 · SOLVED</div>
-   <h2>انكشف التناقض</h2>
-   <div class="ending-reveal"><span>المسؤول عن استخدام بطاقة الدخول</span><strong>المشتبه الثالث</strong></div>
-   <p>أنكر أنه استخدم بطاقة دخول، وقال إنه لم يحمل سوى هاتفه. لكن البطاقة التي عُثر عليها تحمل أثر استخدام حديث في موقع البلاغ. لم تكن روايته متوافقة مع الدليل.</p>
-   <p class="ending-last">انتهت المواجهة… لكن سجل الدخول كشف أن البطاقة لم تكن وحدها في تلك الليلة.</p>
-   <button class="close" id="endingBack">مراجعة الأدلة مرة أخرى</button>
+   <div class="ending-light"></div><div class="stage-kicker">CASE FILE 002 · FINAL REVEAL</div>
+   <h2>انطفأت أضواء الغرفة…</h2>
+   <p class="ending-prelude">صوت جهاز التسجيل يتوقف. ثم يعود صوت المحقق من الظلام:</p>
+   <div class="ending-reveal"><span>الرواية التي انهارت أمام الدليل</span><strong>المشتبه الثالث</strong></div>
+   <p>على الطاولة بقيت بطاقة الدخول. أثر الاستخدام الحديث لا ينسجم مع إنكاره القاطع بأنه لم يستخدمها، وأنه لم يحمل سوى هاتفه. لم يعد أمامه تفسير يطابق الدليل.</p>
+   <p class="ending-last">لكن سجل الدخول يحتوي على حركة أخرى… شخصٌ ما فتح الباب قبل وصوله بدقائق.</p>
+   <button class="close" id="endingBack">العودة إلى لوحة الأدلة</button>
   </section>
  </div>
 </div><div id="intro"><div class="intro-card"><h1>ZERO HOUR</h1><p>وصل بلاغ مجهول إلى غرفة العمليات.<br>آخر إشارة للهاتف ظهرت في هذا الحي.<br>تحرك في الشوارع، اقترب من الآثار، وسجّل ما تجده.</p><button class="primary" id="start">ابدأ المهمة</button></div></div>
@@ -500,26 +537,45 @@ document.getElementById('reviewClues').onclick=()=>{
  document.getElementById('reviewClues').textContent='تم فتح ملف التناقضات';
  document.getElementById('decisionPanel').scrollIntoView({behavior:'smooth',block:'start'});
 };
-document.getElementById('submitAccusation').onclick=()=>{
- const selected=document.querySelector('input[name="accused"]:checked');
- const reason=document.getElementById('accusationReason').value.trim();
+let selectedEvidence=null;
+document.querySelectorAll('[data-evidence]').forEach(piece=>piece.onclick=()=>{
+ selectedEvidence=piece.dataset.evidence;
+ document.querySelectorAll('[data-evidence]').forEach(p=>p.classList.toggle('selected',p===piece));
+ document.getElementById('evidenceInstruction').textContent='تم اختيار '+piece.querySelector('b').textContent+' · اختاري ملفًا لمواجهته.';
+ document.getElementById('accusationFeedback').textContent='الدليل جاهز للمواجهة. ضعيه على الملف المناسب.';
+ playCue('open');
+});
+document.querySelectorAll('[data-accuse]').forEach(file=>file.onclick=()=>{
  const feedback=document.getElementById('accusationFeedback');
- if(!selected){feedback.textContent='حددي مشتبهًا به قبل تثبيت القرار.';return}
- if(!reason){feedback.textContent='اكتبي ملاحظة واحدة على الأقل تشرح سبب اختيارك.';return}
- if(selected.value!=='2'){feedback.textContent='القرار غير محسوم. أعيدي مقارنة أقواله مع بطاقة الدخول وتوقيت استخدامها.';return}
+ if(!selectedEvidence){feedback.textContent='لم تختاري دليلًا بعد. عودي إلى طاولة الأدلة.';return}
+ const suspect=Number(file.dataset.accuse);
+ if(selectedEvidence!=='key'){
+  feedback.textContent='هذا الأثر يثبت وجودًا أو توقيتًا، لكنه لا يواجه الإنكار المتعلق باستخدام بطاقة الدخول. جرّبي دليلًا آخر.';
+  file.classList.add('file-reject');setTimeout(()=>file.classList.remove('file-reject'),650);playCue('close');return;
+ }
+ if(suspect!==2){
+  feedback.textContent='لا يطابق هذا الملف إنكار استخدام البطاقة. راجعي محضر الاستجواب مرة أخرى.';
+  file.classList.add('file-reject');setTimeout(()=>file.classList.remove('file-reject'),650);playCue('close');return;
+ }
  progressStage='ending';saveProgress();
  document.getElementById('decisionPanel').style.display='none';
  document.getElementById('contradiction').style.display='none';
- document.getElementById('ending').style.display='flex';
- document.getElementById('invStep').textContent='الملف مغلق · تم كشف الحقيقة';
- document.getElementById('ending').scrollIntoView({behavior:'smooth',block:'start'});
- playCue('finish');
+ const ending=document.getElementById('ending');ending.style.display='flex';ending.classList.remove('reveal-now');void ending.offsetWidth;ending.classList.add('reveal-now');
+ document.getElementById('invStep').textContent='الملف مغلق · انكشفت الرواية';
+ ending.scrollIntoView({behavior:'smooth',block:'start'});playCue('finish');
+});
+document.getElementById('resetEvidence').onclick=()=>{
+ selectedEvidence=null;
+ document.querySelectorAll('[data-evidence]').forEach(p=>p.classList.remove('selected'));
+ document.getElementById('evidenceInstruction').textContent='اختاري دليلًا من الطاولة أولًا.';
+ document.getElementById('accusationFeedback').textContent='أُعيدت الأدلة إلى أماكنها.';
 };
 document.getElementById('endingBack').onclick=()=>{
  document.getElementById('ending').style.display='none';
  document.getElementById('contradiction').style.display='block';
  document.getElementById('decisionPanel').style.display='block';
- progressStage='decision';saveProgress();
+ progressStage='decision';saveProgress();selectedEvidence=null;
+ document.querySelectorAll('[data-evidence]').forEach(p=>p.classList.remove('selected'));
  document.getElementById('decisionPanel').scrollIntoView({behavior:'smooth',block:'start'});
 };
 window.addEventListener('resize',resize);
