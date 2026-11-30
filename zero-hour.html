@@ -22,7 +22,7 @@
 #toast{position:absolute;z-index:5;top:88px;left:50%;transform:translateX(-50%);padding:11px 17px;border:1px solid #c7a66d;border-radius:10px;background:#101a27ed;color:#f6dfb3;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center;max-width:90%}
 #toast.show{opacity:1}
 #mission{position:absolute;z-index:2;bottom:16px;right:14px;max-width:min(330px,65%);background:#08111ce8;border:1px solid #34485c;border-radius:12px;padding:11px 14px}
-#mission small{color:#9ba8b7;font-size:10px;letter-spacing:2px}#mission b{display:block;color:#f0d49e;margin-top:4px;font-size:13px}
+#mission small{color:#9ba8b7;font-size:10px;letter-spacing:2px}#mission b{display:block;color:#f0d49e;margin-top:4px;font-size:13px}#hint{display:block;color:#c3ced7;font-size:11px;line-height:1.7;margin-top:6px;border-top:1px solid #34485c;padding-top:6px}
 #controls{position:absolute;z-index:4;bottom:18px;left:14px;display:flex;gap:12px;align-items:end}
 #stick{width:118px;height:118px;border:1px solid #8796a5aa;border-radius:50%;background:#101a27a8;position:relative;touch-action:none}
 #nub{position:absolute;width:48px;height:48px;border-radius:50%;background:#d8b779cc;border:2px solid #f2dfb9;left:34px;top:34px;box-shadow:0 3px 15px #0008}
@@ -44,7 +44,7 @@
 <canvas id="world"></canvas>
 <div class="hud"><div class="hudbox"><b>ZERO HOUR</b><span>وسط المدينة · 11:48 مساءً</span></div><div class="hudbox" id="counter"><b>ملف الأدلة</b><span id="count">0 / 3</span></div></div>
 <button id="inventoryBtn">حقيبة الأدلة</button><div id="toast" role="status"></div>
-<div id="mission"><small>المهمة الحالية · 01</small><b id="missionText">تحرك نحو العلامة الذهبية وافحص الموقع.</b></div>
+<div id="mission"><small>المهمة الحالية · 01</small><b id="missionText">تحرك نحو العلامة الذهبية وافحص الموقع.</b><span id="hint">تلميح: ابدأ من تقاطع الشارعين وابحث عن أثر قريب من الطريق.</span></div>
 <div id="controls"><div id="stick" aria-label="عصا تحكم"><div id="nub"></div></div><button id="interact" disabled>فحص</button></div>
 <div id="inventory"><div class="inv-card"><h2>حقيبة الأدلة</h2><div id="evidenceList">لم تجمع أي دليل بعد.</div><button class="close" id="closeInv">إغلاق</button></div></div>
 <div id="intro"><div class="intro-card"><h1>ZERO HOUR</h1><p>وصل بلاغ مجهول إلى غرفة العمليات.<br>آخر إشارة للهاتف ظهرت في هذا الحي.<br>تحرك في الشوارع، اقترب من الآثار، وسجّل ما تجده.</p><p style="color:#e2c48b;font-size:12px">حرّك الشخصية بعصا التحكم. اقترب من العلامة واضغط «فحص».</p><button class="primary" id="start">ابدأ المهمة</button></div></div>
@@ -116,11 +116,18 @@ function draw(){
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
 function update(){if(!started)return;const speed=3.2;if(Math.hypot(move.x,move.y)>.08)facing={x:move.x,y:move.y};player.x=Math.max(-250,Math.min(1550,player.x+move.x*speed));player.y=Math.max(-250,Math.min(1250,player.y+move.y*speed));cam.x=player.x;cam.y=player.y}
 function loop(){update();requestAnimationFrame(loop)}loop();
-function inspect(){const c=clues.find(c=>!found.has(c.id)&&Math.hypot(c.x-player.x,c.y-player.y)<58);if(!c)return;found.add(c.id);toast('تم العثور على دليل جديد · '+c.name);document.getElementById('count').textContent=found.size+' / 3';document.getElementById('missionText').textContent=found.size===3?'اكتملت المهمة الأولى. تم تسجيل الأدلة الثلاثة.':'واصل البحث عن الآثار المتبقية في الحي.';renderEvidence()}
+function refreshHint(){
+ const hint=document.getElementById('hint'),mission=document.getElementById('missionText');
+ if(found.size===0){mission.textContent='ابحث عن أول أثر في الحي.';hint.textContent='تلميح: ابدأ من تقاطع الشارعين؛ هناك شيء سقط قرب الطريق.'}
+ else if(found.size===1){mission.textContent='تم تسجيل الدليل الأول. تابع البحث.';hint.textContent='تلميح الدليل التالي: فتّش بمحاذاة المباني في الجهة السفلية من الحي.'}
+ else if(found.size===2){mission.textContent='بقي أثر واحد لإكمال ملف الأدلة.';hint.textContent='تلميح الدليل الأخير: اتجه إلى صف المباني في الطرف الشرقي من الحي.'}
+ else {mission.textContent='اكتملت المهمة الأولى. تم تسجيل الأدلة الثلاثة.';hint.textContent='تم جمع كل الأدلة. راجع حقيبتك لمراجعة ما عثرت عليه.'}
+}
+function inspect(){const c=clues.find(c=>!found.has(c.id)&&Math.hypot(c.x-player.x,c.y-player.y)<58);if(!c)return;found.add(c.id);toast('تم العثور على دليل جديد · '+c.name);document.getElementById('count').textContent=found.size+' / 3';refreshHint();renderEvidence()}
 interact.onclick=inspect;
 function renderEvidence(){const list=document.getElementById('evidenceList');const items=clues.filter(c=>found.has(c.id));list.innerHTML=items.length?items.map(c=>'<div class="evidence"><b>'+c.label+' — '+c.name+'</b><small>'+c.desc+'</small></div>').join(''):'لم تجمع أي دليل بعد.'}
 document.getElementById('inventoryBtn').onclick=()=>{document.getElementById('inventory').style.display='grid';renderEvidence()};document.getElementById('closeInv').onclick=()=>document.getElementById('inventory').style.display='none';
-document.getElementById('start').onclick=()=>{document.getElementById('intro').style.display='none';started=true;toast('المهمة 01 بدأت · ابحث عن أول أثر')};
+document.getElementById('start').onclick=()=>{document.getElementById('intro').style.display='none';started=true;refreshHint();toast('المهمة 01 بدأت · ابحث عن أول أثر')};
 let pointer=null;
 stick.addEventListener('pointerdown',e=>{pointer=e.pointerId;stick.setPointerCapture(pointer);active=true;setStick(e)});
 stick.addEventListener('pointermove',e=>{if(active&&e.pointerId===pointer)setStick(e)});
