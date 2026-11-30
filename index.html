@@ -1997,13 +1997,13 @@ document.body.appendChild(r00Curtain);
  document.body.appendChild(layer);
  const scenes=[
   {tag:'ROOM 00 · FINAL FILE',title:'الملف الذي انتظرتموه',text:'وصلتم إلى آخر الخيوط… بقي كشف الحقيقة.',image:()=>'https://oss.turtlenoir.com/blog/mystery_dossier_cover.jpg'},
-  {tag:'ROOM 00 · كشف الحقيقة',title:'حان وقت كشف الأسماء',text:'انتهى جمع الأدلة والاستجواب. افتح الملف… ودع الحقيقة تظهر، اسمًا بعد اسم.',image:()=>'https://oss.turtlenoir.com/blog/mystery_dossier_cover.jpg'},
-  {tag:'THE HIDDEN PASSAGE',title:'الطريق الذي لم يكن موجودًا',text:'الممر خلف البئر يصل إلى مخزن متجر سالم… الاختفاءات الثلاثة مرتبطة بطريق واحد.',image:()=>D[3].places.find(p=>p.id==='lastHouse')?.pic||D[3].image},
-  {tag:'IDENTITY CONFIRMED',title:'سالم — صاحب الخطة',text:'سالم دبّر اختطاف النساء الثلاث، واستخدم الممر القديم لإخفائهن… والأسطورة كانت ستارًا لجريمته.',image:()=>people.find(p=>p.id==='salem')?.photo||D[3].image},
-  {tag:'THE ACCOMPLICE',title:'نبيل — ما أخفاه السجل',text:'نبيل ساعد سالم وأخفى زيارة هدى من السجل. صمته كشف تورطه.',image:()=>people.find(p=>p.id==='nael')?.photo||D[3].image},
-  {tag:'THE SILENT SECRET',title:'صالح — توقيع قديم',text:'صالح أخفى الممر ومحضر إغلاقه… خوفًا على سمعته، لا لأنه شارك في الخطف.',image:()=>people.find(p=>p.id==='rafed')?.photo||D[3].image},
-  {tag:'THE RESCUE',title:'عاجل: المحقق يفتح الباب وينقذ النساء الثلاث',text:'فتح المحقق الباب… مريم وهدى وليلى على قيد الحياة! خرجن إلى الأمان، وانتهى الاختفاء.',image:()=>'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/71/41/b5/caption.jpg?h=1800&s=1&w=2400',rescue:true},
-  {tag:'THE FINAL TRUTH',title:'لم يكن هناك وحش',text:'لم يكن هناك وحش… سالم اختبأ خلف الأسطورة، ونبيل تستّر عليه، وصالح أخفى الممر. عادت النساء إلى أهلهن، وانكشفت الحقيقة.',image:()=>'https://resource.myaiart.io/myaiart/generated/image/f4c797323f0447368aef9bcd1e634302.jpg',stamp:true}
+  {tag:'ملف القضية · لحظة الكشف',title:'حان وقت كشف الأسماء',text:'ثلاثة أسماء… وثلاث روايات، لكن أحدهم لم يقل الحقيقة.',image:()=>'https://oss.turtlenoir.com/blog/mystery_dossier_cover.jpg'},
+  {tag:'الخيط الأول · الممر المخفي',title:'الطريق الذي لم يكن موجودًا',text:'الممر خلف البئر يصل إلى مخزن متجر سالم… الاختفاءات الثلاثة مرتبطة بطريق واحد.',image:()=>D[3].places.find(p=>p.id==='lastHouse')?.pic||D[3].image},
+  {tag:'انكشاف الحقيقة · الملف الأول',title:'سالم — صاحب الخطة',text:'سالم دبّر اختطاف النساء الثلاث، واستخدم الممر القديم لإخفائهن… والأسطورة كانت ستارًا لجريمته.',image:()=>people.find(p=>p.id==='salem')?.photo||D[3].image},
+  {tag:'الخيط الثاني · ما أخفاه السجل',title:'نبيل — ما أخفاه السجل',text:'نبيل ساعد سالم وأخفى زيارة هدى من السجل. صمته كشف تورطه.',image:()=>people.find(p=>p.id==='nael')?.photo||D[3].image},
+  {tag:'الخيط الثالث · التوقيع القديم',title:'صالح — توقيع قديم',text:'صالح أخفى الممر ومحضر إغلاقه… خوفًا على سمعته، لا لأنه شارك في الخطف.',image:()=>people.find(p=>p.id==='rafed')?.photo||D[3].image},
+  {tag:'نهاية المواجهة',title:'الباب يُفتح… والنساء الثلاث إلى الأمان',text:'فتح المحقق الباب… مريم وهدى وليلى على قيد الحياة! خرجن إلى الأمان، وانتهى الاختفاء.',image:()=>'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/71/41/b5/caption.jpg?h=1800&s=1&w=2400',rescue:true},
+  {tag:'الحقيقة الأخيرة',title:'لم يكن هناك وحش',text:'لم يكن هناك وحش… سالم اختبأ خلف الأسطورة، ونبيل تستّر عليه، وصالح أخفى الممر. عادت النساء إلى أهلهن، وانكشفت الحقيقة.',image:()=>'https://resource.myaiart.io/myaiart/generated/image/f4c797323f0447368aef9bcd1e634302.jpg',stamp:true}
  ];
  let index=0,rescueStep=0,cluePhase=0;
  const byId=id=>document.getElementById(id);
@@ -2038,7 +2038,7 @@ document.body.appendChild(r00Curtain);
   byId('r00Extra').innerHTML=scene.stamp?'<div class="stamp">CASE CLOSED · 001</div>':'';
   byId('r00Progress').style.width=((index+1)/scenes.length*100)+'%';
   byId('r00Next').disabled=!!(scene.rescue||scene.secret||scene.prelude);
-  byId('r00Next').textContent=['افتح سجل الأدلة ←','افحص آخر دليل ←','اكتشف الممر خلف البئر ←','واجه سالم بالدليل ←','افتح سجل نبيل ←','اكشف محضر صالح ←','تابع بعد فتح الباب ←','اكشف الحقيقة الأخيرة ←'][index]||'اختم القضية نهائيًا';
+  byId('r00Next').textContent=['افتح الملف ←','ابدأ الكشف ←','اكشف الخيط الأول ←','افتح ملف سالم ←','افتح ملف نبيل ←','افتح ملف صالح ←','تابع بعد فتح الباب ←','اكشف الحقيقة الأخيرة ←'][index]||'اختم القضية نهائيًا';
   byId('r00Close').style.display=index===0?'':'none';
  }
  function close(){
