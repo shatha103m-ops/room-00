@@ -489,7 +489,10 @@ document.getElementById('finishSuspect').onclick=()=>{
 document.getElementById('reviewClues').onclick=()=>{
  const review=document.getElementById('clueReview');
  const items=clues.filter(c=>found.has(c.id));
- review.innerHTML=items.map(c=>'<div class="evidence"><b>'+c.label+' — '+c.name+'</b><small>'+c.desc+'</small></div>').join('')+'<p>تم جمع الأدلة الثلاثة والاستماع إلى أقوال المشتبهين. قارن التوقيتات قبل اتخاذ قرارك.</p>';
+ review.innerHTML=items.map(c=>'<div class="evidence"><b>'+c.label+' — '+c.name+'</b><small>'+c.desc+'</small></div>').join('')+
+ '<div class="evidence"><b>محضر المواجهات</b><small>الأول: قال إنه لم يتوقف عند المبنى، لكنه شاهد ضوءًا قرب الهاتف عند 11:48.</small><small>الثاني: أقرّ بدخول المبنى قبل منتصف الليل، وقال إنه يعرف صاحب الهاتف من رؤيته قرب المدخل.</small><small>الثالث: نفى استخدام بطاقة دخول، وقال إنه لم يحمل سوى هاتفه.</small></div>'+
+ '<div class="evidence"><b>موضع التناقض</b><small>بطاقة الدخول الممغنطة تحمل أثر استخدام حديث في موقع البلاغ. قارن هذا الأثر بإنكار المشتبه الثالث.</small></div>'+
+ '<p>لا يكفي وجود الشخص قرب الموقع؛ الدليل الذي يناقض روايته هو ما يحسم القرار.</p>';
  review.style.display='block';
  document.getElementById('decisionPanel').style.display='block';
  progressStage='decision';saveProgress();
