@@ -30,7 +30,7 @@
 #interact{width:76px;height:76px;border-radius:50%;border:1px solid #f0d49e;background:#182638ed;color:#f4d9a7;font-size:12px;font-weight:800;box-shadow:0 6px 20px #0008}
 #interact:disabled{opacity:.45}
 #inventoryBtn{position:absolute;z-index:4;left:16px;top:84px;border:1px solid #53677c;border-radius:9px;background:#101a27e8;color:#e9d4ac;padding:9px 12px;font-size:12px}
-#inventory{position:absolute;z-index:8;inset:0;background:#050a10d9;display:none;place-items:center;padding:20px}
+#hintBtn{position:absolute;z-index:4;right:16px;top:84px;border:1px solid #c6a66e;border-radius:9px;background:#101a27e8;color:#f0d49e;padding:9px 13px;font-weight:700}#hintPanel{display:none;position:absolute;z-index:9;right:50%;top:50%;transform:translate(50%,-50%);width:min(360px,calc(100% - 36px));padding:20px;border:1px solid #c6a66e;border-radius:16px;background:#101a27f5;box-shadow:0 20px 70px #000b;text-align:center}#hintPanel b{color:#f0d49e;font-size:17px}#hintPanel p{color:#e1e7ec;line-height:1.9;font-size:14px;min-height:52px}.hint-actions{display:flex;justify-content:center;gap:10px}.hint-actions button{border:1px solid #8f784f;border-radius:9px;padding:9px 13px;background:#1c2a39;color:#f0d49e}#inventory{position:absolute;z-index:8;inset:0;background:#050a10d9;display:none;place-items:center;padding:20px}
 .inv-card{width:min(440px,100%);max-height:80%;overflow:auto;background:#111c29;border:1px solid #8f784f;border-radius:16px;padding:20px}
 .inv-card h2{margin:0 0 12px;color:#e6c88f}.evidence{padding:12px 0;border-bottom:1px solid #344353;color:#e5e9ed;font-size:13px;line-height:1.7}.evidence small{display:block;color:#aab7c2;margin-top:3px}
 .close{margin-top:15px;background:transparent;color:#e7d1a8;border:1px solid #8f784f;border-radius:9px;padding:9px 16px}
@@ -44,7 +44,7 @@
 <div id="game">
 <canvas id="world"></canvas>
 <div class="hud"><div class="hudbox"><b>ZERO HOUR</b><span>حيّ المدينة · 11:48 مساءً</span></div><div class="hudbox" id="counter"><b>ملف الأدلة</b><span id="count">0 / 3</span></div></div>
-<button id="inventoryBtn">حقيبة الأدلة</button><div id="toast" role="status"></div>
+<button id="inventoryBtn">حقيبة الأدلة</button><button id="hintBtn">تلميح ؟</button><div id="hintPanel"><b id="hintTitle">مساعدة المحقق</b><p id="hintText"></p><div class="hint-actions"><button id="nextHint">تلميح آخر</button><button id="closeHint">إغلاق</button></div></div><div id="toast" role="status"></div>
 <div id="mission"><small>المهمة الحالية · 01</small><b id="missionText">استكشف الحي. المتجر على اليسار، ومقر الشركة أمامك.</b></div>
 <div id="controls"><div id="stick" aria-label="عصا تحكم"><div id="nub"></div></div><button id="interact" disabled>فحص</button></div>
 <div id="inventory"><div class="inv-card"><h2>حقيبة الأدلة</h2><div id="evidenceList">لم تجمع أي دليل بعد.</div><button class="close" id="closeInv">إغلاق</button></div></div>
@@ -113,6 +113,18 @@ function update(){if(!started)return;const speed=3.2;player.x=Math.max(-250,Math
 function loop(){update();requestAnimationFrame(loop)}loop();
 function inspect(){const c=clues.find(c=>!found.has(c.id)&&Math.hypot(c.x-player.x,c.y-player.y)<58);if(!c)return;found.add(c.id);toast('تم العثور على دليل جديد · '+c.name);document.getElementById('count').textContent=found.size+' / 3';document.getElementById('missionText').textContent=found.size===3?'اكتملت المهمة الأولى. تم تسجيل الأدلة الثلاثة.':'واصل البحث عن الآثار المتبقية في الحي.';renderEvidence()}
 interact.onclick=inspect;
+
+const hints=[
+ 'حرّك مايكل بعصا التحكم أسفل الشاشة.',
+ 'ابحث عن العلامة الذهبية التي تومض وبداخلها علامة تعجب.',
+ 'اقترب من العلامة حتى يتغير زر «اقترب» إلى «فحص»، ثم اضغطه لتسجيل الدليل.'
+];
+let hintStep=0;
+function showHint(){const hs=found.size===3?['جمعت الأدلة الثلاثة. افتح حقيبة الأدلة لمراجعتها.','اقرأ وصف كل دليل؛ التوقيت والمكان يساعدانك على الربط.','أحسنت، انتهت مهمة البحث.']:hints;document.getElementById('hintTitle').textContent='مساعدة المحقق · '+(hintStep+1)+' من 3';document.getElementById('hintText').textContent=hs[Math.min(hintStep,2)];document.getElementById('hintPanel').style.display='block'}
+document.getElementById('hintBtn').onclick=()=>{hintStep=0;showHint()};
+document.getElementById('nextHint').onclick=()=>{hintStep=Math.min(2,hintStep+1);showHint()};
+document.getElementById('closeHint').onclick=()=>document.getElementById('hintPanel').style.display='none';
+
 function renderEvidence(){const list=document.getElementById('evidenceList');const items=clues.filter(c=>found.has(c.id));list.innerHTML=items.length?items.map(c=>'<div class="evidence"><b>'+c.label+' — '+c.name+'</b><small>'+c.desc+'</small></div>').join(''):'لم تجمع أي دليل بعد.'}
 document.getElementById('inventoryBtn').onclick=()=>{document.getElementById('inventory').style.display='grid';renderEvidence()};document.getElementById('closeInv').onclick=()=>document.getElementById('inventory').style.display='none';
 document.getElementById('start').onclick=()=>{document.getElementById('intro').style.display='none';started=true;toast('المهمة 01 بدأت · ابحث عن أول أثر')};
