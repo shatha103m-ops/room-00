@@ -912,6 +912,63 @@ body.suspect-file-open{overflow:hidden!important}
 @media(prefers-reduced-motion:reduce){
  #whisperRoom.revealed:before{animation:none;opacity:.9}
 }
+
+/* CASE 001 — prevent inspection evidence photos/cards from colliding */
+#cases .place-exam .exam-items{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ align-items:stretch;
+ gap:12px!important;
+}
+#cases .place-exam .exam-item{
+ display:grid!important;
+ grid-template-columns:76px minmax(0,1fr)!important;
+ grid-template-areas:"photo content" "button button"!important;
+ align-items:center!important;
+ gap:9px!important;
+ min-width:0!important;
+ width:100%!important;
+ overflow:hidden!important;
+}
+#cases .place-exam .exam-item .item-photo{
+ display:block!important;
+ grid-area:photo!important;
+ position:static!important;
+ float:none!important;
+ width:76px!important;
+ height:76px!important;
+ min-width:76px!important;
+ max-width:76px!important;
+ object-fit:cover!important;
+ object-position:center!important;
+ margin:0!important;
+ border-radius:8px!important;
+}
+#cases .place-exam .exam-item .item-content{
+ grid-area:content!important;
+ min-width:0!important;
+ width:100%!important;
+ overflow-wrap:anywhere;
+}
+#cases .place-exam .exam-item .inspect-btn{
+ grid-area:button!important;
+ width:100%!important;
+ min-width:0!important;
+}
+@media(max-width:600px){
+ #cases .place-exam .exam-items{
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:10px!important;
+ }
+ #cases .place-exam .exam-item{
+  grid-template-columns:76px minmax(0,1fr)!important;
+  padding:9px!important;
+ }
+ #cases .place-exam .exam-item .item-photo{
+  width:76px!important;height:76px!important;min-width:76px!important;max-width:76px!important;
+ }
+}
+
 </style>
 </head>
 <body>
