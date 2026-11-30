@@ -71,6 +71,14 @@
 #contradiction p{color:#d6dfe6;line-height:2;max-width:620px;margin:12px auto}
 @media(max-width:560px){.suspects{gap:7px}.suspect{padding:10px 4px;min-height:115px}.suspect b{font-size:11px}.suspect small{font-size:9px}.office-scene{min-height:150px}}
 @media(orientation:landscape) and (max-height:520px){#investigation{padding:8px 14px}.inv-head{margin-bottom:7px}.office{padding:10px}.office-scene{min-height:105px;height:105px}.detective{transform:scale(.72);transform-origin:bottom center}.suspects{margin:8px 0}.suspect{min-height:88px;padding:6px}.suspect-figure{transform:scale(.72);margin-bottom:2px}#interrogation{padding-top:8px;margin-top:7px}#questionText{min-height:30px}}
+
+#transition{display:none;position:absolute;z-index:13;inset:0;overflow:auto;place-items:center;padding:22px;text-align:center;background:linear-gradient(#07101bd9,#07101bf2),url('https://images.unsplash.com/photo-1590725175111-1c7c9b7e3f0a?auto=format&fit=crop&w=1600&q=85') center/cover}
+.transition-card{width:min(620px,100%);padding:clamp(22px,5vw,42px);border:1px solid #9c8054;border-radius:18px;background:#0a1421ed;box-shadow:0 24px 80px #000b}
+.transition-card .eyebrow{color:#bca274;font-size:11px;letter-spacing:3px}
+.transition-card h2{font-size:clamp(27px,6vw,42px);color:#e4c68e;margin:12px 0}
+.transition-card p{color:#d5dde5;line-height:2;font-size:15px}
+.transition-card .primary{margin-top:12px}
+
 </style>
 </head>
 <body>
@@ -82,6 +90,16 @@
 <div id="mission"><small>المهمة الحالية · 01</small><b id="missionText">استكشف الحي. المتجر على اليسار، ومقر الشركة أمامك.</b></div>
 <div id="controls"><div id="movePad"><button class="ctrl" id="moveLeft" aria-label="تحرك يسار">←</button><button class="ctrl" id="moveRight" aria-label="تحرك يمين">→</button></div><button class="ctrl" id="walk" aria-label="امش للأمام">↑</button><button id="interact" disabled>فحص</button></div>
 <div id="inventory"><div class="inv-card"><h2>حقيبة الأدلة</h2><div id="evidenceList">لم تجمع أي دليل بعد.</div><button class="close" id="closeInv">إغلاق</button></div></div>
+
+<div id="transition">
+ <div class="transition-card">
+  <div class="eyebrow">ZERO HOUR · CASE FILE 002</div>
+  <h2>انتهى التفتيش</h2>
+  <p>جُمعت الأدلة من موقع البلاغ.<br>الآن حان وقت مواجهة أصحاب الروايات الثلاث.<br>غرفة التحقيق بانتظارك.</p>
+  <button class="primary" id="enterInvestigation">دخول غرفة التحقيق</button>
+ </div>
+</div>
+
 <div id="investigation">
  <div class="inv-head"><strong>ZERO HOUR · غرفة التحقيق</strong><span id="invStep">المرحلة 02 · الاستجواب</span></div>
  <div class="office">
@@ -168,7 +186,8 @@ hold(moveLeft,'x',-1);hold(moveRight,'x',1);hold(walk,'y',-1);
 window.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='w')move.y=-1;if(e.key==='ArrowDown'||e.key==='s')move.y=1;if(e.key==='ArrowLeft'||e.key==='a')move.x=-1;if(e.key==='ArrowRight'||e.key==='d')move.x=1;if(e.key==='e'||e.key==='Enter')inspect()});
 window.addEventListener('keyup',e=>{if(['ArrowUp','ArrowDown','w','s'].includes(e.key))move.y=0;if(['ArrowLeft','ArrowRight','a','d'].includes(e.key))move.x=0});
 
-function showInvestigation(){document.getElementById('game').style.display='block';document.getElementById('investigation').style.display='block';document.getElementById('controls').style.display='none';document.getElementById('mission').style.display='none';document.getElementById('inventoryBtn').style.display='none';document.getElementById('counter').style.display='none';toast('اكتملت مهمة التفتيش · بدأ الاستجواب')}
+function showInvestigation(){document.getElementById('controls').style.display='none';document.getElementById('mission').style.display='none';document.getElementById('inventoryBtn').style.display='none';document.getElementById('counter').style.display='none';document.getElementById('transition').style.display='grid';toast('اكتملت مهمة التفتيش · انتقل إلى غرفة التحقيق')}
+document.getElementById('enterInvestigation').onclick=()=>{document.getElementById('transition').style.display='none';document.getElementById('investigation').style.display='block';toast('بدأت المرحلة الثانية · غرفة التحقيق')};
 const interrogationData=[
  [{q:'أين كنت عند الساعة 11:48؟',a:'كنت أعبر الشارع المقابل، ولم أتوقف عند المبنى.'},{q:'هل لاحظت هاتفًا في المكان؟',a:'رأيت ضوءًا قرب الرصيف، لكنني لم أقترب منه.'}],
  [{q:'متى دخلت المبنى آخر مرة؟',a:'قبل منتصف الليل بقليل. سجل الدخول يثبت وقت مروري.'},{q:'هل تعرف صاحب الهاتف؟',a:'لا أعرفه شخصيًا، لكنني رأيته قرب المدخل.'}],
