@@ -1759,19 +1759,16 @@ const questions={
 /* استجوابات الجزء الثالث: المواجهة */
 const day3Questions={
  rafed:[
-  ['هل وقّعت على إغلاق الباب خلف البئر؟','نعم. وصلني طلب قديم بإغلاقه، ووقّعت المحضر. لم أطلب من أحد تفتيش ما وراءه.','سجّل: صالح اعترف بتوقيع محضر إغلاق الممر دون تفتيشه.'],
-  ['هل كنت تعرف أن الممر ما زال مستخدمًا؟','لا. كنت أظن أن الباب أُغلق إلى الأبد.','سجّل: صالح ينفي علمه باستخدام الممر بعد إغلاقه.'],
-  ['لماذا أخفيت المحضر؟','خشيت أن يقال إنني أهملت أمرًا خطيرًا في القرية.','سجّل: صالح اعترف بأنه أخفى المحضر خوفًا على سمعته.']
+  ['هل وقّعت على إغلاق الممر خلف البئر؟','نعم، وقّعت محضر الإغلاق قبل سنوات.','سجّل: صالح أقرّ بتوقيع محضر إغلاق الممر.'],
+  ['لماذا أخفيت محضر الإغلاق؟','خشيت أن أتحمل مسؤولية ما حدث، ففضّلت ألا يعرف أحد بوجوده.','سجّل: صالح اعترف بإخفاء المحضر خوفًا على سمعته.']
  ],
  nael:[
-  ['هل زارتك هدى ليلة اختفائها؟','نعم، جاءت مضطربة. أعطيتها مهدئًا، ثم غادرت.','سجّل: نبيل أكد زيارة هدى وأقرّ بإعطائها مهدئًا.'],
-  ['لماذا حذفت صفحة السجل؟','خفت أن يُساء فهم الدواء الذي أعطيتها إياه.','سجّل: نبيل اعترف بإزالة صفحة السجل لإخفاء زيارة هدى.'],
-  ['هل كنت تعرف سالمًا؟','كان يمر بالعيادة أحيانًا، لكنه لم يخبرني بما ينوي فعله.','سجّل: نبيل أقرّ بمعرفته بسالم لكنه ينفي معرفته بخطة الاختطاف.']
+  ['هل زارتك هدى ليلة اختفائها؟','نعم، جاءت مضطربة وأعطيتها مهدئًا، ثم غادرت.','سجّل: نبيل أكد زيارة هدى وأقرّ بإعطائها مهدئًا.'],
+  ['لماذا اختفت صفحة من سجل العيادة؟','خفت أن يُساء فهم الدواء الذي أعطيتها إياه، فأخفيت الصفحة.','سجّل: نبيل اعترف بإخفاء صفحة سجل هدى.']
  ],
  salem:[
-  ['كيف عرفت بوجود الباب في الصورة القديمة؟','قلت لك، كنت أعرف المكان منذ طفولتي.','سجّل: سالم كرر أنه يعرف المكان القديم، لكنه لم يفسر معرفته بتفاصيل الباب.'],
-  ['لماذا ظهر إيصال الحبل والمصباح في ليلة اختفاء مريم؟','ربما أخطأت في التاريخ. لا أحتفظ بكل الإيصالات.','سجّل: سالم لم يقدم تفسيرًا واضحًا لإيصال ليلة الاختفاء.'],
-  ['ما الموجود تحت المخزن القديم؟','لا شيء. مجرد أساسات قديمة لا تصلح للدخول.','سجّل: سالم أنكر وجود مساحة تحت المخزن رغم تطابقها مع الخريطة القديمة.']
+  ['كيف عرفت بتفاصيل الباب في الصورة القديمة؟','كنت أعرف المكان منذ طفولتي.','سجّل: سالم أقرّ بمعرفته السابقة بالباب القديم.'],
+  ['كيف تفسّر شراء الحبل والمصباح ليلة اختفاء مريم؟','كنت أرتب المخزن، ولا أتذكر لماذا اشتريتهما في تلك الليلة.','سجّل: سالم لم يقدم تفسيرًا مقنعًا لشراء الحبل والمصباح ليلة الاختفاء.']
  ]
 };
 
@@ -1814,7 +1811,7 @@ const day2Questions={
 function renderInterview(){
  let p=people.find(x=>x.id===currentPersonId);
  if(!p){$('interviewBox').innerHTML='<p>اختر مشتبهًا به لفتح ملفه.</p>';return}
- const qs=[...(questions[currentPersonId]||[]),...(day3Questions[currentPersonId]||[])];
+ const qs=day3Questions[currentPersonId]||[];
  let box=document.createElement('div');
  let head=document.createElement('div');head.className='interview-head';
  head.innerHTML='<h3>استجواب '+p.name+'</h3><p>'+p.role+' · اختر سؤالًا، استمع إلى إجابته، ثم قرّر ما يستحق التسجيل في دفتر المحقق.</p>';
@@ -1873,7 +1870,7 @@ function dayIsSolved(index){
   const found=allIds.filter(id=>S.clues.includes(id)).length;
   return found>=6&&caseQuestions.every(q=>S.solved.includes(q.id));
  }
- if(index===2)return people.every(p=>S.interviewed.some(key=>key.startsWith('part3_'+p.id+'_')||key.startsWith('suspectfile_'+p.id+'_')));
+ if(index===2)return people.every(p=>[0,1].every(n=>S.interviewed.includes('part3_'+p.id+'_'+n)));
  if(index===3)return !!S.suspicions[3]&&String(S.suspicions.reason3||'').trim().length>=8;
  return false;
 }
@@ -1887,7 +1884,7 @@ function dayRequirements(){
   return{missingClues,missingPuzzles,missingInterviews:[],hasChoice:true,hasReason:true,complete:!missingClues.length&&!missingPuzzles.length};
  }
  if(dayNow===2){
-  const missingInterviews=people.filter(p=>!S.interviewed.some(key=>key.startsWith('part3_'+p.id+'_')||key.startsWith('suspectfile_'+p.id+'_'))).map(p=>p.name);
+  const missingInterviews=people.filter(p=>![0,1].every(n=>S.interviewed.includes('part3_'+p.id+'_'+n))).map(p=>p.name+' (أكمل السؤالين)');
   return{missingClues:[],missingPuzzles:[],missingInterviews,hasChoice:true,hasReason:true,complete:!missingInterviews.length};
  }
  const hasChoice=!!S.suspicions[3],hasReason=String(S.suspicions.reason3||'').trim().length>=8,hasBook=!!S.caseBookOpened;
