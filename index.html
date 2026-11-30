@@ -2278,12 +2278,11 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   document.body.classList.add('suspect-file-open');
   let page=0,activeAnswer=null;
   const qs=day3Questions[id]||[];
-  box.innerHTML='<div class="suspect-dossier"><div class="suspect-dossier-top"><span>ROOM 00 · SUSPECT DOSSIER</span><b>'+esc(person.name)+' / ملف التحقيق</b></div><div class="suspect-page" data-page="0"><div class="suspect-profile-grid"><div class="suspect-profile-photo" style="background-image:linear-gradient(#0002,#0005),url(&quot;'+esc(person.photo)+'&quot;)"></div><div class="suspect-profile-copy"><small>الصفحة 01 · بيانات المشتبه به</small><h2>'+esc(person.name)+' · '+esc(person.role)+'</h2><p>'+esc(person.desc)+'</p><p class="suspect-file-note">اقرأ الملف، ثم انتقل إلى غرفة الاستجواب.</p><button type="button" class="gold" data-goto="1">فتح صفحة الاستجواب ←</button></div></div></div><div class="suspect-page" data-page="1" hidden><div class="suspect-page-heading"><small>الصفحة 02 · المواجهة</small><h3>اختر سؤالًا وراقب الإجابة</h3></div><div class="suspect-question-grid"></div><div class="suspect-answer-panel" aria-live="polite">اختر أحد الأسئلة لعرض إجابة المشتبه به هنا.</div></div><div class="suspect-page" data-page="2" hidden><div class="suspect-page-heading"><small>الصفحة 03 · محضر الاستجواب</small><h3>الإفادات التي سجلتها</h3></div><div class="suspect-record-grid"></div></div><div class="suspect-page-footer"><button type="button" class="soft" data-prev>→ السابقة</button><span class="suspect-page-count">1 / 3</span><button type="button" class="gold" data-next>التالية ←</button></div><div class="suspect-file-bottom"><button type="button" class="soft" data-close>إغلاق الملف والعودة للقائمة</button><button type="button" class="gold" data-next-person>إغلاق والانتقال للمشتبه التالي ←</button></div></div>';
+  box.innerHTML='<div class="suspect-dossier"><div class="suspect-dossier-top"><span>ROOM 00 · SUSPECT DOSSIER</span><b>'+esc(person.name)+' / ملف التحقيق</b></div><div class="suspect-page" data-page="0"><div class="suspect-profile-grid"><div class="suspect-profile-photo" style="background-image:linear-gradient(#0002,#0005),url(&quot;'+esc(person.photo)+'&quot;)"></div><div class="suspect-profile-copy"><small>الملف الشخصي</small><h2>'+esc(person.name)+' · '+esc(person.role)+'</h2><p>'+esc(person.desc)+'</p><p class="suspect-file-note">اقرأ الملف، ثم ابدأ الاستجواب.</p><button type="button" class="gold" data-goto="1">ابدأ الاستجواب ←</button></div></div></div><div class="suspect-page" data-page="1" hidden><div class="suspect-page-heading"><small>غرفة الاستجواب</small><h3>اختر سؤالًا وراقب الإجابة</h3></div><div class="suspect-question-grid"></div><div class="suspect-answer-panel" aria-live="polite">اختر أحد السؤالين لعرض إجابة المشتبه به.</div></div><div class="suspect-page-footer"><button type="button" class="soft" data-prev>→ السابقة</button><span class="suspect-page-count">1 / 2</span><button type="button" class="gold" data-next>الاستجواب ←</button></div><div class="suspect-file-bottom"><button type="button" class="soft" data-close>إغلاق الملف والعودة للقائمة</button><button type="button" class="gold" data-next-person>إغلاق والانتقال للمشتبه التالي ←</button></div></div>';
   const dossier=box.querySelector('.suspect-dossier');
   const pageEls=[...dossier.querySelectorAll('.suspect-page')];
   const questionGrid=dossier.querySelector('.suspect-question-grid');
   const answerPanel=dossier.querySelector('.suspect-answer-panel');
-  const recordGrid=dossier.querySelector('.suspect-record-grid');
   qs.forEach((q,i)=>{
    const b=document.createElement('button');b.type='button';b.className='suspect-question';b.textContent=(i+1)+'. '+q[0];
    b.addEventListener('click',()=>{
@@ -2295,7 +2294,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
     const saveBtn=document.createElement('button');saveBtn.type='button';saveBtn.className='soft';
     const key='part3_'+id+'_'+i;
     const already=Array.isArray(S.interviewed)&&S.interviewed.includes(key);
-    saveBtn.textContent=already?'الإفادة محفوظة ✓':'حفظ الإفادة في المحضر';
+    saveBtn.textContent=already?'حُفظت في ملف القضية ✓':'حفظ الإجابة في ملف القضية';
     saveBtn.disabled=already;
     saveBtn.addEventListener('click',()=>{
      if(!Array.isArray(S.interviewed))S.interviewed=[];
@@ -2305,26 +2304,19 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
       S.notes.push({title:'إفادة '+person.name,description:q[2]+' الإجابة: '+q[1],day:dayNow});
       save();renderNotes();
      }
-     saveBtn.textContent='تم حفظ الإفادة ✓';saveBtn.disabled=true;drawRecords();
+     saveBtn.textContent='تم حفظ الإجابة في ملف القضية ✓';saveBtn.disabled=true;
     });
     answerPanel.append(h,p,saveBtn);
    });
    questionGrid.appendChild(b);
   });
-  function drawRecords(){
-   recordGrid.innerHTML='';
-   const records=(S.notes||[]).filter(n=>n.title==='إفادة '+person.name);
-   if(!records.length){recordGrid.innerHTML='<p class="suspect-empty">لم تسجل أي إفادة بعد. ارجع لصفحة الاستجواب واحفظ الإجابات المهمة.</p>';return}
-   records.forEach(n=>{const card=document.createElement('article');card.className='suspect-record';const h=document.createElement('b');h.textContent=n.title;const p=document.createElement('p');p.textContent=n.description;card.append(h,p);recordGrid.appendChild(card)});
-  }
   function go(n){
-   page=Math.max(0,Math.min(2,n));
+   page=Math.max(0,Math.min(1,n));
    pageEls.forEach((el,i)=>el.hidden=i!==page);
-   dossier.querySelector('.suspect-page-count').textContent=(page+1)+' / 3';
+   dossier.querySelector('.suspect-page-count').textContent=(page+1)+' / 2';
    dossier.querySelector('[data-prev]').disabled=page===0;
-   dossier.querySelector('[data-next]').hidden=page===2;
-   dossier.querySelector('[data-next]').textContent=page===0?'الاستجواب ←':'محضر الإفادات ←';
-   if(page===2)drawRecords();
+   dossier.querySelector('[data-next]').hidden=page===1;
+   dossier.querySelector('[data-next]').textContent='الاستجواب ←';
   }
   dossier.querySelector('[data-goto="1"]').addEventListener('click',()=>go(1));
   dossier.querySelector('[data-prev]').addEventListener('click',()=>go(page-1));
