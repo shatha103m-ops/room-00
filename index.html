@@ -2213,7 +2213,7 @@ document.body.appendChild(r00Curtain);
   byId('r00Extra').innerHTML=scene.stamp?'<div class="stamp">CASE CLOSED · 001</div>':'';
   byId('r00Progress').style.width=((index+1)/scenes.length*100)+'%';
   byId('r00Next').disabled=!!(scene.rescue||scene.secret||scene.prelude);
-  byId('r00Next').textContent=['افتح الملف ←','اكشف الخيط الأول ←','حان وقت كشف الأسماء ←','افتح ملف سالم ←','افتح ملف نبيل ←','افتح ملف صالح ←','تابع بعد فتح الباب ←','اكشف الحقيقة الأخيرة ←'][index]||'اختم القضية نهائيًا';
+  byId('r00Next').textContent=['افتح الملف ←','حان وقت كشف الأسماء ←','افتح ملف سالم ←','افتح ملف نبيل ←','افتح ملف صالح ←','تابع بعد فتح الباب ←','اكشف الحقيقة الأخيرة ←','اختم القضية نهائيًا'][index]||'اختم القضية نهائيًا';
   byId('r00Close').style.display=index===0?'':'none';
  }
  function close(){
