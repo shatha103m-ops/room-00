@@ -2295,7 +2295,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   modal.classList.add('active','suspect-file-modal');
   document.body.classList.add('suspect-file-open');
   let page=0,activeAnswer=null;
-  const qs=[...(questions[id]||[]),...(day3Questions[id]||[])];
+  const qs=day3Questions[id]||[];
   box.innerHTML='<div class="suspect-dossier"><div class="suspect-dossier-top"><span>ROOM 00 · SUSPECT DOSSIER</span><b>'+esc(person.name)+' / ملف التحقيق</b></div><div class="suspect-page" data-page="0"><div class="suspect-profile-grid"><div class="suspect-profile-photo" style="background-image:linear-gradient(#0002,#0005),url(&quot;'+esc(person.photo)+'&quot;)"></div><div class="suspect-profile-copy"><small>الصفحة 01 · بيانات المشتبه به</small><h2>'+esc(person.name)+' · '+esc(person.role)+'</h2><p>'+esc(person.desc)+'</p><p class="suspect-file-note">اقرأ الملف، ثم انتقل إلى غرفة الاستجواب.</p><button type="button" class="gold" data-goto="1">فتح صفحة الاستجواب ←</button></div></div></div><div class="suspect-page" data-page="1" hidden><div class="suspect-page-heading"><small>الصفحة 02 · المواجهة</small><h3>اختر سؤالًا وراقب الإجابة</h3></div><div class="suspect-question-grid"></div><div class="suspect-answer-panel" aria-live="polite">اختر أحد الأسئلة لعرض إجابة المشتبه به هنا.</div></div><div class="suspect-page" data-page="2" hidden><div class="suspect-page-heading"><small>الصفحة 03 · محضر الاستجواب</small><h3>الإفادات التي سجلتها</h3></div><div class="suspect-record-grid"></div></div><div class="suspect-page-footer"><button type="button" class="soft" data-prev>→ السابقة</button><span class="suspect-page-count">1 / 3</span><button type="button" class="gold" data-next>التالية ←</button></div><div class="suspect-file-bottom"><button type="button" class="soft" data-close>إغلاق الملف والعودة للقائمة</button><button type="button" class="gold" data-next-person>إغلاق والانتقال للمشتبه التالي ←</button></div></div>';
   const dossier=box.querySelector('.suspect-dossier');
   const pageEls=[...dossier.querySelectorAll('.suspect-page')];
@@ -2311,7 +2311,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
     const h=document.createElement('b');h.textContent='إجابة '+person.name;
     const p=document.createElement('p');p.textContent='«'+q[1]+'»';
     const saveBtn=document.createElement('button');saveBtn.type='button';saveBtn.className='soft';
-    const key='suspectfile_'+id+'_'+i;
+    const key='part3_'+id+'_'+i;
     const already=Array.isArray(S.interviewed)&&S.interviewed.includes(key);
     saveBtn.textContent=already?'الإفادة محفوظة ✓':'حفظ الإفادة في المحضر';
     saveBtn.disabled=already;
