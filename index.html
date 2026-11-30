@@ -1756,8 +1756,8 @@ const caseQuestions=[
   const end=byId('dayEnd');
   end.style.display='block';
   byId('endTitle').textContent=window.r00InvestigationFailed?'انكشفت ملابسات القضية':'تم إغلاق محضر القضية رقم 001';
-  byId('endText').textContent='عادت مريم وهدى وليلى إلى الأمان. كُشف سالم صاحب الخطة، وانفضح تستر نبيل، وظهرت حقيقة الممر الذي أخفاه صالح. لم تعد الأسطورة قادرة على إخافة القرية؛ فقد صار لكل أثر تفسير ولكل جريمة مسؤول.';
-  byId('unlockText').textContent='محضر القضية رقم 001 · قرية الأون — تم إنقاذ المفقودات، وكشف الجناة، وإغلاق الملف نهائيًا.';
+  byId('endText').textContent='عادت مريم وهدى وليلى إلى الأمان. كُشف سالم، وانفضح تستر نبيل، وظهرت حقيقة الممر الذي أخفاه صالح.';
+  byId('unlockText').textContent='محضر القضية 001 · تم إنقاذ النساء الثلاث.';
   const old=byId('caseTeaser');if(old)old.remove();
   const teaser=document.createElement('div');teaser.id='caseTeaser';
   teaser.style.cssText='margin-top:26px;padding:22px 18px;border:1px solid #c69a58;border-radius:12px;background:linear-gradient(145deg,#21182c,#382640);text-align:center;box-shadow:0 12px 35px #120b1c66;overflow:hidden';
@@ -1979,11 +1979,11 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   const modal=$('suspectProfile'),box=$('profileBox');if(!modal||!box)return;
   modal.classList.add('active','suspect-file-modal');document.body.classList.add('suspect-file-open');
   const all=questions[id]||[],follow=day3Questions[id]||[];
-  const qs=id==='rafed'?[follow[0]]:id==='nael'?[follow[1]]:[follow[1]];
-  box.innerHTML='<div class="suspect-dossier"><div class="suspect-dossier-top"><span>ROOM 00 · ملف الاستجواب</span><b>'+esc(person.name)+' · '+esc(person.role)+'</b></div><div class="suspect-profile-grid"><div class="suspect-profile-photo" style="background-image:linear-gradient(#0002,#0005),url(&quot;'+esc(person.photo)+'&quot;)"></div><div class="suspect-profile-copy"><small>ملف المشتبه به</small><h2>'+esc(person.name)+'</h2><p>'+esc(person.desc)+'</p><p class="suspect-file-note">سؤال واحد مهم، دون صفحات أو تنقلات إضافية.</p></div></div><div class="suspect-page-heading"><small>المواجهة · سؤال واحد</small><h3>اختر سؤالًا</h3></div><div class="suspect-question-grid"></div><div class="suspect-answer-panel" aria-live="polite">اضغط على السؤال لسماع الإجابة.</div><div class="suspect-progress"></div><div class="suspect-file-bottom"><button type="button" class="soft" data-close>إغلاق الملف والعودة للمشتبه بهم</button></div></div>';
+  const qs=id==='rafed'?[all[1],follow[0]]:id==='nael'?[all[0],follow[1]]:[all[1],follow[0]];
+  box.innerHTML='<div class="suspect-dossier"><div class="suspect-dossier-top"><span>ROOM 00 · ملف الاستجواب</span><b>'+esc(person.name)+' · '+esc(person.role)+'</b></div><div class="suspect-profile-grid"><div class="suspect-profile-photo" style="background-image:linear-gradient(#0002,#0005),url(&quot;'+esc(person.photo)+'&quot;)"></div><div class="suspect-profile-copy"><small>ملف المشتبه به</small><h2>'+esc(person.name)+'</h2><p>'+esc(person.desc)+'</p><p class="suspect-file-note">سؤالان مهمان فقط، دون صفحات أو تنقلات إضافية.</p></div></div><div class="suspect-page-heading"><small>المواجهة · سؤالان</small><h3>اختر سؤالًا</h3></div><div class="suspect-question-grid"></div><div class="suspect-answer-panel" aria-live="polite">اضغط على أحد السؤالين لسماع الإجابة.</div><div class="suspect-progress"></div><div class="suspect-file-bottom"><button type="button" class="soft" data-close>إغلاق الملف والعودة للمشتبه بهم</button></div></div>';
   const dossier=box.querySelector('.suspect-dossier'),grid=dossier.querySelector('.suspect-question-grid'),answer=dossier.querySelector('.suspect-answer-panel'),progress=dossier.querySelector('.suspect-progress');
   qs.forEach((q,i)=>{
-   if(!q)return;const key='suspectfile_'+id+'_0';
+   if(!q)return;const key='suspectfile_'+id+'_'+i;
    const b=document.createElement('button');b.type='button';b.className='suspect-question';b.textContent=(i+1)+'. '+q[0];
    b.addEventListener('click',()=>{
     grid.querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b));answer.innerHTML='';
@@ -1996,7 +1996,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
     progress.textContent='تم تسجيل الإفادة ✓';
    });grid.appendChild(b);
   });
-  progress.textContent='حُفظت إفادتك في الملف';
+  progress.textContent='حُفظ '+S.interviewed.filter(x=>x.startsWith('suspectfile_'+id+'_')).length+' من 2';
   dossier.querySelector('[data-close]').addEventListener('click',()=>{modal.classList.remove('active','suspect-file-modal');document.body.classList.remove('suspect-file-open');box.innerHTML='';renderPeople();showSec('suspects');});
  };
 })();
