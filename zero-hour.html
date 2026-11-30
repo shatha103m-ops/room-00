@@ -25,14 +25,14 @@
 #toast.show{opacity:1}
 #mission{position:absolute;z-index:2;bottom:16px;right:14px;max-width:min(330px,65%);background:#08111ce8;border:1px solid #34485c;border-radius:12px;padding:11px 14px}
 #mission small{color:#9ba8b7;font-size:10px;letter-spacing:2px}#mission b{display:block;color:#f0d49e;margin-top:4px;font-size:13px}
-#controls{position:absolute;z-index:4;bottom:max(14px,env(safe-area-inset-bottom));left:14px;right:14px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
-#movePad{display:flex;gap:10px;align-items:center;pointer-events:auto}
-.ctrl{pointer-events:auto;width:64px;height:64px;border-radius:18px;border:1px solid #e4c995;background:#111d2bed;color:#f3d9a7;font-size:28px;font-weight:800;box-shadow:0 6px 20px #0009;touch-action:none;user-select:none}
-#walk{pointer-events:auto;width:76px;height:76px;border-radius:50%;font-size:30px;background:linear-gradient(145deg,#d8b779,#987548);color:#10151b}
-#interact{width:66px;height:66px;border-radius:50%;border:1px solid #f0d49e;background:#182638ed;color:#f4d9a7;font-size:11px;font-weight:800;box-shadow:0 6px 20px #0008;pointer-events:auto}
+#controls{position:absolute;z-index:4;bottom:max(14px,env(safe-area-inset-bottom));left:16px;right:16px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
+#joystick{width:clamp(112px,30vw,142px);height:clamp(112px,30vw,142px);border-radius:50%;border:2px solid #d8bd8c;background:radial-gradient(circle at 35% 28%,#354657ee,#101b29f2 72%);box-shadow:inset 0 0 22px #0009,0 8px 24px #0009;position:relative;pointer-events:auto;touch-action:none;user-select:none;display:grid;place-items:center}
+#joystick:before{content:"";position:absolute;inset:13px;border:1px dashed #b89b6b77;border-radius:50%;pointer-events:none}
+#stick{width:48%;height:48%;border-radius:50%;border:2px solid #f0d49e;background:linear-gradient(145deg,#e2c58e,#987548);box-shadow:0 5px 15px #000b,inset 0 2px 4px #fff6;transform:translate(0,0);pointer-events:none}
+#interact{width:66px;height:66px;border-radius:50%;border:1px solid #f0d49e;background:linear-gradient(145deg,#26394b,#111c29);color:#f4d9a7;font-size:11px;font-weight:800;box-shadow:0 6px 20px #0008;pointer-events:auto}
 #interact:disabled{opacity:.45}
-@media(max-width:420px){.hud{gap:6px;left:8px;right:8px}.hudbox{padding:8px 9px}.hudbox:first-child{flex:1}#counter{min-width:82px;max-width:96px}#mission{max-width:54%;right:8px;bottom:8px;padding:8px 10px}#mission b{font-size:11px;line-height:1.45}#controls{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom))}}
-@media(orientation:landscape) and (max-height:520px){#controls{bottom:8px;left:10px;right:10px}#movePad{gap:7px}.ctrl{width:52px;height:52px}#walk{width:60px;height:60px}#interact{width:54px;height:54px}#mission{bottom:8px;right:10px}#inventoryBtn{top:68px}}
+@media(max-width:420px){.hud{gap:6px;left:8px;right:8px}.hudbox{padding:8px 9px}.hudbox:first-child{flex:1}#counter{min-width:82px;max-width:96px}#mission{max-width:54%;right:8px;bottom:8px;padding:8px 10px}#mission b{font-size:11px;line-height:1.45}#controls{left:10px;right:10px;bottom:max(8px,env(safe-area-inset-bottom))}#joystick{width:112px;height:112px}#interact{width:58px;height:58px}}
+@media(orientation:landscape) and (max-height:520px){#controls{bottom:8px;left:10px;right:10px}#joystick{width:92px;height:92px}#interact{width:54px;height:54px}#mission{bottom:8px;right:10px}#inventoryBtn{top:68px}}
 #inventoryBtn{position:absolute;z-index:4;left:16px;top:84px;border:1px solid #53677c;border-radius:9px;background:#101a27e8;color:#e9d4ac;padding:9px 12px;font-size:12px}
 #inventory{position:absolute;z-index:8;inset:0;background:#050a10d9;display:none;place-items:center;padding:20px}
 .inv-card{width:min(440px,100%);max-height:80%;overflow:auto;background:#111c29;border:1px solid #8f784f;border-radius:16px;padding:20px}
@@ -102,7 +102,7 @@
 <div class="hud"><div class="hudbox"><b>ZERO HOUR</b><span>حيّ المدينة · 11:48 مساءً</span></div><div class="hudbox" id="counter"><b>ملف الأدلة</b><span id="count">0 / 3</span></div></div>
 <button id="inventoryBtn">حقيبة الأدلة</button><div id="toast" role="status"></div>
 <div id="mission"><small>المهمة الحالية · 01</small><b id="missionText">استكشف الحي. المتجر على اليسار، ومقر الشركة أمامك.</b></div>
-<div id="controls"><div id="movePad"><button class="ctrl" id="moveLeft" aria-label="تحرك يسار">←</button><button class="ctrl" id="moveRight" aria-label="تحرك يمين">→</button></div><button class="ctrl" id="walk" aria-label="امش للأمام">↑</button><button id="interact" disabled>فحص</button></div>
+<div id="controls"><div id="joystick" role="application" aria-label="عصا تحكم دائرية: اسحب باتجاه الحركة"><span id="stick"></span></div><button id="interact" disabled>فحص</button></div>
 <div id="inventory"><div class="inv-card"><h2>حقيبة الأدلة</h2><div id="evidenceList">لم تجمع أي دليل بعد.</div><button class="close" id="closeInv">إغلاق</button></div></div>
 
 <div id="transition">
@@ -140,7 +140,7 @@
 const PASS='333',lock=document.getElementById('lock'),game=document.getElementById('game'),code=document.getElementById('code'),error=document.getElementById('error');
 function enter(){if(code.value===PASS){lock.style.display='none';game.style.display='block';resize();draw()}else{error.textContent='الرمز غير صحيح. حاولي مرة أخرى.';code.value=''}}
 document.getElementById('unlock').onclick=enter;code.addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
-const canvas=document.getElementById('world'),ctx=canvas.getContext('2d'),interact=document.getElementById('interact'),moveLeft=document.getElementById('moveLeft'),moveRight=document.getElementById('moveRight'),walk=document.getElementById('walk');
+const canvas=document.getElementById('world'),ctx=canvas.getContext('2d'),interact=document.getElementById('interact'),joystick=document.getElementById('joystick'),stick=document.getElementById('stick');
 let W=0,H=0,dpr=1,player={x:0,y:0},cam={x:0,y:0},move={x:0,y:0},active=false,started=false,found=new Set(),toastTimer;
 const clues=[
  {id:'phone',x:360,y:280,name:'هاتف محمول مكسور',desc:'هاتف متوقف عند 11:48. آخر إشارة صادرة منه كانت من هذا الحي.',label:'دليل 01 · الهاتف'},
@@ -199,8 +199,9 @@ interact.onclick=inspect;
 function renderEvidence(){const list=document.getElementById('evidenceList');const items=clues.filter(c=>found.has(c.id));list.innerHTML=items.length?items.map(c=>'<div class="evidence"><b>'+c.label+' — '+c.name+'</b><small>'+c.desc+'</small></div>').join(''):'لم تجمع أي دليل بعد.'}
 document.getElementById('inventoryBtn').onclick=()=>{document.getElementById('inventory').style.display='grid';renderEvidence()};document.getElementById('closeInv').onclick=()=>document.getElementById('inventory').style.display='none';
 document.getElementById('start').onclick=()=>{document.getElementById('intro').style.display='none';started=true;toast('المهمة 01 بدأت · ابحث عن أول أثر')};
-function hold(button,axis,value){const down=e=>{e.preventDefault();button.setPointerCapture?.(e.pointerId);move[axis]=value},up=e=>{e.preventDefault();move[axis]=0};button.addEventListener('pointerdown',down);button.addEventListener('pointerup',up);button.addEventListener('pointercancel',up);button.addEventListener('lostpointercapture',up)}
-hold(moveLeft,'x',-1);hold(moveRight,'x',1);hold(walk,'y',-1);
+let joyPointer=null;function joystickMove(e){const r=joystick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,max=r.width*.29,len=Math.hypot(dx,dy),scale=len>max?max/len:1,px=dx*scale,py=dy*scale;stick.style.transform='translate('+px+'px,'+py+'px)';move.x=Math.max(-1,Math.min(1,px/max));move.y=Math.max(-1,Math.min(1,py/max));if(Math.abs(move.x)<.12)move.x=0;if(Math.abs(move.y)<.12)move.y=0}
+function resetJoystick(){joyPointer=null;move.x=0;move.y=0;stick.style.transform='translate(0,0)'}
+joystick.addEventListener('pointerdown',e=>{e.preventDefault();joyPointer=e.pointerId;joystick.setPointerCapture(e.pointerId);joystickMove(e)});joystick.addEventListener('pointermove',e=>{if(e.pointerId===joyPointer){e.preventDefault();joystickMove(e)}});joystick.addEventListener('pointerup',e=>{if(e.pointerId===joyPointer)resetJoystick()});joystick.addEventListener('pointercancel',resetJoystick);joystick.addEventListener('lostpointercapture',resetJoystick);
 window.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='w')move.y=-1;if(e.key==='ArrowDown'||e.key==='s')move.y=1;if(e.key==='ArrowLeft'||e.key==='a')move.x=-1;if(e.key==='ArrowRight'||e.key==='d')move.x=1;if(e.key==='e'||e.key==='Enter')inspect()});
 window.addEventListener('keyup',e=>{if(['ArrowUp','ArrowDown','w','s'].includes(e.key))move.y=0;if(['ArrowLeft','ArrowRight','a','d'].includes(e.key))move.x=0});
 
