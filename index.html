@@ -668,6 +668,7 @@ body.suspect-file-open{overflow:hidden!important}
 
 
 /* Final mobile refinements: compact suspect pages and clear rescue/ending sequence. */
+#cases .suspect-dossier[data-suspect="salem"] .suspect-profile-photo{background-size:135% auto!important;background-position:center 24%!important;}
 #cases #suspectProfile.suspect-file-modal.active{inset:52px 6px 6px!important;padding:7px!important;border-radius:12px!important}
 #cases #suspectProfile.suspect-file-modal.active:before{font-size:9px;padding:0 0 6px;margin-bottom:6px}
 #cases .suspect-dossier{gap:6px;min-height:0}
@@ -2285,6 +2286,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   const qs=day3Questions[id]||[];
   box.innerHTML='<div class="suspect-dossier"><div class="suspect-dossier-top"><span>ROOM 00 · SUSPECT DOSSIER</span><b>'+esc(person.name)+' / ملف التحقيق</b></div><div class="suspect-page" data-page="0"><div class="suspect-profile-grid"><div class="suspect-profile-photo" style="background-image:linear-gradient(#0002,#0005),url(&quot;'+esc(person.photo)+'&quot;)"></div><div class="suspect-profile-copy"><small>الملف الشخصي</small><h2>'+esc(person.name)+' · '+esc(person.role)+'</h2><p>'+esc(person.desc)+'</p><p class="suspect-file-note">اقرأ الملف، ثم ابدأ الاستجواب.</p><button type="button" class="gold" data-goto="1">ابدأ الاستجواب ←</button></div></div></div><div class="suspect-page" data-page="1" hidden><div class="suspect-page-heading"><small>غرفة الاستجواب</small><h3>اختر سؤالًا وراقب الإجابة</h3></div><div class="suspect-question-grid"></div><div class="suspect-answer-panel" aria-live="polite">اختر أحد السؤالين لعرض إجابة المشتبه به.</div></div><div class="suspect-page-footer"><button type="button" class="soft" data-prev>→ السابقة</button><span class="suspect-page-count">1 / 2</span><button type="button" class="gold" data-next>الاستجواب ←</button></div><div class="suspect-file-bottom"><button type="button" class="soft" data-close>إغلاق الملف والعودة للقائمة</button><button type="button" class="gold" data-next-person>إغلاق والانتقال للمشتبه التالي ←</button></div></div>';
   const dossier=box.querySelector('.suspect-dossier');
+  dossier.dataset.suspect=id;
   dossier.querySelector('[data-next-person]')?.setAttribute('hidden','');
   const pageEls=[...dossier.querySelectorAll('.suspect-page')];
   const questionGrid=dossier.querySelector('.suspect-question-grid');
