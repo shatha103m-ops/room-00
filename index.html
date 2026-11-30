@@ -1244,6 +1244,31 @@ body.suspect-file-open{overflow:hidden!important}
  #cases .suspect-dossier[data-suspect="salem"] .suspect-answer-panel{min-height:145px!important;padding:16px!important;font-size:14px!important;line-height:2!important}
 }
 
+/* SALEM FIX — keep hidden interview pages hidden; prevent the dossier from collapsing */
+#cases #suspectProfile.suspect-file-modal.active #profileBox .suspect-dossier[data-suspect="salem"] .suspect-page[hidden]{
+ display:none!important;
+}
+#cases #suspectProfile.suspect-file-modal.active #profileBox .suspect-dossier[data-suspect="salem"] .suspect-page:not([hidden]){
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ box-sizing:border-box!important;
+}
+#cases #suspectProfile.suspect-file-modal.active #profileBox .suspect-dossier[data-suspect="salem"]{
+ display:flex!important;
+ flex-direction:column!important;
+ width:100%!important;
+ min-width:0!important;
+ min-height:0!important;
+ box-sizing:border-box!important;
+}
+#cases #suspectProfile.suspect-file-modal.active #profileBox .suspect-dossier[data-suspect="salem"] .suspect-answer-panel{
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ box-sizing:border-box!important;
+}
+
 </style>
 </head>
 <body>
