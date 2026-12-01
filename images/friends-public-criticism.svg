@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+<title id="title">موقف محرج بين الأصدقاء</title>
+<desc id="desc">ثلاثة أصدقاء حول طاولة في مقهى؛ أحدهم ينتقد صديقه أمام الآخرين، بينما يبدو عليه الإحراج وصديق ثالث يراقب الموقف.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eee5f1"/><stop offset="1" stop-color="#d9c8df"/></linearGradient>
+ <linearGradient id="window" x2="0" y2="1"><stop stop-color="#d9e7e2"/><stop offset="1" stop-color="#f8eee3"/></linearGradient>
+ <linearGradient id="table" x2="0" y2="1"><stop stop-color="#9b786e"/><stop offset="1" stop-color="#654e50"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="15"/></filter>
+ </defs>
+ <rect width="1200" height="700" fill="url(#bg)"/>
+ <rect x="65" y="55" width="1070" height="365" rx="28" fill="#f7f0f3"/>
+ <rect x="95" y="82" width="1010" height="300" rx="18" fill="url(#window)"/>
+ <path d="M430 82v300M770 82v300" stroke="#fff" stroke-width="15" opacity=".8"/>
+ <path d="M95 300q150-85 335-10t340-8q180-80 335 8v92H95z" fill="#b9c9bb" opacity=".45"/>
+ <circle cx="170" cy="150" r="45" fill="#fff" opacity=".28"/><circle cx="1000" cy="135" r="55" fill="#fff" opacity=".25"/>
+ <ellipse cx="600" cy="560" rx="460" ry="65" fill="#55424e" opacity=".18" filter="url(#shadow)"/>
+ <!-- left friend, speaking sharply -->
+ <path d="M120 520q20-170 160-190 130 15 155 190v85H120z" fill="#76548b"/>
+ <path d="M220 365q-30 45-18 112l42 52 56-54q10-69-22-112z" fill="#c58f72"/>
+ <ellipse cx="268" cy="282" rx="78" ry="91" fill="#bd876d"/>
+ <path d="M190 275q-5-95 84-105 85 10 77 99-35-42-91-38-35 2-70 44" fill="#302a32"/>
+ <path d="M225 275l30-4M282 270l30 5" stroke="#352b31" stroke-width="8" stroke-linecap="round"/>
+ <path d="M255 317q25 10 48-4" fill="none" stroke="#744b4c" stroke-width="6" stroke-linecap="round"/>
+ <path d="M370 405q85-28 135 10" fill="none" stroke="#bd876d" stroke-width="28" stroke-linecap="round"/>
+ <path d="M492 414l40-34" stroke="#bd876d" stroke-width="20" stroke-linecap="round"/>
+ <!-- center friend, uncomfortable -->
+ <path d="M410 540q20-175 190-180 160 18 185 180v65H410z" fill="#b58cbd"/>
+ <path d="M530 372q-15 60 28 112l65 20 62-48q15-55-15-92z" fill="#d5a184"/>
+ <ellipse cx="600" cy="286" rx="82" ry="96" fill="#d6a487"/>
+ <path d="M518 285q-10-103 82-118 89 8 84 112-38-48-86-46-48 1-80 52" fill="#40323a"/>
+ <path d="M557 283l27 6M615 288l27-5" stroke="#47353a" stroke-width="7" stroke-linecap="round"/>
+ <path d="M578 334q24-14 47 0" fill="none" stroke="#875c5b" stroke-width="6" stroke-linecap="round"/>
+ <path d="M555 360q45 25 90 0" fill="none" stroke="#f3d5c7" stroke-width="8" opacity=".8"/>
+ <path d="M470 437q-48 15-58 55" fill="none" stroke="#d6a487" stroke-width="22" stroke-linecap="round"/>
+ <path d="M730 438q50 17 65 55" fill="none" stroke="#d6a487" stroke-width="22" stroke-linecap="round"/>
+ <!-- right friend, watching -->
+ <path d="M820 525q15-160 145-178 125 18 145 178v80H820z" fill="#7c9b91"/>
+ <path d="M910 365q-20 55 12 112l50 45 58-49q18-65-12-112z" fill="#a96f59"/>
+ <ellipse cx="962" cy="287" rx="76" ry="91" fill="#b77e65"/>
+ <path d="M887 275q-5-93 77-105 85 9 78 103-28-36-72-40-45 0-83 42" fill="#29262c"/>
+ <path d="M925 280l25 0M974 280l25 0" stroke="#30282e" stroke-width="7" stroke-linecap="round"/>
+ <path d="M945 323q20 9 39 0" fill="none" stroke="#744b4c" stroke-width="5" stroke-linecap="round"/>
+ <!-- table -->
+ <path d="M110 505q490-95 980 0l-65 88q-420 65-850 0z" fill="url(#table)"/>
+ <path d="M180 530q420-70 840 0" fill="none" stroke="#c49b8b" stroke-width="5" opacity=".55"/>
+ <ellipse cx="320" cy="500" rx="52" ry="15" fill="#f4eee9"/><path d="M278 496q0-50 42-50t42 50" fill="#e8d8cb" stroke="#9e7d79" stroke-width="5"/>
+ <ellipse cx="860" cy="495" rx="54" ry="16" fill="#f4eee9"/><path d="M818 492q0-49 42-49t42 49" fill="#eee2d7" stroke="#9e7d79" stroke-width="5"/>
+ <rect x="552" y="470" width="96" height="9" rx="4" fill="#d9c7b5" opacity=".8"/>
+ <path d="M600 479v28" stroke="#d9c7b5" stroke-width="7"/>
+ <!-- speech gesture marks -->
+ <path d="M400 240q30-28 60 0M420 218q25-22 50 0" fill="none" stroke="#9b6d83" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+ <path d="M730 255q25-20 50 0" fill="none" stroke="#9b6d83" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+ <rect x="80" y="625" width="1040" height="2" fill="#b69dbd" opacity=".5"/>
+</svg>
