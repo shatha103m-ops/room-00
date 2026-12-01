@@ -3099,7 +3099,10 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  const library=document.getElementById('r00ArticleLibrary');
  const article=document.getElementById('r00ArticleOne');
  document.getElementById('r00OpenArticle')?.addEventListener('click',()=>{
-  library.hidden=true;article.hidden=false;article.scrollIntoView({behavior:'smooth',block:'start'});
+  library.hidden=true;article.hidden=false;
+  const title=article.querySelector('.r00-story-title-moving');
+  if(title){title.style.animation='none';void title.offsetWidth;title.style.animation='';}
+  article.scrollIntoView({behavior:'smooth',block:'start'});
  });
  document.getElementById('r00BackToArticles')?.addEventListener('click',()=>{
   article.hidden=true;library.hidden=false;library.scrollIntoView({behavior:'smooth',block:'start'});
