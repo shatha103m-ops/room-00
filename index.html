@@ -2964,25 +2964,26 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   return result;
  }
  const saveOpinionButton=el('r00SaveOpinion');
+ const opinionStatus=el('r00OpinionStatus');
  if(saveOpinionButton){
   saveOpinionButton.addEventListener('click',async()=>{
    const choice=el('r00AcceptReject')?.querySelector('[data-position][aria-pressed="true"]')?.dataset.position||'';
    const reason=el('r00OpinionReason')?.value.trim()||'';
-   if(!choice){status.textContent='اختاري أؤيد أو أعارض أولًا.';return;}
-   if(reason.length<3){status.textContent='اكتبي سبب رأيك في ثلاثة أحرف على الأقل.';el('r00OpinionReason')?.focus();return;}
-   if(!root){status.textContent='تعذر الاتصال بخدمة حفظ الآراء. حاولي لاحقًا.';return;}
+   if(!choice){opinionStatus.textContent='اختاري أؤيد أو أعارض أولًا.';return;}
+   if(reason.length<3){opinionStatus.textContent='اكتبي سبب رأيك في ثلاثة أحرف على الأقل.';el('r00OpinionReason')?.focus();return;}
+   if(!root){opinionStatus.textContent='تعذر الاتصال بخدمة حفظ الآراء. حاولي لاحقًا.';return;}
    saveOpinionButton.disabled=true;
    saveOpinionButton.textContent='جارٍ الحفظ…';
-   status.textContent='جارٍ حفظ رأيك بسرية للمراجعة…';
+   opinionStatus.textContent='جارٍ حفظ رأيك بسرية للمراجعة…';
    try{
     const reviewText='الموقف: '+choice+'\\nالسبب: '+reason;
     const {error}=await root.from('case_reviews').insert({case_id:'case-001',review_text:reviewText});
     if(error)throw error;
-    status.textContent='تم حفظ رأيك بنجاح. سيبقى خاصًا حتى تتم مراجعته والموافقة على نشره.';
+    opinionStatus.textContent='تم حفظ رأيك بنجاح. سيبقى خاصًا حتى تتم مراجعته والموافقة على نشره.';
     el('r00OpinionReason').value='';
     el('r00AcceptReject')?.querySelectorAll('[data-position]').forEach(b=>b.setAttribute('aria-pressed','false'));
    }catch(error){
-    status.textContent='تعذر حفظ الرأي الآن. تأكدي من الاتصال وحاولي مرة أخرى.';
+    opinionStatus.textContent='تعذر حفظ الرأي الآن. تأكدي من الاتصال وحاولي مرة أخرى.';
    }finally{
     saveOpinionButton.disabled=false;
     saveOpinionButton.textContent='حفظ رأيي';
