@@ -1795,6 +1795,46 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
 #r00ArticleOne.r00-article-page-content .r00-reason-label{color:#493354!important}
 #r00ArticleOne.r00-article-page-content #r00OpinionReason{background:#fff!important;color:#29232d!important;border-color:#b9a5c3!important}
 </style>
+<style id="r00-article-one-cinematic-v2">
+/* المقال الأول: سرد سينمائي متدرج مع الحفاظ على هوية ROOM 00 */
+#r00ArticleOne{max-width:850px!important}
+#r00ArticleOne .r00-article-hero{height:clamp(230px,52vw,390px)!important;border:1px solid #9a7846!important;border-radius:20px!important;overflow:hidden!important;box-shadow:0 22px 55px #0009!important}
+#r00ArticleOne .r00-article-hero img{filter:brightness(.72) saturate(.78)!important;object-position:center 45%!important}
+#r00ArticleOne .r00-article-hero span{font-size:13px!important;color:#fff0d1!important;text-shadow:0 2px 12px #000!important}
+#r00ArticleOne .r00-cinematic-story{margin:20px 0 26px!important;padding:clamp(20px,4vw,34px)!important;border:1px solid rgba(197,163,106,.42)!important;border-radius:20px!important;background:radial-gradient(ellipse at 85% 0%,rgba(105,72,119,.25),transparent 48%),linear-gradient(145deg,#211b27,#111216)!important;box-shadow:0 18px 45px #0007!important}
+#r00ArticleOne .r00-story-kicker{color:#d8b77e!important;letter-spacing:1px!important}
+#r00ArticleOne .r00-cinematic-story h4{color:#f0d7a9!important;font-size:clamp(26px,6vw,36px)!important;text-align:center!important;margin:10px 0 18px!important}
+#r00ArticleOne .r00-scene-progress{display:flex;justify-content:center;gap:8px;margin:0 auto 24px}
+#r00ArticleOne .r00-scene-progress span{width:24px;height:3px;border-radius:8px;background:#514657;transition:all .35s}
+#r00ArticleOne .r00-scene-progress span.active{width:48px;background:#d2ad70;box-shadow:0 0 12px #d2ad7066}
+#r00ArticleOne .r00-scene-step[hidden],#r00ArticleOne [hidden]{display:none!important}
+#r00ArticleOne .r00-scene-eyebrow{color:#d4b477!important;font-size:12px!important;letter-spacing:.5px}
+#r00ArticleOne .r00-scene-line{color:#f0e9df!important;font-size:clamp(15px,3.8vw,18px)!important;line-height:2.35!important;margin:12px 0!important}
+#r00ArticleOne .r00-scene-whisper{margin:22px 0 4px!important;padding:13px 15px!important;border-right:2px solid #c5a36a!important;background:#2b2230!important;color:#e9d5b0!important;font-size:14px!important}
+#r00ArticleOne .r00-story-photo{margin:18px 0!important;border:1px solid #8d7145!important;border-radius:14px!important;overflow:hidden!important;background:#151316!important}
+#r00ArticleOne .r00-story-photo img{display:block;width:100%;height:clamp(190px,48vw,290px);object-fit:cover;filter:brightness(.76) saturate(.78)}
+#r00ArticleOne .r00-story-photo figcaption{padding:10px 12px;background:#191713;color:#d8c39a;font-size:11px;text-align:center}
+#r00ArticleOne .r00-scene-quote{margin:18px 0;padding:18px 20px;border-right:3px solid #d0ad72;background:linear-gradient(100deg,#30271d,#211c1a);color:#f5dfb6;font-size:clamp(17px,4vw,21px);line-height:2.1;border-radius:10px}
+#r00ArticleOne .r00-scene-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #544532;padding-top:18px;margin-top:20px}
+#r00ArticleOne .r00-scene-count{color:#bca985;font-size:11px}
+#r00ArticleOne #r00SceneNext,#r00ArticleOne #r00SceneToVote{border-radius:24px!important;padding:11px 20px!important}
+#r00ArticleOne .r00-scene-to-vote{background:transparent;border:1px solid #a98a59;color:#ead5ac;border-radius:24px;padding:11px 18px;font:inherit;cursor:pointer}
+#r00ArticleOne .r00-article-vote{border:1px solid rgba(197,163,106,.48)!important;border-radius:18px!important;background:linear-gradient(145deg,#211e19,#141516)!important;padding:clamp(20px,4vw,32px)!important}
+#r00ArticleOne .r00-article-questions{max-width:680px;margin:18px auto 24px;padding:15px 18px;border-right:2px solid #c5a36a;background:#29231c;border-radius:10px;text-align:right}
+#r00ArticleOne .r00-article-questions .r00-debate-note{color:#eee3cf!important;font-size:14px!important;line-height:2.2!important;margin:8px 0!important}
+#r00ArticleOne .r00-article-vote .r00-debate-prompt{color:#e0c18a!important}
+#r00ArticleOne .r00-reason-label{display:block;text-align:right;max-width:620px;margin:18px auto 8px;color:#e8d2a7!important}
+#r00ArticleOne #r00OpinionReason{max-width:620px!important;min-height:145px!important;border:1px solid #9a7846!important;border-radius:12px!important;background:#101112!important;color:#fff8ed!important;line-height:2!important;padding:14px!important}
+#r00ArticleOne #r00OpinionReason::placeholder{color:#b2a58f!important}
+#r00ArticleOne .r00-article-back{display:inline-flex;align-items:center;gap:8px;border:1px solid #806744;border-radius:24px;padding:9px 16px;color:#e2c38e!important;background:#171512}
+@media(max-width:520px){
+ #r00ArticleOne .r00-scene-controls{align-items:stretch;flex-direction:column}
+ #r00ArticleOne .r00-scene-controls button{width:100%}
+ #r00ArticleOne .r00-scene-count{text-align:center}
+ #r00ArticleOne .r00-cinematic-story{padding:19px 15px!important}
+}
+@media(prefers-reduced-motion:reduce){#r00ArticleOne .r00-scene-progress span{transition:none}}
+</style>
 </head>
 <body>
 <header><div class="logo">الغرفة <span>00</span></div><small>كل باب يخفي حكاية ✦</small></header>
@@ -2004,12 +2044,35 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
     <article id="r00ArticleOne" class="r00-article-view r00-article-page-content" hidden>
      <button type="button" class="r00-article-back" id="r00BackToArticles">→ العودة إلى المقالين</button>
      <div class="r00-article-hero"><img src="https://images.unsplash.com/photo-1599341301512-ca6d7a851fba?auto=format&fit=crop&w=1400&q=85" alt="جلسة أصدقاء من الخلف في أجواء هادئة"><span>موقف يتكرر بين الأصدقاء</span></div>
-     <div class="r00-article-story">
-      <span class="r00-story-kicker">مساحة للتفكير · المقال الأول</span>
+     <div class="r00-article-story r00-cinematic-story">
+      <div class="r00-story-kicker">ROOM 00 · ملف موقف اجتماعي · 01</div>
       <h4 class="r00-story-title-moving">النصيحة التي تجرح</h4>
-      <div class="r00-story-part"><p>تخيّل أنك تجلس مع مجموعة من أصدقائك في جلسة عادية، والحديث بينكم مليء بالضحك والمواقف اليومية.</p></div>
-      <div class="r00-story-part"><p>وفجأة، يبدأ أحد أصدقائك بانتقادك أمام الآخرين، ويتحدث عن تصرفاتك وقراراتك بطريقة محرجة، وكأنه يضعك موضع محاسبة أمام المجموعة.</p><p>تحاول تجاوز الموقف، لكنه يستمر في ذكر أخطائك ومقارنتك بغيرك، دون أن ينتبه إلى شعورك أو إلى أن بقية الأصدقاء يستمعون.</p></div>
-      <div class="r00-story-part"><p>وعندما تبدو عليك علامات الانزعاج، يقول: «أنا ما أقول لك هذا إلا لمصلحتك، والمفروض تتقبل كلامي».</p><p>ربما كان يقصد مساعدتك، وربما كان في كلامه شيء من الحقيقة، لكنه لم يفكر في توقيت كلامه ولا في الطريقة التي اختارها.</p></div>
+      <div class="r00-scene-progress" aria-label="تقدم مشاهد القصة"><span class="active"></span><span></span><span></span></div>
+      <div class="r00-scene-step" data-scene-step="0">
+       <p class="r00-scene-eyebrow">المشهد الأول · قبل أن يتغير الجو</p>
+       <p class="r00-scene-line">كانت جلسة عادية… ضحكات وحديث بين صديقات، ولا شيء يوحي بأن لحظة واحدة ستغيّر أجواء المكان.</p>
+       <p class="r00-scene-whisper">ثم بدأ الحديث يأخذ منحى آخر.</p>
+      </div>
+      <div class="r00-scene-step" data-scene-step="1" hidden>
+       <p class="r00-scene-eyebrow">المشهد الثاني · أمام الجميع</p>
+       <figure class="r00-story-photo">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=85" alt="مجموعة أصدقاء في جلسة اجتماعية من مسافة بعيدة">
+        <figcaption>كان الجميع يستمع… ولم يعد الحديث عاديًا.</figcaption>
+       </figure>
+       <p class="r00-scene-line">فجأة، بدأت إحدى الصديقات تنتقد تصرفات الأخرى أمام المجموعة، وتذكر أخطاءها وتقارنها بغيرها، وكأنها تضعها موضع محاسبة.</p>
+      </div>
+      <div class="r00-scene-step" data-scene-step="2" hidden>
+       <p class="r00-scene-eyebrow">المشهد الثالث · التبرير</p>
+       <p class="r00-scene-line">حاولت تجاوز الموقف، لكن الانتقاد استمر. وعندما ظهرت عليها علامات الانزعاج، جاء الرد:</p>
+       <blockquote class="r00-scene-quote">«أنا ما أقول لك هذا إلا لمصلحتك، والمفروض تتقبلين كلامي».</blockquote>
+       <p class="r00-scene-line">ربما كانت النية مساعدة، وربما كان في الكلام شيء من الحقيقة… لكن هل يجعل ذلك الإحراج أمام الآخرين مقبولًا؟</p>
+       <p class="r00-scene-whisper">توقفي هنا لحظة… وتخيّلي نفسك مكانها.</p>
+      </div>
+      <div class="r00-scene-controls">
+       <span class="r00-scene-count" aria-live="polite">المشهد 1 من 3</span>
+       <button type="button" class="gold" id="r00SceneNext">اكشفي ما حدث ←</button>
+       <button type="button" class="r00-scene-to-vote" id="r00SceneToVote" hidden>انتقلي إلى مساحة التفكير ↓</button>
+      </div>
      </div>
      <div class="r00-article-vote">
       <p class="r00-debate-prompt">أولًا · أسئلة التفكير</p>
@@ -3666,5 +3729,33 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
 })();
 </script>
 
+<script id="r00-article-one-scenes">
+(function(){
+ const article=document.getElementById('r00ArticleOne');
+ if(!article)return;
+ const steps=[...article.querySelectorAll('[data-scene-step]')];
+ const progress=[...article.querySelectorAll('.r00-scene-progress span')];
+ const next=document.getElementById('r00SceneNext');
+ const toVote=document.getElementById('r00SceneToVote');
+ const count=article.querySelector('.r00-scene-count');
+ if(!next||steps.length!==3)return;
+ let current=0;
+ next.addEventListener('click',()=>{
+  if(current<steps.length-1){
+   steps[current].hidden=true;
+   current++;
+   steps[current].hidden=false;
+   progress.forEach((dot,i)=>dot.classList.toggle('active',i<=current));
+   count.textContent='المشهد '+(current+1)+' من 3';
+   if(current===steps.length-1){next.hidden=true;toVote.hidden=false;}
+   steps[current].scrollIntoView({behavior:'smooth',block:'center'});
+  }
+ });
+ toVote?.addEventListener('click',()=>{
+  const vote=article.querySelector('.r00-article-vote');
+  vote?.scrollIntoView({behavior:'smooth',block:'start'});
+ });
+})();
+</script>
 </body>
 </html>
