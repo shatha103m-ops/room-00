@@ -1456,6 +1456,35 @@ button.r00-article-card{cursor:pointer;font:inherit}
 #r00ArticleOne .r00-opinion-entry{background:#f7f3f8!important;color:#51465a!important;border-color:#e2d7e7!important}
 #r00ArticleOne .r00-opinion-entry small{color:#8b7694!important}
 @media(prefers-reduced-motion:reduce){#r00ArticleOne *{transition:none!important}}
+
+/* ROOM 00 · Article one cinematic reading experience */
+.r00-article-image{background:linear-gradient(0deg,rgba(12,10,14,.12),rgba(12,10,14,.02)),url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85') center/cover!important}
+.r00-article-view{max-width:820px;margin-inline:auto}
+.r00-article-hero{height:clamp(220px,52vw,390px);border:1px solid rgba(210,177,126,.55);box-shadow:0 14px 36px rgba(0,0,0,.24)}
+.r00-article-hero img{filter:brightness(.88) saturate(.92);object-position:center 42%}
+.r00-article-hero:after{inset:55% 0 0;background:linear-gradient(transparent,rgba(12,10,13,.72))}
+.r00-article-hero span{color:#fff1d7;text-shadow:0 2px 12px #000;font-size:12px}
+.r00-article-story{background:transparent;border:0;border-radius:0;box-shadow:none;padding:18px 4px;margin:16px 0 22px}
+.r00-article-story h4.r00-story-title-moving{font-size:clamp(25px,6vw,34px);text-align:center;color:#f0d7a9;text-shadow:0 0 18px rgba(216,178,119,.22);margin:12px 0 22px;opacity:0;transform:translateX(34px);animation:r00TitleArrive 1.8s cubic-bezier(.2,.75,.2,1) .15s forwards}
+@keyframes r00TitleArrive{0%{opacity:0;transform:translateX(34px);letter-spacing:2px}65%{opacity:1;transform:translateX(-4px);letter-spacing:.4px}100%{opacity:1;transform:translateX(0);letter-spacing:0}}
+.r00-story-part{margin:0 0 24px}
+.r00-article-story p{color:#f0e9df;font-size:clamp(14px,3.5vw,16px);line-height:2.2}
+.r00-story-photo{margin:18px 0 22px;position:relative;overflow:hidden;border-radius:15px;border:1px solid rgba(199,164,112,.38);box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.r00-story-photo img{display:block;width:100%;height:clamp(180px,48vw,310px);object-fit:cover;filter:brightness(.92) saturate(.9)}
+.r00-story-photo figcaption{padding:10px 13px;color:#e8d5b7;font-size:11px;line-height:1.8;background:linear-gradient(90deg,rgba(39,30,26,.9),rgba(25,22,23,.96));text-align:center}
+.r00-article-story .r00-story-question{background:transparent;border:0;border-right:2px solid #d5b178;border-radius:0;padding:12px 18px;margin:26px 0 8px;color:#fff0d4;font-size:clamp(16px,4vw,19px);line-height:2.1;text-shadow:0 0 14px rgba(213,177,120,.2);box-shadow:none}
+.r00-article-vote{background:transparent;border:0;border-top:1px solid rgba(212,180,129,.35);border-radius:0;box-shadow:none;padding:24px 8px 18px;margin-top:12px;text-align:center}
+.r00-article-vote .r00-debate-prompt{color:#f0d39d;font-size:clamp(17px,4.4vw,21px);font-weight:700;letter-spacing:.25px;text-shadow:0 0 7px rgba(240,211,157,.55),0 0 22px rgba(201,157,101,.32);animation:r00PromptGlow 2.7s ease-in-out infinite alternate;margin:0 0 9px}
+@keyframes r00PromptGlow{from{text-shadow:0 0 5px rgba(240,211,157,.35),0 0 12px rgba(201,157,101,.16)}to{text-shadow:0 0 9px rgba(255,226,174,.85),0 0 25px rgba(201,157,101,.48)}}
+.r00-article-vote h4{color:#f2e7d5;font-size:16px;margin:7px 0 16px}
+.r00-article-vote .r00-position button{background:rgba(47,39,31,.68);border:1px solid #b99a6b;color:#f7ead4;border-radius:12px;padding:13px}
+.r00-article-vote .r00-position button[aria-pressed=true]{background:linear-gradient(135deg,#9a754a,#6e5437);border-color:#f1d4a0;box-shadow:0 0 18px rgba(218,180,119,.28)}
+.r00-article-vote .r00-reason-label{color:#f0dfc2}
+#r00OpinionReason{background:rgba(244,235,220,.08);border:1px solid rgba(208,177,130,.58);border-radius:12px;color:#fff8ed;padding:13px;line-height:1.9}
+#r00OpinionReason::placeholder{color:#c7b8a2}
+.r00-debate-note{color:#d6c7b2}
+.r00-opinion-status{color:#f0d39d}
+@media(max-width:520px){.r00-story-photo img{height:210px}.r00-article-story{padding:14px 2px}.r00-article-hero{height:235px}}
 </style>
 </head>
 <body>
@@ -1601,17 +1630,26 @@ button.r00-article-card{cursor:pointer;font:inherit}
     <div id="r00ArticleOne" class="r00-article-view" hidden>
      <button type="button" id="r00BackToArticles" class="r00-article-back">← العودة إلى المقالات</button>
      <div class="r00-article-hero">
-      <img src="https://raw.githubusercontent.com/shatha103m-ops/room-00/main/images/friends-public-criticism.svg" alt="مجموعة أصدقاء في جلسة اجتماعية" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=88" alt="أصدقاء في جلسة يتبادلون الحديث" loading="eager">
       <span>تجربة اجتماعية · بين الأصدقاء</span>
      </div>
      <article class="r00-article-story">
       <span class="r00-story-kicker">موقف يتكرر بين الأصدقاء</span>
-      <h4>النصيحة التي تجرح</h4>
-      <p>تخيّل أنك تجلس مع مجموعة من أصدقائك في جلسة عادية، والحديث بينكم مليء بالضحك والمواقف اليومية.</p>
-      <p>وفجأة، يبدأ أحد أصدقائك بانتقادك أمام الآخرين، ويتحدث عن تصرفاتك وقراراتك بطريقة محرجة، وكأنه يضعك موضع محاسبة أمام المجموعة.</p>
-      <p>تحاول تجاوز الموقف، لكنه يستمر في ذكر أخطائك ومقارنتك بغيرك، دون أن ينتبه إلى شعورك أو إلى أن بقية الأصدقاء يستمعون.</p>
-      <p>وعندما تبدو عليك علامات الانزعاج، يقول: «أنا ما أقول لك هذا إلا لمصلحتك، والمفروض تتقبل كلامي».</p>
-      <p>ربما كان يقصد مساعدتك، وربما كان في كلامه شيء من الحقيقة، لكنه لم يفكر في توقيت كلامه ولا في الطريقة التي اختارها.</p>
+      <h4 class="r00-story-title-moving">النصيحة التي تجرح</h4>
+      <div class="r00-story-part">
+       <p>تخيّل أنك تجلس مع مجموعة من أصدقائك في جلسة عادية، والحديث بينكم مليء بالضحك والمواقف اليومية.</p>
+       <figure class="r00-story-photo"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85" alt="أصدقاء يجلسون معًا ويتبادلون الحديث" loading="lazy"><figcaption>كانت جلسة عادية… حتى تغيّر الحديث.</figcaption></figure>
+      </div>
+      <div class="r00-story-part">
+       <p>وفجأة، يبدأ أحد أصدقائك بانتقادك أمام الآخرين، ويتحدث عن تصرفاتك وقراراتك بطريقة محرجة، وكأنه يضعك موضع محاسبة أمام المجموعة.</p>
+       <p>تحاول تجاوز الموقف، لكنه يستمر في ذكر أخطائك ومقارنتك بغيرك، دون أن ينتبه إلى شعورك أو إلى أن بقية الأصدقاء يستمعون.</p>
+       <figure class="r00-story-photo"><img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1200&q=85" alt="مجموعة أصدقاء حول طاولة في جلسة اجتماعية" loading="lazy"><figcaption>حين يصبح الكلام أمام الجميع أثقل من احتماله.</figcaption></figure>
+      </div>
+      <div class="r00-story-part">
+       <p>وعندما تبدو عليك علامات الانزعاج، يقول: «أنا ما أقول لك هذا إلا لمصلحتك، والمفروض تتقبل كلامي».</p>
+       <figure class="r00-story-photo"><img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1200&q=85" alt="شخص يتأمل بهدوء قرب نافذة" loading="lazy"><figcaption>كلمات تبقى في الذاكرة… حتى بعد انتهاء الجلسة.</figcaption></figure>
+       <p>ربما كان يقصد مساعدتك، وربما كان في كلامه شيء من الحقيقة، لكنه لم يفكر في توقيت كلامه ولا في الطريقة التي اختارها.</p>
+      </div>
       <p class="r00-story-question">هل تبرر النية الطيبة انتقاد صديقك أمام الآخرين، حتى لو سبّب له الإحراج؟</p>
      </article>
      <div class="r00-article-vote">
