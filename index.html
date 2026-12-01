@@ -2349,15 +2349,15 @@ document.body.appendChild(r00Curtain);
  const css=document.createElement('style');
  css.textContent=`
  #r00Cinema{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;padding:14px;background:radial-gradient(ellipse at center,#392844,#09080d 72%);color:#f7efe5}
- #r00Cinema.open{display:flex;animation:r00CinemaIn .3s ease both}
+ #r00Cinema.open{display:flex;animation:r00CinemaIn .65s both}
  #r00Cinema.r00-blackout-transition:after,#r00Cinema.r00-blackout-reveal:after{content:'';position:fixed;inset:0;background:#000;z-index:10002;pointer-events:none}
- #r00Cinema.r00-blackout-transition:after{animation:r00NewsBlackout .28s ease-out forwards}
- #r00Cinema.r00-blackout-reveal:after{animation:r00NewsReveal .42s ease-out forwards}
- @keyframes r00NewsBlackout{0%{opacity:0}100%{opacity:.42}}
- @keyframes r00NewsReveal{0%{opacity:.42}100%{opacity:0}}
+ #r00Cinema.r00-blackout-transition:after{animation:r00NewsBlackout 1.6s ease-in forwards}
+ #r00Cinema.r00-blackout-reveal:after{animation:r00NewsReveal 1.7s ease-out forwards}
+ @keyframes r00NewsBlackout{0%{opacity:0}18%{opacity:.18}25%{opacity:.04}34%{opacity:.72}42%{opacity:.22}54%{opacity:.88}100%{opacity:1}}
+ @keyframes r00NewsReveal{0%{opacity:1}22%{opacity:.82}38%{opacity:.18}52%{opacity:.48}72%{opacity:.06}100%{opacity:0}}
   #r00Cinema.r00-door-opening .image{animation:r00FinalDoor .42s ease both}
   @keyframes r00FinalDoor{0%{filter:brightness(1);transform:scale(1)}45%{filter:brightness(1.8);transform:scale(1.035)}100%{filter:brightness(.72);transform:scale(1.01)}}
- @keyframes r00CinemaIn{from{opacity:0}to{opacity:1}}
+ @keyframes r00CinemaIn{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
  #r00Cinema .frame{width:min(920px,100%);max-height:94vh;overflow:auto;border:1px solid #a78350;background:linear-gradient(145deg,#1c1721,#0c0a0f);box-shadow:0 30px 100px #000c;position:relative}
  #r00Cinema .frame:before{content:"";position:absolute;inset:9px;border:1px solid #c6a36b44;pointer-events:none}
  #r00Cinema .image{height:clamp(190px,38vh,360px);background:#08070a center/cover;position:relative}
@@ -2401,10 +2401,10 @@ document.body.appendChild(r00Curtain);
  #r00Cinema.r00-name-scene #r00Image{background-size:cover!important;background-position:center 48%!important;min-height:340px}
  #r00Cinema .r00-name-reveal{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;background:linear-gradient(90deg,#080706a8,#08070635 50%,#080706a8);pointer-events:none}
  #r00Cinema .r00-name-reveal span{font-size:10px;letter-spacing:4px;color:#f0d29a;text-shadow:0 2px 10px #000;margin-bottom:18px;animation:r00RevealFade 2.8s ease-in-out infinite}
- #r00Cinema .r00-name-reveal strong{display:block;color:#fff1d1;font-family:Tahoma,'Noto Naskh Arabic',serif;font-size:clamp(20px,4.5vw,30px);font-weight:600;line-height:1.8;letter-spacing:.2px;text-shadow:0 2px 8px #000,0 0 12px #c99b5b;opacity:0;animation:r00TitleSettle .45s ease .15s forwards;transform:none}
- @keyframes r00TitleSettle{to{opacity:1}}
+ #r00Cinema .r00-name-reveal strong{display:block;color:#fff1d1;font-size:clamp(25px,6vw,48px);line-height:1.65;text-shadow:0 3px 8px #000,0 0 24px #c99b5b;animation:r00NamePulse 2.4s ease-in-out infinite;transform-origin:center}
+ @keyframes r00NamePulse{0%,100%{transform:scale(.88);opacity:.78;filter:drop-shadow(0 0 2px #d8b477)}50%{transform:scale(1.12);opacity:1;filter:drop-shadow(0 0 16px #f1d49c)}}
  @keyframes r00RevealFade{0%,100%{opacity:.55}50%{opacity:1}}
- @media(max-width:600px){#r00Cinema.r00-name-scene #r00Image{min-height:280px}#r00Cinema .r00-name-reveal strong{font-size:clamp(19px,5.5vw,25px)}}
+ @media(max-width:600px){#r00Cinema.r00-name-scene #r00Image{min-height:280px}#r00Cinema .r00-name-reveal strong{font-size:clamp(23px,7vw,34px)}}
  @media(prefers-reduced-motion:reduce){#r00Cinema .r00-name-reveal strong,#r00Cinema .r00-name-reveal span{animation:none}}
  `;
  document.head.appendChild(revealStyle);
@@ -2452,7 +2452,7 @@ document.body.appendChild(r00Curtain);
   transitionImage.style.animation='none';void transitionImage.offsetWidth;
   if(cinemaTransition)layer.classList.add(cinemaTransition);
   byId('r00Tag').textContent=scene.tag;
-  byId('r00Title').textContent='';\n  const titleText=scene.title;\n  if(index<=1){let titlePos=0;const writeTitle=()=>{if(titlePos<titleText.length&&byId('r00Title')){byId('r00Title').textContent+=titleText.charAt(titlePos++);setTimeout(writeTitle,62);}};writeTitle();}else{byId('r00Title').textContent=titleText;}
+  byId('r00Title').textContent=scene.title;
   byId('r00Text').textContent=scene.text;
   if(index===0&&window.r00InvestigationFailed){
    const chosen=people.find(p=>p.id===S.suspicions[3]);
@@ -2465,7 +2465,7 @@ document.body.appendChild(r00Curtain);
   if(index===2){
    const reveal=document.createElement('div');
    reveal.className='r00-name-reveal';
-   reveal.innerHTML='<span>ROOM 00 · لحظة الكشف</span><strong></strong>';\n   const revealTitle=reveal.querySelector('strong');\n   const revealWords='حان وقت كشف الأسماء';\n   let revealPos=0;\n   const writeReveal=()=>{if(revealPos<revealWords.length&&revealTitle.isConnected){revealTitle.textContent+=revealWords.charAt(revealPos++);setTimeout(writeReveal,78);}};\n   setTimeout(writeReveal,180);
+   reveal.innerHTML='<span>ROOM 00 · لحظة الكشف</span><strong>حان وقت كشف الأسماء</strong>';
    byId('r00Image').appendChild(reveal);
    layer.classList.add('r00-name-scene');
   }else{layer.classList.remove('r00-name-scene');}
@@ -2591,8 +2591,8 @@ document.body.appendChild(r00Curtain);
     draw();
     layer.classList.remove('r00-blackout-transition');
     layer.classList.add('r00-blackout-reveal');
-    setTimeout(()=>layer.classList.remove('r00-blackout-reveal'),450);
-   },280);
+    setTimeout(()=>layer.classList.remove('r00-blackout-reveal'),1900);
+   },1650);
    return;
   }
   if(index<scenes.length-1){index++;draw()}else finish()
