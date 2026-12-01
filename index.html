@@ -1606,6 +1606,29 @@ body.r00-article-page-open #r00ArticleOne{display:block!important;position:fixed
 body.r00-article-page-open #r00ArticleOne .r00-article-back{position:sticky!important;top:0!important;z-index:3!important;width:max-content!important;margin:0 0 18px auto!important;background:#f1eee6ee!important;backdrop-filter:blur(8px)!important}
 body.r00-article-page-open{overflow:hidden!important}
 @media(max-width:520px){body.r00-article-page-open #r00ArticleOne{padding:12px 14px 42px!important}}
+
+/* Compact article reading layout: keep the return control visible */
+body.r00-article-page-open #r00ArticleOne{padding:10px clamp(12px,3vw,32px) 28px!important}
+body.r00-article-page-open #r00ArticleOne .r00-article-back{top:0!important;margin:0 0 9px auto!important;padding:6px 11px!important;min-height:34px!important;font-size:12px!important}
+body.r00-article-page-open #r00ArticleOne .r00-article-hero{height:clamp(145px,25vh,215px)!important;min-height:145px!important}
+body.r00-article-page-open #r00ArticleOne .r00-article-story{padding:15px 3px!important}
+body.r00-article-page-open #r00ArticleOne .r00-article-story h4{font-size:clamp(21px,4.5vw,27px)!important;margin:5px 0 10px!important}
+body.r00-article-page-open #r00ArticleOne .r00-article-story p,
+body.r00-article-page-open #r00ArticleOne .r00-article-vote p{font-size:14px!important;line-height:1.85!important;margin:7px 0!important}
+body.r00-article-page-open #r00ArticleOne .r00-article-vote{padding:16px 3px!important}
+body.r00-article-page-open #r00ArticleOne .r00-position{margin:12px auto 15px!important;gap:9px!important}
+body.r00-article-page-open #r00ArticleOne .r00-position button{min-height:46px!important;padding:9px!important;font-size:14px!important}
+body.r00-article-page-open #r00ArticleOne .r00-article-opinions{padding:16px 3px!important}
+body.r00-article-page-open #r00ArticleOne #r00OpinionReason{padding:10px!important;min-height:82px!important}
+body.r00-article-page-open #r00ArticleOne #r00SaveOpinion{padding:10px 22px!important}
+@media(max-width:520px){
+ body.r00-article-page-open #r00ArticleOne{padding:7px 11px 22px!important}
+ body.r00-article-page-open #r00ArticleOne .r00-article-back{margin-bottom:7px!important}
+ body.r00-article-page-open #r00ArticleOne .r00-article-hero{height:clamp(132px,21vh,175px)!important;min-height:132px!important}
+ body.r00-article-page-open #r00ArticleOne .r00-article-story{padding:12px 2px!important}
+ body.r00-article-page-open #r00ArticleOne .r00-article-story p{font-size:13.5px!important;line-height:1.8!important}
+ body.r00-article-page-open #r00ArticleOne .r00-article-vote{padding:12px 2px!important}
+}
 </style>
 </head>
 <body>
