@@ -2889,10 +2889,10 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
 <div id="r00AdminModal" dir="rtl" hidden style="position:fixed;inset:0;z-index:10020;background:#050507ed;overflow:auto;padding:24px 12px">
  <div style="max-width:620px;margin:7vh auto;background:linear-gradient(145deg,#211a25,#0c0b10);border:1px solid #b99762;border-radius:16px;padding:22px;color:#f4eadb">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 style="color:#f0d7a9;margin:0">إدارة آراء المحققين</h2><button id="r00AdminClose" type="button" style="background:none;border:0;color:#eee;font-size:24px">×</button></div>
-  <p style="font-size:12px;line-height:1.9;color:#bdb2a4">هذه لوحة خاصة بصاحبة الموقع. سجّلي الدخول ببريدك المعتمد لاستعراض الآراء والموافقة على نشرها.</p>
+  <p style="font-size:12px;line-height:1.9;color:#bdb2a4">أدخلي رمز الإدارة لاستعراض آراء المحققين والموافقة على نشرها.</p>
   <div id="r00AdminLogin">
-   <input id="r00AdminEmail" type="email" autocomplete="email" placeholder="بريدك الإلكتروني" style="width:100%;padding:12px;border-radius:8px;border:1px solid #76634d;background:#100e13;color:white;font:inherit">
-   <button id="r00AdminSend" type="button" style="margin-top:10px;width:100%;padding:12px;border:1px solid #c7a36d;border-radius:24px;background:#8a6743;color:white;font:inherit">إرسال رابط الدخول</button>
+   <input id="r00AdminPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="رمز الإدارة" style="width:100%;padding:12px;border-radius:8px;border:1px solid #76634d;background:#100e13;color:white;font:inherit;letter-spacing:5px;text-align:center">
+   <button id="r00AdminUnlock" type="button" style="margin-top:10px;width:100%;padding:12px;border:1px solid #c7a36d;border-radius:24px;background:#8a6743;color:white;font:inherit">دخول</button>
   </div>
   <div id="r00AdminList" style="margin-top:16px"></div>
   <p id="r00AdminStatus" aria-live="polite" style="min-height:24px;color:#d8bd91;font-size:12px"></p>
@@ -2903,10 +2903,33 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
 (function(){
  const URL='https://lrixtiuhicadjvwusytf.supabase.co';
  const KEY='sb_publishable_CkMeQ6iCb-ureA0nAgVvjw_W0dzX-l2';
+ const ADMIN_URL=URL+'/functions/v1/room00-admin';
  const root=window.supabase?.createClient?window.supabase.createClient(URL,KEY):null;
  const el=id=>document.getElementById(id);
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const modal=el('r00AdminModal'),status=el('r00AdminStatus');
+ let adminPin='';
+ async function adminRequest(payload){
+  const response=await fetch(ADMIN_URL,{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':KEY},
+   body:JSON.stringify({...payload,pin:adminPin})
+  });
+  let result={};try{result=await response.json();}catch{}
+  if(!response.ok){
+   const messages={
+    invalid_pin:'الرمز غير صحيح. حاولي مرة أخرى.',
+    too_many_attempts:'محاولات كثيرة. انتظري 15 دقيقة ثم حاولي.',
+    admin_secret_not_configured:'لم يتم العثور على رمز الإدارة في إعدادات الخادم.',
+    server_configuration_error:'إعدادات الخادم غير مكتملة.',
+    database_read_failed:'تعذر جلب الآراء من قاعدة البيانات.',
+    database_update_failed:'تعذر حفظ القرار.',
+    review_not_found:'هذا الرأي غير موجود.'
+   };
+   throw new Error(messages[result.error]||'تعذر إكمال الطلب. حاولي مرة أخرى.');
+  }
+  return result;
+ }
  async function loadPublic(){
   const box=el('r00ApprovedReviews'); if(!root){box.textContent='تعذر الاتصال بخدمة الآراء.';return;}
   const {data,error}=await root.from('case_reviews').select('id,review_text,created_at').eq('approved',true).order('created_at',{ascending:false}).limit(30);
@@ -2914,35 +2937,41 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   box.innerHTML=data.length?data.map(x=>'<article style="background:#171719;border:1px solid #554735;border-radius:12px;padding:15px"><p style="margin:0;line-height:2;color:#eee5d7">'+esc(x.review_text)+'</p><small style="color:#a99a83">محقق من مجتمع ROOM 00</small></article>').join(''):'<p style="color:#aaa39a;text-align:center;font-size:13px">لا توجد آراء منشورة حتى الآن.</p>';
  }
  async function loadAdmin(){
-  const {data:{user}}=await root.auth.getUser();
-  if(!user){el('r00AdminLogin').hidden=false;return;}
-  const {data:allowed,error:allowErr}=await root.from('room00_admins').select('user_id').eq('user_id',user.id).maybeSingle();
-  if(allowErr||!allowed){status.textContent='هذا البريد غير معتمد لإدارة الموقع. تواصلي مع صاحبة إعداد ROOM 00 لتفعيله.';return;}
-  el('r00AdminLogin').hidden=true;
-  const {data,error}=await root.from('case_reviews').select('id,review_text,created_at,approved').order('created_at',{ascending:false}).limit(100);
-  if(error){status.textContent='تعذر جلب الآراء.';return;}
-  el('r00AdminList').innerHTML=data.length?data.map(x=>'<article style="border:1px solid #554735;border-radius:10px;padding:13px;margin:10px 0"><p style="line-height:2">'+esc(x.review_text)+'</p><small style="color:#b9a98e">'+new Date(x.created_at).toLocaleString('ar-SA')+' · '+(x.approved?'منشور':'بانتظار الموافقة')+'</small><div style="display:flex;gap:8px;margin-top:10px"><button data-approve="'+x.id+'" '+(x.approved?'disabled':'')+' style="flex:1;padding:9px;border:0;border-radius:18px;background:#8a6743;color:white;font:inherit">موافقة ونشر</button><button data-reject="'+x.id+'" style="padding:9px;border:1px solid #78615a;border-radius:18px;background:transparent;color:#e6c7bc;font:inherit">إبقاء خاصًا</button></div></article>').join(''):'<p>لا توجد آراء حتى الآن.</p>';
-  el('r00AdminList').querySelectorAll('[data-approve]').forEach(b=>b.addEventListener('click',()=>moderate(b.dataset.approve,true)));
-  el('r00AdminList').querySelectorAll('[data-reject]').forEach(b=>b.addEventListener('click',()=>moderate(b.dataset.reject,false)));
+  status.textContent='جارٍ تحميل الآراء…';
+  try{
+   const result=await adminRequest({action:'list'});
+   el('r00AdminLogin').hidden=true;
+   const data=result.reviews||[];
+   el('r00AdminList').innerHTML=data.length?data.map(x=>'<article style="border:1px solid #554735;border-radius:10px;padding:13px;margin:10px 0"><p style="line-height:2">'+esc(x.review_text)+'</p><small style="color:#b9a98e">'+new Date(x.created_at).toLocaleString('ar-SA')+' · '+(x.approved?'منشور':'بانتظار الموافقة')+'</small><div style="display:flex;gap:8px;margin-top:10px"><button data-approve="'+x.id+'" '+(x.approved?'disabled':'')+' style="flex:1;padding:9px;border:0;border-radius:18px;background:#8a6743;color:white;font:inherit">موافقة ونشر</button><button data-reject="'+x.id+'" '+(!x.approved?'disabled':'')+' style="padding:9px;border:1px solid #78615a;border-radius:18px;background:transparent;color:#e6c7bc;font:inherit">إبقاء خاصًا</button></div></article>').join(''):'<p>لا توجد آراء حتى الآن.</p>';
+   el('r00AdminList').querySelectorAll('[data-approve]').forEach(b=>b.addEventListener('click',()=>moderate(b.dataset.approve,true)));
+   el('r00AdminList').querySelectorAll('[data-reject]').forEach(b=>b.addEventListener('click',()=>moderate(b.dataset.reject,false)));
+   status.textContent='تم فتح لوحة الإدارة.';
+  }catch(error){
+   el('r00AdminLogin').hidden=false;
+   el('r00AdminList').innerHTML='';
+   if(error.message.includes('الرمز غير صحيح')) adminPin='';
+   status.textContent=error.message;
+  }
  }
  async function moderate(id,approved){
   status.textContent='جارٍ حفظ القرار…';
-  const {error}=await root.from('case_reviews').update({approved}).eq('id',id);
-  if(error){status.textContent='لم يتم حفظ القرار. تأكدي من صلاحية الإدارة.';return;}
-  status.textContent=approved?'تمت الموافقة ونشر الرأي.':'بقي الرأي خاصًا ولم يُنشر.';
-  await loadAdmin();await loadPublic();
+  try{
+   await adminRequest({action:'moderate',id,approved});
+   status.textContent=approved?'تمت الموافقة ونشر الرأي.':'بقي الرأي خاصًا ولم يُنشر.';
+   await loadAdmin();await loadPublic();
+  }catch(error){status.textContent=error.message;}
  }
- el('r00AdminOpen').addEventListener('click',async()=>{modal.hidden=false;status.textContent='';await loadAdmin();});
- el('r00AdminClose').addEventListener('click',()=>{modal.hidden=true;});
- el('r00AdminSend').addEventListener('click',async()=>{
-  const email=el('r00AdminEmail').value.trim();if(!email){status.textContent='اكتبي بريدك الإلكتروني أولًا.';return;}
-  const {error}=await root.auth.signInWithOtp({email,options:{emailRedirectTo:location.href}});
-  status.textContent=error?('تعذر إرسال رابط الدخول: '+(error.message||error.code||'خطأ غير معروف')):'أرسلنا رابط دخول إلى بريدك. افتحيه من نفس الجهاز ثم عودي إلى هذه الصفحة.';
+ el('r00AdminOpen').addEventListener('click',()=>{modal.hidden=false;status.textContent='';el('r00AdminPin').value='';el('r00AdminLogin').hidden=false;el('r00AdminList').innerHTML='';adminPin='';});
+ el('r00AdminClose').addEventListener('click',()=>{modal.hidden=true;adminPin='';el('r00AdminPin').value='';});
+ el('r00AdminUnlock').addEventListener('click',async()=>{
+  adminPin=el('r00AdminPin').value.trim();
+  if(!adminPin){status.textContent='أدخلي رمز الإدارة أولًا.';return;}
+  el('r00AdminUnlock').disabled=true;
+  await loadAdmin();
+  el('r00AdminUnlock').disabled=false;
  });
- if(root){
-  root.auth.onAuthStateChange((event)=>{if(event==='SIGNED_IN'&&!modal.hidden){status.textContent='تم تسجيل الدخول، جارٍ التحقق من صلاحية الإدارة…';loadAdmin();}});
-  loadPublic();
- }
+ el('r00AdminPin').addEventListener('keydown',e=>{if(e.key==='Enter')el('r00AdminUnlock').click();});
+ if(root)loadPublic();
 })();
 </script>
 
