@@ -1740,6 +1740,40 @@ body.r00-article-two-page-open #r00ArticleTwo #r00SaveOpinionTwo{
 }
 </style>
 
+
+<style id="r00-article-pages-readable">
+#r00ArticleLibrary[hidden],.r00-article-page-content[hidden]{display:none!important}
+.r00-article-page-content{max-width:850px;margin:0 auto;color:#302a32!important}
+.r00-article-page-content .r00-article-story,
+.r00-article-page-content .r00-article-vote,
+.r00-article-page-content .r00-article-opinions{background:#fffdf8!important;border:1px solid #d8c9b7!important;color:#302a32!important;box-shadow:0 10px 30px #30201512!important}
+.r00-article-page-content .r00-article-story p,
+.r00-article-page-content .r00-article-vote p,
+.r00-article-page-content .r00-debate-note{color:#39323b!important;font-size:15px!important;line-height:2.05!important}
+.r00-article-page-content .r00-story-kicker,
+.r00-article-page-content .r00-debate-prompt{color:#76548b!important;font-weight:700}
+.r00-article-page-content .r00-article-story h4,
+.r00-article-page-content .r00-article-vote h4,
+.r00-article-page-content .r00-article-opinions h4{color:#493354!important}
+.r00-article-page-content .r00-reason-label{color:#493354!important;font-weight:700}
+.r00-article-page-content #r00OpinionReason{background:#fff!important;color:#29232d!important;border:1px solid #b9a5c3!important}
+.r00-article-page-content #r00OpinionReason::placeholder{color:#817687!important}
+.r00-article-page-content .r00-position button{background:#f5eff7!important;color:#493354!important;border:1px solid #9a7da5!important}
+.r00-article-page-content .r00-position button[aria-pressed="true"]{background:#493354!important;color:#fff!important;border-color:#493354!important}
+.r00-article-page-content .r00-article-back{color:#493354!important;background:#fffdf8!important;border:1px solid #d8c9b7!important;border-radius:22px;padding:8px 14px!important}
+.r00-article-page-content .r00-story-question{color:#674875!important;font-weight:700}
+body.r00-article-page-open{overflow:hidden!important}
+body.r00-article-page-open .r00-article-page-content{display:block!important;position:fixed!important;inset:0!important;z-index:10050!important;width:100%!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;overscroll-behavior:contain!important;margin:0!important;padding:12px clamp(14px,4vw,44px) 42px!important;background:#f1eee6!important}
+body.r00-article-page-open .r00-article-page-content .r00-article-back{position:sticky!important;top:0!important;z-index:3!important;margin:0 0 12px auto!important;display:block!important}
+body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:clamp(150px,28vh,230px)!important}
+@media(max-width:520px){
+ .r00-article-card{grid-template-columns:105px 1fr!important;gap:10px!important;min-height:132px!important}
+ .r00-article-image{min-height:112px!important}
+ .r00-article-card-copy b{font-size:16px!important}
+ body.r00-article-page-open .r00-article-page-content{padding:8px 12px 34px!important}
+ .r00-article-page-content .r00-article-story p,.r00-article-page-content .r00-article-vote p{font-size:14px!important;line-height:1.95!important}
+}
+</style>
 </head>
 <body>
 <header><div class="logo">الغرفة <span>00</span></div><small>كل باب يخفي حكاية ✦</small></header>
@@ -1876,7 +1910,7 @@ body.r00-article-two-page-open #r00ArticleTwo #r00SaveOpinionTwo{
       <p class="r00-opinion-status" aria-live="polite">اختَر موقفك واكتب ما الذي يجعل الفرصة الثانية مستحقة أو غير مستحقة.</p>
       <button type="button" id="r00SaveOpinionTwo" class="gold" style="margin-top:12px;min-width:180px">حفظ رأيي</button>
      </div>
-     <div class="r00-article-opinions"><h4>آراء المشاركين في هذا الموقف</h4><div class="r00-opinion-columns"><section><h5>أؤيد</h5><div id="r00ArticleSupportTwo"><p>لا توجد آراء منشورة بعد.</p></div></section><section><h5>أعارض</h5><div id="r00ArticleOpposeTwo"><p>لا توجد آراء منشورة بعد.</p></div></section></div></div>
+     <div class="r00-article-opinions"><h4>آراء المشاركين في هذا الموقف</h4><div class="r00-opinion-columns"><section><h5>مؤيد</h5><div id="r00ArticleSupportTwo"><p>لا توجد آراء منشورة بعد.</p></div></section><section><h5>معارض</h5><div id="r00ArticleOpposeTwo"><p>لا توجد آراء منشورة بعد.</p></div></section></div></div>
     </div>
 
    </section>
@@ -1936,53 +1970,68 @@ body.r00-article-two-page-open #r00ArticleTwo #r00SaveOpinionTwo{
     <h3 id="r00DebateTitle">بين القبول والرفض</h3>
     <p class="r00-gate-intro">لكل موقف وجهان… وأنت صاحب القرار.</p>
     <div id="r00ArticleLibrary" class="r00-article-library">
-     <button type="button" class="r00-article-card r00-article-open" id="r00OpenArticle">
-      <span class="r00-article-image" role="img" aria-label="جلسة بين أصدقاء وموقف نقد محرج"></span>
-      <span class="r00-article-card-copy"><small>المقال الأول · متاح الآن</small><b>النصيحة التي تجرح</b><em>افتح الموقف واكتشف وجهتي النظر</em><strong>افتح المقال <span>←</span></strong></span>
+     <button type="button" class="r00-article-card r00-article-open" id="r00OpenArticle" aria-controls="r00ArticleOne">
+      <span class="r00-article-image" role="img" aria-label="صديقات يجلسن معًا من الخلف في أجواء هادئة وغامضة"></span>
+      <span class="r00-article-card-copy"><small>المقال الأول · متاح الآن</small><b>النصيحة التي تجرح</b><em>متى تكون النصيحة دعمًا، ومتى تتحول إلى إحراج؟</em><strong>افتح المقال <span>←</span></strong></span>
      </button>
-     <button type="button" class="r00-article-card r00-article-open" id="r00OpenArticleTwo"><span class="r00-article-image" style="background-image:url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85')" role="img" aria-label="باب مفتوح يرمز لبداية جديدة"></span><span class="r00-article-card-copy"><small>المقال الثاني · متاح الآن</small><b>هل يستحق الجميع فرصة ثانية؟</b><em>بين التسامح وحماية الثقة</em><strong>افتح المقال <span>←</span></strong></span></button>     <article class="r00-article-story">
-      <span class="r00-story-kicker">موقف يتكرر بين الأصدقاء</span>
+     <button type="button" class="r00-article-card r00-article-open" id="r00OpenArticleTwo" aria-controls="r00ArticleTwo">
+      <span class="r00-article-image" style="background-image:url('https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=85')" role="img" aria-label="شخص يقف أمام نافذة في لحظة تأمل"></span>
+      <span class="r00-article-card-copy"><small>المقال الثاني · متاح الآن</small><b>هل يستحق الجميع فرصة ثانية؟</b><em>بين التسامح وحماية الثقة</em><strong>افتح المقال <span>←</span></strong></span>
+     </button>
+    </div>
+
+    <article id="r00ArticleOne" class="r00-article-view r00-article-page-content" hidden>
+     <button type="button" class="r00-article-back" id="r00BackToArticles">→ العودة إلى المقالين</button>
+     <div class="r00-article-hero"><img src="https://images.unsplash.com/photo-1599341301512-ca6d7a851fba?auto=format&fit=crop&w=1400&q=85" alt="جلسة أصدقاء من الخلف في أجواء هادئة"><span>موقف يتكرر بين الأصدقاء</span></div>
+     <div class="r00-article-story">
+      <span class="r00-story-kicker">مساحة للتفكير · المقال الأول</span>
       <h4 class="r00-story-title-moving">النصيحة التي تجرح</h4>
-      <div class="r00-story-part">
-       <p>تخيّل أنك تجلس مع مجموعة من أصدقائك في جلسة عادية، والحديث بينكم مليء بالضحك والمواقف اليومية.</p>
-      </div>
-      <div class="r00-story-part">
-       <p>وفجأة، يبدأ أحد أصدقائك بانتقادك أمام الآخرين، ويتحدث عن تصرفاتك وقراراتك بطريقة محرجة، وكأنه يضعك موضع محاسبة أمام المجموعة.</p>
-       <p>تحاول تجاوز الموقف، لكنه يستمر في ذكر أخطائك ومقارنتك بغيرك، دون أن ينتبه إلى شعورك أو إلى أن بقية الأصدقاء يستمعون.</p>
-       
-      </div>
-      <div class="r00-story-part">
-       <p>وعندما تبدو عليك علامات الانزعاج، يقول: «أنا ما أقول لك هذا إلا لمصلحتك، والمفروض تتقبل كلامي».</p>
-       
-       <p>ربما كان يقصد مساعدتك، وربما كان في كلامه شيء من الحقيقة، لكنه لم يفكر في توقيت كلامه ولا في الطريقة التي اختارها.</p>
-      </div>
-      <p class="r00-story-question">هل تمنح النية الطيبة صاحبها الحق في إحراج صديقه أمام الآخرين؟</p>
-     </article>
+      <div class="r00-story-part"><p>تخيّل أنك تجلس مع مجموعة من أصدقائك في جلسة عادية، والحديث بينكم مليء بالضحك والمواقف اليومية.</p></div>
+      <div class="r00-story-part"><p>وفجأة، يبدأ أحد أصدقائك بانتقادك أمام الآخرين، ويتحدث عن تصرفاتك وقراراتك بطريقة محرجة، وكأنه يضعك موضع محاسبة أمام المجموعة.</p><p>تحاول تجاوز الموقف، لكنه يستمر في ذكر أخطائك ومقارنتك بغيرك، دون أن ينتبه إلى شعورك أو إلى أن بقية الأصدقاء يستمعون.</p></div>
+      <div class="r00-story-part"><p>وعندما تبدو عليك علامات الانزعاج، يقول: «أنا ما أقول لك هذا إلا لمصلحتك، والمفروض تتقبل كلامي».</p><p>ربما كان يقصد مساعدتك، وربما كان في كلامه شيء من الحقيقة، لكنه لم يفكر في توقيت كلامه ولا في الطريقة التي اختارها.</p></div>
+     </div>
      <div class="r00-article-vote">
-      <p class="r00-debate-prompt">أولًا · اختر موقفك</p>
-      <h4>ما رأيك في هذا التصرف؟</h4>
-      <div class="r00-position" role="group" aria-label="اختر موقفك من التصرف">
-       <button type="button" data-position="أؤيد" aria-pressed="false">أؤيد</button>
-       <button type="button" data-position="أعارض" aria-pressed="false">أعارض</button>
-      </div>
+      <p class="r00-debate-prompt">أولًا · أسئلة التفكير</p>
       <div class="r00-article-questions">
-       <p class="r00-debate-prompt">ثانيًا · فكّر في السؤالين</p>
-       <p class="r00-debate-note">هل كانت النصيحة ستصل بشكل أفضل لو قيلت على انفراد؟</p>
-       <p class="r00-debate-note">هل تمنح النية الطيبة صاحبها الحق في إحراج صديقه أمام الآخرين؟</p>
+       <p class="r00-debate-note">1. هل كانت النصيحة ستصل بشكل أفضل لو قيلت على انفراد؟</p>
+       <p class="r00-debate-note">2. هل كان من حق الشخص أن يتصرف بهذه الطريقة؟</p>
       </div>
-      <label class="r00-reason-label" for="r00OpinionReason">اكتب إجابتك عن السؤالين وسبب اختيارك</label>
-      <textarea id="r00OpinionReason" rows="5" maxlength="700" placeholder="أرى أن…"></textarea>
-      <p id="r00OpinionStatus" class="r00-opinion-status" aria-live="polite">اختر موقفك، ثم أجب عن السؤالين في المربع أدناه.</p>
+      <p class="r00-debate-prompt" style="margin-top:22px">ثانيًا · ما رأيك في التصرف؟</p>
+      <div class="r00-position" role="group" aria-label="موقفك من التصرف">
+       <button type="button" data-position="مؤيد" aria-pressed="false">مؤيد</button>
+       <button type="button" data-position="معارض" aria-pressed="false">معارض</button>
+      </div>
+      <label class="r00-reason-label" for="r00OpinionReason">ثالثًا · إجابتك الشاملة</label>
+      <textarea id="r00OpinionReason" rows="6" maxlength="1200" placeholder="اكتب رأيك بحرية، وناقش السؤالين، واشرح سبب تأييدك أو معارضتك..."></textarea>
+      <p id="r00OpinionStatus" class="r00-opinion-status" aria-live="polite">اختر مؤيد أو معارض، ثم اكتب إجابتك الشاملة.</p>
       <button type="button" id="r00SaveOpinion" class="gold" style="margin-top:12px;min-width:180px">حفظ رأيي</button>
      </div>
      <div class="r00-article-opinions">
       <h4>آراء المشاركين في هذا الموقف</h4>
       <div class="r00-opinion-columns">
-       <section><h5>أؤيد</h5><div id="r00ArticleSupport"><p>لا توجد آراء منشورة بعد.</p></div></section>
-       <section><h5>أعارض</h5><div id="r00ArticleOppose"><p>لا توجد آراء منشورة بعد.</p></div></section>
+       <section><h5>مؤيد</h5><div id="r00ArticleSupport"><p>لا توجد آراء منشورة بعد.</p></div></section>
+       <section><h5>معارض</h5><div id="r00ArticleOppose"><p>لا توجد آراء منشورة بعد.</p></div></section>
       </div>
      </div>
-    </div>
+    </article>
+
+    <article id="r00ArticleTwo" class="r00-article-view r00-article-page-content" hidden>
+     <button type="button" class="r00-article-back" id="r00BackToArticlesTwo">→ العودة إلى المقالين</button>
+     <div class="r00-article-hero"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1400&q=85" alt="شخص يتأمل قرب نافذة"><span>مساحة للتفكير · المقال الثاني</span></div>
+     <div class="r00-article-story">
+      <span class="r00-story-kicker">بين التسامح وحماية الثقة</span>
+      <h4>هل يستحق الجميع فرصة ثانية؟</h4>
+      <p>أحيانًا يخطئ شخص قريب منا، ثم يعود معتذرًا ويطلب فرصة جديدة. نتذكر المواقف الجميلة التي جمعتنا به، ونرغب في تصديق أن ما حدث لن يتكرر.</p>
+      <p>لكن ماذا لو لم تكن هذه أول مرة؟ ماذا لو تكرر الخطأ، وكان الاعتذار يتبعه التصرف نفسه؟</p>
+      <p>قد يكون منح الفرصة الثانية بابًا لإصلاح العلاقة، وقد يتحول إلى تنازل متكرر عن حدودنا إذا لم يصاحبه تغيير حقيقي.</p>
+      <p class="r00-story-question">لا تمنح كل شخص فرصة ثانية؛ فبعض الأخطاء تكشف حقيقة أصحابها.</p>
+     </div>
+     <div class="r00-article-vote">
+      <p class="r00-debate-prompt">تأمل قبل أن تحكم</p>
+      <p>هل ترى أن الاعتذار وحده يكفي لمنح فرصة ثانية، أم أن التغيير بالأفعال هو ما يستحق الثقة؟</p>
+      <p>اكتب رأيك بحرية، واذكر متى تكون الفرصة الثانية قرارًا صحيحًا، ومتى يصبح الابتعاد حماية للنفس.</p>
+     </div>
+    </article>
    </section>
   </div>
   <div class="panel" id="messages"><h3>غرفة الرسائل المجهولة</h3><p>اترك رسالة أو اعترافًا أو كلمة قد يحتاج إليها شخص آخر.</p><div class="whisper"><p>قد تكون كلماتك هي الشيء الذي يحتاج شخص غريب إلى قراءته.</p><button class="gold" onclick="window.open(FORM_URL,'_blank')">اكتب رسالة مجهولة ✉</button></div></div>
@@ -3402,45 +3451,52 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
 <!-- Atmospheric stock footage: Pexels video pages 33476208 and 29102566. -->
 
 <script>
-/* واجهة المقالات واختيار الموقف داخل المقال الأول */
+/* واجهة المقالات: كل مقال صفحة مستقلة مع عودة واضحة للقائمة */
 (function(){
- const panel=document.getElementById('r00AcceptReject');
- if(!panel)return;
  const library=document.getElementById('r00ArticleLibrary');
- const article=document.getElementById('r00ArticleOne');
- let articlePlaceholder=null;
- const openArticleButton=document.getElementById('r00OpenArticle');
- const backArticleButton=document.getElementById('r00BackToArticles');
- openArticleButton?.addEventListener('click',()=>{
-  if(!articlePlaceholder && article.parentNode){
-   articlePlaceholder=document.createComment('r00-article-return-point');
-   article.parentNode.insertBefore(articlePlaceholder,article);
-  }
-  article.hidden=false;
-  document.body.appendChild(article);
-  document.body.classList.add('r00-article-page-open');
-  window.scrollTo(0,0);
-  article.scrollTop=0;
- });
- backArticleButton?.addEventListener('click',()=>{
+ if(!library)return;
+ const pages=[
+  {button:'r00OpenArticle',page:'r00ArticleOne',back:'r00BackToArticles'},
+  {button:'r00OpenArticleTwo',page:'r00ArticleTwo',back:'r00BackToArticlesTwo'}
+ ];
+ let activePage=null,placeholder=null;
+ function closePage(){
+  if(!activePage)return;
   document.body.classList.remove('r00-article-page-open');
-  if(articlePlaceholder?.parentNode){
-   articlePlaceholder.parentNode.insertBefore(article,articlePlaceholder);
-   articlePlaceholder.remove();
-   articlePlaceholder=null;
-  }
-  article.hidden=true;
+  if(placeholder&&placeholder.parentNode)placeholder.parentNode.insertBefore(activePage,placeholder);
+  if(placeholder)placeholder.remove();
+  activePage.hidden=true;
+  placeholder=null;activePage=null;
   library.hidden=false;
   window.scrollTo({top:0,behavior:'smooth'});
+ }
+ pages.forEach(item=>{
+  const button=document.getElementById(item.button);
+  const page=document.getElementById(item.page);
+  const back=document.getElementById(item.back);
+  if(!button||!page||!back)return;
+  button.addEventListener('click',()=>{
+   if(activePage)closePage();
+   placeholder=document.createComment('r00-article-return-point');
+   page.parentNode.insertBefore(placeholder,page);
+   activePage=page;
+   library.hidden=true;
+   page.hidden=false;
+   document.body.appendChild(page);
+   document.body.classList.add('r00-article-page-open');
+   window.scrollTo(0,0);
+   page.scrollTop=0;
+  });
+  back.addEventListener('click',closePage);
  });
- const buttons=[...panel.querySelectorAll('[data-position]')];
- const status=panel.querySelector('#r00OpinionStatus');
+ const panel=document.getElementById('r00AcceptReject');
+ const buttons=[...document.querySelectorAll('#r00ArticleOne [data-position]')];
+ const status=document.getElementById('r00OpinionStatus');
  buttons.forEach(button=>button.addEventListener('click',()=>{
   buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-  if(status)status.textContent='اخترتِ: '+button.dataset.position+' · اكتبي الآن السبب الذي جعلك تتخذين هذا الموقف.';
+  if(status)status.textContent='تم اختيار: '+button.dataset.position+' · اكتب الآن إجابتك الشاملة.';
  }));
-})();
-</script>
+})();</script>
 <!-- ROOM 00 · Public approved reviews and private moderation -->
 <section id="r00PublicReviews" dir="rtl" style="max-width:900px;margin:35px auto;padding:24px 16px;color:#eee5d7">
  <div style="text-align:center;border-top:1px solid #5c4b37;padding-top:24px">
@@ -3501,10 +3557,10 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  const opinionStatus=el('r00OpinionStatus');
  if(saveOpinionButton){
   saveOpinionButton.addEventListener('click',async()=>{
-   const choice=el('r00AcceptReject')?.querySelector('[data-position][aria-pressed="true"]')?.dataset.position||'';
+   const choice=el('r00ArticleOne')?.querySelector('[data-position][aria-pressed="true"]')?.dataset.position||'';
    const reason=el('r00OpinionReason')?.value.trim()||'';
-   if(!choice){opinionStatus.textContent='اختاري أؤيد أو أعارض أولًا.';return;}
-   if(reason.length<3){opinionStatus.textContent='اكتبي سبب رأيك في ثلاثة أحرف على الأقل.';el('r00OpinionReason')?.focus();return;}
+   if(!choice){opinionStatus.textContent='اختاري مؤيد أو معارض أولًا.';return;}
+   if(reason.length<3){opinionStatus.textContent='اكتبي إجابتك الشاملة في ثلاثة أحرف على الأقل.';el('r00OpinionReason')?.focus();return;}
    if(!root){opinionStatus.textContent='تعذر الاتصال بخدمة حفظ الآراء. حاولي لاحقًا.';return;}
    saveOpinionButton.disabled=true;
    saveOpinionButton.textContent='جارٍ الحفظ…';
