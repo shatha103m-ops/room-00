@@ -1298,6 +1298,17 @@ body.suspect-file-open{overflow:hidden!important}
  }
 }
 
+
+/* FIX: full suspect dossier on mobile; no clipped profile card */
+@media(max-width:600px){
+ #cases #suspectProfile.suspect-file-modal.active{inset:64px 5px 5px!important;width:auto!important;max-width:none!important;overflow-y:auto!important;overflow-x:hidden!important;padding:10px!important}
+ #cases .suspect-dossier,#cases #profileBox{width:100%!important;max-width:none!important;min-width:0!important}
+ #cases .suspect-page{width:100%!important;min-width:0!important;overflow:visible!important}
+ #cases .suspect-profile-grid{grid-template-columns:minmax(0,1fr)!important;min-width:0!important}
+ #cases .suspect-profile-photo{width:100%!important;min-height:230px!important;height:230px!important}
+ #cases .suspect-profile-copy{min-width:0!important;width:100%!important;overflow-wrap:anywhere}
+ #cases .suspect-page-footer,#cases .suspect-file-bottom{grid-template-columns:1fr!important}
+}
 </style>
 </head>
 <body>
@@ -2794,17 +2805,22 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
       status.className='suspect-transition-status';
       status.textContent=nextPerson?'اكتمل استجواب '+person.name+' · يجري استدعاء المشتبه التالي…':'اكتملت استجوابات جميع المشتبه بهم ✓';
       answerPanel.appendChild(status);
-      setTimeout(()=>{
-       if(nextPerson){
-        modal.classList.remove('active','suspect-file-modal');document.body.classList.remove('suspect-file-open');
-        box.innerHTML='';openProfile(nextPerson.id);
-       }else{
+      const nextButton=dossier.querySelector('[data-next-person]');
+      if(nextPerson){
+       nextButton.hidden=false;
+       nextButton.textContent='إغلاق الملف والانتقال للمشتبه التالي ←';
+       status.textContent='اكتمل استجواب '+person.name+' · احفظ الملف ثم اضغط الانتقال للمشتبه التالي عندما تكون جاهزًا.';
+      }else{
+       nextButton.hidden=false;
+       nextButton.textContent='إغلاق الملف والعودة إلى دائرة التحقيق';
+       nextButton.onclick=()=>{
         modal.classList.remove('active','suspect-file-modal');document.body.classList.remove('suspect-file-open');
         box.innerHTML='';renderPeople();showSec('suspects');
         const grid=$('peopleGrid');
-        if(grid){const note=document.createElement('div');note.className='suspect-transition-status';note.textContent='اكتمل استجواب المشتبه بهم الثلاثة · جميع الإفادات محفوظة في ملف القضية.';grid.before(note);}
-       }
-      },1100);
+        if(grid){const note=document.createElement('div');note.className='suspect-transition-status';note.textContent='اكتملت استجوابات المشتبه بهم الثلاثة · جميع الإفادات محفوظة في ملف القضية.';grid.before(note);}
+       };
+       status.textContent='اكتمل استجواب '+person.name+' · جميع المشتبه بهم استُجوبوا.';
+      }
      }
     });
     answerPanel.append(h,p,saveBtn);
