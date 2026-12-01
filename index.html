@@ -1422,6 +1422,12 @@ button.r00-article-card{cursor:pointer;font:inherit}
 @keyframes r00ArticleReveal{from{opacity:0;transform:translateY(18px);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
 @media(prefers-reduced-motion:reduce){#r00AcceptReject:after,#r00ArticleOne{animation:none!important}#r00ArticleLibrary .r00-article-card,#r00ArticleOne *{transition:none!important}}
 
+
+#r00ArticleOne .r00-article-questions{max-width:560px;margin:18px auto 14px;padding:13px 16px;border-right:3px solid #b99ac7;background:#f3edf5;border-radius:10px}
+#r00ArticleOne .r00-article-questions .r00-debate-prompt{margin:0 0 8px;color:#876995!important;font-weight:700}
+#r00ArticleOne .r00-article-questions .r00-debate-note{margin:7px 0;color:#55465e!important;font-size:14px;line-height:1.9}
+#r00ArticleOne #r00OpinionReason{width:100%;max-width:560px;padding:13px;line-height:1.9}
+
 </style>
 
 <style id="r00-article-calm-refresh">
@@ -1824,16 +1830,20 @@ body.r00-article-page-open #r00ArticleOne #r00SaveOpinion{padding:10px 22px!impo
       <p class="r00-story-question">هل تمنح النية الطيبة صاحبها الحق في إحراج صديقه أمام الآخرين؟</p>
      </article>
      <div class="r00-article-vote">
-      <p class="r00-debate-prompt">حان وقت اختيار موقفك</p>
-      <h4>هل تؤيد هذا التصرف أم تعارضه؟</h4>
-      <div class="r00-position" role="group" aria-label="اختر موقفك">
+      <p class="r00-debate-prompt">أولًا · اختر موقفك</p>
+      <h4>ما رأيك في هذا التصرف؟</h4>
+      <div class="r00-position" role="group" aria-label="اختر موقفك من التصرف">
        <button type="button" data-position="أؤيد" aria-pressed="false">أؤيد</button>
        <button type="button" data-position="أعارض" aria-pressed="false">أعارض</button>
       </div>
-      <label class="r00-reason-label" for="r00OpinionReason">اكتب رأيك بحرية واحترام</label>
-      <textarea id="r00OpinionReason" rows="4" maxlength="500" placeholder="أؤيد / أعارض لأن…"></textarea>
-      <p class="r00-debate-note">هل كانت النصيحة ستصل بشكل أفضل لو قيلت على انفراد؟</p>
-      <p id="r00OpinionStatus" class="r00-opinion-status" aria-live="polite">اختر موقفك ثم اكتب السبب الذي أقنعك به.</p>
+      <div class="r00-article-questions">
+       <p class="r00-debate-prompt">ثانيًا · فكّر في السؤالين</p>
+       <p class="r00-debate-note">هل كانت النصيحة ستصل بشكل أفضل لو قيلت على انفراد؟</p>
+       <p class="r00-debate-note">هل تمنح النية الطيبة صاحبها الحق في إحراج صديقه أمام الآخرين؟</p>
+      </div>
+      <label class="r00-reason-label" for="r00OpinionReason">اكتب إجابتك عن السؤالين وسبب اختيارك</label>
+      <textarea id="r00OpinionReason" rows="5" maxlength="700" placeholder="أرى أن…"></textarea>
+      <p id="r00OpinionStatus" class="r00-opinion-status" aria-live="polite">اختر موقفك، ثم أجب عن السؤالين في المربع أدناه.</p>
       <button type="button" id="r00SaveOpinion" class="gold" style="margin-top:12px;min-width:180px">حفظ رأيي</button>
      </div>
      <div class="r00-article-opinions">
