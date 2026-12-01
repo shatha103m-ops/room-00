@@ -1704,7 +1704,46 @@ body.r00-article-page-open #r00ArticleOne #r00SaveOpinion{padding:10px 22px!impo
 
    <div class="case-stage active" id="stageStory">
    <section class="section active" id="story">
-    <h3>محضر التحقيق</h3><div class="story" id="storyText"></div><div class="quote" id="storyQuote"></div>
+    <h3>محضر التحقيق</h3><div class="story" id="storyText"></div><div class="quote" id="storyQuote"></div><script>
+(function(){
+ const v=document.getElementById('r00ArticleTwo'),open=document.getElementById('r00OpenArticleTwo'),back=document.getElementById('r00BackToArticlesTwo');let mark=null;
+ open?.addEventListener('click',()=>{mark=document.createComment('article-two-return');v.parentNode.insertBefore(mark,v);v.hidden=false;document.body.appendChild(v);document.body.classList.add('r00-article-page-open');window.scrollTo(0,0);});
+ back?.addEventListener('click',()=>{document.body.classList.remove('r00-article-page-open');if(mark?.parentNode){mark.parentNode.insertBefore(v,mark);mark.remove();}v.hidden=true;window.scrollTo({top:0,behavior:'smooth'});});
+ v.querySelectorAll('[data-position]').forEach(b=>b.addEventListener('click',()=>{v.querySelectorAll('[data-position]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));v.querySelector('.r00-opinion-status').textContent='اخترتِ: '+b.dataset.position+' · اكتبي الآن السبب.';}));
+ document.getElementById('r00SaveOpinionTwo')?.addEventListener('click',async()=>{
+ const status=v.querySelector('.r00-opinion-status'),choice=v.querySelector('[data-position][aria-pressed="true"]')?.dataset.position||'',reason=document.getElementById('r00OpinionReasonTwo').value.trim();
+ if(!choice){status.textContent='اختاري أؤيد أو أعارض أولًا.';return;}if(reason.length<3){status.textContent='اكتبي سبب رأيك في ثلاثة أحرف على الأقل.';return;}
+ const db=window.supabase?.createClient?.('https://lrixtiuhicadjvwusytf.supabase.co','sb_publishable_CkMeQ6iCb-ureA0nAgVvjw_W0dzX-l2');if(!db){status.textContent='تعذر الاتصال بخدمة حفظ الآراء.';return;}
+ const btn=document.getElementById('r00SaveOpinionTwo');btn.disabled=true;btn.textContent='جارٍ الحفظ…';
+ try{const {error}=await db.from('case_reviews').insert({case_id:'opinion-article-002',review_text:'الموقف: '+choice+'\\nالسبب: '+reason});if(error)throw error;status.textContent='تم حفظ رأيك بسرية للمراجعة والموافقة على النشر.';document.getElementById('r00OpinionReasonTwo').value='';}
+ catch(e){status.textContent='تعذر حفظ الرأي الآن. حاولي مرة أخرى.';}finally{btn.disabled=false;btn.textContent='حفظ رأيي';}
+ });
+})();
+</script>
+    <div id="r00ArticleTwo" class="r00-article-view" hidden>
+     <button type="button" id="r00BackToArticlesTwo" class="r00-article-back"><span>×</span> إغلاق المقال والعودة</button>
+     <div class="r00-article-hero"><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1200&q=85" alt="باب مفتوح يرمز إلى بداية جديدة"><span>قرار شخصي · فرصة جديدة</span></div>
+     <article class="r00-article-story">
+      <span class="r00-story-kicker">موقف عن التسامح والثقة</span>
+      <h4 class="r00-story-title-moving">الفرصة الثانية</h4>
+      <p>تخيّل أن شخصًا قريبًا منك أخطأ في حقك. اعتذر بصدق، واعترف بما فعله، وأكد لك أنه فهم أثر تصرفه ولن يكرره.</p>
+      <p>تتذكر الموقف كلما حاولت أن تعود العلاقة كما كانت. جزء منك يرى أن الاعتذار الصادق يستحق فرصة، وجزء آخر يخشى أن يتكرر الألم نفسه.</p>
+      <p>تسأل نفسك: هل يمكن للإنسان أن يتغير فعلًا؟ وهل منح فرصة ثانية يعني أن تعيد الثقة كاملة، أم أنها مساحة ليثبت أنه تغيّر؟</p>
+      <p>قد تكون الفرصة الثانية بداية إصلاح حقيقي، وقد تتحول إلى تكرار للخذلان إذا لم يصاحب الاعتذار تغيير واضح في الأفعال.</p>
+      <p class="r00-story-question">هل يستحق كل شخص فرصة ثانية بعد أن يعتذر، أم أن بعض الأخطاء تغيّر مكانته إلى الأبد؟</p>
+     </article>
+     <div class="r00-article-vote">
+      <p class="r00-debate-prompt">حان وقت اختيار موقفك</p><h4>هل تؤيد منح فرصة ثانية لمن أخطأ واعتذر بصدق؟</h4>
+      <div class="r00-position" role="group"><button type="button" data-position="أؤيد" aria-pressed="false">أؤيد</button><button type="button" data-position="أعارض" aria-pressed="false">أعارض</button></div>
+      <label class="r00-reason-label" for="r00OpinionReasonTwo">اكتب رأيك بحرية واحترام</label>
+      <textarea id="r00OpinionReasonTwo" rows="4" maxlength="500" placeholder="أؤيد / أعارض لأن…"></textarea>
+      <p class="r00-debate-note">هل الاعتذار وحده يكفي، أم يجب أن يثبت التغيير مع الوقت؟</p>
+      <p class="r00-opinion-status" aria-live="polite">اختَر موقفك واكتب ما الذي يجعل الفرصة الثانية مستحقة أو غير مستحقة.</p>
+      <button type="button" id="r00SaveOpinionTwo" class="gold" style="margin-top:12px;min-width:180px">حفظ رأيي</button>
+     </div>
+     <div class="r00-article-opinions"><h4>آراء المشاركين في هذا الموقف</h4><div class="r00-opinion-columns"><section><h5>أؤيد</h5><div id="r00ArticleSupportTwo"><p>لا توجد آراء منشورة بعد.</p></div></section><section><h5>أعارض</h5><div id="r00ArticleOpposeTwo"><p>لا توجد آراء منشورة بعد.</p></div></section></div></div>
+    </div>
+
    </section>
 
 
@@ -1766,18 +1805,7 @@ body.r00-article-page-open #r00ArticleOne #r00SaveOpinion{padding:10px 22px!impo
       <span class="r00-article-image" role="img" aria-label="جلسة بين أصدقاء وموقف نقد محرج"></span>
       <span class="r00-article-card-copy"><small>المقال الأول · متاح الآن</small><b>النصيحة التي تجرح</b><em>افتح الموقف واكتشف وجهتي النظر</em><strong>افتح المقال <span>←</span></strong></span>
      </button>
-     <div class="r00-article-card r00-article-locked" aria-label="المقال الثاني مقفل">
-      <span class="r00-locked-art"><span>Ⅱ</span><i>⌑</i></span>
-      <span class="r00-article-card-copy"><small>المقال الثاني · قريبًا</small><b>الموقف التالي لم يُكشف بعد</b><em>سيُفتح عندما يحين وقته</em><strong><span class="r00-lock-symbol">▣</span> هذا الباب مقفل</strong></span>
-     </div>
-    </div>
-    <div id="r00ArticleOne" class="r00-article-view" hidden>
-     <button type="button" id="r00BackToArticles" class="r00-article-back"><span>×</span> إغلاق المقال والعودة</button>
-     <div class="r00-article-hero">
-      <img src="https://images.unsplash.com/photo-1599341301512-ca6d7a851fba?auto=format&fit=crop&w=1500&q=85" alt="مجموعة صديقات من الخلف في جلسة خارجية، دون ظهور الوجوه أو تفاصيل واضحة" loading="eager">
-      <span>تجربة اجتماعية · بين الأصدقاء</span>
-     </div>
-     <article class="r00-article-story">
+     <button type="button" class="r00-article-card r00-article-open" id="r00OpenArticleTwo"><span class="r00-article-image" style="background-image:url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85')" role="img" aria-label="باب مفتوح يرمز لبداية جديدة"></span><span class="r00-article-card-copy"><small>المقال الثاني · متاح الآن</small><b>هل يستحق الجميع فرصة ثانية؟</b><em>بين التسامح وحماية الثقة</em><strong>افتح المقال <span>←</span></strong></span></button>     <article class="r00-article-story">
       <span class="r00-story-kicker">موقف يتكرر بين الأصدقاء</span>
       <h4 class="r00-story-title-moving">النصيحة التي تجرح</h4>
       <div class="r00-story-part">
