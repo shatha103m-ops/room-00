@@ -1636,6 +1636,35 @@ body.r00-article-page-open #r00ArticleOne #r00SaveOpinion{padding:10px 22px!impo
  body.r00-article-page-open #r00ArticleOne .r00-article-vote{padding:12px 2px!important}
 }
 </style>
+
+<style id="r00-article-two-readable-page">
+#r00ArticleTwo{color:#34463e!important;background:#f8f6ef!important}
+#r00ArticleTwo .r00-article-back{display:flex;align-items:center;gap:9px;margin:0 0 14px auto;padding:8px 13px;background:#f8f6ef;border:1px solid #b8c5b9;border-radius:3px;color:#315b52;font-size:13px}
+#r00ArticleTwo .r00-article-hero{height:clamp(145px,25vh,215px);overflow:hidden;border-radius:3px;border:1px solid #cbd5ca}
+#r00ArticleTwo .r00-article-hero img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.9) saturate(.8)}
+#r00ArticleTwo .r00-article-story{padding:18px 4px;background:transparent!important;color:#34463e!important}
+#r00ArticleTwo .r00-story-kicker,#r00ArticleTwo .r00-debate-prompt{color:#9b6c55!important}
+#r00ArticleTwo .r00-article-story h4,#r00ArticleTwo .r00-article-vote h4{color:#244b47!important;font-family:"Noto Naskh Arabic",Georgia,serif}
+#r00ArticleTwo .r00-article-story p,#r00ArticleTwo .r00-article-vote p{color:#46564e!important;font-size:15px;line-height:2.1}
+#r00ArticleTwo .r00-story-question{color:#244b47!important;background:#e5e9df!important;border-right:3px solid #b7795d;padding:12px 16px}
+#r00ArticleTwo .r00-article-vote{padding:20px 5px;background:transparent!important;border-top:1px solid #d8ddd3;text-align:center}
+#r00ArticleTwo .r00-position{display:flex;justify-content:center;gap:12px;margin:16px auto}
+#r00ArticleTwo .r00-position button{flex:1;max-width:210px;padding:12px;background:#e5e9df;color:#31534b;border:1px solid #9aafa4;border-radius:3px}
+#r00ArticleTwo .r00-position button[aria-pressed="true"]{background:#315b52;color:#fff}
+#r00ArticleTwo .r00-reason-label{color:#47655d}
+#r00ArticleTwo #r00OpinionReasonTwo{width:100%;max-width:620px;background:#fffefa;color:#293e39;border:1px solid #cbd5ca;border-radius:3px;padding:13px;line-height:1.9}
+#r00ArticleTwo #r00OpinionReasonTwo::placeholder{color:#89958c}
+#r00ArticleTwo .r00-debate-note,#r00ArticleTwo .r00-opinion-status{color:#66756c}
+#r00ArticleTwo #r00SaveOpinionTwo{background:#315b52;color:#fff;border:0;border-radius:3px;padding:12px 26px}
+body.r00-article-two-page-open{overflow:hidden!important}
+body.r00-article-two-page-open #r00AcceptReject>.r00-debate-kicker,
+body.r00-article-two-page-open #r00AcceptReject>#r00DebateTitle,
+body.r00-article-two-page-open #r00AcceptReject>.r00-gate-intro{display:none!important}
+body.r00-article-two-page-open #r00ArticleTwo{display:block!important;position:fixed!important;inset:0!important;z-index:10060!important;width:100%!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;overscroll-behavior:contain!important;margin:0!important;padding:10px clamp(12px,3vw,32px) 28px!important;background:#f8f6ef!important}
+body.r00-article-two-page-open #r00ArticleTwo .r00-article-back{position:sticky;top:0;z-index:3;width:max-content;min-height:34px}
+@media(max-width:520px){body.r00-article-two-page-open #r00ArticleTwo{padding:7px 11px 22px!important}#r00ArticleTwo .r00-article-story p,#r00ArticleTwo .r00-article-vote p{font-size:14px;line-height:1.9}}
+</style>
+
 </head>
 <body>
 <header><div class="logo">الغرفة <span>00</span></div><small>كل باب يخفي حكاية ✦</small></header>
@@ -1712,18 +1741,43 @@ body.r00-article-page-open #r00ArticleOne #r00SaveOpinion{padding:10px 22px!impo
    <section class="section active" id="story">
     <h3>محضر التحقيق</h3><div class="story" id="storyText"></div><div class="quote" id="storyQuote"></div><script>
 (function(){
- const v=document.getElementById('r00ArticleTwo'),open=document.getElementById('r00OpenArticleTwo'),back=document.getElementById('r00BackToArticlesTwo');let mark=null;
- open?.addEventListener('click',()=>{mark=document.createComment('article-two-return');v.parentNode.insertBefore(mark,v);v.hidden=false;document.body.appendChild(v);document.body.classList.add('r00-article-page-open');window.scrollTo(0,0);});
- back?.addEventListener('click',()=>{document.body.classList.remove('r00-article-page-open');if(mark?.parentNode){mark.parentNode.insertBefore(v,mark);mark.remove();}v.hidden=true;window.scrollTo({top:0,behavior:'smooth'});});
- v.querySelectorAll('[data-position]').forEach(b=>b.addEventListener('click',()=>{v.querySelectorAll('[data-position]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));v.querySelector('.r00-opinion-status').textContent='اخترتِ: '+b.dataset.position+' · اكتبي الآن السبب.';}));
- document.getElementById('r00SaveOpinionTwo')?.addEventListener('click',async()=>{
- const status=v.querySelector('.r00-opinion-status'),choice=v.querySelector('[data-position][aria-pressed="true"]')?.dataset.position||'',reason=document.getElementById('r00OpinionReasonTwo').value.trim();
- if(!choice){status.textContent='اختاري أؤيد أو أعارض أولًا.';return;}if(reason.length<3){status.textContent='اكتبي سبب رأيك في ثلاثة أحرف على الأقل.';return;}
- const db=window.supabase?.createClient?.('https://lrixtiuhicadjvwusytf.supabase.co','sb_publishable_CkMeQ6iCb-ureA0nAgVvjw_W0dzX-l2');if(!db){status.textContent='تعذر الاتصال بخدمة حفظ الآراء.';return;}
- const btn=document.getElementById('r00SaveOpinionTwo');btn.disabled=true;btn.textContent='جارٍ الحفظ…';
- try{const {error}=await db.from('case_reviews').insert({case_id:'opinion-article-002',review_text:'الموقف: '+choice+'\\nالسبب: '+reason});if(error)throw error;status.textContent='تم حفظ رأيك بسرية للمراجعة والموافقة على النشر.';document.getElementById('r00OpinionReasonTwo').value='';}
- catch(e){status.textContent='تعذر حفظ الرأي الآن. حاولي مرة أخرى.';}finally{btn.disabled=false;btn.textContent='حفظ رأيي';}
- });
+ function initArticleTwo(){
+  const v=document.getElementById('r00ArticleTwo');
+  const open=document.getElementById('r00OpenArticleTwo');
+  const back=document.getElementById('r00BackToArticlesTwo');
+  if(!v||!open||!back||open.dataset.bound==='1')return;
+  open.dataset.bound='1';
+  let mark=null;
+  open.addEventListener('click',()=>{
+   if(!mark&&v.parentNode){mark=document.createComment('article-two-return');v.parentNode.insertBefore(mark,v);}
+   v.hidden=false;document.body.appendChild(v);
+   document.body.classList.add('r00-article-two-page-open');
+   window.scrollTo(0,0);v.scrollTop=0;
+  });
+  back.addEventListener('click',()=>{
+   document.body.classList.remove('r00-article-two-page-open');
+   if(mark&&mark.parentNode){mark.parentNode.insertBefore(v,mark);mark.remove();mark=null;}
+   v.hidden=true;window.scrollTo({top:0,behavior:'smooth'});
+  });
+  v.querySelectorAll('[data-position]').forEach(b=>b.addEventListener('click',()=>{
+   v.querySelectorAll('[data-position]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+   const status=v.querySelector('.r00-opinion-status');if(status)status.textContent='اخترتِ: '+b.dataset.position+' · اكتبي الآن السبب.';
+  }));
+  document.getElementById('r00SaveOpinionTwo')?.addEventListener('click',async()=>{
+   const status=v.querySelector('.r00-opinion-status');
+   const choice=v.querySelector('[data-position][aria-pressed="true"]')?.dataset.position||'';
+   const reason=document.getElementById('r00OpinionReasonTwo')?.value.trim()||'';
+   if(!choice){status.textContent='اختاري أؤيد أو أعارض أولًا.';return;}
+   if(reason.length<3){status.textContent='اكتبي سبب رأيك في ثلاثة أحرف على الأقل.';return;}
+   const db=window.supabase?.createClient?.('https://lrixtiuhicadjvwusytf.supabase.co','sb_publishable_CkMeQ6iCb-ureA0nAgVvjw_W0dzX-l2');
+   if(!db){status.textContent='تعذر الاتصال بخدمة حفظ الآراء.';return;}
+   const btn=document.getElementById('r00SaveOpinionTwo');btn.disabled=true;btn.textContent='جارٍ الحفظ…';
+   try{const {error}=await db.from('case_reviews').insert({case_id:'opinion-article-002',review_text:'الموقف: '+choice+'\\nالسبب: '+reason});if(error)throw error;status.textContent='تم حفظ رأيك بسرية للمراجعة والموافقة على النشر.';document.getElementById('r00OpinionReasonTwo').value='';}
+   catch(e){status.textContent='تعذر حفظ الرأي الآن. حاولي مرة أخرى.';}
+   finally{btn.disabled=false;btn.textContent='حفظ رأيي';}
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initArticleTwo,{once:true});else initArticleTwo();
 })();
 </script>
     <div id="r00ArticleTwo" class="r00-article-view" hidden>
