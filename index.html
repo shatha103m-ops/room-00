@@ -1835,6 +1835,21 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
 }
 @media(prefers-reduced-motion:reduce){#r00ArticleOne .r00-scene-progress span{transition:none}}
 </style>
+<style id="r00-article-one-clarity-nav-v3">
+#r00ArticleOne .r00-scene-nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#r00ArticleOne .r00-scene-back{background:#eee5d4!important;color:#302638!important;border:1px solid #c7ad7b!important;border-radius:24px!important;padding:11px 17px!important;font:inherit!important;font-size:13px!important;font-weight:700!important}
+#r00ArticleOne #r00SceneNext{background:linear-gradient(120deg,#d8b878,#f0d7a5)!important;color:#241d24!important;border:1px solid #f0d7a5!important;font-weight:700!important}
+#r00ArticleOne .r00-scene-to-vote{background:#eee5d4!important;color:#302638!important;border:1px solid #c7ad7b!important;font-weight:700!important}
+#r00ArticleOne .r00-scene-whisper,#r00ArticleOne .r00-scene-quote,#r00ArticleOne .r00-article-questions{background:#eee7da!important;color:#302b31!important;border:1px solid #d2c3a6!important;border-right:4px solid #b58c50!important;box-shadow:0 7px 20px #0003!important}
+#r00ArticleOne .r00-scene-whisper{font-weight:600!important}
+#r00ArticleOne .r00-scene-quote{color:#302b31!important;font-weight:700!important}
+#r00ArticleOne .r00-article-questions .r00-debate-note{color:#302b31!important;font-weight:600!important}
+#r00ArticleOne .r00-scene-eyebrow{color:#e5c98f!important;font-weight:700!important}
+#r00ArticleOne .r00-scene-line{color:#f7f0e5!important}
+#r00ArticleOne .r00-story-photo figcaption{background:#eee7da!important;color:#302b31!important;font-weight:600!important}
+#r00ArticleOne .r00-scene-count{color:#f0dfbf!important;font-weight:600!important}
+@media(max-width:520px){#r00ArticleOne .r00-scene-nav{display:grid;grid-template-columns:1fr;width:100%}#r00ArticleOne .r00-scene-nav button{width:100%}}
+</style>
 </head>
 <body>
 <header><div class="logo">الغرفة <span>00</span></div><small>كل باب يخفي حكاية ✦</small></header>
@@ -2070,8 +2085,11 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
       </div>
       <div class="r00-scene-controls">
        <span class="r00-scene-count" aria-live="polite">المشهد 1 من 3</span>
-       <button type="button" class="gold" id="r00SceneNext">اكشفي ما حدث ←</button>
-       <button type="button" class="r00-scene-to-vote" id="r00SceneToVote" hidden>انتقلي إلى مساحة التفكير ↓</button>
+       <div class="r00-scene-nav">
+        <button type="button" class="r00-scene-back" id="r00SceneBack" hidden>→ المشهد السابق</button>
+        <button type="button" class="gold" id="r00SceneNext">المشهد التالي ←</button>
+        <button type="button" class="r00-scene-to-vote" id="r00SceneToVote" hidden>الانتقال إلى الأسئلة ↓</button>
+       </div>
       </div>
      </div>
      <div class="r00-article-vote">
@@ -3736,25 +3754,29 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  const steps=[...article.querySelectorAll('[data-scene-step]')];
  const progress=[...article.querySelectorAll('.r00-scene-progress span')];
  const next=document.getElementById('r00SceneNext');
+ const back=document.getElementById('r00SceneBack');
  const toVote=document.getElementById('r00SceneToVote');
  const count=article.querySelector('.r00-scene-count');
- if(!next||steps.length!==3)return;
+ if(!next||!back||steps.length!==3)return;
  let current=0;
+ function render(){
+  steps.forEach((step,i)=>step.hidden=i!==current);
+  progress.forEach((dot,i)=>dot.classList.toggle('active',i<=current));
+  count.textContent='المشهد '+(current+1)+' من 3';
+  back.hidden=current===0;
+  next.hidden=current===steps.length-1;
+  toVote.hidden=current!==steps.length-1;
+ }
  next.addEventListener('click',()=>{
-  if(current<steps.length-1){
-   steps[current].hidden=true;
-   current++;
-   steps[current].hidden=false;
-   progress.forEach((dot,i)=>dot.classList.toggle('active',i<=current));
-   count.textContent='المشهد '+(current+1)+' من 3';
-   if(current===steps.length-1){next.hidden=true;toVote.hidden=false;}
-   steps[current].scrollIntoView({behavior:'smooth',block:'center'});
-  }
+  if(current<steps.length-1){current++;render();steps[current].scrollIntoView({behavior:'smooth',block:'center'});}
+ });
+ back.addEventListener('click',()=>{
+  if(current>0){current--;render();steps[current].scrollIntoView({behavior:'smooth',block:'center'});}
  });
  toVote?.addEventListener('click',()=>{
-  const vote=article.querySelector('.r00-article-vote');
-  vote?.scrollIntoView({behavior:'smooth',block:'start'});
+  article.querySelector('.r00-article-vote')?.scrollIntoView({behavior:'smooth',block:'start'});
  });
+ render();
 })();
 </script>
 </body>
