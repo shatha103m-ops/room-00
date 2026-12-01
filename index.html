@@ -1486,6 +1486,44 @@ button.r00-article-card{cursor:pointer;font:inherit}
 .r00-opinion-status{color:#f0d39d}
 @media(max-width:520px){.r00-story-photo img{height:210px}.r00-article-story{padding:14px 2px}.r00-article-hero{height:235px}}
 </style>
+
+<style id="r00-opinion-gold-refresh">
+#opinions{background:radial-gradient(ellipse at 50% 0%,#30251a 0%,#171512 45%,#0c0d0e 100%)!important;border:1px solid #59482f!important}
+#r00AcceptReject{color:#eee5d7!important}
+#r00AcceptReject:before{border-color:#8d7145!important}
+#r00AcceptReject:after{color:#c5a36a!important}
+#r00DebateTitle{color:#e6c98f!important;text-shadow:0 2px 18px #c5a36a33!important}
+#r00AcceptReject .r00-debate-kicker{color:#c5a36a!important}
+#r00AcceptReject .r00-gate-intro{color:#d5c9b8!important}
+#r00ArticleLibrary .r00-article-card{background:linear-gradient(145deg,#211d18,#111214)!important;border:1px solid #8d7145!important;box-shadow:0 14px 35px #0007,inset 0 0 0 1px #c5a36a20!important}
+#r00ArticleLibrary .r00-article-card-copy small{color:#c5a36a!important}
+#r00ArticleLibrary .r00-article-card-copy b{color:#f0dfba!important}
+#r00ArticleLibrary .r00-article-card-copy em{color:#c9c0b3!important}
+#r00ArticleLibrary .r00-article-card-copy strong{color:#d9b879!important}
+#r00ArticleOne .r00-article-hero{border:1px solid #9a7846!important;box-shadow:0 16px 40px #0008!important}
+#r00ArticleOne .r00-article-hero img{filter:brightness(.72) saturate(.72)!important}
+#r00ArticleOne .r00-article-story,#r00ArticleOne .r00-article-vote,#r00ArticleOne .r00-article-opinions{background:linear-gradient(145deg,#211e19,#141516)!important;border:1px solid #59482f!important;box-shadow:0 12px 32px #0006!important;color:#eee5d7!important}
+#r00ArticleOne .r00-story-kicker,#r00ArticleOne .r00-debate-prompt{color:#c5a36a!important}
+#r00ArticleOne .r00-article-story h4,#r00ArticleOne .r00-article-vote h4,#r00ArticleOne .r00-article-opinions h4{color:#e6c98f!important}
+#r00ArticleOne .r00-article-story p,#r00ArticleOne .r00-article-vote p{color:#e5ded2!important}
+#r00ArticleOne .r00-article-story .r00-story-question{background:#30271b!important;border-right:3px solid #c5a36a!important;color:#f1dfb8!important}
+#r00ArticleOne .r00-position button{background:#171614!important;border:1px solid #9a7846!important;color:#e8d8b5!important}
+#r00ArticleOne .r00-position button[aria-pressed="true"]{background:linear-gradient(120deg,#9a7846,#c5a36a)!important;color:#17130d!important;border-color:#e8cf9a!important}
+#r00ArticleOne .r00-reason-label{color:#e3c98f!important}
+#r00ArticleOne #r00OpinionReason{background:#101112!important;color:#f5eee2!important;border:1px solid #9a7846!important}
+#r00ArticleOne #r00OpinionReason::placeholder{color:#9f9688!important}
+#r00ArticleOne .r00-debate-note,#r00ArticleOne .r00-opinion-status{color:#c8bda9!important}
+#r00ArticleOne #r00SaveOpinion{background:linear-gradient(120deg,#8b693b,#c5a36a)!important;color:#17130d!important;border:1px solid #e2c58e!important}
+#r00ArticleOne .r00-opinion-columns section{background:#171614!important;border-color:#665337!important}
+#r00ArticleOne .r00-opinion-columns h5{color:#e2c58e!important}
+#r00ArticleOne .r00-opinion-columns p{color:#c9c0b3!important}
+#r00ArticleOne .r00-opinion-entry{background:#211e19!important;border-color:#665337!important;color:#eee5d7!important}
+#r00ArticleOne .r00-article-back{color:#d7b879!important}
+#r00ArticleOne .r00-story-photo{margin:16px 0;border:1px solid #8d7145;border-radius:14px;overflow:hidden}
+#r00ArticleOne .r00-story-photo img{display:block;width:100%;max-height:260px;object-fit:cover;filter:brightness(.76) saturate(.72)}
+#r00ArticleOne .r00-story-photo figcaption{padding:9px 12px;background:#191713;color:#cbb98f;font-size:11px}
+</style>
+
 </head>
 <body>
 <header><div class="logo">الغرفة <span>00</span></div><small>كل باب يخفي حكاية ✦</small></header>
@@ -1620,7 +1658,7 @@ button.r00-article-card{cursor:pointer;font:inherit}
     <div id="r00ArticleLibrary" class="r00-article-library">
      <button type="button" class="r00-article-card r00-article-open" id="r00OpenArticle">
       <span class="r00-article-image" role="img" aria-label="جلسة بين أصدقاء وموقف نقد محرج"></span>
-      <span class="r00-article-card-copy"><small>المقال الأول · متاح الآن</small><b>النصيحة التي تجرح</b><em>افتح الموقف واكتشف وجهتي النظر</em><strong>افتح المقال <span>←</span></strong></span>
+      <span class="r00-article-card-copy"><small>المقال الأول · متاح الآن</small><b>حين تتحوّل النصيحة إلى جرح</b><em>افتح الموقف واكتشف وجهتي النظر</em><strong>افتح المقال <span>←</span></strong></span>
      </button>
      <div class="r00-article-card r00-article-locked" aria-label="المقال الثاني مقفل">
       <span class="r00-locked-art"><span>Ⅱ</span><i>⌑</i></span>
@@ -1635,22 +1673,21 @@ button.r00-article-card{cursor:pointer;font:inherit}
      </div>
      <article class="r00-article-story">
       <span class="r00-story-kicker">موقف يتكرر بين الأصدقاء</span>
-      <h4 class="r00-story-title-moving">النصيحة التي تجرح</h4>
+      <h4 class="r00-story-title-moving">حين تتحوّل النصيحة إلى جرح</h4>
       <div class="r00-story-part">
        <p>تخيّل أنك تجلس مع مجموعة من أصدقائك في جلسة عادية، والحديث بينكم مليء بالضحك والمواقف اليومية.</p>
-       <figure class="r00-story-photo"><img src="https://images.rawpixel.com/image_social_landscape/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTAxL3Jhd3BpeGVsb2ZmaWNlMTlfcGhvdG9fb2ZfZnJpZW5kc19wYXJ0eV9vbl90aGVfcm9vZl90b3BfYXRfbmlnaF8yNTM1ZDE4NS1kNzI0LTQwOWQtYjZkOC1hZDYwOGYxYjQxOWJfMS5qcGc.jpg" alt="مجموعة أصدقاء مجتمعون في جلسة غامضة" loading="lazy"><figcaption>كانت جلسة عادية… حتى تغيّر الحديث.</figcaption></figure>
       </div>
       <div class="r00-story-part">
        <p>وفجأة، يبدأ أحد أصدقائك بانتقادك أمام الآخرين، ويتحدث عن تصرفاتك وقراراتك بطريقة محرجة، وكأنه يضعك موضع محاسبة أمام المجموعة.</p>
        <p>تحاول تجاوز الموقف، لكنه يستمر في ذكر أخطائك ومقارنتك بغيرك، دون أن ينتبه إلى شعورك أو إلى أن بقية الأصدقاء يستمعون.</p>
-       <figure class="r00-story-photo"><img src="https://miro.medium.com/v2/resize%3Afit%3A1400/1%2AEkcW2J8n5lmO-P9Wb6gvRQ.jpeg" alt="أحد الأصدقاء يتحدث بملامح جادة بينما يستمع الآخرون" loading="lazy"><figcaption>حين يصبح الكلام أمام الجميع أثقل من احتماله.</figcaption></figure>
+       <figure class="r00-story-photo"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=85" alt="أصدقاء في جلسة خارجية من الخلف، ويتحوّل الحديث إلى موقف جاد" loading="lazy"><figcaption>ثم يتغيّر الحديث… وتتحوّل الجلسة إلى موقف لا يشبه بدايتها.</figcaption></figure>
       </div>
       <div class="r00-story-part">
        <p>وعندما تبدو عليك علامات الانزعاج، يقول: «أنا ما أقول لك هذا إلا لمصلحتك، والمفروض تتقبل كلامي».</p>
        
        <p>ربما كان يقصد مساعدتك، وربما كان في كلامه شيء من الحقيقة، لكنه لم يفكر في توقيت كلامه ولا في الطريقة التي اختارها.</p>
       </div>
-      <p class="r00-story-question">هل تبرر النية الطيبة انتقاد صديقك أمام الآخرين، حتى لو سبّب له الإحراج؟</p>
+      <p class="r00-story-question">هل تمنح النية الطيبة صاحبها الحق في إحراج صديقه أمام الآخرين؟</p>
      </article>
      <div class="r00-article-vote">
       <p class="r00-debate-prompt">حان وقت اختيار موقفك</p>
@@ -1661,7 +1698,7 @@ button.r00-article-card{cursor:pointer;font:inherit}
       </div>
       <label class="r00-reason-label" for="r00OpinionReason">اكتب رأيك بحرية واحترام</label>
       <textarea id="r00OpinionReason" rows="4" maxlength="500" placeholder="أؤيد / أعارض لأن…"></textarea>
-      <p class="r00-debate-note">هل تفضّل أن يصارحك صديقك أمام الجميع، أم ينتظر حتى تتحدثا على انفراد؟</p>
+      <p class="r00-debate-note">هل كانت النصيحة ستصل بشكل أفضل لو قيلت على انفراد؟</p>
       <p id="r00OpinionStatus" class="r00-opinion-status" aria-live="polite">اختر موقفك ثم اكتب السبب الذي أقنعك به.</p>
       <button type="button" id="r00SaveOpinion" class="gold" style="margin-top:12px;min-width:180px">حفظ رأيي</button>
      </div>
