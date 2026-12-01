@@ -1423,6 +1423,40 @@ button.r00-article-card{cursor:pointer;font:inherit}
 @media(prefers-reduced-motion:reduce){#r00AcceptReject:after,#r00ArticleOne{animation:none!important}#r00ArticleLibrary .r00-article-card,#r00ArticleOne *{transition:none!important}}
 
 </style>
+
+<style id="r00-article-calm-refresh">
+#opinions{background:linear-gradient(145deg,#f7f3f0,#eee8f2 58%,#f8f4ed)!important;border-color:#e4d9e8!important}
+#r00AcceptReject{color:#51465a!important}
+#r00AcceptReject:before{border-color:#d9c9df!important}
+#r00AcceptReject:after{color:#a78caf!important}
+#r00DebateTitle{color:#5b4568!important;text-shadow:none!important}
+#r00AcceptReject .r00-debate-kicker{color:#8b6b98!important;text-shadow:none!important}
+#r00AcceptReject .r00-gate-intro{color:#716579!important;text-shadow:none!important}
+#r00ArticleLibrary .r00-article-card{background:linear-gradient(145deg,#fffdfa,#f0eaf3)!important;border:1px solid #d9c9df!important;box-shadow:0 12px 30px #49335412!important}
+#r00ArticleLibrary .r00-article-card-copy small{color:#8a6c96!important}
+#r00ArticleLibrary .r00-article-card-copy b{color:#4e4058!important}
+#r00ArticleLibrary .r00-article-card-copy em{color:#756b79!important}
+#r00ArticleLibrary .r00-article-card-copy strong{color:#98784b!important}
+#r00ArticleOne .r00-article-back{color:#80668c!important}
+#r00ArticleOne .r00-article-hero{border:1px solid #d9c9df!important;box-shadow:0 12px 30px #49335418!important}
+#r00ArticleOne .r00-article-hero img{filter:none!important}
+#r00ArticleOne .r00-article-story,#r00ArticleOne .r00-article-vote,#r00ArticleOne .r00-article-opinions{background:linear-gradient(145deg,#fffdfa,#f5f0f6)!important;border:1px solid #e1d5e6!important;box-shadow:0 9px 24px #4933540c!important}
+#r00ArticleOne .r00-story-kicker,#r00ArticleOne .r00-debate-prompt{color:#876995!important}
+#r00ArticleOne .r00-article-story h4,#r00ArticleOne .r00-article-vote h4,#r00ArticleOne .r00-article-opinions h4{color:#51415e!important}
+#r00ArticleOne .r00-article-story p,#r00ArticleOne .r00-article-vote p{color:#514b55!important}
+#r00ArticleOne .r00-position button{border-radius:14px!important}
+#r00ArticleOne .r00-position button[data-position="أؤيد"]{background:#edf4ee!important;color:#426b50!important;border:1px solid #c8ddcd!important}
+#r00ArticleOne .r00-position button[data-position="أعارض"]{background:#f7eeee!important;color:#925d66!important;border:1px solid #e8cfd2!important}
+#r00ArticleOne .r00-position button[aria-pressed="true"]{outline:2px solid #a78caf;outline-offset:2px}
+#r00ArticleOne .r00-reason-label{color:#695575!important}
+#r00ArticleOne #r00OpinionReason{background:#fff!important;color:#453b4c!important;border:1px solid #d8c9df!important}
+#r00ArticleOne .r00-article-opinions{color:#51465a}
+#r00ArticleOne .r00-opinion-columns section{background:#fff!important;border-color:#e2d7e7!important}
+#r00ArticleOne .r00-opinion-columns h5{color:#765b82!important}
+#r00ArticleOne .r00-opinion-entry{background:#f7f3f8!important;color:#51465a!important;border-color:#e2d7e7!important}
+#r00ArticleOne .r00-opinion-entry small{color:#8b7694!important}
+@media(prefers-reduced-motion:reduce){#r00ArticleOne *{transition:none!important}}
+</style>
 </head>
 <body>
 <header><div class="logo">الغرفة <span>00</span></div><small>كل باب يخفي حكاية ✦</small></header>
@@ -1556,8 +1590,8 @@ button.r00-article-card{cursor:pointer;font:inherit}
     <p class="r00-gate-intro">لكل موقف وجهان… وأنت صاحب القرار.</p>
     <div id="r00ArticleLibrary" class="r00-article-library">
      <button type="button" class="r00-article-card r00-article-open" id="r00OpenArticle">
-      <span class="r00-article-image" role="img" aria-label="صورة رمزية عن عودة صديق قديم"></span>
-      <span class="r00-article-card-copy"><small>المقال الأول · متاح الآن</small><b>فرصة ثانية أم كرامة لا تُساوَم؟</b><em>افتح الموقف واكتشف وجهتي النظر</em><strong>افتح المقال <span>←</span></strong></span>
+      <span class="r00-article-image" role="img" aria-label="جلسة بين أصدقاء وموقف نقد محرج"></span>
+      <span class="r00-article-card-copy"><small>المقال الأول · متاح الآن</small><b>النصيحة التي تجرح</b><em>افتح الموقف واكتشف وجهتي النظر</em><strong>افتح المقال <span>←</span></strong></span>
      </button>
      <div class="r00-article-card r00-article-locked" aria-label="المقال الثاني مقفل">
       <span class="r00-locked-art"><span>Ⅱ</span><i>⌑</i></span>
@@ -1567,27 +1601,29 @@ button.r00-article-card{cursor:pointer;font:inherit}
     <div id="r00ArticleOne" class="r00-article-view" hidden>
      <button type="button" id="r00BackToArticles" class="r00-article-back">← العودة إلى المقالات</button>
      <div class="r00-article-hero">
-      <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=85" alt="أصدقاء يجتمعون في لحظة هادئة" loading="lazy">
-      <span>المقال الأول · مساحة للنقاش</span>
+      <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1200&q=85" alt="مجموعة أصدقاء في جلسة اجتماعية" loading="lazy">
+      <span>تجربة اجتماعية · بين الأصدقاء</span>
      </div>
      <article class="r00-article-story">
-      <span class="r00-story-kicker">موقف يستحق التفكير</span>
-      <h4>فرصة ثانية أم كرامة لا تُساوَم؟</h4>
-      <p>عاد شخص إلى حياتك بعد غياب طويل، وكأنه لم يترك خلفه شيئًا.</p>
-      <p>يرسل لك رسالة يقول فيها: «اشتقت لك، وأتمنى نرجع مثل أول».</p>
-      <p>لكن هذا الشخص سبق أن خذلك في موقف كنت تحتاجه فيه بشدة، واختار الابتعاد عندما كنت تنتظر منه الوقوف بجانبك. لم يعتذر بوضوح، ولم يشرح سبب تصرفه، بل اكتفى بمحاولة العودة وكأن الوقت كفيل بمحو كل شيء.</p>
-      <p class="r00-story-question">هل تمنحه فرصة جديدة، أم أن بعض الأبواب إذا أُغلقت لا ينبغي فتحها مجددًا؟</p>
+      <span class="r00-story-kicker">موقف يتكرر بين الأصدقاء</span>
+      <h4>النصيحة التي تجرح</h4>
+      <p>تخيّل أنك تجلس مع مجموعة من أصدقائك في جلسة عادية، والحديث بينكم مليء بالضحك والمواقف اليومية.</p>
+      <p>وفجأة، يبدأ أحد أصدقائك بانتقادك أمام الآخرين، ويتحدث عن تصرفاتك وقراراتك بطريقة محرجة، وكأنه يضعك موضع محاسبة أمام المجموعة.</p>
+      <p>تحاول تجاوز الموقف، لكنه يستمر في ذكر أخطائك ومقارنتك بغيرك، دون أن ينتبه إلى شعورك أو إلى أن بقية الأصدقاء يستمعون.</p>
+      <p>وعندما تبدو عليك علامات الانزعاج، يقول: «أنا ما أقول لك هذا إلا لمصلحتك، والمفروض تتقبل كلامي».</p>
+      <p>ربما كان يقصد مساعدتك، وربما كان في كلامه شيء من الحقيقة، لكنه لم يفكر في توقيت كلامه ولا في الطريقة التي اختارها.</p>
+      <p class="r00-story-question">هل تبرر النية الطيبة انتقاد صديقك أمام الآخرين، حتى لو سبّب له الإحراج؟</p>
      </article>
      <div class="r00-article-vote">
       <p class="r00-debate-prompt">حان وقت اختيار موقفك</p>
-      <h4>هل تؤيد منحه فرصة ثانية أم تعارض؟</h4>
+      <h4>هل تؤيد هذا التصرف أم تعارضه؟</h4>
       <div class="r00-position" role="group" aria-label="اختر موقفك">
        <button type="button" data-position="أؤيد" aria-pressed="false">أؤيد</button>
        <button type="button" data-position="أعارض" aria-pressed="false">أعارض</button>
       </div>
       <label class="r00-reason-label" for="r00OpinionReason">اكتب رأيك بحرية واحترام</label>
       <textarea id="r00OpinionReason" rows="4" maxlength="500" placeholder="أؤيد / أعارض لأن…"></textarea>
-      <p class="r00-debate-note">هل الاعتذار وحده كافٍ لاستعادة الثقة، أم أن الأفعال وحدها تمنح الإنسان فرصة العودة؟</p>
+      <p class="r00-debate-note">هل تفضّل أن يصارحك صديقك أمام الجميع، أم ينتظر حتى تتحدثا على انفراد؟</p>
       <p id="r00OpinionStatus" class="r00-opinion-status" aria-live="polite">اختر موقفك ثم اكتب السبب الذي أقنعك به.</p>
       <button type="button" id="r00SaveOpinion" class="gold" style="margin-top:12px;min-width:180px">حفظ رأيي</button>
      </div>
