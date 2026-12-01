@@ -1354,7 +1354,7 @@ body.suspect-file-open{overflow:hidden!important}
   <p>ما تخفيه الأبواب أعظم، والحقيقة تنتظر من يجرؤ على اكتشافها.</p>
   <div class="doors">
    <div class="door-card" style="--pic:url('https://www.paololecce.com/images/blog/WhatsApp%20Image%202025-02-23%20at%2021.00.04.jpeg')" onclick="enterRoom('cases',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ ملف 001</span><h3>القضايا</h3><p>ملفات غامضة تنتظر من يكشف حقيقتها.</p></div>
-   <div class="door-card" style="--pic:url('https://static-1.ivoox.com/audios/c/5/0/6/c506770377b08aa5b0208add1a84e1aa_XXL.jpg')" onclick="enterRoom('archive',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ ما لم يُقَل</span><h3>ما لم يُقَل</h3><p>بعض الكلمات لا تضيع… بل تنتظر من يسمعها.</p></div>
+   <div class="door-card" style="--pic:url('https://static-1.ivoox.com/audios/c/5/0/6/c506770377b08aa5b0208add1a84e1aa_XXL.jpg')" onclick="enterRoom('opinions',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ مساحة الرأي</span><h3>بين القبول والرفض</h3><p>اختر موقفك واكتب رأيك بحرية واحترام.</p></div>
    <div class="door-card" style="--pic:url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800')" onclick="enterRoom('messages',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ بلا اسم</span><h3>رسالة من مجهول</h3><p>رسالة تنتظرك… وربما تترك أنت رسالة لا يعرف صاحبها من كتبها.</p></div>
    <div class="door-card" style="--pic:url('https://hiddendoorstreet.com/wp-content/uploads/2025/08/Secret-Doors-in-History_-Castles-Palaces-and-Hidden-Tunnels-scaled.jpg')" onclick="enterRoom('hiddenRoom',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ 009</span><h3>الغرفة السرية</h3><p>باب لا يظهر ما خلفه إلا لمن يعرف الرمز.</p></div>
   </div>
@@ -1456,29 +1456,7 @@ body.suspect-file-open{overflow:hidden!important}
    </div>
   </div>
 
-  <div class="panel" id="archive">
-   <div class="kicker">ROOM 00 · A QUIET MOMENT</div>
-   <div class="whisper-room" id="whisperRoom">
-    <div class="whisper-intro" id="whisperIntro">
-     <div class="whisper-mark">✧</div>
-     <div class="kicker">همسة اليوم</div>
-     <h3>خذ لحظة لنفسك</h3>
-     <p>هناك كلمات لا تحتاج إلى ضجيج… فقط لحظة هادئة حتى تصل إليك.</p>
-     <button class="gold" id="revealWhisperBtn" onclick="revealDailyWhisper()">اكشف همسة اليوم</button>
-     <div class="whisper-sound-note">الغرفة هادئة… لا موسيقى ولا أصوات مستمرة.</div>
-     <div class="whisper-hint">ستهدأ الإضاءة قليلًا، وتظهر لك رسالة اليوم.</div>
-    </div>
-    <div class="whisper-reveal" id="whisperReveal" aria-live="polite">
-     <div class="kicker">رسالة وصلت إليك اليوم</div>
-     <h3>إلى قلبك...</h3>
-     <p id="whisperText"></p>
-     <div class="whisper-sign">بعض الكلمات تصل في وقتها تمامًا.</div>
-    </div>
-    <div class="whisper-actions" id="whisperActions" style="display:none">
-     <button class="soft" onclick="copyDailyWhisper()">انسخ الهمسة</button>
-     <button class="soft" onclick="closeDailyWhisper()">✕ إغلاق الرسالة</button>
-    </div>
-   </div>
+  <div class="panel" id="opinions">
    <section id="r00AcceptReject" class="r00-debate" aria-labelledby="r00DebateTitle">
     <div class="r00-debate-kicker">ROOM 00 · بين القبول والرفض</div>
     <h3 id="r00DebateTitle">رسالة اليوم</h3>
@@ -1495,14 +1473,14 @@ body.suspect-file-open{overflow:hidden!important}
     <textarea id="r00OpinionReason" rows="3" maxlength="500" placeholder="أؤيد / أعارض لأن…"></textarea>
     <p class="r00-debate-note">اختر موقفك أولًا، ثم اكتب رأيك باحترام. ستظهر الآراء بعد ربط النشر بقاعدة البيانات ومراجعتها.</p>
     <p id="r00OpinionStatus" class="r00-opinion-status" aria-live="polite">اختر أؤيد أو أعارض للبدء.</p>
+    <button type="button" id="r00SaveOpinion" class="gold" style="margin-top:12px;min-width:180px">حفظ رأيي</button>
    </section>
-   <div class="backdrop-note">همسة جديدة كل يوم… خذ منها ما تحتاجه واترك الباقي للغد.</div>
   </div>
   <div class="panel" id="messages"><h3>غرفة الرسائل المجهولة</h3><p>اترك رسالة أو اعترافًا أو كلمة قد يحتاج إليها شخص آخر.</p><div class="whisper"><p>قد تكون كلماتك هي الشيء الذي يحتاج شخص غريب إلى قراءته.</p><button class="gold" onclick="window.open(FORM_URL,'_blank')">اكتب رسالة مجهولة ✉</button></div></div>
   <div class="panel" id="hiddenRoom"><h3>الغرفة السرية</h3><p>باب لا يظهر ما خلفه إلا لمن يعرف الرمز.</p><div class="whisper"><h2>009</h2><p>THE BLACK FILE</p></div><input id="blackCode" placeholder="أدخل الرمز"><button class="gold" onclick="unlockBlack()">محاولة فتح الملف</button><div id="blackFeedback" class="feedback"></div><div id="blackSecret" class="secret"><h3>الملف لم يكتمل بعد</h3><p>لقد وصلت إلى ما وراء الباب... لكن بعض الملفات لا تُقرأ في ليلة واحدة.</p></div></div>
  </div>
 </section>
-<div id="whisperAtmosphere" aria-hidden="true"></div>
+
 <footer>ROOM 00 · كل باب يخفي حكاية ✦</footer>
 
 <script>
@@ -1580,7 +1558,7 @@ function enterRoom(id,el){
   $('room').classList.add('active');
   document.querySelectorAll('.panel').forEach(x=>x.classList.remove('show'));
   target.classList.add('show');
-  const titles={cases:['مرحبًا بك أيها المحقق','كل قضية تخفي حقيقة… فهل تملك عين المحقق؟'],archive:['الأرشيف المحظور','همسة اليوم تنتظرك.'],messages:['الرسائل المجهولة','اترك أثرًا دون أن تترك اسمك.'],hiddenRoom:['الباب الأسود','ملف مستقل لم يُكشف سره بعد.']};
+  const titles={cases:['مرحبًا بك أيها المحقق','كل قضية تخفي حقيقة… فهل تملك عين المحقق؟'],opinions:['بين القبول والرفض','اختر موقفك واكتب رأيك بحرية واحترام.'],messages:['الرسائل المجهولة','اترك أثرًا دون أن تترك اسمك.'],hiddenRoom:['الباب الأسود','ملف مستقل لم يُكشف سره بعد.']};
   if(titles[id]){
    $('roomTitle').textContent=titles[id][0];
    $('roomDesc').textContent=titles[id][1];
@@ -1588,7 +1566,7 @@ function enterRoom(id,el){
    $('roomDesc').style.color=id==='cases'?'#ffe7b5':'';
   }
   if(id==='cases'){ $('caseLibrary').hidden=false; $('caseWorkspace').hidden=true; }
-  if(id==='archive')resetWhisperRoom();else stopWhisperSound();
+  stopWhisperSound();
   if(el)el.classList.remove('opening');
   if(curtain)curtain.classList.remove('show');
   doorBusy=false;
@@ -2984,6 +2962,32 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
    throw new Error(messages[result.error]||'تعذر إكمال الطلب. حاولي مرة أخرى.');
   }
   return result;
+ }
+ const saveOpinionButton=el('r00SaveOpinion');
+ if(saveOpinionButton){
+  saveOpinionButton.addEventListener('click',async()=>{
+   const choice=el('r00AcceptReject')?.querySelector('[data-position][aria-pressed="true"]')?.dataset.position||'';
+   const reason=el('r00OpinionReason')?.value.trim()||'';
+   if(!choice){status.textContent='اختاري أؤيد أو أعارض أولًا.';return;}
+   if(reason.length<3){status.textContent='اكتبي سبب رأيك في ثلاثة أحرف على الأقل.';el('r00OpinionReason')?.focus();return;}
+   if(!root){status.textContent='تعذر الاتصال بخدمة حفظ الآراء. حاولي لاحقًا.';return;}
+   saveOpinionButton.disabled=true;
+   saveOpinionButton.textContent='جارٍ الحفظ…';
+   status.textContent='جارٍ حفظ رأيك بسرية للمراجعة…';
+   try{
+    const reviewText='الموقف: '+choice+'\\nالسبب: '+reason;
+    const {error}=await root.from('case_reviews').insert({case_id:'case-001',review_text:reviewText});
+    if(error)throw error;
+    status.textContent='تم حفظ رأيك بنجاح. سيبقى خاصًا حتى تتم مراجعته والموافقة على نشره.';
+    el('r00OpinionReason').value='';
+    el('r00AcceptReject')?.querySelectorAll('[data-position]').forEach(b=>b.setAttribute('aria-pressed','false'));
+   }catch(error){
+    status.textContent='تعذر حفظ الرأي الآن. تأكدي من الاتصال وحاولي مرة أخرى.';
+   }finally{
+    saveOpinionButton.disabled=false;
+    saveOpinionButton.textContent='حفظ رأيي';
+   }
+  });
  }
  async function loadPublic(){
   const box=el('r00ApprovedReviews'); if(!root){box.textContent='تعذر الاتصال بخدمة الآراء.';return;}
