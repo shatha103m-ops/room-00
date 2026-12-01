@@ -2412,8 +2412,8 @@ document.body.appendChild(r00Curtain);
  #r00Cinema.r00-name-scene #r00Image{background-size:cover!important;background-position:center 48%!important;min-height:340px}
  #r00Cinema .r00-name-reveal{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;background:linear-gradient(90deg,#080706a8,#08070635 50%,#080706a8);pointer-events:none}
  #r00Cinema .r00-name-reveal span{font-size:10px;letter-spacing:4px;color:#f0d29a;text-shadow:0 2px 10px #000;margin-bottom:18px;animation:r00RevealFade 2.8s ease-in-out infinite}
- #r00Cinema .r00-name-reveal strong{display:block;color:#fff1d1;font-size:clamp(25px,6vw,48px);line-height:1.65;text-shadow:0 3px 8px #000,0 0 24px #c99b5b;animation:r00NamePulse 2.4s ease-in-out infinite;transform-origin:center}
- @keyframes r00NamePulse{0%,100%{transform:scale(.88);opacity:.78;filter:drop-shadow(0 0 2px #d8b477)}50%{transform:scale(1.12);opacity:1;filter:drop-shadow(0 0 16px #f1d49c)}}
+ #r00Cinema .r00-name-reveal strong{display:block;color:#fff1d1;font-size:clamp(13px,3.4vw,17px);font-weight:500;letter-spacing:1.5px;line-height:1.8;text-shadow:0 2px 8px #000,0 0 12px #c99b5b;animation:r00NameDrift 4.8s ease-in-out infinite;transform-origin:center}
+ @keyframes r00NameDrift{0%,100%{transform:translateX(12px);opacity:.48;letter-spacing:1px}50%{transform:translateX(-12px);opacity:1;letter-spacing:2.5px}}
  @keyframes r00RevealFade{0%,100%{opacity:.55}50%{opacity:1}}
  @media(max-width:600px){#r00Cinema.r00-name-scene #r00Image{min-height:280px}#r00Cinema .r00-name-reveal strong{font-size:clamp(23px,7vw,34px)}}
  @media(prefers-reduced-motion:reduce){#r00Cinema .r00-name-reveal strong,#r00Cinema .r00-name-reveal span{animation:none}}
