@@ -75,6 +75,7 @@ h2{color:var(--gold);font-size:30px;font-weight:500}
 .room-head h2{margin:8px}
 #roomDesc.cases-intro-motion{display:inline-block;max-width:100%;padding:4px 10px;color:#ffe7b5!important;font-weight:800;font-size:clamp(14px,2.5vw,17px);letter-spacing:.25px;text-shadow:0 0 5px #e9c47b99,0 2px 12px #e5b96b88;animation:casesIntroWalk 3.2s ease-in-out infinite alternate;will-change:transform}
 @keyframes casesIntroWalk{from{transform:translateX(9px);filter:brightness(.96)}to{transform:translateX(-9px);filter:brightness(1.22)}}
+#roomDesc.cases-intro-motion{color:#302b25!important;text-shadow:0 1px 3px #f1e8d788!important;font-weight:700}
 @media(prefers-reduced-motion:reduce){#roomDesc.cases-intro-motion{animation:none}}
 .banner{background:linear-gradient(120deg,#101214ee,#292a28dd),url('https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1200') center/cover;color:#eee5d7;border:1px solid #6c5c43;border-radius:17px;padding:24px;text-align:center;margin:18px 0}
 .banner h3{color:#f6d8a3;font-size:25px;margin:5px}
@@ -2416,6 +2417,9 @@ document.body.appendChild(r00Curtain);
  @keyframes r00NameAcrossImage{0%{transform:translateX(100vw);opacity:0}8%,92%{opacity:1}100%{transform:translateX(-100vw);opacity:0}}
  @keyframes r00RevealFade{0%,100%{opacity:.55}50%{opacity:1}}
  @media(max-width:600px){#r00Cinema.r00-name-scene #r00Image{min-height:280px}#r00Cinema .r00-name-reveal strong{font-size:clamp(23px,7vw,34px)}}
+ #r00Cinema .r00-name-reveal strong{position:relative;width:auto;max-width:88%;white-space:normal;padding:7px 16px;border:1px solid #d7bd8b66;border-radius:30px;background:#100d16a8;color:#f3e4c6;font-size:clamp(12px,2.5vw,16px);letter-spacing:.7px;text-shadow:0 1px 7px #000;animation:r00NamePulse 2.4s ease-in-out infinite}
+ @keyframes r00NamePulse{0%,100%{opacity:.78;transform:scale(.97);box-shadow:0 0 0 0 #d7bd8b00}50%{opacity:1;transform:scale(1.025);box-shadow:0 0 18px 2px #d7bd8b33}}
+ @media(max-width:600px){#r00Cinema .r00-name-reveal strong{font-size:13px;max-width:84%;padding:6px 13px}}
  @media(prefers-reduced-motion:reduce){#r00Cinema .r00-name-reveal strong,#r00Cinema .r00-name-reveal span{animation:none}}
  `;
  document.head.appendChild(revealStyle);
