@@ -1576,6 +1576,28 @@ button.r00-article-card{cursor:pointer;font:inherit}
 @media(max-width:520px){#r00ArticleLibrary .r00-article-card{grid-template-columns:112px 1fr!important}#r00ArticleLibrary .r00-article-image{min-height:145px!important}#r00ArticleOne .r00-article-story{padding:22px 2px!important}#r00ArticleOne .r00-article-vote{padding:24px 2px!important}}
 </style>
 
+<style id="r00-opinion-interaction-motion">
+#r00ArticleOne .r00-article-vote{position:relative;isolation:isolate}
+#r00ArticleOne .r00-article-vote:before{content:"";display:block;width:54px;height:2px;margin:0 auto 20px;background:#b7795d;opacity:.75}
+#r00ArticleOne .r00-position{display:flex!important;justify-content:center!important;gap:14px!important;margin:22px auto 26px!important}
+#r00ArticleOne .r00-position button{position:relative!important;flex:1 1 0!important;max-width:210px!important;min-height:58px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;font-size:17px!important;cursor:pointer!important;transition:transform .28s ease,background .28s ease,box-shadow .28s ease,border-color .28s ease!important}
+#r00ArticleOne .r00-position button:before{font-size:17px!important;opacity:.8!important;transition:transform .28s ease!important}
+#r00ArticleOne .r00-position button[data-position="أؤيد"]:before{content:"✓"}
+#r00ArticleOne .r00-position button[data-position="أعارض"]:before{content:"×";font-size:22px!important}
+#r00ArticleOne .r00-position button:hover{transform:translateY(-4px)!important;box-shadow:0 9px 20px rgba(44,76,65,.13)!important}
+#r00ArticleOne .r00-position button:active{transform:scale(.97)!important}
+#r00ArticleOne .r00-position button[aria-pressed="true"]{transform:translateY(-3px) scale(1.025)!important;box-shadow:0 10px 24px rgba(44,76,65,.2)!important;animation:r00ChoicePop .42s ease both!important}
+#r00ArticleOne .r00-position button[aria-pressed="true"]:before{transform:scale(1.25)!important}
+#r00ArticleOne .r00-position button:focus-visible,#r00ArticleOne #r00SaveOpinion:focus-visible{outline:3px solid #b7795d!important;outline-offset:4px!important}
+#r00ArticleOne .r00-opinion-status{display:inline-block!important;min-height:34px!important;margin:14px auto 4px!important;padding:7px 15px!important;background:#e8ece5!important;border-radius:30px!important;color:#315b52!important;font-size:13px!important;transition:background .25s ease!important}
+#r00ArticleOne #r00OpinionReason{transition:border-color .25s ease,box-shadow .25s ease!important}
+#r00ArticleOne #r00OpinionReason:focus{outline:none!important;border-color:#78988a!important;box-shadow:0 0 0 3px rgba(81,123,105,.12)!important}
+#r00ArticleOne #r00SaveOpinion{transition:transform .25s ease,box-shadow .25s ease,background .25s ease!important}
+#r00ArticleOne #r00SaveOpinion:hover{transform:translateY(-3px)!important;box-shadow:0 9px 20px rgba(49,91,82,.18)!important}
+@keyframes r00ChoicePop{0%{transform:scale(.96)}65%{transform:scale(1.045)}100%{transform:translateY(-3px) scale(1.025)}}
+@media(prefers-reduced-motion:reduce){#r00ArticleOne .r00-position button,#r00ArticleOne .r00-opinion-status,#r00ArticleOne #r00OpinionReason,#r00ArticleOne #r00SaveOpinion{animation:none!important;transition:none!important}}
+@media(max-width:420px){#r00ArticleOne .r00-position{gap:9px!important}#r00ArticleOne .r00-position button{min-height:54px!important;font-size:15px!important}}
+</style>
 </head>
 <body>
 <header><div class="logo">الغرفة <span>00</span></div><small>كل باب يخفي حكاية ✦</small></header>
