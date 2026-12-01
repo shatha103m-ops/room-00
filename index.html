@@ -1310,6 +1310,25 @@ body.suspect-file-open{overflow:hidden!important}
  #cases .suspect-profile-copy{min-width:0!important;width:100%!important;overflow-wrap:anywhere}
  #cases .suspect-page-footer,#cases .suspect-file-bottom{grid-template-columns:1fr!important}
 }
+
+/* ما لم يُقَل · بين القبول والرفض */
+.r00-debate{max-width:680px;margin:30px auto 18px;padding:clamp(18px,4vw,30px);border:1px solid #6d5b43;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#30271d,#171719 68%);color:#eee5d7;text-align:center;box-shadow:0 18px 48px #0005}
+.r00-debate-kicker{font-size:11px;letter-spacing:1.5px;color:#c5a36a}
+.r00-debate h3{font-size:25px;color:#e5c995;margin:10px 0 18px}
+.r00-advice-paper{position:relative;padding:25px 20px 22px;margin:0 auto 18px;max-width:560px;background:linear-gradient(145deg,#fff8e9,#f0e0c5);border:1px solid #c9ad7e;border-radius:4px 4px 13px 13px;box-shadow:0 8px 25px #0004;color:#493354}
+.r00-advice-paper:before{content:"";position:absolute;inset:8px;border:1px solid #c9ad7e;pointer-events:none}
+.r00-advice-paper span{font-size:11px;color:#94764d}
+.r00-advice-paper p{position:relative;font-size:clamp(19px,4.5vw,25px);line-height:2;margin:12px 0 4px;color:#493354}
+.r00-debate-prompt{color:#c9b99e;font-size:13px}
+.r00-position{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:14px auto 20px}
+.r00-position button{padding:12px;border:1px solid #9d8259;border-radius:10px;background:#211e1a;color:#e8d4ad;font:inherit;transition:.2s}
+.r00-position button[aria-pressed="true"]{background:#8a6a40;color:#fff;border-color:#e2c38b;box-shadow:0 0 0 2px #c5a36a33}
+.r00-reason-label{display:block;text-align:right;max-width:560px;margin:0 auto 5px;color:#d7c39e;font-size:13px}
+#r00OpinionReason{display:block;max-width:560px;margin:0 auto;background:#100f10;border:1px solid #67563e;color:#f4eadb;min-height:92px}
+#r00OpinionReason::placeholder{color:#938777}
+.r00-debate-note{max-width:560px;margin:12px auto 0;color:#a99d8b;font-size:11px;line-height:1.9}
+.r00-opinion-status{min-height:22px;color:#d8bd91;font-size:12px;margin:10px 0 0}
+@media(max-width:520px){.r00-debate{padding:17px 13px}.r00-advice-paper{padding:22px 14px}.r00-debate h3{font-size:22px}}
 </style>
 </head>
 <body>
@@ -1460,6 +1479,23 @@ body.suspect-file-open{overflow:hidden!important}
      <button class="soft" onclick="closeDailyWhisper()">✕ إغلاق الرسالة</button>
     </div>
    </div>
+   <section id="r00AcceptReject" class="r00-debate" aria-labelledby="r00DebateTitle">
+    <div class="r00-debate-kicker">ROOM 00 · بين القبول والرفض</div>
+    <h3 id="r00DebateTitle">رسالة اليوم</h3>
+    <article class="r00-advice-paper">
+     <span>✧ نصيحة تستحق التفكير</span>
+     <p>لا تمنح كل شخص فرصة ثانية، فبعض الأخطاء تكشف حقيقة أصحابها.</p>
+    </article>
+    <p class="r00-debate-prompt">هل تؤيد هذه النصيحة أم تعارضها؟</p>
+    <div class="r00-position" role="group" aria-label="اختر موقفك">
+     <button type="button" data-position="أؤيد" aria-pressed="false">أؤيد</button>
+     <button type="button" data-position="أعارض" aria-pressed="false">أعارض</button>
+    </div>
+    <label class="r00-reason-label" for="r00OpinionReason">اكتب سبب موقفك</label>
+    <textarea id="r00OpinionReason" rows="3" maxlength="500" placeholder="أؤيد / أعارض لأن…"></textarea>
+    <p class="r00-debate-note">اختر موقفك أولًا، ثم اكتب رأيك باحترام. ستظهر الآراء بعد ربط النشر بقاعدة البيانات ومراجعتها.</p>
+    <p id="r00OpinionStatus" class="r00-opinion-status" aria-live="polite">اختر أؤيد أو أعارض للبدء.</p>
+   </section>
    <div class="backdrop-note">همسة جديدة كل يوم… خذ منها ما تحتاجه واترك الباقي للغد.</div>
   </div>
   <div class="panel" id="messages"><h3>غرفة الرسائل المجهولة</h3><p>اترك رسالة أو اعترافًا أو كلمة قد يحتاج إليها شخص آخر.</p><div class="whisper"><p>قد تكون كلماتك هي الشيء الذي يحتاج شخص غريب إلى قراءته.</p><button class="gold" onclick="window.open(FORM_URL,'_blank')">اكتب رسالة مجهولة ✉</button></div></div>
@@ -2878,6 +2914,21 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
 </script>
 <!-- Atmospheric stock footage: Pexels video pages 33476208 and 29102566. -->
 
+<script>
+/* اختيار موقف الزائر في «بين القبول والرفض» */
+(function(){
+ const panel=document.getElementById('r00AcceptReject');
+ if(!panel)return;
+ const buttons=[...panel.querySelectorAll('[data-position]')];
+ const status=panel.querySelector('#r00OpinionStatus');
+ let selected='';
+ buttons.forEach(button=>button.addEventListener('click',()=>{
+  selected=button.dataset.position;
+  buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+  status.textContent='اخترتِ: '+selected+' · اكتبي الآن السبب الذي جعلك تتخذين هذا الموقف.';
+ }));
+})();
+</script>
 <!-- ROOM 00 · Public approved reviews and private moderation -->
 <section id="r00PublicReviews" dir="rtl" style="max-width:900px;margin:35px auto;padding:24px 16px;color:#eee5d7">
  <div style="text-align:center;border-top:1px solid #5c4b37;padding-top:24px">
