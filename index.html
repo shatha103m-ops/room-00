@@ -1598,6 +1598,15 @@ button.r00-article-card{cursor:pointer;font:inherit}
 @media(prefers-reduced-motion:reduce){#r00ArticleOne .r00-position button,#r00ArticleOne .r00-opinion-status,#r00ArticleOne #r00OpinionReason,#r00ArticleOne #r00SaveOpinion{animation:none!important;transition:none!important}}
 @media(max-width:420px){#r00ArticleOne .r00-position{gap:9px!important}#r00ArticleOne .r00-position button{min-height:54px!important;font-size:15px!important}}
 </style>
+<style id="r00-article-separate-page">
+body.r00-article-page-open #r00AcceptReject>.r00-debate-kicker,
+body.r00-article-page-open #r00AcceptReject>#r00DebateTitle,
+body.r00-article-page-open #r00AcceptReject>.r00-gate-intro{display:none!important}
+body.r00-article-page-open #r00ArticleOne{display:block!important;position:fixed!important;inset:0!important;z-index:10050!important;width:100%!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;overscroll-behavior:contain!important;margin:0!important;padding:24px clamp(16px,4vw,48px) 60px!important;background:#f1eee6!important}
+body.r00-article-page-open #r00ArticleOne .r00-article-back{position:sticky!important;top:0!important;z-index:3!important;width:max-content!important;margin:0 0 18px auto!important;background:#f1eee6ee!important;backdrop-filter:blur(8px)!important}
+body.r00-article-page-open{overflow:hidden!important}
+@media(max-width:520px){body.r00-article-page-open #r00ArticleOne{padding:12px 14px 42px!important}}
+</style>
 </head>
 <body>
 <header><div class="logo">الغرفة <span>00</span></div><small>كل باب يخفي حكاية ✦</small></header>
@@ -3211,12 +3220,16 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  const article=document.getElementById('r00ArticleOne');
  document.getElementById('r00OpenArticle')?.addEventListener('click',()=>{
   library.hidden=true;article.hidden=false;
+  document.body.classList.add('r00-article-page-open');
+  window.scrollTo({top:0,behavior:'instant'});
   const title=article.querySelector('.r00-story-title-moving');
   if(title){title.style.animation='none';void title.offsetWidth;title.style.animation='';}
-  article.scrollIntoView({behavior:'smooth',block:'start'});
+  article.scrollTop=0;
  });
  document.getElementById('r00BackToArticles')?.addEventListener('click',()=>{
-  article.hidden=true;library.hidden=false;library.scrollIntoView({behavior:'smooth',block:'start'});
+  document.body.classList.remove('r00-article-page-open');
+  article.hidden=true;library.hidden=false;
+  window.scrollTo({top:0,behavior:'smooth'});
  });
  const buttons=[...panel.querySelectorAll('[data-position]')];
  const status=panel.querySelector('#r00OpinionStatus');
