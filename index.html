@@ -3566,7 +3566,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
    saveOpinionButton.textContent='جارٍ الحفظ…';
    opinionStatus.textContent='جارٍ حفظ رأيك بسرية للمراجعة…';
    try{
-    const reviewText='الموقف: '+choice+'\\nالسبب: '+reason;
+    const reviewText='الموقف: '+choice+'\\nالإجابة الشاملة: '+reason;
     const {error}=await root.from('case_reviews').insert({case_id:'opinion-article-001',review_text:reviewText});
     if(error)throw error;
     opinionStatus.textContent='تم حفظ رأيك بنجاح. سيبقى خاصًا حتى تتم مراجعته والموافقة على نشره.';
@@ -3590,10 +3590,10 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   support.innerHTML='';oppose.innerHTML='';
   let a=0,b=0;
   (data||[]).forEach(x=>{
-   const target=String(x.review_text||'').startsWith('الموقف: أؤيد')?support:oppose;
+   const target=String(x.review_text||'').startsWith('الموقف: مؤيد')?support:oppose;
    if(target===support)a++;else b++;
    const card=document.createElement('article');card.className='r00-opinion-entry';
-   const textNode=document.createElement('span');textNode.textContent=String(x.review_text||'').replace(/^الموقف: (أؤيد|أعارض)\\nالسبب: /,'');
+   const textNode=document.createElement('span');textNode.textContent=String(x.review_text||'').replace(/^الموقف: (مؤيد|معارض)\\nالإجابة الشاملة: /,'');
    const date=document.createElement('small');date.textContent=new Date(x.created_at).toLocaleDateString('ar-SA');
    card.append(textNode,date);target.appendChild(card);
   });
