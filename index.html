@@ -1665,6 +1665,81 @@ body.r00-article-two-page-open #r00ArticleTwo .r00-article-back{position:sticky;
 @media(max-width:520px){body.r00-article-two-page-open #r00ArticleTwo{padding:7px 11px 22px!important}#r00ArticleTwo .r00-article-story p,#r00ArticleTwo .r00-article-vote p{font-size:14px;line-height:1.9}}
 </style>
 
+
+<style id="r00-article-final-readable-fix">
+/* صفحات المقالات: ورق فاتح وحبر داكن واضح، مستقل عن ألوان غرفة التحقيق */
+body.r00-article-page-open #r00ArticleOne,
+body.r00-article-two-page-open #r00ArticleTwo{
+ background:#f7f4ec!important;color:#263b35!important;
+ color-scheme:light!important;
+}
+body.r00-article-page-open #r00ArticleOne *,
+body.r00-article-two-page-open #r00ArticleTwo *{
+ text-shadow:none!important;
+}
+body.r00-article-page-open #r00ArticleOne .r00-article-story,
+body.r00-article-page-open #r00ArticleOne .r00-article-vote,
+body.r00-article-page-open #r00ArticleOne .r00-article-opinions,
+body.r00-article-two-page-open #r00ArticleTwo .r00-article-story,
+body.r00-article-two-page-open #r00ArticleTwo .r00-article-vote,
+body.r00-article-two-page-open #r00ArticleTwo .r00-article-opinions{
+ background:#fffdf7!important;color:#293d36!important;
+ border:1px solid #ded8c9!important;border-radius:12px!important;
+ box-shadow:0 5px 18px #27372b12!important;padding:clamp(16px,3vw,26px)!important;
+}
+body.r00-article-page-open #r00ArticleOne .r00-article-story h4,
+body.r00-article-page-open #r00ArticleOne .r00-article-vote h4,
+body.r00-article-page-open #r00ArticleOne .r00-article-opinions h4,
+body.r00-article-two-page-open #r00ArticleTwo .r00-article-story h4,
+body.r00-article-two-page-open #r00ArticleTwo .r00-article-vote h4,
+body.r00-article-two-page-open #r00ArticleTwo .r00-article-opinions h4{
+ color:#244b40!important;font-family:"Noto Naskh Arabic",serif!important;
+}
+body.r00-article-page-open #r00ArticleOne .r00-article-story p,
+body.r00-article-page-open #r00ArticleOne .r00-article-vote p,
+body.r00-article-page-open #r00ArticleOne .r00-article-opinions p,
+body.r00-article-two-page-open #r00ArticleTwo .r00-article-story p,
+body.r00-article-two-page-open #r00ArticleTwo .r00-article-vote p,
+body.r00-article-two-page-open #r00ArticleTwo .r00-article-opinions p{
+ color:#34463e!important;font-size:15px!important;line-height:2.05!important;
+}
+body.r00-article-page-open #r00ArticleOne .r00-story-kicker,
+body.r00-article-page-open #r00ArticleOne .r00-debate-prompt,
+body.r00-article-two-page-open #r00ArticleTwo .r00-story-kicker,
+body.r00-article-two-page-open #r00ArticleTwo .r00-debate-prompt{
+ color:#94634b!important;font-weight:700!important;
+}
+body.r00-article-page-open #r00ArticleOne .r00-article-back,
+body.r00-article-two-page-open #r00ArticleTwo .r00-article-back{
+ color:#244b40!important;background:#fffdf7!important;border:1px solid #c9d2c8!important;
+ border-radius:7px!important;padding:8px 14px!important;
+}
+body.r00-article-page-open #r00ArticleOne .r00-position button,
+body.r00-article-two-page-open #r00ArticleTwo .r00-position button{
+ background:#e8eee7!important;color:#244b40!important;border:1px solid #aebfb2!important;
+}
+body.r00-article-page-open #r00ArticleOne .r00-position button[aria-pressed="true"],
+body.r00-article-two-page-open #r00ArticleTwo .r00-position button[aria-pressed="true"]{
+ background:#315b4d!important;color:#fff!important;
+}
+body.r00-article-page-open #r00ArticleOne #r00OpinionReason,
+body.r00-article-two-page-open #r00ArticleTwo #r00OpinionReasonTwo{
+ background:#fff!important;color:#263b35!important;border:1px solid #b9c7bc!important;
+}
+body.r00-article-page-open #r00ArticleOne .r00-reason-label,
+body.r00-article-two-page-open #r00ArticleTwo .r00-reason-label,
+body.r00-article-page-open #r00ArticleOne .r00-opinion-status,
+body.r00-article-two-page-open #r00ArticleTwo .r00-opinion-status,
+body.r00-article-page-open #r00ArticleOne .r00-debate-note,
+body.r00-article-two-page-open #r00ArticleTwo .r00-debate-note{
+ color:#4b6257!important;
+}
+body.r00-article-page-open #r00ArticleOne #r00SaveOpinion,
+body.r00-article-two-page-open #r00ArticleTwo #r00SaveOpinionTwo{
+ background:#315b4d!important;color:#fff!important;border:0!important;
+}
+</style>
+
 </head>
 <body>
 <header><div class="logo">الغرفة <span>00</span></div><small>كل باب يخفي حكاية ✦</small></header>
