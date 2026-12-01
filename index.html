@@ -2937,7 +2937,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  el('r00AdminSend').addEventListener('click',async()=>{
   const email=el('r00AdminEmail').value.trim();if(!email){status.textContent='اكتبي بريدك الإلكتروني أولًا.';return;}
   const {error}=await root.auth.signInWithOtp({email,options:{emailRedirectTo:location.href}});
-  status.textContent=error?'تعذر إرسال رابط الدخول. تحققي من البريد وحاولي مجددًا.':'أرسلنا رابط دخول إلى بريدك. افتحيه من نفس الجهاز ثم عودي إلى هذه الصفحة.';
+  status.textContent=error?('تعذر إرسال رابط الدخول: '+(error.message||error.code||'خطأ غير معروف')):'أرسلنا رابط دخول إلى بريدك. افتحيه من نفس الجهاز ثم عودي إلى هذه الصفحة.';
  });
  if(root){
   root.auth.onAuthStateChange((event)=>{if(event==='SIGNED_IN'&&!modal.hidden){status.textContent='تم تسجيل الدخول، جارٍ التحقق من صلاحية الإدارة…';loadAdmin();}});
