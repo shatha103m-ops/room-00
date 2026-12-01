@@ -600,8 +600,8 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid #d7b77d;outli
 
 /* Cinematic ending: player switches off the lights after reading the full message. */
 #caseTeaser{position:relative;overflow:hidden;transition:background 1.2s ease,border-color 1.2s ease,box-shadow 1.2s ease}
-#caseTeaser.r00-lights-fading{filter:brightness(.45);transition:filter 1.2s ease}
-#caseTeaser.r00-lights-off{background:#030405!important;border-color:#171717!important;box-shadow:0 0 0 100vmax #000!important;filter:brightness(.12);min-height:300px}
+#caseTeaser.r00-lights-fading{filter:brightness(.82);transition:filter .45s ease}
+#caseTeaser.r00-lights-off{background:#09090b!important;border-color:#39342b!important;box-shadow:none!important;filter:brightness(.78);min-height:260px}
 #caseTeaser #r00FinalBlackout{display:none;position:absolute;inset:0;z-index:5;background:#000;align-items:center;justify-content:center;min-height:300px;opacity:0;transition:opacity 1.1s ease}
 #caseTeaser #r00FinalBlackout.show-title{display:flex;opacity:1}
 #caseTeaser .r00-black-screen{position:absolute;inset:0;background:#000}
@@ -714,9 +714,9 @@ body.suspect-file-open{overflow:hidden!important}
 #r00Cinema.secret-mode .copy{animation:r00CopyReveal 1.1s .25s both}
 @keyframes r00RoomReveal{0%{filter:brightness(.12) blur(7px);transform:scale(1.025)}55%{filter:brightness(.38) blur(2px)}100%{filter:brightness(.82) blur(0);transform:scale(1)}}
 @keyframes r00CopyReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-#caseTeaser.r00-lights-fading{filter:brightness(.55)}
-#caseTeaser.r00-lights-off{background:#050607!important;border-color:#39342b!important;box-shadow:0 0 0 100vmax #000!important;filter:none!important;min-height:340px}
-#caseTeaser #r00FinalBlackout{background:#050607!important;min-height:340px}
+#caseTeaser.r00-lights-fading{filter:brightness(.82);transition:filter .45s ease}
+#caseTeaser.r00-lights-off{background:#09090b!important;border-color:#39342b!important;box-shadow:none!important;filter:none!important;min-height:280px}
+#caseTeaser #r00FinalBlackout{background:#09090b!important;min-height:280px}
 #caseTeaser .r00-final-title{opacity:1;transform:none;animation:none;color:#fff;padding:30px 14px;width:100%}
 #caseTeaser .r00-end-line{opacity:0;transform:translateY(12px);animation:r00LineReveal .65s ease forwards}
 #caseTeaser .r00-end-line.line-1{animation-delay:.2s}
@@ -2510,7 +2510,7 @@ document.body.appendChild(r00Curtain);
      <h3 class="r00-end-line line-2">جائع قرية الأون</h3>
      <p class="r00-end-line line-3">ثلاث نساء عُدن… والحقيقة لم تعد مدفونة.</p>
      <span class="r00-end-line line-4">CASE 001 · CLOSED</span>
-     <button type="button" id="r00ExitRoom" class="r00-exit-room">العودة إلى الممر</button>
+     <button type="button" id="r00ExitRoom" class="r00-exit-room">انتهت القضية</button>
     </div>
    </div>`;
   end.appendChild(teaser);
@@ -2540,22 +2540,23 @@ document.body.appendChild(r00Curtain);
       <textarea id="r00FeedbackText" rows="4" placeholder="كيف كانت تجربتك؟ اكتب ما أعجبك أو ما تتمنى أن نطوّره…" style="box-sizing:border-box;width:100%;resize:vertical;padding:13px;border:1px solid #76634d;border-radius:9px;background:#100e13;color:#fff4e5;font:inherit;line-height:1.8;outline:none"></textarea>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
        <button type="button" id="r00FeedbackSave" style="flex:1;min-width:140px;padding:12px;border:1px solid #c7a36d;border-radius:25px;background:linear-gradient(120deg,#886343,#59402f);color:white;font:inherit">حفظ الرأي على هذا الجهاز</button>
-       <button type="button" id="r00FeedbackLater" style="flex:1;min-width:110px;padding:12px;border:1px solid #68586b;border-radius:25px;background:#211a27;color:#eee;font:inherit">لاحقًا</button>
+       <button type="button" id="r00FeedbackLater" style="flex:1;min-width:110px;padding:12px;border:1px solid #68586b;border-radius:25px;background:#211a27;color:#eee;font:inherit">تخطي كتابة الرأي</button>
       </div>
+      <button type="button" id="r00FeedbackReturn" style="display:none;width:100%;margin-top:12px;padding:13px;border:1px solid #c7a36d;border-radius:25px;background:#c6a36a;color:#17130e;font:inherit;font-weight:700">العودة إلى الممر</button>
       <div id="r00FeedbackStatus" aria-live="polite" style="min-height:22px;margin-top:12px;color:#d8bd91;font-size:12px"></div>
      </section>`;
     document.body.appendChild(reminder);
-    const leave=()=>{reminder.remove();go('hallway');window.scrollTo({top:0,behavior:'smooth'});};
-    reminder.querySelector('#r00FeedbackLater').addEventListener('click',leave);
+    const returnButton=reminder.querySelector('#r00FeedbackReturn');
+    const showReturn=()=>{returnButton.style.display='block';reminder.querySelector('#r00FeedbackLater').disabled=true;reminder.querySelector('#r00FeedbackSave').disabled=true;reminder.querySelector('#r00FeedbackStatus').textContent='شكرًا لك أيها المحقق. يمكنك الآن العودة إلى الممر.';};
+    returnButton.addEventListener('click',()=>{reminder.remove();go('hallway');window.scrollTo({top:0,behavior:'smooth'});});
+    reminder.querySelector('#r00FeedbackLater').addEventListener('click',showReturn);
     reminder.querySelector('#r00FeedbackSave').addEventListener('click',()=>{
      const value=reminder.querySelector('#r00FeedbackText').value.trim();
-     if(!value){reminder.querySelector('#r00FeedbackStatus').textContent='اكتب ملاحظتك أولًا، أو اختر «لاحقًا».';return;}
+     if(!value){reminder.querySelector('#r00FeedbackStatus').textContent='اكتب ملاحظتك أولًا، أو اختر «تخطي كتابة الرأي».';return;}
      try{localStorage.setItem('room00_case001_feedback',value+'\\n'+new Date().toLocaleString('ar-SA'));}
      catch(e){}
-     reminder.querySelector('#r00FeedbackStatus').textContent='شكرًا لك أيها المحقق. حُفظ رأيك على هذا الجهاز.';
      reminder.querySelector('#r00FeedbackSave').textContent='تم الحفظ ✓';
-     reminder.querySelector('#r00FeedbackSave').disabled=true;
-     setTimeout(leave,1300);
+     showReturn();
     });
    },620);
   });
@@ -2567,8 +2568,8 @@ document.body.appendChild(r00Curtain);
     teaser.classList.add('r00-lights-off');
     teaser.querySelector('#r00FinalBlackout')?.classList.add('show-title');
     lightsButton.remove();
-    setTimeout(()=>teaser.querySelector('#r00ExitRoom')?.classList.add('ready'),5200);
-   },1250);
+    setTimeout(()=>teaser.querySelector('#r00ExitRoom')?.classList.add('ready'),2600);
+   },450);
   });
   S.finished=true;save();updateTabs();
   end.scrollIntoView({behavior:'smooth',block:'center'});
