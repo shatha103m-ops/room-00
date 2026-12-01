@@ -2525,7 +2525,39 @@ document.body.appendChild(r00Curtain);
   const lightsButton=teaser.querySelector('#r00LightsOut');
   teaser.querySelector('#r00ExitRoom')?.addEventListener('click',()=>{
    teaser.style.transition='opacity .6s ease';teaser.style.opacity='0';
-   setTimeout(()=>{teaser.remove();go('hallway');window.scrollTo({top:0,behavior:'smooth'});},620);
+   setTimeout(()=>{
+    teaser.remove();
+    const reminder=document.createElement('div');
+    reminder.id='r00FeedbackReminder';
+    reminder.dir='rtl';
+    reminder.style.cssText='position:fixed;inset:0;z-index:10020;display:grid;place-items:center;padding:18px;background:#050507eF;backdrop-filter:blur(8px);';
+    reminder.innerHTML=`
+     <section style="width:min(520px,100%);padding:28px 22px;border:1px solid #b99762;border-radius:14px;background:linear-gradient(145deg,#211a25,#0c0b10);box-shadow:0 25px 90px #000b;text-align:center;color:#f4eadb">
+      <div style="font-size:10px;letter-spacing:3px;color:#c8a46c;margin-bottom:15px">ROOM 00 · بعد إغلاق الملف</div>
+      <h2 style="font-size:clamp(22px,5vw,29px);color:#f0d7a9;margin:0 0 12px">قبل مغادرتك أيها المحقق…</h2>
+      <p style="font-size:14px;line-height:2;color:#ded3c5;margin:0 0 18px">لا تنسَ أن تترك رأيك عن القضية. ملاحظتك تساعدنا في صناعة التجربة القادمة.</p>
+      <label for="r00FeedbackText" style="display:block;text-align:right;color:#d8bd91;font-size:13px;margin-bottom:8px">رأيك في القضية 001</label>
+      <textarea id="r00FeedbackText" rows="4" placeholder="كيف كانت تجربتك؟ اكتب ما أعجبك أو ما تتمنى أن نطوّره…" style="box-sizing:border-box;width:100%;resize:vertical;padding:13px;border:1px solid #76634d;border-radius:9px;background:#100e13;color:#fff4e5;font:inherit;line-height:1.8;outline:none"></textarea>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+       <button type="button" id="r00FeedbackSave" style="flex:1;min-width:140px;padding:12px;border:1px solid #c7a36d;border-radius:25px;background:linear-gradient(120deg,#886343,#59402f);color:white;font:inherit">حفظ الرأي على هذا الجهاز</button>
+       <button type="button" id="r00FeedbackLater" style="flex:1;min-width:110px;padding:12px;border:1px solid #68586b;border-radius:25px;background:#211a27;color:#eee;font:inherit">لاحقًا</button>
+      </div>
+      <div id="r00FeedbackStatus" aria-live="polite" style="min-height:22px;margin-top:12px;color:#d8bd91;font-size:12px"></div>
+     </section>`;
+    document.body.appendChild(reminder);
+    const leave=()=>{reminder.remove();go('hallway');window.scrollTo({top:0,behavior:'smooth'});};
+    reminder.querySelector('#r00FeedbackLater').addEventListener('click',leave);
+    reminder.querySelector('#r00FeedbackSave').addEventListener('click',()=>{
+     const value=reminder.querySelector('#r00FeedbackText').value.trim();
+     if(!value){reminder.querySelector('#r00FeedbackStatus').textContent='اكتب ملاحظتك أولًا، أو اختر «لاحقًا».';return;}
+     try{localStorage.setItem('room00_case001_feedback',value+'\\n'+new Date().toLocaleString('ar-SA'));}
+     catch(e){}
+     reminder.querySelector('#r00FeedbackStatus').textContent='شكرًا لك أيها المحقق. حُفظ رأيك على هذا الجهاز.';
+     reminder.querySelector('#r00FeedbackSave').textContent='تم الحفظ ✓';
+     reminder.querySelector('#r00FeedbackSave').disabled=true;
+     setTimeout(leave,1300);
+    });
+   },620);
   });
   lightsButton?.addEventListener('click',()=>{
    lightsButton.disabled=true;
