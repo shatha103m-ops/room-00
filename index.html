@@ -1911,6 +1911,67 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
 .r00-vote-track.oppose i{background:#bd8875}
 #r00ArticleOne .r00-vote-results small,#r00ArticleTwo .r00-vote-results small{font-size:11px}
 </style>
+<style>
+/* ROOM 00 · نقطة عمياء */
+#blindspot{background:radial-gradient(ellipse at 50% 0%,#49334b 0%,#1b1421 42%,#0c0b10 100%);color:#f1e8dc;min-height:100vh}
+#blindspot .blindspot-shell{max-width:1080px;margin:auto;padding:92px 18px 45px}
+#blindspot .blindspot-back{background:none;border:0;color:#d7c6a6;text-decoration:underline;padding:8px 0;font:inherit}
+#blindspot .blindspot-header{text-align:center;position:relative;padding:18px 10px 34px;overflow:hidden}
+#blindspot .blindspot-kicker,#blindspot .blindspot-index{font-size:11px;letter-spacing:2px;color:#d8b985}
+#blindspot .blindspot-header h1{font-size:clamp(38px,8vw,68px);font-weight:500;color:#f1d7a8;margin:12px 0;text-shadow:0 0 28px #d4a96b55}
+#blindspot .blindspot-header p{font-size:14px;line-height:2;color:#d5c8bc}
+#blindspot .blindspot-orbit{height:70px;width:170px;margin:12px auto 0;position:relative;border:1px solid #b9986c66;border-radius:50%;transform:rotate(-12deg)}
+#blindspot .blindspot-orbit span{position:absolute;width:40px;height:40px;border:1px solid #e3c48e;border-radius:50%;left:65px;top:14px;box-shadow:0 0 30px #d6b77d66}
+#blindspot .blindspot-orbit i,#blindspot .blindspot-orbit b{position:absolute;width:8px;height:8px;border-radius:50%;background:#d9b77b;top:30px;left:18px}
+#blindspot .blindspot-orbit b{left:auto;right:18px;background:#a98bb2}
+#blindspot .blindspot-entry{border:1px solid #745c715e;background:linear-gradient(145deg,#211a28d9,#111016e8);padding:clamp(18px,4vw,32px);border-radius:22px;box-shadow:0 24px 65px #0005}
+#blindspot .blindspot-intro-copy{text-align:center;max-width:620px;margin:0 auto 24px}
+#blindspot .blindspot-intro-copy h2{font-size:clamp(22px,4vw,30px);color:#f0d8b0;font-weight:500;line-height:1.6}
+#blindspot .blindspot-intro-copy p{font-size:13px;color:#d4c9c0;line-height:2}
+#blindspot .blindspot-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+#blindspot .blindspot-room-door{min-height:170px;border:1px solid #866c82;border-radius:90px 90px 12px 12px;background:linear-gradient(160deg,#463149,#1a1520 72%);color:#f3e7d7;padding:20px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:inset 0 0 0 4px #c4a47720,0 14px 24px #0004;transition:.3s}
+#blindspot .blindspot-room-door:hover,#blindspot .blindspot-room-door.active{border-color:#d5b47d;transform:translateY(-4px);box-shadow:inset 0 0 0 4px #c4a47736,0 18px 30px #0006}
+#blindspot .door-symbol{font-size:29px;color:#e1c18b}
+#blindspot .blindspot-room-door b{font-size:17px;color:#f1d9b2}
+#blindspot .blindspot-room-door small{font-size:11px;color:#d2c4c9}
+#blindspot .blindspot-panel{display:none;margin-top:22px;border:1px solid #725b6c;background:linear-gradient(145deg,#201a25,#121016);border-radius:20px;padding:clamp(16px,4vw,30px);box-shadow:0 20px 60px #0005}
+#blindspot .blindspot-panel.active{display:block;animation:fade .35s}
+#blindspot .blindspot-panel-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#d5b77f;font-size:11px;border-bottom:1px solid #745d6b;padding-bottom:12px;margin-bottom:22px}
+#blindspot .blindspot-story-card{display:grid;grid-template-columns:190px minmax(0,1fr);gap:22px;align-items:stretch}
+#blindspot .blindspot-story-art{min-height:235px;border:1px solid #987d66;border-radius:90px 90px 8px 8px;background:radial-gradient(circle at 50% 35%,#b38a5b55,transparent 30%),linear-gradient(155deg,#3c293c,#17131d);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:22px;color:#e6c78e}
+#blindspot .blindspot-story-art span{font:32px Georgia}
+#blindspot .blindspot-story-art i{font-size:66px;font-style:normal;opacity:.7}
+#blindspot .blindspot-story-art small{font-size:9px;letter-spacing:3px}
+#blindspot .blindspot-story-text h2{color:#f0d8b0;font-size:clamp(22px,4vw,30px);font-weight:500;margin:8px 0}
+#blindspot .blindspot-story-text p,#blindspot .blindspot-new-info p{font-size:14px;line-height:2.2;color:#e0d6cd}
+#blindspot .blindspot-question{border-top:1px solid #604e5b;margin-top:28px;padding-top:22px}
+#blindspot .blindspot-question h3,#blindspot .blindspot-new-info h3{font-size:20px;color:#f0d8b0;font-weight:500;margin:9px 0 16px}
+#blindspot .blindspot-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#blindspot .blindspot-options button{background:#29222d;border:1px solid #665267;border-radius:12px;padding:14px;text-align:right;color:#f0e5da;font-size:13px;line-height:1.9;min-height:60px;transition:.2s}
+#blindspot .blindspot-options button:hover,#blindspot .blindspot-options button.selected{border-color:#d5b47d;background:#3b2d3d;box-shadow:inset -3px 0 #d5b47d}
+#blindspot textarea{display:block;max-width:none;width:100%;background:#f8f1e8;color:#302832;border:1px solid #c6ad8e;border-radius:10px;margin:10px 0;padding:12px;line-height:1.8}
+#blindspot textarea::placeholder{color:#847781}
+#blindspot .blindspot-reason-label{display:block;color:#d8c8b7;font-size:12px;margin-top:14px}
+#blindspot .blindspot-gold{border:1px solid #e2c48e;background:linear-gradient(120deg,#a17b4b,#d0ad72);color:#17121a;border-radius:25px;padding:12px 22px;font-weight:700;margin-top:12px}
+#blindspot .blindspot-outline{border:1px solid #c5a575;background:transparent;color:#e8d1a7;border-radius:25px;padding:10px 20px;margin-top:12px}
+#blindspot .blindspot-status{font-size:12px;color:#e0bd83;min-height:20px;line-height:1.8}
+#blindspot .blindspot-new-info{margin-top:25px;padding:22px;border:1px solid #9d7d5e;border-radius:14px;background:linear-gradient(145deg,#382c35,#1d1821)}
+#blindspot .blindspot-pause{color:#f0d8b0!important;font-weight:600}
+#blindspot .blindspot-mirror-result{margin-top:28px;padding:25px;text-align:center;border:1px solid #c6a477;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#795d7544,transparent 55%),#18131c}
+#blindspot .blindspot-mirror-art{width:100px;height:100px;border:1px solid #d7b77d;border-radius:50%;margin:0 auto 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 32px #d7b77d33;color:#e5c58e}
+#blindspot .blindspot-mirror-art span{font-size:36px}
+#blindspot .blindspot-mirror-art small{font-size:8px;letter-spacing:2px}
+#blindspot .blindspot-mirror-result h3{color:#f0d8b0;font-size:23px;font-weight:500}
+#blindspot .blindspot-mirror-result p{font-size:14px;line-height:2.2;color:#e8ded4}
+#blindspot .blindspot-mirror-result .blindspot-disclaimer{font-size:11px;color:#bcaeaa;border-top:1px solid #5e4a5b;padding-top:14px}
+#blindspot .blindspot-voice-card{border:1px solid #6e596b;background:#29212d;border-radius:12px;padding:17px;margin:12px 0}
+#blindspot .blindspot-voice-card span{font-size:10px;color:#d6b77d;letter-spacing:1px}
+#blindspot .blindspot-voice-card p{color:#f0e4d8;line-height:2;font-size:15px;margin-bottom:0}
+#blindspot .blindspot-confession-intro{color:#e0d4cc;line-height:2;font-size:13px}
+#blindspot .blindspot-local-note{font-size:11px;line-height:1.9;color:#b8a8b3;margin-top:15px}
+#blindspot .blindspot-foot{display:flex;justify-content:space-between;gap:10px;margin-top:25px;padding:15px 3px;border-top:1px solid #5b485a;color:#b8a6a7;font-size:10px}
+@media(max-width:650px){#blindspot .blindspot-shell{padding:86px 12px 30px}#blindspot .blindspot-doors{grid-template-columns:1fr;gap:10px}#blindspot .blindspot-room-door{min-height:112px;border-radius:60px 60px 10px 10px}#blindspot .blindspot-story-card{grid-template-columns:1fr}#blindspot .blindspot-story-art{min-height:140px;border-radius:80px 80px 8px 8px}#blindspot .blindspot-options{grid-template-columns:1fr}#blindspot .blindspot-panel{padding:15px}#blindspot .blindspot-foot{flex-direction:column;text-align:center}}
+</style>
 </head>
 <body>
 <header><div class="logo">الغرفة <span>00</span></div><small>كل باب يخفي حكاية ✦</small></header>
@@ -1938,8 +1999,111 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
    <div class="door-card" style="--pic:url('https://static-1.ivoox.com/audios/c/5/0/6/c506770377b08aa5b0208add1a84e1aa_XXL.jpg')" onclick="enterRoom('opinions',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ مساحة الرأي</span><h3>بين القبول والرفض</h3><p>اختر موقفك واكتب رأيك بحرية واحترام.</p></div>
    <div class="door-card" style="--pic:url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800')" onclick="enterRoom('messages',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ بلا اسم</span><h3>رسالة من مجهول</h3><p>رسالة تنتظرك… وربما تترك أنت رسالة لا يعرف صاحبها من كتبها.</p></div>
    <div class="door-card" style="--pic:url('https://hiddendoorstreet.com/wp-content/uploads/2025/08/Secret-Doors-in-History_-Castles-Palaces-and-Hidden-Tunnels-scaled.jpg')" onclick="enterRoom('hiddenRoom',this)"><i class="door-lock" aria-hidden="true"></i><span>✦ 009</span><h3>الغرفة السرية</h3><p>باب لا يظهر ما خلفه إلا لمن يعرف الرمز.</p></div>
+   <div class="door-card blindspot-door" style="--pic:linear-gradient(145deg,#211522,#100d16)" onclick="go('blindspot')"><i class="door-lock" aria-hidden="true"></i><span>✦ مساحة التأمل</span><h3>نقطة عمياء</h3><p>مواقف تكشف ما قد لا نراه في ردود أفعالنا.</p></div>
   </div>
   <button class="back" onclick="go('entrance')">العودة إلى المدخل</button>
+ </div>
+</section>
+
+<section class="scene" id="blindspot" aria-label="نقطة عمياء">
+ <div class="blindspot-shell">
+  <button class="blindspot-back" type="button" onclick="go('hallway')">← العودة إلى الممر</button>
+  <header class="blindspot-header">
+   <div class="blindspot-kicker">ROOM 00 · THE BLIND SPOT</div>
+   <h1>نقطة عمياء</h1>
+   <p>ليس كل ما نراه هو الحقيقة… وليس كل ما نخفيه يبقى مخفيًا.</p>
+   <div class="blindspot-orbit" aria-hidden="true"><span></span><i></i><b></b></div>
+  </header>
+  <div class="blindspot-entry" id="blindspotEntry">
+   <div class="blindspot-intro-copy">
+    <span class="blindspot-index">01 — الممر الأول</span>
+    <h2>بعض المواقف لا تكشف الآخرين فقط…</h2>
+    <p>أحيانًا تكشف لنا ما الذي نتمسك به، وما الذي يجعلنا نتراجع، وما الذي يتغير حين نعرف جزءًا جديدًا من الحكاية.</p>
+   </div>
+   <div class="blindspot-doors">
+    <button type="button" class="blindspot-room-door active" data-open="scenario">
+     <span class="door-symbol">◈</span><b>باب المواقف</b><small>ادخل موقفًا… واتخذ قرارك</small>
+    </button>
+    <button type="button" class="blindspot-room-door" data-open="voices">
+     <span class="door-symbol">⌁</span><b>أصوات مجهولة</b><small>رسائل تركها عابرون</small>
+    </button>
+    <button type="button" class="blindspot-room-door" data-open="confession">
+     <span class="door-symbol">✧</span><b>صندوق الاعترافات</b><small>كلمات لم تجد طريقها للخروج</small>
+    </button>
+   </div>
+  </div>
+  <div class="blindspot-panel active" id="blindspotScenario">
+   <div class="blindspot-panel-top"><span>باب المواقف · التجربة 001</span><span>ما وراء الثقة</span></div>
+   <div class="blindspot-story-card">
+    <div class="blindspot-story-art"><span>01</span><i>◌</i><small>THE UNSAID</small></div>
+    <div class="blindspot-story-text">
+     <div class="blindspot-index">حكاية قصيرة</div>
+     <h2>حين خرج السر من بينكما</h2>
+     <p>كنتِ قد ائتمنتِ صديقة مقرّبة على أمر شخصي، وطلبتِ منها بوضوح أن يبقى بينكما. وبعد أيام، وصل إليك أن أشخاصًا آخرين يتحدثون عن الأمر.</p>
+     <p>حين واجهتِها، لم تنكر أنها تحدثت عنه، لكنها قالت إنها لم تتوقع أن ينتقل الكلام إلى أحد. شعرتِ أن ما آلمك ليس انتشار السر وحده، بل سهولة التعامل معه.</p>
+    </div>
+   </div>
+   <div class="blindspot-question" id="blindspotQ1">
+    <span class="blindspot-index">القرار الأول · قبل معرفة بقية الحكاية</span>
+    <h3>ما أول تصرّف تميلين إليه؟</h3>
+    <div class="blindspot-options">
+     <button type="button" data-first="أواجهها بوضوح وأخبرها أن الثقة انكسرت.">أواجهها بوضوح وأخبرها أن الثقة انكسرت.</button>
+     <button type="button" data-first="أبتعد قليلًا؛ أحتاج وقتًا قبل أن أقرر.">أبتعد قليلًا؛ أحتاج وقتًا قبل أن أقرر.</button>
+     <button type="button" data-first="أسمع تفسيرها كاملًا قبل اتخاذ أي موقف.">أسمع تفسيرها كاملًا قبل اتخاذ أي موقف.</button>
+     <button type="button" data-first="أختار تصرفًا مختلفًا أكتبه بنفسي.">لديّ تصرّف آخر</button>
+    </div>
+    <textarea id="blindspotFirstCustom" rows="2" placeholder="اكتبي تصرّفك بطريقتك (اختياري)"></textarea>
+    <label class="blindspot-reason-label" for="blindspotFirstReason">ما الذي جعلك تختارين هذا التصرف؟</label>
+    <textarea id="blindspotFirstReason" rows="2" placeholder="اكتبي السبب باختصار…"></textarea>
+    <button type="button" class="blindspot-gold" id="blindspotReveal">اكشفي ما لم تعرفيه بعد ←</button>
+    <p class="blindspot-status" id="blindspotFirstStatus" aria-live="polite"></p>
+   </div>
+   <div class="blindspot-new-info" id="blindspotNewInfo" hidden>
+    <div class="blindspot-index">ظهرت معلومة جديدة</div>
+    <h3>لكن هناك تفصيل لم يكن في الحسبان…</h3>
+    <p>تكتشفين أن صديقتك لم تنشر السر في مجموعة، بل ذكرته لشخص واحد ظنّت أنه موضع ثقة. ذلك الشخص هو من نقله إلى الآخرين. ومع ذلك، هي تعرف أنك طلبتِ منها ألا تخبر أحدًا، ولم تستأذنك قبل أن تتحدث.</p>
+    <p class="blindspot-pause">تغيّرت بعض تفاصيل الحكاية… لكن هل تغيّر موقفك؟</p>
+    <div class="blindspot-question">
+     <span class="blindspot-index">القرار الثاني · بعد ظهور المعلومة</span>
+     <h3>ماذا ستفعلين الآن؟</h3>
+     <div class="blindspot-options">
+      <button type="button" data-second="أتمسك بموقفي؛ كان عليها احترام طلبي من البداية.">أتمسك بموقفي؛ كان عليها احترام طلبي من البداية.</button>
+      <button type="button" data-second="أعيد النظر، وأفتح معها حوارًا قبل الحكم النهائي.">أعيد النظر، وأفتح معها حوارًا قبل الحكم النهائي.</button>
+      <button type="button" data-second="أسامحها، لكن لن أشاركها أسراري كما قبل.">أسامحها، لكن لن أشاركها أسراري كما قبل.</button>
+      <button type="button" data-second="أحتاج إلى وقت أطول ولا أريد حسم الأمر الآن.">أحتاج إلى وقت أطول ولا أريد حسم الأمر الآن.</button>
+     </div>
+     <label class="blindspot-reason-label" for="blindspotSecondReason">ما الذي تغيّر في نظرتك، إن تغيّر شيء؟</label>
+     <textarea id="blindspotSecondReason" rows="2" placeholder="مساحة لك…"></textarea>
+     <button type="button" class="blindspot-gold" id="blindspotMirror">انظري في المرآة</button>
+     <p class="blindspot-status" id="blindspotSecondStatus" aria-live="polite"></p>
+    </div>
+   </div>
+   <div class="blindspot-mirror-result" id="blindspotResult" hidden>
+    <div class="blindspot-mirror-art"><span>◉</span><small>THE MIRROR</small></div>
+    <div class="blindspot-index">انعكاس اختياراتك</div>
+    <h3>ما الذي كشفه هذا الموقف؟</h3>
+    <p id="blindspotAnalysis"></p>
+    <p class="blindspot-disclaimer">هذه قراءة تأملية مرتبطة باختياراتك في هذا الموقف، وليست اختبارًا نفسيًا أو حكمًا ثابتًا على شخصيتك.</p>
+    <button type="button" class="blindspot-outline" id="blindspotAgain">إعادة التجربة</button>
+   </div>
+  </div>
+  <div class="blindspot-panel" id="blindspotVoices">
+   <div class="blindspot-panel-top"><span>أصوات مجهولة</span><span>رسائل من العابرين</span></div>
+   <h2>أشياء قيلت هنا… دون أسماء</h2>
+   <div class="blindspot-voice-card"><span>رسالة 001</span><p>«أحيانًا لا أحتاج من يفهم موقفي بالكامل، يكفيني ألا يقلّل من شعوري.»</p></div>
+   <div class="blindspot-voice-card"><span>رسالة 002</span><p>«تعلّمت أن الصمت لا يعني دائمًا الرضا، أحيانًا يعني أنني لم أعد أجد ما أقوله.»</p></div>
+   <p class="blindspot-local-note">هذه رسائل تجريبية لعرض شكل القسم. ستُستبدل برسائل المشاركين بعد تجهيز النشر والمراجعة.</p>
+  </div>
+  <div class="blindspot-panel" id="blindspotConfession">
+   <div class="blindspot-panel-top"><span>صندوق الاعترافات</span><span>بلا اسم</span></div>
+   <h2>ما الذي لم تقوليْه من قبل؟</h2>
+   <p class="blindspot-confession-intro">اكتبي اعترافًا أو موقفًا لم تجدي فرصة لقولِه. لا نطلب اسمك.</p>
+   <textarea id="blindspotConfessionText" rows="5" maxlength="1200" placeholder="هناك شيء لم أقله لأحد…"></textarea>
+   <button type="button" class="blindspot-gold" id="blindspotSaveConfession">احتفظي بالكلمات</button>
+   <p class="blindspot-status" id="blindspotConfessionStatus" aria-live="polite"></p>
+   <p class="blindspot-local-note">في هذه النسخة، يُحفظ النص على هذا الجهاز فقط ولا يُرسل أو يُنشر. سنفعّل الإرسال المجهول بعد تجهيز المراجعة والحماية.</p>
+  </div>
+  <div class="blindspot-foot"><span>ROOM 00</span><span>لا توجد إجابة واحدة تكشف الإنسان كله.</span></div>
  </div>
 </section>
 
@@ -3814,5 +3978,78 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  render();
 })();
 </script>
+<script id="blindspot-interactions">
+(function(){
+ const root=document.getElementById('blindspot');if(!root)return;
+ const $=id=>document.getElementById(id);
+ const panels={scenario:$('blindspotScenario'),voices:$('blindspotVoices'),confession:$('blindspotConfession')};
+ root.querySelectorAll('[data-open]').forEach(btn=>btn.addEventListener('click',()=>{
+  root.querySelectorAll('[data-open]').forEach(b=>b.classList.toggle('active',b===btn));
+  Object.entries(panels).forEach(([key,p])=>p.classList.toggle('active',key===btn.dataset.open));
+  panels[btn.dataset.open]?.scrollIntoView({behavior:'smooth',block:'start'});
+ }));
+ let first='',second='';
+ root.querySelectorAll('[data-first]').forEach(btn=>btn.addEventListener('click',()=>{
+  root.querySelectorAll('[data-first]').forEach(b=>b.classList.toggle('selected',b===btn));
+  first=btn.dataset.first;
+  if(btn.textContent.includes('آخر'))$('blindspotFirstCustom').focus();
+ }));
+ root.querySelectorAll('[data-second]').forEach(btn=>btn.addEventListener('click',()=>{
+  root.querySelectorAll('[data-second]').forEach(b=>b.classList.toggle('selected',b===btn));
+  second=btn.dataset.second;
+ }));
+ $('blindspotReveal').addEventListener('click',()=>{
+  if(!first){$('blindspotFirstStatus').textContent='اختاري ردّة فعلك أولًا، أو اكتبي تصرفك الخاص.';return;}
+  if(first.includes('آخر')&&$('blindspotFirstCustom').value.trim())first=$('blindspotFirstCustom').value.trim();
+  $('blindspotNewInfo').hidden=false;
+  $('blindspotFirstStatus').textContent='تم تسجيل اختيارك الأول. ظهرت الآن معلومة جديدة.';
+  $('blindspotNewInfo').scrollIntoView({behavior:'smooth',block:'start'});
+ });
+ $('blindspotMirror').addEventListener('click',()=>{
+  if(!second){$('blindspotSecondStatus').textContent='اختاري ما ستفعلينه بعد ظهور المعلومة.';return;}
+  const firstReason=$('blindspotFirstReason').value.trim();
+  const secondReason=$('blindspotSecondReason').value.trim();
+  let analysis='';
+  if(second.startsWith('أتمسك')){
+   analysis='في البداية كان ما يشغلك هو كسر الثقة، وبعد ظهور التفاصيل بقي هذا الحد حاضرًا لديك. يبدو أن معرفة سبب ما حدث لم تُلغِ عندك أهمية الاستئذان واحترام الخصوصية. أنتِ هنا تفرّقين بين فهم الدافع وتبرير التصرف.';
+  }else if(second.startsWith('أعيد النظر')){
+   analysis='المعلومة الجديدة دفعتك إلى ترك مساحة للفهم بدل الاكتفاء بالانطباع الأول. هذا لا يعني أن ما حدث أصبح مقبولًا؛ بل أنك توازنين بين أثر التصرف والظروف التي أحاطت به قبل إصدار حكمك.';
+  }else if(second.startsWith('أسامحها')){
+   analysis='اختيارك يفتح باب المسامحة، لكنه لا يعيد الثقة تلقائيًا إلى مكانها. يبدو أنك ترين أن العلاقة قد تستمر، مع تغيير الحدود التي تحمين بها خصوصيتك.';
+  }else{
+   analysis='لم تختاري حسم الأمر بسرعة، حتى بعد ظهور التفاصيل. ربما تحتاجين إلى وقت حتى تهدأ المشاعر وتفهمي ما تريدينه من العلاقة. التريث هنا ليس إجابة نهائية، بل مساحة تمنحينها لنفسك.';
+  }
+  if(first.startsWith('أبتعد'))analysis+=' وكان ابتعادك في البداية إشارة إلى أنك تحتاجين مسافة قبل الحوار.';
+  if(first.startsWith('أواجه'))analysis+=' وبدأتِ من المواجهة المباشرة، ما يوحي بأن الوضوح مهم لك عندما تتأثر الثقة.';
+  if(first.startsWith('أسمع'))analysis+=' ومن البداية فضّلتِ سماع التفسير قبل اتخاذ القرار.';
+  if(firstReason)analysis+=' ومن سببك الأول: «'+firstReason+'».';
+  if(secondReason)analysis+=' وما أضفته بعد ظهور المعلومة: «'+secondReason+'».';
+  $('blindspotAnalysis').textContent=analysis;
+  $('blindspotResult').hidden=false;
+  $('blindspotResult').scrollIntoView({behavior:'smooth',block:'center'});
+ });
+ $('blindspotAgain').addEventListener('click',()=>{
+  first='';second='';
+  root.querySelectorAll('[data-first],[data-second]').forEach(b=>b.classList.remove('selected'));
+  ['blindspotFirstCustom','blindspotFirstReason','blindspotSecondReason'].forEach(id=>$(id).value='');
+  $('blindspotFirstStatus').textContent='';$('blindspotSecondStatus').textContent='';
+  $('blindspotNewInfo').hidden=true;$('blindspotResult').hidden=true;
+  $('blindspotQ1').scrollIntoView({behavior:'smooth',block:'center'});
+ });
+ $('blindspotSaveConfession').addEventListener('click',()=>{
+  const value=$('blindspotConfessionText').value.trim();
+  if(!value){$('blindspotConfessionStatus').textContent='اكتبي كلماتك أولًا.';return;}
+  try{
+   const key='room00_blindspot_private_notes';
+   const saved=JSON.parse(localStorage.getItem(key)||'[]');
+   saved.push({text:value,createdAt:new Date().toISOString()});
+   localStorage.setItem(key,JSON.stringify(saved));
+   $('blindspotConfessionStatus').textContent='حُفظت كلماتك على هذا الجهاز فقط. لم تُرسل إلى الموقع.';
+   $('blindspotConfessionText').value='';
+  }catch(e){$('blindspotConfessionStatus').textContent='تعذر الحفظ على هذا الجهاز. يمكنك نسخ كلماتك والاحتفاظ بها.';}
+ });
+})();
+</script>
+
 </body>
 </html>
