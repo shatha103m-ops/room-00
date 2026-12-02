@@ -1937,6 +1937,9 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
 #blindspot .door-symbol{font-size:29px;color:#e1c18b}
 #blindspot .blindspot-room-door b{font-size:17px;color:#f1d9b2}
 #blindspot .blindspot-room-door small{font-size:11px;color:#d2c4c9}
+#blindspot .blindspot-entry[hidden]{display:none!important}
+#blindspot .blindspot-page-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:10px 16px;border:1px solid #8b7455;border-radius:24px;background:#17131b;color:#e8c995;font:inherit;font-size:12px;cursor:pointer;transition:.25s}
+#blindspot .blindspot-page-back:hover{background:#332638;border-color:#d5b47d;transform:translateX(3px)}
 #blindspot .blindspot-panel{display:none;margin-top:22px;border:1px solid #725b6c;background:linear-gradient(145deg,#201a25,#121016);border-radius:20px;padding:clamp(16px,4vw,30px);box-shadow:0 20px 60px #0005}
 #blindspot .blindspot-panel.active{display:block;animation:fade .35s}
 #blindspot .blindspot-panel-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#d5b77f;font-size:11px;border-bottom:1px solid #745d6b;padding-bottom:12px;margin-bottom:22px}
@@ -2040,7 +2043,8 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
     </button>
    </div>
   </div>
-  <div class="blindspot-panel active" id="blindspotScenario">
+  <div class="blindspot-panel" id="blindspotScenario">
+   <button type="button" class="blindspot-page-back" data-blindspot-back>← العودة إلى الأبواب</button>
    <div class="blindspot-panel-top"><span>باب المواقف · التجربة 001</span><span>ما وراء الثقة</span></div>
    <div class="blindspot-story-card">
     <div class="blindspot-story-art"><span>01</span><i>◌</i><small>THE UNSAID</small></div>
@@ -2096,6 +2100,7 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
    </div>
   </div>
   <div class="blindspot-panel" id="blindspotVoices">
+   <button type="button" class="blindspot-page-back" data-blindspot-back>← العودة إلى الأبواب</button>
    <div class="blindspot-panel-top"><span>أصوات مجهولة</span><span>رسائل من العابرين</span></div>
    <h2>أشياء قيلت هنا… دون أسماء</h2>
    <div class="blindspot-voice-card"><span>رسالة 001</span><p>«أحيانًا لا أحتاج من يفهم موقفي بالكامل، يكفيني ألا يقلّل من شعوري.»</p></div>
@@ -2111,6 +2116,7 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
    <button type="button" id="r00VoicesAdminOpen" class="blindspot-outline" style="margin-top:12px">إدارة رسائل الزوار</button>
   </div>
   <div class="blindspot-panel" id="blindspotConfession">
+   <button type="button" class="blindspot-page-back" data-blindspot-back>← العودة إلى الأبواب</button>
    <div class="blindspot-panel-top"><span>صندوق الاعترافات</span><span>بلا اسم</span></div>
    <h2>ما الذي لم تقوليْه من قبل؟</h2>
    <p class="blindspot-confession-intro">اكتبي اعترافًا أو موقفًا لم تجدي فرصة لقولِه. لا نطلب اسمك.</p>
@@ -3942,11 +3948,21 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  const root=document.getElementById('blindspot');if(!root)return;
  const $=id=>document.getElementById(id);
  const panels={scenario:$('blindspotScenario'),voices:$('blindspotVoices'),confession:$('blindspotConfession')};
+ function showBlindspotDoors(){
+  $('blindspotEntry').hidden=false;
+  Object.values(panels).forEach(p=>p.classList.remove('active'));
+  root.querySelectorAll('[data-open]').forEach(b=>b.classList.remove('active'));
+  $('blindspotEntry').scrollIntoView({behavior:'smooth',block:'start'});
+ }
  root.querySelectorAll('[data-open]').forEach(btn=>btn.addEventListener('click',()=>{
+  const chosen=panels[btn.dataset.open];
+  if(!chosen)return;
+  $('blindspotEntry').hidden=true;
   root.querySelectorAll('[data-open]').forEach(b=>b.classList.toggle('active',b===btn));
-  Object.entries(panels).forEach(([key,p])=>p.classList.toggle('active',key===btn.dataset.open));
-  panels[btn.dataset.open]?.scrollIntoView({behavior:'smooth',block:'start'});
+  Object.values(panels).forEach(p=>p.classList.toggle('active',p===chosen));
+  chosen.scrollIntoView({behavior:'smooth',block:'start'});
  }));
+ root.querySelectorAll('[data-blindspot-back]').forEach(btn=>btn.addEventListener('click',showBlindspotDoors));
  let first='',second='';
  root.querySelectorAll('[data-first]').forEach(btn=>btn.addEventListener('click',()=>{
   root.querySelectorAll('[data-first]').forEach(b=>b.classList.toggle('selected',b===btn));
