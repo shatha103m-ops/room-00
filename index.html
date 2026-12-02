@@ -1929,7 +1929,10 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
 #blindspot .blindspot-intro-copy h2{font-size:clamp(22px,4vw,30px);color:#f0d8b0;font-weight:500;line-height:1.6}
 #blindspot .blindspot-intro-copy p{font-size:13px;color:#d4c9c0;line-height:2}
 #blindspot .blindspot-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-#blindspot .blindspot-room-door{min-height:170px;border:1px solid #866c82;border-radius:90px 90px 12px 12px;background:linear-gradient(160deg,#463149,#1a1520 72%);color:#f3e7d7;padding:20px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:inset 0 0 0 4px #c4a47720,0 14px 24px #0004;transition:.3s}
+#blindspot .blindspot-room-door{position:relative;isolation:isolate;overflow:hidden;min-height:190px;border:1px solid #866c82;border-radius:90px 90px 12px 12px;background-image:linear-gradient(180deg,#100b12a6 0%,#100b12b8 55%,#100b12ed 100%),var(--door-image);background-position:center;background-size:cover;color:#fff4e6;padding:20px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:inset 0 0 0 4px #c4a47720,0 14px 24px #0004;transition:.3s}
+#blindspot .blindspot-room-door:before{content:"";position:absolute;inset:8px;border:1px solid #e4c58b70;border-radius:inherit;z-index:-1;pointer-events:none}
+#blindspot .blindspot-room-door .door-symbol,#blindspot .blindspot-room-door b,#blindspot .blindspot-room-door small{position:relative;z-index:1;text-shadow:0 2px 9px #000}
+#blindspot .blindspot-room-door small{color:#f0e2d5}
 #blindspot .blindspot-room-door:hover,#blindspot .blindspot-room-door.active{border-color:#d5b47d;transform:translateY(-4px);box-shadow:inset 0 0 0 4px #c4a47736,0 18px 30px #0006}
 #blindspot .door-symbol{font-size:29px;color:#e1c18b}
 #blindspot .blindspot-room-door b{font-size:17px;color:#f1d9b2}
@@ -2026,13 +2029,13 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
     <p>أحيانًا تكشف لنا ما الذي نتمسك به، وما الذي يجعلنا نتراجع، وما الذي يتغير حين نعرف جزءًا جديدًا من الحكاية.</p>
    </div>
    <div class="blindspot-doors">
-    <button type="button" class="blindspot-room-door active" data-open="scenario">
+    <button type="button" class="blindspot-room-door active" data-open="scenario" style="--door-image:url('https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=900&q=85')">
      <span class="door-symbol">◈</span><b>باب المواقف</b><small>ادخل موقفًا… واتخذ قرارك</small>
     </button>
-    <button type="button" class="blindspot-room-door" data-open="voices">
+    <button type="button" class="blindspot-room-door" data-open="voices" style="--door-image:url('https://images.unsplash.com/photo-1455390582262-044cdead277a?w=900&q=85')">
      <span class="door-symbol">⌁</span><b>أصوات مجهولة</b><small>رسائل تركها عابرون</small>
     </button>
-    <button type="button" class="blindspot-room-door" data-open="confession">
+    <button type="button" class="blindspot-room-door" data-open="confession" style="--door-image:url('https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=900&q=85')">
      <span class="door-symbol">✧</span><b>صندوق الاعترافات</b><small>كلمات لم تجد طريقها للخروج</small>
     </button>
    </div>
