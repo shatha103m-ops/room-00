@@ -2121,9 +2121,10 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
    <h2>ما الذي لم تقوليْه من قبل؟</h2>
    <p class="blindspot-confession-intro">اكتبي اعترافًا أو موقفًا لم تجدي فرصة لقولِه. لا نطلب اسمك.</p>
    <textarea id="blindspotConfessionText" rows="5" maxlength="1200" placeholder="هناك شيء لم أقله لأحد…"></textarea>
-   <button type="button" class="blindspot-gold" id="blindspotSaveConfession">احتفظي بالكلمات</button>
+   <button type="button" class="blindspot-gold" id="blindspotSendConfession">إرسال بسرية</button>
    <p class="blindspot-status" id="blindspotConfessionStatus" aria-live="polite"></p>
-   <p class="blindspot-local-note">في هذه النسخة، يُحفظ النص على هذا الجهاز فقط ولا يُرسل أو يُنشر. سنفعّل الإرسال المجهول بعد تجهيز المراجعة والحماية.</p>
+   <p class="blindspot-local-note">تصل رسالتك إلى صندوق خاص لا يراه الزوار. لن تُنشر أو تظهر في الأصوات المجهولة.</p>
+   <button type="button" id="r00ConfessionsAdminOpen" class="blindspot-outline" style="margin-top:12px">صندوق الرسائل الواردة · إدارة خاصة</button>
   </div>
   <div class="blindspot-foot"><span>ROOM 00</span><span>لا توجد إجابة واحدة تكشف الإنسان كله.</span></div>
  </div>
@@ -3825,6 +3826,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
     server_configuration_error:'إعدادات الخادم غير مكتملة.',
     database_read_failed:'تعذر جلب الآراء من قاعدة البيانات.',
     database_update_failed:'تعذر حفظ القرار.',
+    database_delete_failed:'تعذر حذف الرسالة.',
     review_not_found:'هذا الرأي غير موجود.'
    };
    throw new Error(messages[result.error]||'تعذر إكمال الطلب. حاولي مرة أخرى.');
@@ -3867,14 +3869,16 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   box.innerHTML=(data||[]).map((x,i)=>'<div class="blindspot-voice-card"><span>رسالة '+String(i+3).padStart(3,'0')+'</span><p>«'+esc(x.review_text)+'»</p></div>').join('');
  }
  async function loadAdmin(){
-  status.textContent='جارٍ تحميل الآراء…';
+  status.textContent=adminMode==='confessions'?'جارٍ تحميل الاعترافات الخاصة…':'جارٍ تحميل الآراء…';
   try{
-   const result=await adminRequest({action:adminMode==='voices'?'list_voices':'list'});
+   const action=adminMode==='voices'?'list_voices':adminMode==='confessions'?'list_confessions':'list';
+   const result=await adminRequest({action});
    el('r00AdminLogin').hidden=true;
    const data=result.reviews||[];
-   el('r00AdminList').innerHTML=data.length?data.map(x=>'<article style="border:1px solid #554735;border-radius:10px;padding:13px;margin:10px 0"><p style="line-height:2">'+esc(x.review_text)+'</p><small style="color:#b9a98e">'+new Date(x.created_at).toLocaleString('ar-SA')+' · '+(x.approved?'منشور':'بانتظار الموافقة')+'</small><div style="display:flex;gap:8px;margin-top:10px"><button data-approve="'+x.id+'" '+(x.approved?'disabled':'')+' style="flex:1;padding:9px;border:0;border-radius:18px;background:#8a6743;color:white;font:inherit">موافقة ونشر</button><button data-reject="'+x.id+'" '+(!x.approved?'disabled':'')+' style="padding:9px;border:1px solid #78615a;border-radius:18px;background:transparent;color:#e6c7bc;font:inherit">إبقاء خاصًا</button></div></article>').join(''):'<p>لا توجد آراء حتى الآن.</p>';
+   el('r00AdminList').innerHTML=data.length?data.map(x=>'<article style="border:1px solid #554735;border-radius:10px;padding:13px;margin:10px 0"><p style="line-height:2;white-space:pre-wrap">'+esc(x.review_text)+'</p><small style="color:#b9a98e">'+new Date(x.created_at).toLocaleString('ar-SA')+' · '+(x.approved?'منشور':'خاص · بانتظار المراجعة')+'</small><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button data-approve="'+x.id+'" '+(x.approved?'disabled':'')+' style="flex:1;padding:9px;border:0;border-radius:18px;background:#8a6743;color:white;font:inherit">موافقة ونشر</button><button data-reject="'+x.id+'" '+(!x.approved?'disabled':'')+' style="padding:9px;border:1px solid #78615a;border-radius:18px;background:transparent;color:#e6c7bc;font:inherit">إبقاء خاصًا</button>'+(adminMode==='confessions'?'<button data-delete="'+x.id+'" style="padding:9px;border:1px solid #9a5e58;border-radius:18px;background:transparent;color:#f0b7aa;font:inherit">حذف نهائي</button>':'')+'</div></article>').join(''):'<p>لا توجد رسائل حتى الآن.</p>';
    el('r00AdminList').querySelectorAll('[data-approve]').forEach(b=>b.addEventListener('click',()=>moderate(b.dataset.approve,true)));
    el('r00AdminList').querySelectorAll('[data-reject]').forEach(b=>b.addEventListener('click',()=>moderate(b.dataset.reject,false)));
+   el('r00AdminList').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>deleteConfession(b.dataset.delete)));
    status.textContent='تم فتح لوحة الإدارة.';
   }catch(error){
    el('r00AdminLogin').hidden=false;
@@ -3886,18 +3890,26 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  async function moderate(id,approved){
   status.textContent='جارٍ حفظ القرار…';
   try{
-   await adminRequest({action:adminMode==='voices'?'moderate_voice':'moderate',id,approved});
+   const action=adminMode==='voices'?'moderate_voice':adminMode==='confessions'?'moderate_confession':'moderate';
+   await adminRequest({action,id,approved});
    status.textContent=approved?'تمت الموافقة والنشر.':'بقيت الرسالة خاصة ولم تُنشر.';
    await loadAdmin();await loadPublic();await loadPublicVoices();await loadArticleOpinions();
   }catch(error){status.textContent=error.message;}
  }
+ async function deleteConfession(id){
+  if(!confirm('هل تريدين حذف هذه الرسالة نهائيًا؟ لا يمكن التراجع عن الحذف.'))return;
+  status.textContent='جارٍ حذف الرسالة…';
+  try{await adminRequest({action:'delete_confession',id});status.textContent='حُذفت الرسالة نهائيًا.';await loadAdmin();}
+  catch(error){status.textContent=error.message;}
+ }
  function openAdmin(mode){
   adminMode=mode;modal.hidden=false;status.textContent='';el('r00AdminPin').value='';el('r00AdminLogin').hidden=false;el('r00AdminList').innerHTML='';adminPin='';
-  el('r00AdminTitle').textContent=mode==='voices'?'إدارة رسائل الزوار':'إدارة آراء المحققين';
-  el('r00AdminDescription').textContent=mode==='voices'?'راجعي رسائل الزوار، ثم وافقي على نشر المناسب منها أو أبقيها خاصة.':'أدخلي رمز الإدارة لاستعراض آراء المحققين والموافقة على نشرها.';
+  el('r00AdminTitle').textContent=mode==='confessions'?'صندوق الاعترافات الخاصة':mode==='voices'?'إدارة رسائل الزوار':'إدارة آراء المحققين';
+  el('r00AdminDescription').textContent=mode==='confessions'?'هذه الرسائل خاصة بكِ وحدك. يمكنك مراجعتها أو حذفها نهائيًا، ولن تظهر للزوار.':mode==='voices'?'راجعي رسائل الزوار، ثم وافقي على نشر المناسب منها أو أبقيها خاصة.':'أدخلي رمز الإدارة لاستعراض آراء المحققين والموافقة على نشرها.';
  }
  el('r00AdminOpen').addEventListener('click',()=>openAdmin('reviews'));
  el('r00VoicesAdminOpen').addEventListener('click',()=>openAdmin('voices'));
+ el('r00ConfessionsAdminOpen').addEventListener('click',()=>openAdmin('confessions'));
  el('r00AdminClose').addEventListener('click',()=>{modal.hidden=true;adminPin='';el('r00AdminPin').value='';});
  el('r00AdminUnlock').addEventListener('click',async()=>{
   adminPin=el('r00AdminPin').value.trim();
@@ -4026,17 +4038,21 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   }catch(e){status.textContent='تعذر إرسال الرسالة الآن. حاولي مرة أخرى.';}
   finally{btn.disabled=false;btn.textContent='إرسال للمراجعة';}
  });
- $('blindspotSaveConfession').addEventListener('click',()=>{
+ $('blindspotSendConfession').addEventListener('click',async()=>{
   const value=$('blindspotConfessionText').value.trim();
-  if(!value){$('blindspotConfessionStatus').textContent='اكتبي كلماتك أولًا.';return;}
+  const status=$('blindspotConfessionStatus'),btn=$('blindspotSendConfession');
+  if(value.length<5){status.textContent='اكتبي خمس كلمات أو أحرف على الأقل.';return;}
+  if(value.length>1200){status.textContent='اختصري الرسالة إلى 1200 حرف.';return;}
+  const db=window.__room00SupabaseClient;
+  if(!db){status.textContent='تعذر الاتصال الآن. حاولي لاحقًا.';return;}
+  btn.disabled=true;btn.textContent='جارٍ إرسال كلماتك…';
   try{
-   const key='room00_blindspot_private_notes';
-   const saved=JSON.parse(localStorage.getItem(key)||'[]');
-   saved.push({text:value,createdAt:new Date().toISOString()});
-   localStorage.setItem(key,JSON.stringify(saved));
-   $('blindspotConfessionStatus').textContent='حُفظت كلماتك على هذا الجهاز فقط. لم تُرسل إلى الموقع.';
+   const {error}=await db.from('case_reviews').insert({case_id:'unsaid-confessions',review_text:value});
+   if(error)throw error;
    $('blindspotConfessionText').value='';
-  }catch(e){$('blindspotConfessionStatus').textContent='تعذر الحفظ على هذا الجهاز. يمكنك نسخ كلماتك والاحتفاظ بها.';}
+   status.textContent='وصلت كلماتك بسرية. شكرًا لثقتك؛ لن تظهر للزوار.';
+  }catch(error){status.textContent='تعذر إرسال الرسالة الآن. حاولي مرة أخرى.';}
+  finally{btn.disabled=false;btn.textContent='إرسال بسرية';}
  });
 })();
 </script>
