@@ -2037,6 +2037,25 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
 #blindspot .blindspot-local-note{font-size:11px;line-height:1.9;color:#b8a8b3;margin-top:15px}
 #blindspot .blindspot-foot{display:flex;justify-content:space-between;gap:10px;margin-top:25px;padding:15px 3px;border-top:1px solid #5b485a;color:#b8a6a7;font-size:10px}
 @media(max-width:650px){#blindspot .blindspot-shell{padding:86px 12px 30px}#blindspot .blindspot-doors{grid-template-columns:1fr;gap:10px}#blindspot .blindspot-room-door{min-height:112px;border-radius:60px 60px 10px 10px}#blindspot .blindspot-story-card{grid-template-columns:1fr}#blindspot .blindspot-story-art{min-height:140px;border-radius:80px 80px 8px 8px}#blindspot .blindspot-options{grid-template-columns:1fr}#blindspot .blindspot-panel{padding:15px}#blindspot .blindspot-foot{flex-direction:column;text-align:center}}
+
+/* باب المواقف: بطاقتان برسالة هادئة بدل شكل الأبواب */
+#blindspot .blindspot-scenario-list{display:grid;grid-template-columns:1fr;gap:14px;margin:24px 0 8px}
+#blindspot .blindspot-scenario-card{
+ position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto auto auto;
+ gap:5px 14px;align-items:center;width:100%;min-height:112px;padding:18px 20px;
+ text-align:right;border:1px solid #6e596b;border-radius:13px;
+ background:linear-gradient(115deg,#302633,#211b27 72%);color:#f0e4d8;
+ box-shadow:0 8px 22px #08060b33;transition:transform .2s,border-color .2s,background .2s;
+}
+#blindspot .blindspot-scenario-card:before{content:"";position:absolute;right:0;top:15px;bottom:15px;width:3px;border-radius:3px;background:#d6b77d}
+#blindspot .blindspot-scenario-card:hover{transform:translateY(-2px);border-color:#c6a477;background:linear-gradient(115deg,#3a2d3b,#27202d)}
+#blindspot .blindspot-scenario-card>span{grid-column:1;grid-row:1/4;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid #8a735e;border-radius:50%;font:19px Georgia;color:#e4c58e;background:#211a25}
+#blindspot .blindspot-scenario-card>b{grid-column:2;grid-row:1;font-size:16px;font-weight:600;color:#f0d8b0}
+#blindspot .blindspot-scenario-card>small{grid-column:2;grid-row:2;color:#c8b9b5;font-size:11px;line-height:1.8}
+#blindspot .blindspot-scenario-card>i{grid-column:2;grid-row:3;color:#d6b77d;font-size:11px;font-style:normal;margin-top:5px}
+#blindspot .blindspot-story-lead{color:#e0d4cc;line-height:2;font-size:13px}
+@media(max-width:650px){#blindspot .blindspot-scenario-card{min-height:105px;padding:15px 16px;grid-template-columns:44px minmax(0,1fr);gap:4px 11px}#blindspot .blindspot-scenario-card>span{width:40px;height:40px;font-size:17px}#blindspot .blindspot-scenario-card>b{font-size:14px}#blindspot .blindspot-scenario-card>small{font-size:10px}}
+
 </style>
 <style>
 /* نقطة عمياء تظهر داخل مساحة بين القبول والرفض */
