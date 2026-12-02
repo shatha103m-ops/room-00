@@ -1901,6 +1901,16 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
 @media(max-width:520px){#r00ArticleOne,#r00ArticleTwo{padding:0 12px 24px}#r00ArticleOne .r00-article-story p,#r00ArticleTwo .r00-article-story p{font-size:14px;line-height:1.9}}
 </style>
 
+<style id="r00-vote-result-style">
+#r00ArticleOne .r00-vote-results,#r00ArticleTwo .r00-vote-results{max-width:480px;margin:18px auto 0;text-align:right;color:#65736a}
+.r00-vote-result-title{font-size:12px;margin-bottom:12px;color:#65736a}
+.r00-vote-result-row{display:flex;justify-content:space-between;margin:8px 0;color:#315b52;font-size:13px}
+.r00-vote-result-row b{font-variant-numeric:tabular-nums}
+.r00-vote-track{height:8px;border-radius:20px;background:#e5e9df;overflow:hidden}
+.r00-vote-track i{display:block;height:100%;border-radius:20px;background:#548b72}
+.r00-vote-track.oppose i{background:#bd8875}
+#r00ArticleOne .r00-vote-results small,#r00ArticleTwo .r00-vote-results small{font-size:11px}
+</style>
 </head>
 <body>
 <header><div class="logo">الغرفة <span>00</span></div><small>كل باب يخفي حكاية ✦</small></header>
@@ -3704,7 +3714,29 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   }
   return result;
  }
- async function loadArticleOpinions(){ /* التصويتات تُراجع قبل نشر نتائجها */ }
+ async function loadArticleOpinions(){
+  if(!root)return;
+  const configs=[
+   {id:'opinion-article-001',box:el('r00VoteResultsOne')},
+   {id:'opinion-article-002',box:el('r00VoteResultsTwo')}
+  ];
+  for(const item of configs){
+   if(!item.box)continue;
+   const {data,error}=await root.from('case_reviews').select('review_text').eq('case_id',item.id).eq('approved',true);
+   if(error){item.box.textContent='ستظهر النتائج بعد اعتماد التصويتات.';continue;}
+   const votes=data||[];
+   const yes=votes.filter(v=>String(v.review_text||'').includes('مؤيد')).length;
+   const no=votes.filter(v=>String(v.review_text||'').includes('معارض')).length;
+   const total=yes+no;
+   const yp=total?Math.round(yes/total*100):0;
+   const np=total?100-yp:0;
+   item.box.innerHTML=total
+    ? '<div class="r00-vote-result-title">نتيجة التصويت · '+total+' مشاركة معتمدة</div>'+
+      '<div class="r00-vote-result-row"><span>مؤيد</span><b>'+yp+'%</b></div><div class="r00-vote-track"><i style="width:'+yp+'%"></i></div>'+
+      '<div class="r00-vote-result-row"><span>معارض</span><b>'+np+'%</b></div><div class="r00-vote-track oppose"><i style="width:'+np+'%"></i></div>'
+    : '<small>ستظهر نتيجة التصويت بعد اعتماد المشاركات.</small>';
+  }
+ }
  async function loadPublic(){
   const box=el('r00ApprovedReviews'); if(!root){box.textContent='تعذر الاتصال بخدمة الآراء.';return;}
   const {data,error}=await root.from('case_reviews').select('id,review_text,created_at').eq('approved',true).eq('case_id','case-001').order('created_at',{ascending:false}).limit(30);
