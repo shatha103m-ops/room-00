@@ -4326,57 +4326,54 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
 </style>
 <script id="blindspot-navigation-repair-js">
 (function(){
- const root=document.getElementById('blindspot'); if(!root)return;
+ const root=document.getElementById('blindspot');if(!root)return;
  const entry=document.getElementById('blindspotEntry');
  const panels={
   scenario:document.getElementById('blindspotScenarioList'),
   voices:document.getElementById('blindspotVoices'),
   confession:document.getElementById('blindspotConfession')
  };
- function hidePanels(){
-  Object.values(panels).forEach(p=>{if(p){p.classList.remove('active');p.style.display='none';p.hidden=true;}});
-  ['blindspotScenarioOne','blindspotScenarioTwo'].forEach(id=>{
-   const p=document.getElementById(id);if(p){p.classList.remove('active');p.style.display='none';p.hidden=true;}
-  });
+ function conceal(p){if(p){p.classList.remove('active');p.hidden=true;p.style.setProperty('display','none','important');}}
+ function reveal(p){if(p){p.hidden=false;p.style.setProperty('display','block','important');p.classList.add('active');p.style.visibility='visible';}}
+ function hideAll(){
+  Object.values(panels).forEach(conceal);
+  ['blindspotScenarioOne','blindspotScenarioTwo'].forEach(id=>conceal(document.getElementById(id)));
  }
- function showEntry(){
-  hidePanels(); if(entry){entry.hidden=false;entry.style.display='block';}
-  root.querySelectorAll('[data-open]').forEach(b=>b.classList.remove('active'));
-  entry?.scrollIntoView({behavior:'smooth',block:'start'});
- }
- function showPanel(key,button){
+ function top(){hideAll();if(entry){entry.hidden=false;entry.style.setProperty('display','block','important');}root.querySelectorAll('[data-open]').forEach(b=>b.classList.remove('active'));entry&&entry.scrollIntoView({behavior:'smooth',block:'start'});}
+ function openPanel(key,button){
   const p=panels[key];if(!p)return;
-  if(entry){entry.hidden=true;entry.style.display='none';}
-  hidePanels();p.hidden=false;p.style.display='block';p.classList.add('active');
+  if(entry){entry.hidden=true;entry.style.setProperty('display','none','important');}
+  hideAll();reveal(p);
   root.querySelectorAll('[data-open]').forEach(b=>b.classList.toggle('active',b===button));
   p.scrollIntoView({behavior:'smooth',block:'start'});
  }
- function showScenario(which){
-  const list=document.getElementById('blindspotScenarioList');
-  const one=document.getElementById('blindspotScenarioOne');
-  const two=document.getElementById('blindspotScenarioTwo');
-  if(entry){entry.hidden=true;entry.style.display='none';}
-  hidePanels();
-  if(list){list.hidden=true;list.style.display='none';}
-  const p=which==='two'?two:one;
-  if(p){p.hidden=false;p.style.display='block';p.classList.add('active');p.scrollIntoView({behavior:'smooth',block:'start'});}
+ function openScenario(which){
+  if(entry){entry.hidden=true;entry.style.setProperty('display','none','important');}
+  hideAll();const list=panels.scenario;conceal(list);
+  const p=document.getElementById(which==='two'?'blindspotScenarioTwo':'blindspotScenarioOne');
+  reveal(p);p&&p.scrollIntoView({behavior:'smooth',block:'start'});
  }
  root.addEventListener('click',function(e){
   const door=e.target.closest('[data-open]');
-  if(door&&root.contains(door)){e.preventDefault();showPanel(door.dataset.open,door);return;}
+  if(door&&root.contains(door)){e.preventDefault();e.stopImmediatePropagation();openPanel(door.dataset.open,door);return;}
   const scenario=e.target.closest('[data-scenario-page]');
-  if(scenario&&root.contains(scenario)){e.preventDefault();showScenario(scenario.dataset.scenarioPage);return;}
-  const backScenario=e.target.closest('[data-back-to-scenarios]');
-  if(backScenario&&root.contains(backScenario)){
-   e.preventDefault();hidePanels();
-   const list=document.getElementById('blindspotScenarioList');
-   if(list){list.hidden=false;list.style.display='block';list.classList.add('active');list.scrollIntoView({behavior:'smooth',block:'start'});}
-   return;
-  }
+  if(scenario&&root.contains(scenario)){e.preventDefault();e.stopImmediatePropagation();openScenario(scenario.dataset.scenarioPage);return;}
+  const backList=e.target.closest('[data-back-to-scenarios]');
+  if(backList&&root.contains(backList)){e.preventDefault();e.stopImmediatePropagation();hideAll();reveal(panels.scenario);panels.scenario&&panels.scenario.scrollIntoView({behavior:'smooth',block:'start'});return;}
   const back=e.target.closest('[data-blindspot-back]');
-  if(back&&root.contains(back)){e.preventDefault();showEntry();}
- });
+  if(back&&root.contains(back)){e.preventDefault();e.stopImmediatePropagation();top();return;}
+ },true);
 })();
 </script>
-\n</body>
+\n<style id="blindspot-panels-visibility-fix">
+#blindspot .blindspot-panel.active{display:block!important;visibility:visible!important;opacity:1!important}
+#blindspot #blindspotVoices,#blindspot #blindspotConfession{color:#f3e8dc}
+#blindspot #blindspotVoices h2,#blindspot #blindspotConfession h2{color:#f5dfbd!important}
+#blindspot #blindspotVoices p,#blindspot #blindspotConfession p{color:#e5d9d2!important;line-height:1.9}
+#blindspot #blindspotVoices .blindspot-voice-card{display:block!important;visibility:visible!important;min-height:80px;margin:14px 0;padding:18px;border:1px solid #806b76;border-radius:14px;background:#29212d;color:#f4e8dc}
+#blindspot #blindspotVoices .blindspot-voice-card span{display:block;color:#e5c58f;margin-bottom:8px}
+#blindspot #blindspotVoices textarea,#blindspot #blindspotConfession textarea{display:block!important;width:100%;min-height:110px;background:#f5eee8!important;color:#241d24!important;border:1px solid #b99b7d;border-radius:12px;padding:14px;font:inherit}
+#blindspot #blindspotVoices textarea::placeholder,#blindspot #blindspotConfession textarea::placeholder{color:#71656a!important}
+#blindspot #blindspotVoices button,#blindspot #blindspotConfession button{visibility:visible}
+</style>\n</body>
 </html>
