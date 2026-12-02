@@ -2100,7 +2100,15 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
    <h2>أشياء قيلت هنا… دون أسماء</h2>
    <div class="blindspot-voice-card"><span>رسالة 001</span><p>«أحيانًا لا أحتاج من يفهم موقفي بالكامل، يكفيني ألا يقلّل من شعوري.»</p></div>
    <div class="blindspot-voice-card"><span>رسالة 002</span><p>«تعلّمت أن الصمت لا يعني دائمًا الرضا، أحيانًا يعني أنني لم أعد أجد ما أقوله.»</p></div>
-   <p class="blindspot-local-note">هذه رسائل تجريبية لعرض شكل القسم. ستُستبدل برسائل المشاركين بعد تجهيز النشر والمراجعة.</p>
+   <div id="blindspotApprovedVoices" aria-live="polite"></div>
+   <div class="blindspot-visitor-submit">
+    <h3>اتركي صوتك هنا</h3>
+    <p>اكتبي رسالة قصيرة دون اسم. لن تظهر للزوار إلا بعد مراجعتها والموافقة على نشرها.</p>
+    <textarea id="blindspotVoiceText" rows="4" maxlength="700" placeholder="هناك شيء أود قوله…"></textarea>
+    <button type="button" class="blindspot-gold" id="blindspotSendVoice">إرسال للمراجعة</button>
+    <p class="blindspot-status" id="blindspotVoiceStatus" aria-live="polite"></p>
+   </div>
+   <button type="button" id="r00VoicesAdminOpen" class="blindspot-outline" style="margin-top:12px">إدارة رسائل الزوار</button>
   </div>
   <div class="blindspot-panel" id="blindspotConfession">
    <div class="blindspot-panel-top"><span>صندوق الاعترافات</span><span>بلا اسم</span></div>
@@ -3769,13 +3777,13 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   <div id="r00ApprovedReviews" style="display:grid;gap:10px;text-align:right;margin-top:18px">
    <p style="color:#aaa39a;text-align:center;font-size:13px">جارٍ تحميل الآراء المنشورة…</p>
   </div>
-  <button type="button" id="r00AdminOpen" style="margin-top:22px;background:transparent;border:1px solid #66543e;color:#bca77f;border-radius:20px;padding:8px 16px;font:inherit;font-size:11px">دخول الإدارة</button>
+  <button type="button" id="r00AdminOpen" style="margin-top:22px;background:transparent;border:1px solid #66543e;color:#bca77f;border-radius:20px;padding:8px 16px;font:inherit;font-size:11px">إدارة آراء المحققين</button>
  </div>
 </section>
 <div id="r00AdminModal" dir="rtl" hidden style="position:fixed;inset:0;z-index:10020;background:#050507ed;overflow:auto;padding:24px 12px">
  <div style="max-width:620px;margin:7vh auto;background:linear-gradient(145deg,#211a25,#0c0b10);border:1px solid #b99762;border-radius:16px;padding:22px;color:#f4eadb">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 style="color:#f0d7a9;margin:0">إدارة آراء المحققين</h2><button id="r00AdminClose" type="button" style="background:none;border:0;color:#eee;font-size:24px">×</button></div>
-  <p style="font-size:12px;line-height:1.9;color:#bdb2a4">أدخلي رمز الإدارة لاستعراض آراء المحققين والموافقة على نشرها.</p>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 id="r00AdminTitle" style="color:#f0d7a9;margin:0">إدارة آراء المحققين</h2><button id="r00AdminClose" type="button" style="background:none;border:0;color:#eee;font-size:24px">×</button></div>
+  <p id="r00AdminDescription" style="font-size:12px;line-height:1.9;color:#bdb2a4">أدخلي رمز الإدارة لاستعراض آراء المحققين والموافقة على نشرها.</p>
   <div id="r00AdminLogin">
    <input id="r00AdminPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="رمز الإدارة" style="width:100%;padding:12px;border-radius:8px;border:1px solid #76634d;background:#100e13;color:white;font:inherit;letter-spacing:5px;text-align:center">
    <button id="r00AdminUnlock" type="button" style="margin-top:10px;width:100%;padding:12px;border:1px solid #c7a36d;border-radius:24px;background:#8a6743;color:white;font:inherit">دخول</button>
@@ -3795,7 +3803,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  const el=id=>document.getElementById(id);
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const modal=el('r00AdminModal'),status=el('r00AdminStatus');
- let adminPin='';
+ let adminPin='',adminMode='reviews';
  async function adminRequest(payload){
   const response=await fetch(ADMIN_URL,{
    method:'POST',
@@ -3846,10 +3854,16 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   if(error){box.textContent='تعذر تحميل الآراء المنشورة حاليًا.';return;}
   box.innerHTML=data.length?data.map(x=>'<article style="background:#171719;border:1px solid #554735;border-radius:12px;padding:15px"><p style="margin:0;line-height:2;color:#eee5d7">'+esc(x.review_text)+'</p><small style="color:#a99a83">محقق من مجتمع ROOM 00</small></article>').join(''):'<p style="color:#aaa39a;text-align:center;font-size:13px">لا توجد آراء منشورة حتى الآن.</p>';
  }
+ async function loadPublicVoices(){
+  const box=el('blindspotApprovedVoices');if(!box||!root)return;
+  const {data,error}=await root.from('case_reviews').select('id,review_text,created_at').eq('approved',true).eq('case_id','blindspot-voices').order('created_at',{ascending:true}).limit(100);
+  if(error){box.innerHTML='<p class="blindspot-local-note">تعذر تحميل رسائل الزوار الآن.</p>';return;}
+  box.innerHTML=(data||[]).map((x,i)=>'<div class="blindspot-voice-card"><span>رسالة '+String(i+3).padStart(3,'0')+'</span><p>«'+esc(x.review_text)+'»</p></div>').join('');
+ }
  async function loadAdmin(){
   status.textContent='جارٍ تحميل الآراء…';
   try{
-   const result=await adminRequest({action:'list'});
+   const result=await adminRequest({action:adminMode==='voices'?'list_voices':'list'});
    el('r00AdminLogin').hidden=true;
    const data=result.reviews||[];
    el('r00AdminList').innerHTML=data.length?data.map(x=>'<article style="border:1px solid #554735;border-radius:10px;padding:13px;margin:10px 0"><p style="line-height:2">'+esc(x.review_text)+'</p><small style="color:#b9a98e">'+new Date(x.created_at).toLocaleString('ar-SA')+' · '+(x.approved?'منشور':'بانتظار الموافقة')+'</small><div style="display:flex;gap:8px;margin-top:10px"><button data-approve="'+x.id+'" '+(x.approved?'disabled':'')+' style="flex:1;padding:9px;border:0;border-radius:18px;background:#8a6743;color:white;font:inherit">موافقة ونشر</button><button data-reject="'+x.id+'" '+(!x.approved?'disabled':'')+' style="padding:9px;border:1px solid #78615a;border-radius:18px;background:transparent;color:#e6c7bc;font:inherit">إبقاء خاصًا</button></div></article>').join(''):'<p>لا توجد آراء حتى الآن.</p>';
@@ -3866,12 +3880,18 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  async function moderate(id,approved){
   status.textContent='جارٍ حفظ القرار…';
   try{
-   await adminRequest({action:'moderate',id,approved});
-   status.textContent=approved?'تمت الموافقة ونشر الرأي.':'بقي الرأي خاصًا ولم يُنشر.';
-   await loadAdmin();await loadPublic();await loadArticleOpinions();
+   await adminRequest({action:adminMode==='voices'?'moderate_voice':'moderate',id,approved});
+   status.textContent=approved?'تمت الموافقة والنشر.':'بقيت الرسالة خاصة ولم تُنشر.';
+   await loadAdmin();await loadPublic();await loadPublicVoices();await loadArticleOpinions();
   }catch(error){status.textContent=error.message;}
  }
- el('r00AdminOpen').addEventListener('click',()=>{modal.hidden=false;status.textContent='';el('r00AdminPin').value='';el('r00AdminLogin').hidden=false;el('r00AdminList').innerHTML='';adminPin='';});
+ function openAdmin(mode){
+  adminMode=mode;modal.hidden=false;status.textContent='';el('r00AdminPin').value='';el('r00AdminLogin').hidden=false;el('r00AdminList').innerHTML='';adminPin='';
+  el('r00AdminTitle').textContent=mode==='voices'?'إدارة رسائل الزوار':'إدارة آراء المحققين';
+  el('r00AdminDescription').textContent=mode==='voices'?'راجعي رسائل الزوار، ثم وافقي على نشر المناسب منها أو أبقيها خاصة.':'أدخلي رمز الإدارة لاستعراض آراء المحققين والموافقة على نشرها.';
+ }
+ el('r00AdminOpen').addEventListener('click',()=>openAdmin('reviews'));
+ el('r00VoicesAdminOpen').addEventListener('click',()=>openAdmin('voices'));
  el('r00AdminClose').addEventListener('click',()=>{modal.hidden=true;adminPin='';el('r00AdminPin').value='';});
  el('r00AdminUnlock').addEventListener('click',async()=>{
   adminPin=el('r00AdminPin').value.trim();
@@ -3881,7 +3901,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   el('r00AdminUnlock').disabled=false;
  });
  el('r00AdminPin').addEventListener('keydown',e=>{if(e.key==='Enter')el('r00AdminUnlock').click();});
- if(root){loadPublic();loadArticleOpinions();}
+ if(root){loadPublic();loadPublicVoices();loadArticleOpinions();}
 })();
 </script>
 
@@ -3974,6 +3994,21 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   $('blindspotFirstStatus').textContent='';$('blindspotSecondStatus').textContent='';
   $('blindspotNewInfo').hidden=true;$('blindspotResult').hidden=true;
   $('blindspotQ1').scrollIntoView({behavior:'smooth',block:'center'});
+ });
+ $('blindspotSendVoice').addEventListener('click',async()=>{
+  const value=$('blindspotVoiceText').value.trim(),status=$('blindspotVoiceStatus'),btn=$('blindspotSendVoice');
+  if(value.length<5){status.textContent='اكتبي رسالة من خمسة أحرف على الأقل.';return;}
+  if(value.length>700){status.textContent='الرسالة طويلة؛ اختصريها إلى 700 حرف.';return;}
+  const db=window.__room00SupabaseClient;
+  if(!db){status.textContent='تعذر الاتصال الآن. حاولي لاحقًا.';return;}
+  btn.disabled=true;btn.textContent='جارٍ الإرسال…';
+  try{
+   const {error}=await db.from('case_reviews').insert({case_id:'blindspot-voices',review_text:value});
+   if(error)throw error;
+   $('blindspotVoiceText').value='';
+   status.textContent='وصلت رسالتك بسرية. ستظهر هنا بعد مراجعتها والموافقة على نشرها.';
+  }catch(e){status.textContent='تعذر إرسال الرسالة الآن. حاولي مرة أخرى.';}
+  finally{btn.disabled=false;btn.textContent='إرسال للمراجعة';}
  });
  $('blindspotSaveConfession').addEventListener('click',()=>{
   const value=$('blindspotConfessionText').value.trim();
