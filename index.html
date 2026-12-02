@@ -4318,5 +4318,65 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
 })();
 </script>
 
-</body>
+
+<style id="blindspot-navigation-repair">
+#blindspot .blindspot-page-back{display:inline-flex!important;visibility:visible!important;opacity:1!important;position:relative;z-index:5}
+#blindspot .blindspot-panel.active{display:block!important;visibility:visible!important;opacity:1!important}
+#blindspot .blindspot-panel[hidden],#blindspot .blindspot-entry[hidden]{display:none!important}
+</style>
+<script id="blindspot-navigation-repair-js">
+(function(){
+ const root=document.getElementById('blindspot'); if(!root)return;
+ const entry=document.getElementById('blindspotEntry');
+ const panels={
+  scenario:document.getElementById('blindspotScenarioList'),
+  voices:document.getElementById('blindspotVoices'),
+  confession:document.getElementById('blindspotConfession')
+ };
+ function hidePanels(){
+  Object.values(panels).forEach(p=>{if(p){p.classList.remove('active');p.style.display='none';p.hidden=true;}});
+  ['blindspotScenarioOne','blindspotScenarioTwo'].forEach(id=>{
+   const p=document.getElementById(id);if(p){p.classList.remove('active');p.style.display='none';p.hidden=true;}
+  });
+ }
+ function showEntry(){
+  hidePanels(); if(entry){entry.hidden=false;entry.style.display='block';}
+  root.querySelectorAll('[data-open]').forEach(b=>b.classList.remove('active'));
+  entry?.scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ function showPanel(key,button){
+  const p=panels[key];if(!p)return;
+  if(entry){entry.hidden=true;entry.style.display='none';}
+  hidePanels();p.hidden=false;p.style.display='block';p.classList.add('active');
+  root.querySelectorAll('[data-open]').forEach(b=>b.classList.toggle('active',b===button));
+  p.scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ function showScenario(which){
+  const list=document.getElementById('blindspotScenarioList');
+  const one=document.getElementById('blindspotScenarioOne');
+  const two=document.getElementById('blindspotScenarioTwo');
+  if(entry){entry.hidden=true;entry.style.display='none';}
+  hidePanels();
+  if(list){list.hidden=true;list.style.display='none';}
+  const p=which==='two'?two:one;
+  if(p){p.hidden=false;p.style.display='block';p.classList.add('active');p.scrollIntoView({behavior:'smooth',block:'start'});}
+ }
+ root.addEventListener('click',function(e){
+  const door=e.target.closest('[data-open]');
+  if(door&&root.contains(door)){e.preventDefault();showPanel(door.dataset.open,door);return;}
+  const scenario=e.target.closest('[data-scenario-page]');
+  if(scenario&&root.contains(scenario)){e.preventDefault();showScenario(scenario.dataset.scenarioPage);return;}
+  const backScenario=e.target.closest('[data-back-to-scenarios]');
+  if(backScenario&&root.contains(backScenario)){
+   e.preventDefault();hidePanels();
+   const list=document.getElementById('blindspotScenarioList');
+   if(list){list.hidden=false;list.style.display='block';list.classList.add('active');list.scrollIntoView({behavior:'smooth',block:'start');}
+   return;
+  }
+  const back=e.target.closest('[data-blindspot-back]');
+  if(back&&root.contains(back)){e.preventDefault();showEntry();}
+ });
+})();
+</script>
+\n</body>
 </html>
