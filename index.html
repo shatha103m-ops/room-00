@@ -2102,7 +2102,17 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
     </button>
    </div>
   </div>
-  <div class="blindspot-panel" id="blindspotScenario">
+  <div class="blindspot-panel" id="blindspotScenarioList">
+   <button type="button" class="blindspot-page-back" data-blindspot-back>← العودة إلى الأبواب</button>
+   <div class="blindspot-panel-top"><span>باب المواقف</span><span>اختر تجربة مستقلة</span></div>
+   <h2>أي باب ستفتح؟</h2>
+   <p class="blindspot-story-lead">كل موقف حكاية منفصلة، وقرارك فيه يقودك إلى مرآة خاصة به.</p>
+   <div class="blindspot-scenario-list">
+    <button type="button" class="blindspot-scenario-card" data-scenario-page="one"><span>001</span><b>حين خرج السر من بينكما</b><small>الثقة · الخصوصية · حدود العلاقات</small><i>افتح الموقف ←</i></button>
+    <button type="button" class="blindspot-scenario-card" data-scenario-page="two"><span>002</span><b>حين لم يكن الصمت حيادًا</b><small>المواجهة · الإنصاف · مسؤولية الموقف</small><i>افتح الموقف ←</i></button>
+   </div>
+  </div>
+  <div class="blindspot-panel" id="blindspotScenarioOne">
    <button type="button" class="blindspot-page-back" data-blindspot-back>← العودة إلى الأبواب</button>
    <div class="blindspot-panel-top"><span>باب المواقف · التجربة 001</span><span>ما وراء الثقة</span></div>
    <div class="blindspot-story-card">
@@ -2116,16 +2126,16 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
    </div>
    <div class="blindspot-question" id="blindspotQ1">
     <span class="blindspot-index">القرار الأول · قبل معرفة بقية الحكاية</span>
-    <h3>ما أول تصرّف تميلين إليه؟</h3>
+    <h3>ما أول تصرف تميل إليه؟</h3>
     <div class="blindspot-options">
-     <button type="button" data-first="أواجهها بوضوح وأخبرها أن الثقة انكسرت.">أواجهها بوضوح وأخبرها أن الثقة انكسرت.</button>
-     <button type="button" data-first="أبتعد قليلًا؛ أحتاج وقتًا قبل أن أقرر.">أبتعد قليلًا؛ أحتاج وقتًا قبل أن أقرر.</button>
-     <button type="button" data-first="أسمع تفسيرها كاملًا قبل اتخاذ أي موقف.">أسمع تفسيرها كاملًا قبل اتخاذ أي موقف.</button>
+     <button type="button" data-first="أواجه الطرف الآخر بوضوح وأوضح أن الثقة تضررت.">أواجهها بوضوح وأخبرها أن الثقة انكسرت.</button>
+     <button type="button" data-first="أبتعد قليلًا؛ أحتاج وقتًا قبل اتخاذ قرار.">أبتعد قليلًا؛ أحتاج وقتًا قبل أن أقرر.</button>
+     <button type="button" data-first="أسمع التفسير كاملًا قبل اتخاذ أي موقف.">أسمع تفسيرها كاملًا قبل اتخاذ أي موقف.</button>
      <button type="button" data-first="أختار تصرفًا مختلفًا أكتبه بنفسي.">لديّ تصرّف آخر</button>
     </div>
-    <textarea id="blindspotFirstCustom" rows="2" placeholder="اكتبي تصرّفك بطريقتك (اختياري)"></textarea>
-    <label class="blindspot-reason-label" for="blindspotFirstReason">ما الذي جعلك تختارين هذا التصرف؟</label>
-    <textarea id="blindspotFirstReason" rows="2" placeholder="اكتبي السبب باختصار…"></textarea>
+    <textarea id="blindspotFirstCustom" rows="2" placeholder="اكتب تصرفك بطريقتك (اختياري)"></textarea>
+    <label class="blindspot-reason-label" for="blindspotFirstReason">ما الذي جعلك تختار هذا التصرف؟</label>
+    <textarea id="blindspotFirstReason" rows="2" placeholder="اكتب السبب باختصار…"></textarea>
     <button type="button" class="blindspot-gold" id="blindspotReveal">اكشفي ما لم تعرفيه بعد ←</button>
     <p class="blindspot-status" id="blindspotFirstStatus" aria-live="polite"></p>
    </div>
@@ -2136,7 +2146,7 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
     <p class="blindspot-pause">تغيّرت بعض تفاصيل الحكاية… لكن هل تغيّر موقفك؟</p>
     <div class="blindspot-question">
      <span class="blindspot-index">القرار الثاني · بعد ظهور المعلومة</span>
-     <h3>ماذا ستفعلين الآن؟</h3>
+     <h3>ماذا ستفعل الآن؟</h3>
      <div class="blindspot-options">
       <button type="button" data-second="أتمسك بموقفي؛ كان عليها احترام طلبي من البداية.">أتمسك بموقفي؛ كان عليها احترام طلبي من البداية.</button>
       <button type="button" data-second="أعيد النظر، وأفتح معها حوارًا قبل الحكم النهائي.">أعيد النظر، وأفتح معها حوارًا قبل الحكم النهائي.</button>
@@ -2145,7 +2155,7 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
      </div>
      <label class="blindspot-reason-label" for="blindspotSecondReason">ما الذي تغيّر في نظرتك، إن تغيّر شيء؟</label>
      <textarea id="blindspotSecondReason" rows="2" placeholder="مساحة لك…"></textarea>
-     <button type="button" class="blindspot-gold" id="blindspotMirror">انظري في المرآة</button>
+     <button type="button" class="blindspot-gold" id="blindspotMirror">انظر في المرآة</button>
      <p class="blindspot-status" id="blindspotSecondStatus" aria-live="polite"></p>
     </div>
    </div>
@@ -2156,6 +2166,62 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
     <div id="blindspotAnalysis" class="blindspot-insights" aria-live="polite"></div>
     <p class="blindspot-disclaimer">هذه قراءة تأملية مرتبطة باختياراتك في هذا الموقف، وليست اختبارًا نفسيًا أو حكمًا ثابتًا على شخصيتك.</p>
     <button type="button" class="blindspot-outline" id="blindspotAgain">إعادة التجربة</button>
+   </div>
+  </div>
+
+  <div class="blindspot-panel" id="blindspotScenarioTwo">
+   <button type="button" class="blindspot-page-back" data-back-to-scenarios>← العودة إلى المواقف</button>
+   <div class="blindspot-panel-top"><span>باب المواقف · التجربة 002</span><span>الإنصاف والمسؤولية</span></div>
+   <div class="blindspot-story-card">
+    <div class="blindspot-story-art"><span>02</span><i>◌</i><small>THE UNSAID</small></div>
+    <div class="blindspot-story-text">
+     <div class="blindspot-index">حكاية قصيرة</div>
+     <h2>حين لم يكن الصمت حيادًا</h2>
+     <p>في اجتماع عمل أو دراسة، نوقشت فكرة قدّمها أحد أفراد الفريق. اعترض شخص عليها بأسلوب حاد، وبدأت التعليقات تتحول من مناقشة الفكرة إلى التقليل من صاحبها.</p>
+     <p>كان بعض الحاضرين يرون أن الرد سيزيد التوتر، بينما شعر آخرون أن السكوت ترك الشخص وحده في موقف غير منصف. انتهى النقاش، لكن أثره بقي حاضرًا، خصوصًا أن أحدًا لم يتدخل.</p>
+    </div>
+   </div>
+   <div class="blindspot-question">
+    <span class="blindspot-index">القرار الأول · أثناء الموقف</span>
+    <h3>ما التصرف الأقرب إليك؟</h3>
+    <div class="blindspot-options">
+     <button type="button" data-two-first="أتدخل بهدوء وأعيد النقاش إلى الفكرة بدل الشخص.">أتدخل بهدوء وأعيد النقاش إلى الفكرة بدل الشخص.</button>
+     <button type="button" data-two-first="أساند الشخص بعد انتهاء الاجتماع على انفراد.">أساند الشخص بعد انتهاء الاجتماع على انفراد.</button>
+     <button type="button" data-two-first="ألتزم الصمت حتى لا أزيد التوتر.">ألتزم الصمت حتى لا أزيد التوتر.</button>
+     <button type="button" data-two-first="أختار تصرفًا آخر وأكتبه بنفسي.">لديّ تصرف آخر</button>
+    </div>
+    <textarea id="blindspotTwoCustom" rows="2" placeholder="اكتب تصرفك…"></textarea>
+    <label class="blindspot-reason-label" for="blindspotTwoReason">ما الذي جعل هذا التصرف هو الأقرب إليك؟</label>
+    <textarea id="blindspotTwoReason" rows="2" placeholder="اكتب السبب…"></textarea>
+    <button type="button" class="blindspot-gold" id="blindspotTwoReveal">اكشف التفصيل الآخر ←</button>
+    <p class="blindspot-status" id="blindspotTwoStatus" aria-live="polite"></p>
+   </div>
+   <div class="blindspot-new-info" id="blindspotTwoInfo" hidden>
+    <div class="blindspot-index">ظهرت معلومة جديدة</div>
+    <h3>لكن ما لم يكن ظاهرًا للجميع…</h3>
+    <p>بعد الاجتماع، عرفت أن الشخص الذي تعرض للتقليل كان قد أشار قبل أيام إلى مشكلة حقيقية في المشروع، لكن الفريق تجاهل ملاحظته. وعندما ظهرت المشكلة لاحقًا، استُخدمت ملاحظته نفسها ضده بدل الاعتراف بأنه نبه إليها مبكرًا.</p>
+    <p class="blindspot-pause">هل تغيّر فهمك للموقف بعد معرفة ذلك؟</p>
+    <div class="blindspot-question">
+     <span class="blindspot-index">القرار الثاني · بعد ظهور المعلومة</span>
+     <h3>ما الذي ستفعله الآن؟</h3>
+     <div class="blindspot-options">
+      <button type="button" data-two-second="أوضح أمام الفريق أن الملاحظة كانت مهمة ويجب مناقشتها بإنصاف.">أوضح أمام الفريق أن الملاحظة كانت مهمة ويجب مناقشتها بإنصاف.</button>
+      <button type="button" data-two-second="أتحدث مع المسؤول عن الاجتماع وأطلب معالجة ما حدث.">أتحدث مع المسؤول عن الاجتماع وأطلب معالجة ما حدث.</button>
+      <button type="button" data-two-second="أساند صاحب الملاحظة، لكن لا أرغب في الدخول في مواجهة.">أساند صاحب الملاحظة، لكن لا أرغب في الدخول في مواجهة.</button>
+      <button type="button" data-two-second="أترك القرار الآن وأراقب ما سيحدث لاحقًا.">أترك القرار الآن وأراقب ما سيحدث لاحقًا.</button>
+    </div>
+    <label class="blindspot-reason-label" for="blindspotTwoSecondReason">هل غيّرت المعلومة الجديدة موقفك؟ ولماذا؟</label>
+    <textarea id="blindspotTwoSecondReason" rows="2" placeholder="اكتب ما تفكر فيه…"></textarea>
+    <button type="button" class="blindspot-gold" id="blindspotTwoMirror">انظر في المرآة</button>
+    <p class="blindspot-status" id="blindspotTwoSecondStatus" aria-live="polite"></p>
+   </div>
+   <div class="blindspot-mirror-result" id="blindspotTwoResult" hidden>
+    <div class="blindspot-mirror-art"><span>◉</span><small>THE MIRROR</small></div>
+    <div class="blindspot-index">انعكاس اختياراتك</div>
+    <h3>ما الذي تكشفه قراراتك؟</h3>
+    <div id="blindspotTwoAnalysis" class="blindspot-insights"></div>
+    <p class="blindspot-disclaimer">هذه قراءة تأملية مرتبطة باختياراتك في هذا الموقف، وليست اختبارًا نفسيًا أو حكمًا ثابتًا على شخصيتك.</p>
+    <button type="button" class="blindspot-outline" id="blindspotTwoAgain">إعادة التجربة</button>
    </div>
   </div>
   <div class="blindspot-panel" id="blindspotVoices">
@@ -4017,7 +4083,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
 (function(){
  const root=document.getElementById('blindspot');if(!root)return;
  const $=id=>document.getElementById(id);
- const panels={scenario:$('blindspotScenario'),voices:$('blindspotVoices'),confession:$('blindspotConfession')};
+ const panels={scenario:$('blindspotScenarioList'),voices:$('blindspotVoices'),confession:$('blindspotConfession')};
  function showBlindspotDoors(){
   $('blindspotEntry').hidden=false;
   Object.values(panels).forEach(p=>p.classList.remove('active'));
@@ -4033,6 +4099,60 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   chosen.scrollIntoView({behavior:'smooth',block:'start'});
  }));
  root.querySelectorAll('[data-blindspot-back]').forEach(btn=>btn.addEventListener('click',showBlindspotDoors));
+ root.querySelectorAll('[data-back-to-scenarios]').forEach(btn=>btn.addEventListener('click',()=>{
+  $('blindspotScenarioOne').classList.remove('active');
+  $('blindspotScenarioTwo').classList.remove('active');
+  $('blindspotScenarioList').classList.add('active');
+  $('blindspotScenarioList').scrollIntoView({behavior:'smooth',block:'start'});
+ }));
+ root.querySelectorAll('[data-scenario-page]').forEach(btn=>btn.addEventListener('click',()=>{
+  const one=$('blindspotScenarioOne'),two=$('blindspotScenarioTwo'),list=$('blindspotScenarioList');
+  list.classList.remove('active');
+  one.classList.toggle('active',btn.dataset.scenarioPage==='one');
+  if(two)two.classList.toggle('active',btn.dataset.scenarioPage==='two');
+  (btn.dataset.scenarioPage==='one'?one:two).scrollIntoView({behavior:'smooth',block:'start'});
+ }));
+
+
+ // Independent interaction state for scenario 002
+ (function(){
+  const $=id=>document.getElementById(id);let first='',second='';
+  const root=$('blindspotScenarioTwo');if(!root)return;
+  root.querySelectorAll('[data-two-first]').forEach(b=>b.addEventListener('click',()=>{
+   root.querySelectorAll('[data-two-first]').forEach(x=>x.classList.toggle('selected',x===b));first=b.dataset.twoFirst;
+  }));
+  root.querySelectorAll('[data-two-second]').forEach(b=>b.addEventListener('click',()=>{
+   root.querySelectorAll('[data-two-second]').forEach(x=>x.classList.toggle('selected',x===b));second=b.dataset.twoSecond;
+  }));
+  $('blindspotTwoReveal').addEventListener('click',()=>{
+   if(!first){$('blindspotTwoStatus').textContent='اختر التصرف الأقرب إليك أولًا.';return;}
+   if(first.includes('آخر')&&$('blindspotTwoCustom').value.trim())first=$('blindspotTwoCustom').value.trim();
+   $('blindspotTwoInfo').hidden=false;$('blindspotTwoStatus').textContent='تم تسجيل اختيارك الأول. ظهرت الآن معلومة جديدة.';
+   $('blindspotTwoInfo').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  $('blindspotTwoMirror').addEventListener('click',()=>{
+   if(!second){$('blindspotTwoSecondStatus').textContent='اختر ما ستفعله بعد معرفة التفصيل الجديد.';return;}
+   const reason=($('blindspotTwoReason').value+' '+$('blindspotTwoSecondReason').value).trim();
+   let a=first.startsWith('أتدخل')?'تفضّل معالجة التجاوز في لحظته، مع محاولة حماية النقاش من التحول إلى هجوم شخصي.':first.startsWith('أساند')?'تميل إلى تقديم الدعم، وقد ترى أن اختيار التوقيت والطريقة مهمان بقدر أهمية الموقف نفسه.':first.startsWith('ألتزم')?'قد تضع تهدئة الموقف وتجنب التصعيد في المقدمة، لكن الصمت قد يترك أثرًا لم تقصده.':'اخترت مسارًا خاصًا بك؛ والسبب الذي كتبته يوضح ما أردت حمايته في تلك اللحظة.';
+   let b=second.startsWith('أوضح')?'المعلومة الجديدة دفعتك إلى تصحيح الصورة أمام المجموعة، لا الاكتفاء بمواساة الشخص بعد انتهاء الموقف.':second.startsWith('أتحدث')?'اخترت معالجة الأمر عبر الجهة المسؤولة، وهذا قد يعكس اهتمامًا بأن يتحول الاعتراض إلى تغيير عملي.':second.startsWith('أساند')?'فضّلت الدعم مع تجنب المواجهة المباشرة؛ فالمساندة لا تأخذ شكلًا واحدًا، لكن أثرها قد يختلف بحسب ما يحتاجه الطرف الآخر.':'اخترت التريث ومراقبة ما سيحدث، وربما تحتاج إلى مؤشرات أوضح قبل اتخاذ خطوة إضافية.';
+   let c=reason?'السبب الذي كتبته يضيف مفتاحًا مهمًا: '+reason:'لم تكتب سببًا إضافيًا، لذلك تعتمد القراءة على اختياراتك فقط.';
+   $('blindspotTwoAnalysis').replaceChildren();
+   for(const [h,p] of [['1 · بداية رد فعلك',a],['2 · ما الذي تغيّر بعد ظهور المعلومة؟',b],['3 · ما وراء السبب',c]]){
+    const card=document.createElement('section');card.className='blindspot-insight-card';
+    const title=document.createElement('h4');title.textContent=h;
+    const body=document.createElement('p');body.textContent=p;card.append(title,body);$('blindspotTwoAnalysis').append(card);
+   }
+   $('blindspotTwoResult').hidden=false;$('blindspotTwoResult').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  $('blindspotTwoAgain').addEventListener('click',()=>{
+   first='';second='';root.querySelectorAll('[data-two-first],[data-two-second]').forEach(b=>b.classList.remove('selected'));
+   ['blindspotTwoCustom','blindspotTwoReason','blindspotTwoSecondReason'].forEach(id=>$(id).value='');
+   $('blindspotTwoInfo').hidden=true;$('blindspotTwoResult').hidden=true;
+   $('blindspotTwoStatus').textContent='';$('blindspotTwoSecondStatus').textContent='';
+   root.querySelector('.blindspot-question').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+ })();
+
  let first='',second='';
  root.querySelectorAll('[data-first]').forEach(btn=>btn.addEventListener('click',()=>{
   root.querySelectorAll('[data-first]').forEach(b=>b.classList.toggle('selected',b===btn));
