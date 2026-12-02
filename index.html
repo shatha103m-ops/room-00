@@ -4131,7 +4131,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  const $=id=>document.getElementById(id);
  const panels={scenario:$('blindspotScenarioList'),voices:$('blindspotVoices'),confession:$('blindspotConfession')};
  const allPanels=root.querySelectorAll('.blindspot-panel');
- function hideAllPanels(){allPanels.forEach(p=>{p.classList.remove('active');p.style.removeProperty('display');p.style.removeProperty('visibility');p.hidden=false;});}
+ function hideAllPanels(){allPanels.forEach(p=>{p.classList.remove('active');p.style.display='none';p.style.removeProperty('visibility');p.hidden=false;});}
  function showBlindspotDoors(){
   $('blindspotEntry').hidden=false;
   hideAllPanels();
@@ -4145,21 +4145,22 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   hideAllPanels();
   root.querySelectorAll('[data-open]').forEach(b=>b.classList.toggle('active',b===btn));
   chosen.hidden=false;
+  chosen.style.display='block';
   chosen.classList.add('active');
   chosen.scrollIntoView({behavior:'smooth',block:'start'});
  }));
  root.querySelectorAll('[data-blindspot-back]').forEach(btn=>btn.addEventListener('click',showBlindspotDoors));
  root.querySelectorAll('[data-back-to-scenarios]').forEach(btn=>btn.addEventListener('click',()=>{
-  $('blindspotScenarioOne').classList.remove('active');
-  $('blindspotScenarioTwo').classList.remove('active');
-  $('blindspotScenarioList').classList.add('active');
+  $('blindspotScenarioOne').classList.remove('active');$('blindspotScenarioOne').style.display='none';
+  $('blindspotScenarioTwo').classList.remove('active');$('blindspotScenarioTwo').style.display='none';
+  $('blindspotScenarioList').classList.add('active');$('blindspotScenarioList').style.display='block';
   $('blindspotScenarioList').scrollIntoView({behavior:'smooth',block:'start'});
  }));
  root.querySelectorAll('[data-scenario-page]').forEach(btn=>btn.addEventListener('click',()=>{
   const one=$('blindspotScenarioOne'),two=$('blindspotScenarioTwo'),list=$('blindspotScenarioList');
-  list.classList.remove('active');
-  one.classList.toggle('active',btn.dataset.scenarioPage==='one');
-  if(two)two.classList.toggle('active',btn.dataset.scenarioPage==='two');
+  list.classList.remove('active');list.style.display='none';
+  one.classList.toggle('active',btn.dataset.scenarioPage==='one');one.style.display=btn.dataset.scenarioPage==='one'?'block':'none';
+  if(two){two.classList.toggle('active',btn.dataset.scenarioPage==='two');two.style.display=btn.dataset.scenarioPage==='two'?'block':'none';}
   (btn.dataset.scenarioPage==='one'?one:two).scrollIntoView({behavior:'smooth',block:'start'});
  }));
 
