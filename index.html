@@ -4065,7 +4065,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   el('r00AdminDescription').textContent=mode==='confessions'?'هذه الرسائل خاصة بكِ وحدك. يمكنك مراجعتها أو حذفها نهائيًا، ولن تظهر للزوار.':mode==='reflections'?'إجابات مقال حين نكتفي محفوظة هنا ولا تظهر للزوار.':mode==='voices'?'راجعي رسائل الزوار، ثم وافقي على نشر المناسب منها أو أبقيها خاصة.':'أدخلي رمز الإدارة لاستعراض آراء المحققين والموافقة على نشرها.';
  }
  el('r00AdminOpen').addEventListener('click',()=>openAdmin('reviews'));
- el('r00VoicesAdminOpen').addEventListener('click',()=>openAdmin('voices'));
+ el('r00VoicesAdminOpen')?.addEventListener('click',()=>openAdmin('voices'));
  el('r00ConfessionsAdminOpen').addEventListener('click',()=>openAdmin('confessions'));
  el('r00ReflectionsAdminOpen')?.addEventListener('click',()=>openAdmin('reflections'));
  el('blindspotSaveReflection')?.addEventListener('click',async()=>{
