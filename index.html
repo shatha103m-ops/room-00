@@ -2090,6 +2090,17 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
 #blindspot #blindspotConfession label{color:#eee2d6}
 #blindspot #blindspotConfession textarea{display:block;width:100%;min-height:130px;margin:16px 0;padding:14px;border:1px solid #806a79;border-radius:12px;background:#17131b;color:#fff;font:inherit;line-height:1.8}
 </style>
+<style id="blindspot-panels-final-fix">
+#blindspot .blindspot-entry[hidden]{display:none!important}
+#blindspot .blindspot-panel.active{display:block!important;visibility:visible!important;opacity:1!important}
+#blindspot .blindspot-panel:not(.active){display:none!important}
+#blindspot .blindspot-panel .blindspot-page-back{
+ display:inline-flex!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;z-index:3!important;margin:0 0 20px auto!important;
+ color:#f0d5a5!important;background:#17131b!important;border:1px solid #b39361!important;
+ padding:11px 17px!important;border-radius:24px!important;font-size:13px!important;
+}
+</style>
 </head>
 <body>
 <header><div class="logo">الغرفة <span>00</span></div><small>كل باب يخفي حكاية ✦</small></header>
@@ -4129,42 +4140,48 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
 (function(){
  const root=document.getElementById('blindspot');if(!root)return;
  const $=id=>document.getElementById(id);
+ const entry=$('blindspotEntry');
  const panels={scenario:$('blindspotScenarioList'),voices:$('blindspotVoices'),confession:$('blindspotConfession')};
- const allPanels=root.querySelectorAll('.blindspot-panel');
- function hideAllPanels(){allPanels.forEach(p=>{p.classList.remove('active');p.style.display='none';p.style.removeProperty('visibility');p.hidden=false;});}
- function showBlindspotDoors(){
-  $('blindspotEntry').hidden=false;
+ const allPanels=[...root.querySelectorAll('.blindspot-panel')];
+ function hideAllPanels(){
+  allPanels.forEach(p=>{p.classList.remove('active');p.style.setProperty('display','none','important');p.hidden=false;});
+ }
+ function showDoors(){
   hideAllPanels();
+  entry.hidden=false;
+  entry.style.setProperty('display','block','important');
   root.querySelectorAll('[data-open]').forEach(b=>b.classList.remove('active'));
-  $('blindspotEntry').scrollIntoView({behavior:'smooth',block:'start'});
+  entry.scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ function showPanel(panel){
+  if(!panel)return;
+  entry.hidden=true;
+  entry.style.setProperty('display','none','important');
+  hideAllPanels();
+  panel.hidden=false;
+  panel.style.setProperty('display','block','important');
+  panel.style.setProperty('visibility','visible','important');
+  panel.classList.add('active');
+  panel.scrollIntoView({behavior:'smooth',block:'start'});
  }
  root.querySelectorAll('[data-open]').forEach(btn=>btn.addEventListener('click',()=>{
-  const chosen=panels[btn.dataset.open];
-  if(!chosen)return;
-  $('blindspotEntry').hidden=true;
-  hideAllPanels();
   root.querySelectorAll('[data-open]').forEach(b=>b.classList.toggle('active',b===btn));
-  chosen.hidden=false;
-  chosen.style.display='block';
-  chosen.classList.add('active');
-  chosen.scrollIntoView({behavior:'smooth',block:'start'});
+  showPanel(panels[btn.dataset.open]);
  }));
- root.querySelectorAll('[data-blindspot-back]').forEach(btn=>btn.addEventListener('click',showBlindspotDoors));
+ root.querySelectorAll('[data-blindspot-back]').forEach(btn=>btn.addEventListener('click',showDoors));
  root.querySelectorAll('[data-back-to-scenarios]').forEach(btn=>btn.addEventListener('click',()=>{
-  $('blindspotScenarioOne').classList.remove('active');$('blindspotScenarioOne').style.display='none';
-  $('blindspotScenarioTwo').classList.remove('active');$('blindspotScenarioTwo').style.display='none';
-  $('blindspotScenarioList').classList.add('active');$('blindspotScenarioList').style.display='block';
-  $('blindspotScenarioList').scrollIntoView({behavior:'smooth',block:'start'});
+  const one=$('blindspotScenarioOne'),two=$('blindspotScenarioTwo'),list=$('blindspotScenarioList');
+  [one,two].forEach(p=>{if(p){p.classList.remove('active');p.style.setProperty('display','none','important');}});
+  list.classList.add('active');list.style.setProperty('display','block','important');
+  list.scrollIntoView({behavior:'smooth',block:'start'});
  }));
  root.querySelectorAll('[data-scenario-page]').forEach(btn=>btn.addEventListener('click',()=>{
   const one=$('blindspotScenarioOne'),two=$('blindspotScenarioTwo'),list=$('blindspotScenarioList');
-  list.classList.remove('active');list.style.display='none';
-  one.classList.toggle('active',btn.dataset.scenarioPage==='one');one.style.display=btn.dataset.scenarioPage==='one'?'block':'none';
-  if(two){two.classList.toggle('active',btn.dataset.scenarioPage==='two');two.style.display=btn.dataset.scenarioPage==='two'?'block':'none';}
-  (btn.dataset.scenarioPage==='one'?one:two).scrollIntoView({behavior:'smooth',block:'start'});
+  list.classList.remove('active');list.style.setProperty('display','none','important');
+  [one,two].forEach(p=>{if(p){p.classList.remove('active');p.style.setProperty('display','none','important');}});
+  const chosen=btn.dataset.scenarioPage==='one'?one:two;
+  if(chosen){chosen.classList.add('active');chosen.style.setProperty('display','block','important');chosen.scrollIntoView({behavior:'smooth',block:'start'});}
  }));
-
-
  // Independent interaction state for scenario 002
  (function(){
   const $=id=>document.getElementById(id);let first='',second='';
@@ -4315,6 +4332,8 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   }catch(error){console.error('ROOM00 private confession submit failed:',error);status.textContent='تعذر إرسال الرسالة الآن. تحققي من الاتصال وحاولي مرة أخرى.';}
   finally{btn.disabled=false;btn.textContent='إرسال بسرية';}
  });
+})();
+
 })();
 </script>
 
