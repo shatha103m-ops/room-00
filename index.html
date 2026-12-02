@@ -4131,7 +4131,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  const $=id=>document.getElementById(id);
  const panels={scenario:$('blindspotScenarioList'),voices:$('blindspotVoices'),confession:$('blindspotConfession')};
  const allPanels=root.querySelectorAll('.blindspot-panel');
- function hideAllPanels(){allPanels.forEach(p=>p.classList.remove('active'));}
+ function hideAllPanels(){allPanels.forEach(p=>{p.classList.remove('active');p.style.removeProperty('display');p.style.removeProperty('visibility');p.hidden=false;});}
  function showBlindspotDoors(){
   $('blindspotEntry').hidden=false;
   hideAllPanels();
@@ -4145,8 +4145,6 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   hideAllPanels();
   root.querySelectorAll('[data-open]').forEach(b=>b.classList.toggle('active',b===btn));
   chosen.hidden=false;
-  chosen.style.display='block';
-  chosen.style.visibility='visible';
   chosen.classList.add('active');
   chosen.scrollIntoView({behavior:'smooth',block:'start'});
  }));
