@@ -2184,7 +2184,7 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
     <h3>هل الرحيل في هذه الحالة يعني أن المحبة انتهت، أم أن التعب من كثرة التجاهل وعدم التقدير أصبح أكبر من القدرة على الاستمرار؟</h3>
     <label class="blindspot-reason-label" for="blindspotReflectionOneText">مساحة للنقاش · اكتب رأيك بحرية</label>
     <textarea id="blindspotReflectionOneText" rows="5" maxlength="1200" placeholder="شاركنا وجهة نظرك…"></textarea>
-    <p class="blindspot-local-note">هذه مساحة لكتابة رأيك والتأمل في الفكرة. لا تُرسل الإجابة أو تُحفظ في الموقع حاليًا.</p>
+    <button type="button" class="blindspot-gold" id="blindspotSaveReflection" style="margin-top:12px">إرسال الإجابة</button><p class="blindspot-status" id="blindspotReflectionStatus" aria-live="polite"></p><p class="blindspot-local-note">تُحفظ إجابتك في قاعدة بيانات مستقلة ولا تظهر للزوار.</p><button type="button" id="r00ReflectionsAdminOpen" class="blindspot-outline" style="margin-top:8px">عرض إجابات الموقف للإدارة</button>
    </div>
    <div hidden aria-hidden="true" style="display:none!important">
 
@@ -4013,11 +4013,11 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  async function loadAdmin(){
   status.textContent=adminMode==='confessions'?'جارٍ تحميل الاعترافات الخاصة…':'جارٍ تحميل الآراء…';
   try{
-   const action=adminMode==='voices'?'list_voices':adminMode==='confessions'?'list_confessions':'list';
+   const action=adminMode==='voices'?'list_voices':adminMode==='confessions'?'list_confessions':adminMode==='reflections'?'list_reflections':'list';
    const result=await adminRequest({action});
    el('r00AdminLogin').hidden=true;
    const data=result.reviews||[];
-   el('r00AdminList').innerHTML=data.length?data.map(x=>'<article style="border:1px solid #554735;border-radius:10px;padding:13px;margin:10px 0"><p style="line-height:2;white-space:pre-wrap">'+esc(x.review_text)+'</p><small style="color:#b9a98e">'+new Date(x.created_at).toLocaleString('ar-SA')+' · '+(x.approved?'منشور':'خاص · بانتظار المراجعة')+'</small><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'+(adminMode==='confessions'?'<button data-delete="'+x.id+'" style="width:100%;padding:9px;border:1px solid #9a5e58;border-radius:18px;background:transparent;color:#f0b7aa;font:inherit">حذف نهائي</button>':'<button data-approve="'+x.id+'" '+(x.approved?'disabled':'')+' style="flex:1;padding:9px;border:0;border-radius:18px;background:#8a6743;color:white;font:inherit">موافقة ونشر</button><button data-reject="'+x.id+'" '+(!x.approved?'disabled':'')+' style="padding:9px;border:1px solid #78615a;border-radius:18px;background:transparent;color:#e6c7bc;font:inherit">إبقاء خاصًا</button>')+'+'</div></article>').join(''):'<p>لا توجد رسائل حتى الآن.</p>';
+   el('r00AdminList').innerHTML=data.length?data.map(x=>'<article style="border:1px solid #554735;border-radius:10px;padding:13px;margin:10px 0"><p style="line-height:2;white-space:pre-wrap">'+esc(x.review_text)+'</p><small style="color:#b9a98e">'+new Date(x.created_at).toLocaleString('ar-SA')+' · '+(x.approved?'منشور':'خاص · بانتظار المراجعة')+'</small><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'+(adminMode==='confessions'?'<button data-delete="'+x.id+'" style="width:100%;padding:9px;border:1px solid #9a5e58;border-radius:18px;background:transparent;color:#f0b7aa;font:inherit">حذف نهائي</button>':adminMode==='reflections'?'':'<button data-approve="'+x.id+'" '+(x.approved?'disabled':'')+' style="flex:1;padding:9px;border:0;border-radius:18px;background:#8a6743;color:white;font:inherit">موافقة ونشر</button><button data-reject="'+x.id+'" '+(!x.approved?'disabled':'')+' style="padding:9px;border:1px solid #78615a;border-radius:18px;background:transparent;color:#e6c7bc;font:inherit">إبقاء خاصًا</button>')+'+'</div></article>').join(''):'<p>لا توجد رسائل حتى الآن.</p>';
    el('r00AdminList').querySelectorAll('[data-approve]').forEach(b=>b.addEventListener('click',()=>moderate(b.dataset.approve,true)));
    el('r00AdminList').querySelectorAll('[data-reject]').forEach(b=>b.addEventListener('click',()=>moderate(b.dataset.reject,false)));
    el('r00AdminList').querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>deleteConfession(b.dataset.delete)));
@@ -4046,12 +4046,22 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  }
  function openAdmin(mode){
   adminMode=mode;modal.hidden=false;status.textContent='';el('r00AdminPin').value='';el('r00AdminLogin').hidden=false;el('r00AdminList').innerHTML='';adminPin='';
-  el('r00AdminTitle').textContent=mode==='confessions'?'صندوق الاعترافات الخاصة':mode==='voices'?'إدارة رسائل الزوار':'إدارة آراء المحققين';
-  el('r00AdminDescription').textContent=mode==='confessions'?'هذه الرسائل خاصة بكِ وحدك. يمكنك مراجعتها أو حذفها نهائيًا، ولن تظهر للزوار.':mode==='voices'?'راجعي رسائل الزوار، ثم وافقي على نشر المناسب منها أو أبقيها خاصة.':'أدخلي رمز الإدارة لاستعراض آراء المحققين والموافقة على نشرها.';
+  el('r00AdminTitle').textContent=mode==='confessions'?'صندوق الاعترافات الخاصة':mode==='reflections'?'إجابات مقال حين نكتفي':mode==='voices'?'إدارة رسائل الزوار':'إدارة آراء المحققين';
+  el('r00AdminDescription').textContent=mode==='confessions'?'هذه الرسائل خاصة بكِ وحدك. يمكنك مراجعتها أو حذفها نهائيًا، ولن تظهر للزوار.':mode==='reflections'?'إجابات مقال حين نكتفي محفوظة هنا ولا تظهر للزوار.':mode==='voices'?'راجعي رسائل الزوار، ثم وافقي على نشر المناسب منها أو أبقيها خاصة.':'أدخلي رمز الإدارة لاستعراض آراء المحققين والموافقة على نشرها.';
  }
  el('r00AdminOpen').addEventListener('click',()=>openAdmin('reviews'));
  el('r00VoicesAdminOpen').addEventListener('click',()=>openAdmin('voices'));
  el('r00ConfessionsAdminOpen').addEventListener('click',()=>openAdmin('confessions'));
+ el('r00ReflectionsAdminOpen')?.addEventListener('click',()=>openAdmin('reflections'));
+ el('blindspotSaveReflection')?.addEventListener('click',async()=>{
+  const area=el('blindspotReflectionOneText'),msg=el('blindspotReflectionStatus'),btn=el('blindspotSaveReflection'),value=area.value.trim();
+  if(value.length<3){msg.textContent='اكتبي إجابة من ثلاثة أحرف على الأقل.';return;}
+  const client=window.__room00SupabaseClient;if(!client){msg.textContent='تعذر الاتصال بقاعدة البيانات.';return;}
+  btn.disabled=true;btn.textContent='جارٍ الحفظ…';
+  try{const {error}=await client.from('blindspot_responses').insert({article_id:'when-we-are-done',response_text:value});if(error)throw error;area.value='';msg.textContent='تم حفظ إجابتك بنجاح. شكرًا لمشاركتك.';}
+  catch(e){console.error(e);msg.textContent='تعذر حفظ الإجابة الآن. حاولي مرة أخرى.';}
+  finally{btn.disabled=false;btn.textContent='إرسال الإجابة';}
+ });
  el('r00AdminClose').addEventListener('click',()=>{modal.hidden=true;adminPin='';el('r00AdminPin').value='';});
  el('r00AdminUnlock').addEventListener('click',async()=>{
   adminPin=el('r00AdminPin').value.trim();
@@ -4276,12 +4286,10 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   if(value.length>1200){status.textContent='اختصري الرسالة إلى 1200 حرف.';return;}
   btn.disabled=true;btn.textContent='جارٍ إرسال كلماتك…';
   try{
-   const response=await fetch('https://lrixtiuhicadjvwusytf.supabase.co/rest/v1/case_reviews',{
-    method:'POST',
-    headers:{'Content-Type':'application/json','apikey':'sb_publishable_CkMeQ6iCb-ureA0nAgVvjw_W0dzX-l2','Authorization':'Bearer sb_publishable_CkMeQ6iCb-ureA0nAgVvjw_W0dzX-l2','Prefer':'return=minimal'},
-    body:JSON.stringify({case_id:'unsaid-confessions',review_text:value})
-   });
-   if(!response.ok){let detail='';try{detail=(await response.json()).message||'';}catch{};throw new Error(detail||'HTTP '+response.status);}
+   const client=window.__room00SupabaseClient;
+   if(!client)throw new Error('تعذر الاتصال بقاعدة البيانات.');
+   const {error}=await client.from('blindspot_confessions').insert({message_text:value});
+   if(error)throw error;
    $('blindspotConfessionText').value='';
    status.textContent='وصلت كلماتك بسرية. شكرًا لثقتك؛ لن تظهر للزوار.';
   }catch(error){console.error('ROOM00 private confession submit failed:',error);status.textContent='تعذر إرسال الرسالة الآن. تحققي من الاتصال وحاولي مرة أخرى.';}
