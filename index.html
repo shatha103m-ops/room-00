@@ -4120,9 +4120,11 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  const root=document.getElementById('blindspot');if(!root)return;
  const $=id=>document.getElementById(id);
  const panels={scenario:$('blindspotScenarioList'),voices:$('blindspotVoices'),confession:$('blindspotConfession')};
+ const allPanels=root.querySelectorAll('.blindspot-panel');
+ function hideAllPanels(){allPanels.forEach(p=>p.classList.remove('active'));}
  function showBlindspotDoors(){
   $('blindspotEntry').hidden=false;
-  Object.values(panels).forEach(p=>p.classList.remove('active'));
+  hideAllPanels();
   root.querySelectorAll('[data-open]').forEach(b=>b.classList.remove('active'));
   $('blindspotEntry').scrollIntoView({behavior:'smooth',block:'start'});
  }
@@ -4130,8 +4132,9 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   const chosen=panels[btn.dataset.open];
   if(!chosen)return;
   $('blindspotEntry').hidden=true;
+  hideAllPanels();
   root.querySelectorAll('[data-open]').forEach(b=>b.classList.toggle('active',b===btn));
-  Object.values(panels).forEach(p=>p.classList.toggle('active',p===chosen));
+  chosen.classList.add('active');
   chosen.scrollIntoView({behavior:'smooth',block:'start'});
  }));
  root.querySelectorAll('[data-blindspot-back]').forEach(btn=>btn.addEventListener('click',showBlindspotDoors));
