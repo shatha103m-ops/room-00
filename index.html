@@ -2272,15 +2272,22 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
   </div>
   <div class="blindspot-panel" id="blindspotVoices">
    <button type="button" class="blindspot-page-back" data-blindspot-back>← العودة إلى الأبواب</button>
-   <div class="blindspot-panel-top"><span>أصوات مجهولة</span><span>رسائل من العابرين</span></div>
-   <h2>أشياء قيلت هنا… دون أسماء</h2>
-   <div class="blindspot-voice-card"><span>رسالة 001</span><p>«أحيانًا لا أحتاج من يفهم موقفي بالكامل، يكفيني ألا يقلّل من شعوري.»</p></div>
-   <div class="blindspot-voice-card"><span>رسالة 002</span><p>«تعلّمت أن الصمت لا يعني دائمًا الرضا، أحيانًا يعني أنني لم أعد أجد ما أقوله.»</p></div>
+   <div class="blindspot-panel-top"><span>أصوات مجهولة</span><span>مساحة للكلمات التي لم تجد مكانًا</span></div>
+   <h2>أشياء قيلت… وربما شعرتِ بها</h2>
+   <p class="blindspot-section-intro">رسائل قصيرة مكتوبة لتوضيح فكرة القسم. هذه نماذج تجريبية وليست مشاركات حقيقية من الزوار.</p>
+   <div class="blindspot-voice-grid">
+    <article class="blindspot-voice-card"><span>نموذج · 001</span><p>«تعبت من تبرير شعوري كل مرة. أحيانًا أحتاج أن يُسمع كلامي دون أن أُحاكم عليه.»</p></article>
+    <article class="blindspot-voice-card"><span>نموذج · 002</span><p>«كنت أقول لا بأس، بينما كان في داخلي كلام كثير لم أعرف كيف أبدأه.»</p></article>
+    <article class="blindspot-voice-card"><span>نموذج · 003</span><p>«ليس كل ابتعاد قسوة؛ أحيانًا تكون المسافة الطريقة الوحيدة لاستعادة هدوئنا.»</p></article>
+    <article class="blindspot-voice-card"><span>نموذج · 004</span><p>«أكثر ما يؤلمني ليس الاختلاف، بل أن يتحول اختلافي إلى سبب للتقليل مني.»</p></article>
+    <article class="blindspot-voice-card"><span>نموذج · 005</span><p>«تمنيت لو سألني أحد: هل أنت بخير فعلًا؟ وانتظر إجابتي.»</p></article>
+    <article class="blindspot-voice-card"><span>نموذج · 006</span><p>«أتعلم أن أضع حدودي بهدوء، دون أن أشعر أن عليّ الاعتذار عن حمايتها.»</p></article>
+   </div>
    <div id="blindspotApprovedVoices" aria-live="polite"></div>
    <div class="blindspot-visitor-submit">
-    <h3>اتركي صوتك هنا</h3>
-    <p>اكتبي رسالة قصيرة دون اسم. لن تظهر للزوار إلا بعد مراجعتها والموافقة على نشرها.</p>
-    <textarea id="blindspotVoiceText" rows="4" maxlength="700" placeholder="هناك شيء أود قوله…"></textarea>
+    <h3>اتركي صوتك</h3>
+    <p>اكتبي رسالة قصيرة لا تتجاوز 700 حرف. لا تضيفي معلومات شخصية لا ترغبين بمشاركتها. ظهور الرسائل المنشورة يعتمد على المراجعة وإعدادات الموقع.</p>
+    <textarea id="blindspotVoiceText" rows="4" maxlength="700" placeholder="لو استطعت قول شيء واحد دون خوف…"></textarea>
     <button type="button" class="blindspot-gold" id="blindspotSendVoice">إرسال للمراجعة</button>
     <p class="blindspot-status" id="blindspotVoiceStatus" aria-live="polite"></p>
    </div>
@@ -2288,14 +2295,22 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
   </div>
   <div class="blindspot-panel" id="blindspotConfession">
    <button type="button" class="blindspot-page-back" data-blindspot-back>← العودة إلى الأبواب</button>
-   <div class="blindspot-panel-top"><span>صندوق الاعترافات</span><span>بلا اسم</span></div>
-   <h2>ما الذي لم تقوليْه من قبل؟</h2>
-   <p class="blindspot-confession-intro">اكتبي اعترافًا أو موقفًا لم تجدي فرصة لقولِه. لا نطلب اسمك.</p>
-   <textarea id="blindspotConfessionText" rows="5" maxlength="1200" placeholder="هناك شيء لم أقله لأحد…"></textarea>
-   <button type="button" class="blindspot-gold" id="blindspotSendConfession">إرسال بسرية</button>
+   <div class="blindspot-panel-top"><span>صندوق الاعترافات</span><span>مساحة للبوح</span></div>
+   <h2>ما الذي بقي عالقًا في داخلك؟</h2>
+   <p class="blindspot-confession-intro">ليس عليك ترتيب الكلام أو تبريره. اختاري بداية تساعدك، ثم اكتبي بالطريقة التي تريحك.</p>
+   <div class="blindspot-confession-prompts" role="group" aria-label="بدايات للكتابة">
+    <button type="button" data-confession-prompt="شيء تمنيت لو قلته في وقته…">شيء تمنيت لو قلته</button>
+    <button type="button" data-confession-prompt="موقف ما زال عالقًا في ذاكرتي…">موقف ما زال عالقًا</button>
+    <button type="button" data-confession-prompt="حقيقة أخفيها لأنني أخشى ردة الفعل…">حقيقة أخفيها</button>
+    <button type="button" data-confession-prompt="كلام أحتاج أن أقوله لنفسي…">كلام لنفسي</button>
+   </div>
+   <label class="blindspot-confession-label" for="blindspotConfessionText">مساحتك للكتابة</label>
+   <textarea id="blindspotConfessionText" rows="7" maxlength="1200" placeholder="ابدئي من أي مكان… لا توجد صياغة صحيحة أو خاطئة."></textarea>
+   <div class="blindspot-confession-count"><span id="blindspotConfessionCount">0</span> / 1200 حرف</div>
+   <button type="button" class="blindspot-gold" id="blindspotSendConfession">إرسال الاعتراف</button>
    <p class="blindspot-status" id="blindspotConfessionStatus" aria-live="polite"></p>
-   <p class="blindspot-local-note">تصل رسالتك إلى صندوق خاص لا يراه الزوار. لن تُنشر أو تظهر في الأصوات المجهولة.</p>
-   <button type="button" id="r00ConfessionsAdminOpen" class="blindspot-outline" style="margin-top:12px">صندوق الرسائل الواردة · إدارة خاصة</button>
+   <p class="blindspot-local-note">تنبيه: لا تكتبي اسمك أو بياناتك الحساسة. لا يمكنني تأكيد سرية الإرسال أو طريقة تخزينه من شكل الصفحة وحده.</p>
+   <button type="button" id="r00ConfessionsAdminOpen" class="blindspot-outline" style="margin-top:12px">إدارة صندوق الاعترافات</button>
   </div>
   <div class="blindspot-foot"><span>ROOM 00</span><span>لا توجد إجابة واحدة تكشف الإنسان كله.</span></div>
  </div>
@@ -4375,5 +4390,37 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
 #blindspot #blindspotVoices textarea,#blindspot #blindspotConfession textarea{display:block!important;width:100%;min-height:110px;background:#f5eee8!important;color:#241d24!important;border:1px solid #b99b7d;border-radius:12px;padding:14px;font:inherit}
 #blindspot #blindspotVoices textarea::placeholder,#blindspot #blindspotConfession textarea::placeholder{color:#71656a!important}
 #blindspot #blindspotVoices button,#blindspot #blindspotConfession button{visibility:visible}
-</style>\n</body>
+</style>\n<style id="blindspot-content-upgrade">
+#blindspotVoices .blindspot-section-intro{color:#d7cbb6;line-height:1.9;margin:8px 0 22px}
+#blindspotVoices .blindspot-voice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 26px}
+#blindspotVoices .blindspot-voice-card{margin:0;min-width:0;padding:17px;border:1px solid rgba(205,174,119,.28);border-radius:13px;background:linear-gradient(145deg,rgba(49,42,35,.86),rgba(24,23,22,.94));}
+#blindspotVoices .blindspot-voice-card span{font-size:11px;letter-spacing:.08em;color:#c8a66e}
+#blindspotVoices .blindspot-voice-card p{color:#f0e8dc;line-height:1.9;margin:10px 0 0}
+#blindspotConfession .blindspot-confession-prompts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:20px 0}
+#blindspotConfession .blindspot-confession-prompts button{padding:12px 10px;border:1px solid rgba(205,174,119,.4);border-radius:10px;background:rgba(170,133,82,.1);color:#ead9bd;font:inherit;line-height:1.6;cursor:pointer}
+#blindspotConfession .blindspot-confession-prompts button:focus,#blindspotConfession .blindspot-confession-prompts button:hover{background:rgba(170,133,82,.23);outline:1px solid #c8a66e}
+#blindspotConfession .blindspot-confession-label{display:block;color:#d9c39f;margin:8px 0}
+#blindspotConfession .blindspot-confession-count{direction:ltr;text-align:left;color:#b9aa94;font-size:12px;margin:7px 2px 16px}
+#blindspotConfession .blindspot-local-note{color:#c8bba7;line-height:1.8;font-size:12px;margin-top:14px}
+@media(max-width:560px){#blindspotVoices .blindspot-voice-grid{grid-template-columns:1fr}#blindspotConfession .blindspot-confession-prompts{grid-template-columns:1fr 1fr}}
+</style>
+<script id="blindspot-confession-prompts-js">
+(function(){
+ const init=()=>{
+  const panel=document.getElementById('blindspotConfession');
+  const area=document.getElementById('blindspotConfessionText');
+  const count=document.getElementById('blindspotConfessionCount');
+  if(!panel||!area||panel.dataset.promptsBound==='1')return;
+  panel.dataset.promptsBound='1';
+  panel.querySelectorAll('[data-confession-prompt]').forEach(btn=>btn.addEventListener('click',()=>{
+   area.value=btn.getAttribute('data-confession-prompt')+' ';
+   area.focus();
+   if(count)count.textContent=String(area.value.length);
+  }));
+  area.addEventListener('input',()=>{if(count)count.textContent=String(area.value.length);});
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+</body>
 </html>
