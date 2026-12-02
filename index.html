@@ -1975,6 +1975,12 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
 #blindspot .blindspot-foot{display:flex;justify-content:space-between;gap:10px;margin-top:25px;padding:15px 3px;border-top:1px solid #5b485a;color:#b8a6a7;font-size:10px}
 @media(max-width:650px){#blindspot .blindspot-shell{padding:86px 12px 30px}#blindspot .blindspot-doors{grid-template-columns:1fr;gap:10px}#blindspot .blindspot-room-door{min-height:112px;border-radius:60px 60px 10px 10px}#blindspot .blindspot-story-card{grid-template-columns:1fr}#blindspot .blindspot-story-art{min-height:140px;border-radius:80px 80px 8px 8px}#blindspot .blindspot-options{grid-template-columns:1fr}#blindspot .blindspot-panel{padding:15px}#blindspot .blindspot-foot{flex-direction:column;text-align:center}}
 </style>
+<style>
+/* نقطة عمياء تظهر داخل مساحة بين القبول والرفض */
+#r00ArticleLibrary #blindspotLaunch{display:flex!important;cursor:pointer;min-height:190px}
+#r00ArticleLibrary #blindspotLaunch .r00-article-image{background-image:linear-gradient(145deg,#17111d66,#17111dcc),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85')!important;background-position:center!important;background-size:cover!important}
+#r00ArticleLibrary #blindspotLaunch .r00-article-card-copy b{color:#f0d6a8!important}
+</style>
 </head>
 <body>
 <header><div class="logo">الغرفة <span>00</span></div><small>كل باب يخفي حكاية ✦</small></header>
@@ -2281,6 +2287,10 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
      <button type="button" class="r00-article-card r00-article-open" id="r00OpenArticleTwo" aria-controls="r00ArticleTwo">
       <span class="r00-article-image" style="background-image:url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1400&q=85')" role="img" aria-label="شخص يقف أمام نافذة في لحظة تأمل"></span>
       <span class="r00-article-card-copy"><small>المقال الثاني · متاح الآن</small><b>هل يستحق الجميع فرصة ثانية؟</b><em>بين التسامح وحماية الثقة</em><strong>افتح المقال <span>←</span></strong></span>
+     </button>
+     <button type="button" class="r00-article-card r00-article-open r00-blindspot-launch" id="blindspotLaunch" onclick="go('blindspot')">
+      <span class="r00-article-image" role="img" aria-label="ممر غامض تتوزع على جانبيه أبواب ومرايا"></span>
+      <span class="r00-article-card-copy"><small>تجربة تفاعلية · ROOM 00</small><b>نقطة عمياء</b><em>مواقف واختيارات تكشف ما قد لا نراه في أنفسنا.</em><strong>ادخل التجربة <span>←</span></strong></span>
      </button>
     </div>
 
