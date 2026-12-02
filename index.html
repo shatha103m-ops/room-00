@@ -1913,6 +1913,9 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
 </style>
 <style>
 /* ROOM 00 · نقطة عمياء */
+#hallway .doors .blindspot-door{grid-column:1/-1!important;justify-self:center;width:min(440px,100%);min-height:165px;transform:none!important;border-radius:85px 85px 8px 8px}
+#hallway .doors .blindspot-door:before{background:radial-gradient(circle at 50% 25%,#a47b5b55,transparent 32%),linear-gradient(145deg,#35263b,#111016)!important;opacity:1}
+#hallway .doors .blindspot-door:after{background:linear-gradient(0deg,#120e18f2,transparent 90%)}
 #blindspot{background:radial-gradient(ellipse at 50% 0%,#49334b 0%,#1b1421 42%,#0c0b10 100%);color:#f1e8dc;min-height:100vh}
 #blindspot .blindspot-shell{max-width:1080px;margin:auto;padding:92px 18px 45px}
 #blindspot .blindspot-back{background:none;border:0;color:#d7c6a6;text-decoration:underline;padding:8px 0;font:inherit}
@@ -2008,12 +2011,12 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
 <section class="scene" id="blindspot" aria-label="نقطة عمياء">
  <div class="blindspot-shell">
   <button class="blindspot-back" type="button" onclick="go('hallway')">← العودة إلى الممر</button>
-  <header class="blindspot-header">
+  <div class="blindspot-header">
    <div class="blindspot-kicker">ROOM 00 · THE BLIND SPOT</div>
    <h1>نقطة عمياء</h1>
    <p>ليس كل ما نراه هو الحقيقة… وليس كل ما نخفيه يبقى مخفيًا.</p>
    <div class="blindspot-orbit" aria-hidden="true"><span></span><i></i><b></b></div>
-  </header>
+  </div>
   <div class="blindspot-entry" id="blindspotEntry">
    <div class="blindspot-intro-copy">
     <span class="blindspot-index">01 — الممر الأول</span>
