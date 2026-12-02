@@ -3684,7 +3684,9 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
     el('r00OpinionReason').value='';
     el('r00AcceptReject')?.querySelectorAll('[data-position]').forEach(b=>b.setAttribute('aria-pressed','false'));
    }catch(error){
-    opinionStatus.textContent='تعذر حفظ الرأي الآن. تأكدي من الاتصال وحاولي مرة أخرى.';
+    console.error('ROOM00 article opinion save failed:',error);
+    const detail=error?.message||error?.details||'خطأ غير معروف';
+    opinionStatus.textContent='تعذر حفظ الرأي: '+detail+' · رأيك ما زال محفوظًا في الخانة، حاولي مرة أخرى.';
    }finally{
     saveOpinionButton.disabled=false;
     saveOpinionButton.textContent='حفظ رأيي';
