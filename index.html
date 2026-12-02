@@ -1877,6 +1877,30 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
 @media(max-width:520px){#r00ArticleOne .r00-gentle-editorial{padding:20px 16px!important}#r00ArticleOne .r00-gentle-editorial p{font-size:14px!important;line-height:2.15!important}#r00ArticleOne .r00-gentle-quote{font-size:16px!important}}
 
 </style>
+
+<style id="r00-simple-article-voting">
+#r00ArticleOne,#r00ArticleTwo{max-width:790px;margin:20px auto;color:#34463e!important}
+#r00ArticleOne .r00-article-back,#r00ArticleTwo .r00-article-back{display:flex;align-items:center;width:max-content;margin:0 0 14px auto;padding:8px 14px;border:1px solid #cbd5ca;border-radius:20px;background:#fffdf7;color:#315b52}
+#r00ArticleOne .r00-article-hero,#r00ArticleTwo .r00-article-hero{height:clamp(170px,30vh,270px);overflow:hidden;border-radius:16px;border:1px solid #d8ddd3}
+#r00ArticleOne .r00-article-hero img,#r00ArticleTwo .r00-article-hero img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.94) saturate(.84)}
+#r00ArticleOne .r00-article-story,#r00ArticleTwo .r00-article-story{padding:20px 5px;background:transparent!important;color:#34463e!important}
+#r00ArticleOne .r00-story-kicker,#r00ArticleTwo .r00-story-kicker{color:#9b6c55!important;font-size:13px}
+#r00ArticleOne .r00-article-story h4,#r00ArticleTwo .r00-article-story h4{color:#244b47!important;font-size:clamp(22px,4vw,29px);margin:8px 0 12px}
+#r00ArticleOne .r00-article-story p,#r00ArticleTwo .r00-article-story p{color:#46564e!important;font-size:15px;line-height:2.05;margin:9px 0}
+#r00ArticleOne .r00-story-question,#r00ArticleTwo .r00-story-question{padding:12px 15px;margin-top:15px;background:#e9eee5;border-right:3px solid #b7795d;border-radius:9px;color:#31534b!important;line-height:1.9}
+#r00ArticleOne .r00-article-vote,#r00ArticleTwo .r00-article-vote{padding:18px 5px;background:transparent!important;border-top:1px solid #d8ddd3;text-align:center}
+#r00ArticleOne .r00-advice-note,#r00ArticleTwo .r00-advice-note{max-width:650px;margin:0 auto 20px;padding:14px 18px;text-align:right;background:#edf0e8;border:1px solid #d6ddcf;border-radius:12px}
+#r00ArticleOne .r00-advice-note strong,#r00ArticleTwo .r00-advice-note strong{color:#9b6c55}
+#r00ArticleOne .r00-advice-note p,#r00ArticleTwo .r00-advice-note p{margin:5px 0 0;color:#40554b;line-height:1.9}
+#r00ArticleOne .r00-debate-prompt,#r00ArticleTwo .r00-debate-prompt{color:#315b52!important;font-weight:700}
+#r00ArticleOne .r00-position,#r00ArticleTwo .r00-position{display:flex;justify-content:center;gap:12px;margin:14px auto;max-width:460px}
+#r00ArticleOne .r00-position button,#r00ArticleTwo .r00-position button{flex:1;padding:12px;background:#e5e9df;color:#31534b;border:1px solid #9aafa4;border-radius:10px}
+#r00ArticleOne .r00-position button[aria-pressed="true"],#r00ArticleTwo .r00-position button[aria-pressed="true"]{background:#315b52;color:#fff}
+#r00ArticleOne .r00-opinion-status,#r00ArticleTwo .r00-opinion-status{color:#66756c;font-size:12px;min-height:22px}
+#r00ArticleOne #r00SaveVoteOne,#r00ArticleTwo #r00SaveVoteTwo{background:#315b52;color:#fff;border:0;border-radius:22px;padding:11px 25px}
+@media(max-width:520px){#r00ArticleOne,#r00ArticleTwo{padding:0 12px 24px}#r00ArticleOne .r00-article-story p,#r00ArticleTwo .r00-article-story p{font-size:14px;line-height:1.9}}
+</style>
+
 </head>
 <body>
 <header><div class="logo">الغرفة <span>00</span></div><small>كل باب يخفي حكاية ✦</small></header>
@@ -2084,62 +2108,54 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
     </div>
 
     <article id="r00ArticleOne" class="r00-article-view r00-article-page-content" hidden>
-     <button type="button" class="r00-article-back" id="r00BackToArticles">→ العودة إلى المقالين</button>
+     <button type="button" class="r00-article-back" id="r00BackToArticles">← العودة إلى المقالين</button>
      <div class="r00-article-hero">
       <img src="https://images.unsplash.com/photo-1599341301512-ca6d7a851fba?auto=format&fit=crop&w=1400&q=85" alt="صديقات يجلسن معًا في أجواء هادئة">
-      <span>حكايات من الحياة اليومية</span>
+      <span>مواقف من الحياة اليومية</span>
      </div>
-     <article class="r00-article-story r00-gentle-editorial">
-      <div class="r00-story-kicker">مساحة اجتماعية · تأملات يومية</div>
-      <h4 class="r00-story-title-moving">النصيحة التي تجرح</h4>
-      <p>بين الأصدقاء، قد تأتي النصيحة من شخص يحب لنا الخير، ويريد أن يلفت انتباهنا إلى أمر لم ننتبه إليه. لكن أحيانًا لا تكون المشكلة في النصيحة نفسها، بل في الطريقة التي قيلت بها.</p>
-      <p>تخيّلي جلسة تجمع صديقات، والحديث يمضي بعفوية وضحكات. ثم تبدأ إحداهن في انتقاد تصرفات صديقتها أمام الجميع، وتذكر أخطاءها وتقارنها بغيرها. شيئًا فشيئًا، يتغير الجو، ويحل الصمت مكان الألفة.</p>
-      <p>تحاول الصديقة إخفاء انزعاجها، فتسمع: «أنا ما أقول لك هذا إلا لمصلحتك». ربما كانت النية طيبة فعلًا، وربما كان في الكلام ما يستحق التفكير، لكن هل يعني ذلك أن يُقال بهذه الطريقة وأمام الجميع؟</p>
-      <p>النصيحة الجميلة لا تحتاج إلى إحراج كي تصل. أحيانًا تكفي كلمة هادئة على انفراد، واختيار الوقت المناسب، حتى يشعر الطرف الآخر أن من أمامه يريد مساعدته لا التقليل منه.</p>
-      <blockquote class="r00-gentle-quote">قد تكون النصيحة صادقة، لكن لطف الأسلوب هو ما يجعل القلب يتقبلها.</blockquote>
-      <p>وفي المقابل، قد يكون من حق الصديق أن يسمع رأيًا صريحًا، لكن الصراحة لا تعني أن نتجاهل مشاعر من نحب. فهناك فرق بين أن نساند شخصًا وننبهه، وبين أن نجعله يشعر بأنه موضع انتقاد أمام الآخرين.</p>
-      <p class="r00-story-question">فهل كانت النصيحة ستصل بشكل أفضل لو قيلت على انفراد؟</p>
+     <article class="r00-article-story">
+      <span class="r00-story-kicker">بين الصراحة ومراعاة المشاعر</span>
+      <h4>حين تتحول الصراحة إلى جرح</h4>
+      <p>في جلسة تجمع صديقات، قررت إحداهن أن تنصح صديقتها أمام الجميع. تحدثت عن أخطائها بصراحة، وكانت تظن أنها تساعدها، لكن كلماتها تركت أثرًا مؤلمًا وأفسدت أجواء الجلسة.</p>
+      <p>هي ترى أنها قالت الحقيقة، وصديقتها ترى أن النصيحة لا تبرر إحراجها أمام الآخرين.</p>
+      <div class="r00-story-question">أحيانًا لا تكفي النية الطيبة؛ فالطريقة تصنع فرقًا كبيرًا.</div>
      </article>
      <div class="r00-article-vote">
-      <p class="r00-debate-prompt">مساحة النقاش</p>
-      <div class="r00-article-questions">
-       <p class="r00-debate-note">1. هل كانت النصيحة ستصل بشكل أفضل لو قيلت على انفراد؟</p>
-       <p class="r00-debate-note">2. هل كان من حق الشخص أن يتصرف بهذه الطريقة؟</p>
+      <div class="r00-advice-note"><strong>نصيحة</strong><p>قل الحقيقة، لكن اختر لها وقتًا وأسلوبًا يحفظان كرامة من أمامك.</p></div>
+      <p class="r00-debate-prompt">ما موقفك من تصرفها؟</p>
+      <div class="r00-position" role="group" aria-label="التصويت على الموقف">
+       <button type="button" data-vote-choice="مؤيد" aria-pressed="false">مؤيد</button>
+       <button type="button" data-vote-choice="معارض" aria-pressed="false">معارض</button>
       </div>
-      <p class="r00-debate-prompt" style="margin-top:22px">ما رأيك في هذا التصرف؟</p>
-      <div class="r00-position" role="group" aria-label="موقفك من التصرف">
-       <button type="button" data-position="مؤيد" aria-pressed="false">مؤيد</button>
-       <button type="button" data-position="معارض" aria-pressed="false">معارض</button>
-      </div>
-      <label class="r00-reason-label" for="r00OpinionReason">اكتب إجابتك ورأيك بحرية</label>
-      <textarea id="r00OpinionReason" rows="6" maxlength="1200" placeholder="ناقش السؤالين، ووضّح وجهة نظرك وسبب تأييدك أو معارضتك..."></textarea>
-      <p id="r00OpinionStatus" class="r00-opinion-status" aria-live="polite">اختر موقفك، ثم شاركنا رأيك في مساحة النقاش.</p>
-      <button type="button" id="r00SaveOpinion" class="gold" style="margin-top:12px;min-width:180px">حفظ رأيي</button>
-     </div>
-     <div class="r00-article-opinions">
-      <h4>آراء المشاركين في هذا الموقف</h4>
-      <div class="r00-opinion-columns">
-       <section><h5>مؤيد</h5><div id="r00ArticleSupport"><p>لا توجد آراء منشورة بعد.</p></div></section>
-       <section><h5>معارض</h5><div id="r00ArticleOppose"><p>لا توجد آراء منشورة بعد.</p></div></section>
-      </div>
+      <p class="r00-opinion-status" id="r00VoteStatusOne" aria-live="polite">اختاري موقفك ثم اضغطي حفظ التصويت.</p>
+      <button type="button" id="r00SaveVoteOne" class="gold" style="margin-top:10px;min-width:170px">حفظ التصويت</button>
+      <div class="r00-vote-results" id="r00VoteResultsOne" aria-live="polite"></div>
      </div>
     </article>
 
     <article id="r00ArticleTwo" class="r00-article-view r00-article-page-content" hidden>
-     <button type="button" class="r00-article-back" id="r00BackToArticlesTwo">→ العودة إلى المقالين</button>
-     <div class="r00-article-hero"><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1400&q=85" alt="شخص يتأمل قرب نافذة"><span>مساحة للتفكير · المقال الثاني</span></div>
-     <div class="r00-article-story">
-      <span class="r00-story-kicker">بين التسامح وحماية الثقة</span>
-      <h4>هل يستحق الجميع فرصة ثانية؟</h4>
-      <p>أحيانًا يخطئ شخص قريب منا، ثم يعود معتذرًا ويطلب فرصة جديدة. نتذكر المواقف الجميلة التي جمعتنا به، ونرغب في تصديق أن ما حدث لن يتكرر.</p>
-      <p>لكن ماذا لو لم تكن هذه أول مرة؟ ماذا لو تكرر الخطأ، وكان الاعتذار يتبعه التصرف نفسه؟</p>
-      <p>قد يكون منح الفرصة الثانية بابًا لإصلاح العلاقة، وقد يتحول إلى تنازل متكرر عن حدودنا إذا لم يصاحبه تغيير حقيقي.</p>
-      <p class="r00-story-question">لا تمنح كل شخص فرصة ثانية؛ فبعض الأخطاء تكشف حقيقة أصحابها.</p>
+     <button type="button" class="r00-article-back" id="r00BackToArticlesTwo">← العودة إلى المقالين</button>
+     <div class="r00-article-hero">
+      <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1400&q=85" alt="لقاء أصدقاء في أجواء هادئة">
+      <span>مواقف من الحياة اليومية</span>
      </div>
+     <article class="r00-article-story">
+      <span class="r00-story-kicker">بين التسامح وحماية النفس</span>
+      <h4>هل يستحق الجميع فرصة ثانية؟</h4>
+      <p>شخص قريب أخطأ في حق صديقه، ثم عاد معتذرًا ووعده أن الأمر لن يتكرر. سامحه صديقه، لكن التصرف نفسه عاد مرة أخرى، فقرر هذه المرة أن يبتعد.</p>
+      <p>البعض يرى أن التسامح يمنح العلاقات فرصة للإصلاح، وآخرون يرون أن تكرار الأذى يجعل الابتعاد ضرورة.</p>
+      <div class="r00-story-question">ليس كل اعتذار بداية جديدة؛ أحيانًا يكون التغيير هو الدليل الحقيقي.</div>
+     </article>
      <div class="r00-article-vote">
-      <p class="r00-debate-prompt">تأمل قبل أن تحكم</p>
-      <p>هل ترى أن الاعتذار وحده يكفي لمنح فرصة ثانية، أم أن التغيير بالأفعال هو ما يستحق الثقة؟</p>
-      <p>اكتب رأيك بحرية، واذكر متى تكون الفرصة الثانية قرارًا صحيحًا، ومتى يصبح الابتعاد حماية للنفس.</p>
+      <div class="r00-advice-note"><strong>نصيحة</strong><p>سامح إن استطعت، لكن لا تتنازل عن حدودك إذا استمر الأذى.</p></div>
+      <p class="r00-debate-prompt">ما موقفك من تصرفه؟</p>
+      <div class="r00-position" role="group" aria-label="التصويت على الموقف">
+       <button type="button" data-vote-choice="مؤيد" aria-pressed="false">مؤيد</button>
+       <button type="button" data-vote-choice="معارض" aria-pressed="false">معارض</button>
+      </div>
+      <p class="r00-opinion-status" id="r00VoteStatusTwo" aria-live="polite">اختاري موقفك ثم اضغطي حفظ التصويت.</p>
+      <button type="button" id="r00SaveVoteTwo" class="gold" style="margin-top:10px;min-width:170px">حفظ التصويت</button>
+      <div class="r00-vote-results" id="r00VoteResultsTwo" aria-live="polite"></div>
      </div>
     </article>
    </section>
@@ -3599,13 +3615,37 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   });
   back.addEventListener('click',closePage);
  });
- const panel=document.getElementById('r00AcceptReject');
- const buttons=[...document.querySelectorAll('#r00ArticleOne [data-position]')];
- const status=document.getElementById('r00OpinionStatus');
- buttons.forEach(button=>button.addEventListener('click',()=>{
-  buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-  if(status)status.textContent='تم اختيار: '+button.dataset.position+' · اكتب الآن إجابتك الشاملة.';
- }));
+ const voteArticles=[
+  {page:'r00ArticleOne',save:'r00SaveVoteOne',status:'r00VoteStatusOne',results:'r00VoteResultsOne',caseId:'opinion-article-001'},
+  {page:'r00ArticleTwo',save:'r00SaveVoteTwo',status:'r00VoteStatusTwo',results:'r00VoteResultsTwo',caseId:'opinion-article-002'}
+ ];
+ voteArticles.forEach(item=>{
+  const page=document.getElementById(item.page);
+  if(!page)return;
+  const status=document.getElementById(item.status);
+  const save=document.getElementById(item.save);
+  page.querySelectorAll('[data-vote-choice]').forEach(button=>button.addEventListener('click',()=>{
+   page.querySelectorAll('[data-vote-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+   if(status)status.textContent='تم اختيار '+button.dataset.voteChoice+'.';
+  }));
+  if(save)save.addEventListener('click',async()=>{
+   const choice=page.querySelector('[data-vote-choice][aria-pressed="true"]')?.dataset.voteChoice;
+   if(!choice){status.textContent='اختاري مؤيد أو معارض أولًا.';return;}
+   if(!window.supabase?.createClient){status.textContent='تعذر الاتصال بخدمة التصويت.';return;}
+   const client=window.__room00SupabaseClient;
+   if(!client){status.textContent='تعذر الاتصال بخدمة التصويت. حدّثي الصفحة وحاولي مجددًا.';return;}
+   save.disabled=true;save.textContent='جارٍ حفظ التصويت…';
+   try{
+    const {error}=await client.from('case_reviews').insert({case_id:item.caseId,review_text:'الموقف: '+choice});
+    if(error)throw error;
+    status.textContent='تم حفظ تصويتك بنجاح، وسيظهر ضمن النتائج بعد المراجعة.';
+    page.querySelectorAll('[data-vote-choice]').forEach(b=>b.setAttribute('aria-pressed','false'));
+   }catch(error){
+    console.error('ROOM00 vote save failed:',error);
+    status.textContent='تعذر حفظ التصويت: '+(error?.message||'خطأ غير معروف');
+   }finally{save.disabled=false;save.textContent='حفظ التصويت';}
+  });
+ });
 })();</script>
 <!-- ROOM 00 · Public approved reviews and private moderation -->
 <section id="r00PublicReviews" dir="rtl" style="max-width:900px;margin:35px auto;padding:24px 16px;color:#eee5d7">
@@ -3638,6 +3678,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  const KEY='sb_publishable_CkMeQ6iCb-ureA0nAgVvjw_W0dzX-l2';
  const ADMIN_URL=URL+'/functions/v1/room00-admin';
  const root=window.supabase?.createClient?window.supabase.createClient(URL,KEY):null;
+ window.__room00SupabaseClient=root;
  const el=id=>document.getElementById(id);
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const modal=el('r00AdminModal'),status=el('r00AdminStatus');
@@ -3663,55 +3704,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   }
   return result;
  }
- const saveOpinionButton=el('r00SaveOpinion');
- const opinionStatus=el('r00OpinionStatus');
- if(saveOpinionButton){
-  saveOpinionButton.addEventListener('click',async()=>{
-   const choice=el('r00ArticleOne')?.querySelector('[data-position][aria-pressed="true"]')?.dataset.position||'';
-   const reason=el('r00OpinionReason')?.value.trim()||'';
-   if(!choice){opinionStatus.textContent='اختاري مؤيد أو معارض أولًا.';return;}
-   if(reason.length<3){opinionStatus.textContent='اكتبي إجابتك الشاملة في ثلاثة أحرف على الأقل.';el('r00OpinionReason')?.focus();return;}
-   if(!root){opinionStatus.textContent='تعذر الاتصال بخدمة حفظ الآراء. حاولي لاحقًا.';return;}
-   saveOpinionButton.disabled=true;
-   saveOpinionButton.textContent='جارٍ الحفظ…';
-   opinionStatus.textContent='جارٍ حفظ رأيك بسرية للمراجعة…';
-   try{
-    const reviewText='الموقف: '+choice+'\\nالإجابة الشاملة: '+reason;
-    const {error}=await root.from('case_reviews').insert({case_id:'opinion-article-001',review_text:reviewText});
-    if(error)throw error;
-    opinionStatus.textContent='تم حفظ رأيك بنجاح. سيبقى خاصًا حتى تتم مراجعته والموافقة على نشره.';
-    loadArticleOpinions();
-    el('r00OpinionReason').value='';
-    el('r00AcceptReject')?.querySelectorAll('[data-position]').forEach(b=>b.setAttribute('aria-pressed','false'));
-   }catch(error){
-    console.error('ROOM00 article opinion save failed:',error);
-    const detail=error?.message||error?.details||'خطأ غير معروف';
-    opinionStatus.textContent='تعذر حفظ الرأي: '+detail+' · رأيك ما زال محفوظًا في الخانة، حاولي مرة أخرى.';
-   }finally{
-    saveOpinionButton.disabled=false;
-    saveOpinionButton.textContent='حفظ رأيي';
-   }
-  });
- }
- async function loadArticleOpinions(){
-  if(!root)return;
-  const support=el('r00ArticleSupport'),oppose=el('r00ArticleOppose');
-  if(!support||!oppose)return;
-  const {data,error}=await root.from('case_reviews').select('review_text,created_at').eq('case_id','opinion-article-001').eq('approved',true).order('created_at',{ascending:false}).limit(60);
-  if(error)return;
-  support.innerHTML='';oppose.innerHTML='';
-  let a=0,b=0;
-  (data||[]).forEach(x=>{
-   const target=String(x.review_text||'').startsWith('الموقف: مؤيد')?support:oppose;
-   if(target===support)a++;else b++;
-   const card=document.createElement('article');card.className='r00-opinion-entry';
-   const textNode=document.createElement('span');textNode.textContent=String(x.review_text||'').replace(/^الموقف: (مؤيد|معارض)\\nالإجابة الشاملة: /,'');
-   const date=document.createElement('small');date.textContent=new Date(x.created_at).toLocaleDateString('ar-SA');
-   card.append(textNode,date);target.appendChild(card);
-  });
-  if(!a)support.innerHTML='<p>لا توجد آراء مؤيدة منشورة بعد.</p>';
-  if(!b)oppose.innerHTML='<p>لا توجد آراء معارضة منشورة بعد.</p>';
- }
+ async function loadArticleOpinions(){ /* التصويتات تُراجع قبل نشر نتائجها */ }
  async function loadPublic(){
   const box=el('r00ApprovedReviews'); if(!root){box.textContent='تعذر الاتصال بخدمة الآراء.';return;}
   const {data,error}=await root.from('case_reviews').select('id,review_text,created_at').eq('approved',true).eq('case_id','case-001').order('created_at',{ascending:false}).limit(30);
