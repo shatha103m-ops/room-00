@@ -4370,7 +4370,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   if(backScenario&&root.contains(backScenario)){
    e.preventDefault();hidePanels();
    const list=document.getElementById('blindspotScenarioList');
-   if(list){list.hidden=false;list.style.display='block';list.classList.add('active');list.scrollIntoView({behavior:'smooth',block:'start');}
+   if(list){list.hidden=false;list.style.display='block';list.classList.add('active');list.scrollIntoView({behavior:'smooth',block:'start'});}
    return;
   }
   const back=e.target.closest('[data-blindspot-back]');
