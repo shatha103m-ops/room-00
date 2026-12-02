@@ -2016,6 +2016,13 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
 #blindspot .blindspot-status{font-size:12px;color:#e0bd83;min-height:20px;line-height:1.8}
 #blindspot .blindspot-new-info{margin-top:25px;padding:22px;border:1px solid #9d7d5e;border-radius:14px;background:linear-gradient(145deg,#382c35,#1d1821)}
 #blindspot .blindspot-pause{color:#f0d8b0!important;font-weight:600}
+
+#blindspot .blindspot-insights{display:grid;gap:12px;text-align:right;margin:18px 0}
+#blindspot .blindspot-insight-card{padding:16px 18px;border:1px solid #766078;border-right:3px solid #d7b77d;border-radius:12px;background:linear-gradient(120deg,#2b2230,#211b27)}
+#blindspot .blindspot-insight-card h4{margin:0 0 7px;color:#e7c990;font-size:14px;font-weight:600}
+#blindspot .blindspot-insight-card p{margin:0;color:#f0e7e0;font-size:14px;line-height:2}
+#blindspot .blindspot-mirror-result .blindspot-own-words{padding:12px 15px;border:1px dashed #806c80;border-radius:10px;color:#d9c7b9;font-size:12px;text-align:right;line-height:2}
+
 #blindspot .blindspot-mirror-result{margin-top:28px;padding:25px;text-align:center;border:1px solid #c6a477;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#795d7544,transparent 55%),#18131c}
 #blindspot .blindspot-mirror-art{width:100px;height:100px;border:1px solid #d7b77d;border-radius:50%;margin:0 auto 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 32px #d7b77d33;color:#e5c58e}
 #blindspot .blindspot-mirror-art span{font-size:36px}
@@ -2145,8 +2152,8 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
    <div class="blindspot-mirror-result" id="blindspotResult" hidden>
     <div class="blindspot-mirror-art"><span>◉</span><small>THE MIRROR</small></div>
     <div class="blindspot-index">انعكاس اختياراتك</div>
-    <h3>ما الذي كشفه هذا الموقف؟</h3>
-    <p id="blindspotAnalysis"></p>
+    <h3>ما الذي يكشفه اختيارك عنك؟</h3>
+    <div id="blindspotAnalysis" class="blindspot-insights" aria-live="polite"></div>
     <p class="blindspot-disclaimer">هذه قراءة تأملية مرتبطة باختياراتك في هذا الموقف، وليست اختبارًا نفسيًا أو حكمًا ثابتًا على شخصيتك.</p>
     <button type="button" class="blindspot-outline" id="blindspotAgain">إعادة التجربة</button>
    </div>
@@ -4047,22 +4054,47 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   if(!second){$('blindspotSecondStatus').textContent='اختاري ما ستفعلينه بعد ظهور المعلومة.';return;}
   const firstReason=$('blindspotFirstReason').value.trim();
   const secondReason=$('blindspotSecondReason').value.trim();
-  let analysis='';
-  if(second.startsWith('أتمسك')){
-   analysis='في البداية كان ما يشغلك هو كسر الثقة، وبعد ظهور التفاصيل بقي هذا الحد حاضرًا لديك. يبدو أن معرفة سبب ما حدث لم تُلغِ عندك أهمية الاستئذان واحترام الخصوصية. أنتِ هنا تفرّقين بين فهم الدافع وتبرير التصرف.';
-  }else if(second.startsWith('أعيد النظر')){
-   analysis='المعلومة الجديدة دفعتك إلى ترك مساحة للفهم بدل الاكتفاء بالانطباع الأول. هذا لا يعني أن ما حدث أصبح مقبولًا؛ بل أنك توازنين بين أثر التصرف والظروف التي أحاطت به قبل إصدار حكمك.';
-  }else if(second.startsWith('أسامحها')){
-   analysis='اختيارك يفتح باب المسامحة، لكنه لا يعيد الثقة تلقائيًا إلى مكانها. يبدو أنك ترين أن العلاقة قد تستمر، مع تغيير الحدود التي تحمين بها خصوصيتك.';
+  const result=$('blindspotAnalysis');
+  result.replaceChildren();
+  const addInsight=(title,body)=>{
+   const card=document.createElement('section');
+   card.className='blindspot-insight-card';
+   const heading=document.createElement('h4');heading.textContent=title;
+   const copy=document.createElement('p');copy.textContent=body;
+   card.append(heading,copy);result.append(card);
+  };
+  let firstReading='';
+  if(first.startsWith('أواجه')) firstReading='بدأتِ بالمواجهة المباشرة. قد يعني ذلك أن ترك الأمر معلّقًا أصعب عليك من الدخول في حديث واضح، خصوصًا عندما تشعرين أن حدًا اتُّفق عليه قد تم تجاوزه.';
+  else if(first.startsWith('أبتعد')) firstReading='اخترتِ المسافة قبل المواجهة. ربما تحتاجين إلى استعادة هدوئك وترتيب ما تشعرين به قبل أن تمنحي الطرف الآخر فرصة للشرح؛ فالتوقيت وطريقة الحوار مهمان عندك.';
+  else if(first.startsWith('أسمع')) firstReading='منحتِ التفسير فرصة منذ البداية. يبدو أنك لا تفضلين بناء قرار كامل على رواية واحدة، حتى عندما يكون الأذى واضحًا بالنسبة لك.';
+  else firstReading='كتبتِ ردًا من اختيارك بدل الاكتفاء بالخيارات المعروضة. هذا يجعل تفاصيل صياغتك مهمة في فهم ما أردتِ حمايته أو الوصول إليه.';
+  addInsight('1 · نقطة البداية',firstReading);
+  let secondReading='';
+  if(second.startsWith('أتمسك')) secondReading='بعد معرفة التفاصيل، بقي احترام طلبك وحدود الخصوصية في مقدمة القرار. قد تكونين قادرة على فهم كيف انتشر السر، من دون أن تخلطي بين فهم السبب وإعفاء صاحبتك من مسؤولية قرارها.';
+  else if(second.startsWith('أعيد النظر')) secondReading='سمحتِ للمعلومة الجديدة أن تؤثر في حكمك. هذا يوحي بمرونة في مراجعة الموقف، مع بقاء السؤال المهم: هل الحوار سيغيّر فهمك لما حدث، أم سيغيّر فقط شكل العلاقة؟';
+  else if(second.startsWith('أسامحها')) secondReading='اخترتِ إبقاء باب العلاقة مفتوحًا، لكنك لم تعوديها بالضرورة إلى مستوى الثقة السابق. هنا يظهر فرق بين العفو عن موقف وبين منح الشخص المساحة نفسها من جديد.';
+  else secondReading='فضّلتِ تأجيل القرار حتى بعد اتضاح جزء من الصورة. قد يكون التريث طريقتك في عدم اتخاذ قرار تحت تأثير الانفعال، أو لأنك ما زلتِ تبحثين عن معلومة تحسم ما تريدينه.';
+  addInsight('2 · ما الذي تغيّر بعد ظهور الحقيقة؟',secondReading);
+  const reasons=[firstReason,secondReason].filter(Boolean);
+  if(reasons.length){
+   const combined=reasons.join(' ');
+   let focus='في تفسيرك، الأهم ليس الاختيار وحده بل السبب الذي وضعتِه خلفه. ما كتبته يضيف سياقًا لا تكشفه الأزرار وحدها.';
+   if(/احترام|حدود|خصوصية|حق|استئذان/.test(combined)) focus='تكرار معاني الاحترام والحدود والخصوصية في تفسيرك يلفت إلى أن جوهر المسألة لديك قد يكون احترام الاتفاق، لا مجرد انتقال الكلام إلى الآخرين.';
+   else if(/أحب|علاقة|صداقة|أخسر|تزعل|مشاعر/.test(combined)) focus='إشارتك إلى العلاقة أو المشاعر توحي بأنك تنظرين إلى أثر القرار على الرابط بينكما أيضًا، وليس إلى الخطأ بمعزل عن صاحبتك.';
+   else if(/كذب|ثقة|أمان|سر|أثق/.test(combined)) focus='تركيزك على الثقة والأمان يشير إلى أن ما يشغلك هو ما إذا كان بالإمكان الاطمئنان إلى هذه العلاقة مرة أخرى، لا فقط معرفة من نقل السر.';
+   else if(/وقت|أهدأ|أفكر|أتأكد|أعرف/.test(combined)) focus='حديثك عن الوقت أو التفكير أو التأكد يوحي بأنك تحتاجين إلى وضوح داخلي قبل تحويل الشعور إلى قرار.';
+   addInsight('3 · ما وراء كلماتك',focus);
+   const quote=document.createElement('p');quote.className='blindspot-own-words';quote.textContent='من كلامك: «'+reasons.join('» · «')+'»';result.append(quote);
   }else{
-   analysis='لم تختاري حسم الأمر بسرعة، حتى بعد ظهور التفاصيل. ربما تحتاجين إلى وقت حتى تهدأ المشاعر وتفهمي ما تريدينه من العلاقة. التريث هنا ليس إجابة نهائية، بل مساحة تمنحينها لنفسك.';
+   addInsight('3 · ما وراء السبب','لم تكتبي سببًا لاختيارك، لذلك تظل هذه القراءة مرتبطة بقرارك الظاهر فقط. إضافة السبب في المرة القادمة قد تكشف فرقًا مهمًا بين ما اخترتِه وما كان يدفعك إليه.');
   }
-  if(first.startsWith('أبتعد'))analysis+=' وكان ابتعادك في البداية إشارة إلى أنك تحتاجين مسافة قبل الحوار.';
-  if(first.startsWith('أواجه'))analysis+=' وبدأتِ من المواجهة المباشرة، ما يوحي بأن الوضوح مهم لك عندما تتأثر الثقة.';
-  if(first.startsWith('أسمع'))analysis+=' ومن البداية فضّلتِ سماع التفسير قبل اتخاذ القرار.';
-  if(firstReason)analysis+=' ومن سببك الأول: «'+firstReason+'».';
-  if(secondReason)analysis+=' وما أضفته بعد ظهور المعلومة: «'+secondReason+'».';
-  $('blindspotAnalysis').textContent=analysis;
+  let tension='';
+  if((first.startsWith('أواجه')||first.startsWith('أبتعد'))&&second.startsWith('أعيد النظر')) tension='هناك انتقال من رد فعل حاسم أو حذر في البداية إلى مساحة أكبر للفهم لاحقًا. قد تكونين حازمة عندما يظهر الأذى، لكنك لا تغلقين باب المراجعة عندما تتغير الصورة.';
+  else if(first.startsWith('أسمع')&&second.startsWith('أتمسك')) tension='بدأتِ بالاستماع، لكن الاستماع لم يكن وعدًا بالتراجع. ربما تفرقين بين إعطاء الشخص فرصة للكلام وبين التنازل عن الحد الذي تم تجاوزه.';
+  else if(second.startsWith('أسامحها')) tension='القرار يطرح سؤالًا بين رغبتك في استمرار العلاقة وحاجتك إلى حماية خصوصيتك. ليس مطلوبًا أن تختاري أحدهما على حساب الآخر؛ يمكن أن تتغير حدود القرب.';
+  else tension='الاختياران معًا يرسمان طريقة تعاملك مع الموقف أكثر مما يرسم أي اختيار منفرد. اسألي نفسك: هل كان قرارك الثاني امتدادًا للأول، أم أن المعلومة الجديدة غيّرت الأولوية لديك؟';
+  addInsight('4 · ما بين الاختيارين',tension);
+  addInsight('سؤال يبقى معك','لو تكرر الموقف، ما الشيء الذي تحتاجين إلى رؤيته أو سماعه حتى تشعري أن قرارك يحميك ويعبّر عنك في الوقت نفسه؟');
   $('blindspotResult').hidden=false;
   $('blindspotResult').scrollIntoView({behavior:'smooth',block:'center'});
  });
