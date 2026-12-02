@@ -2131,29 +2131,39 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
    <div class="blindspot-orbit" aria-hidden="true"><span></span><i></i><b></b></div>
   </div>
   <div class="blindspot-entry" id="blindspotEntry">
-   <div class="blindspot-intro-copy">
-    <span class="blindspot-index">01 — اختر أحد القسمين</span>
-    <h2>بعض المواقف لا تكشف الآخرين فقط…</h2>
-    <p>أحيانًا تكشف لنا ما الذي نتمسك به، وما الذي يجعلنا نتراجع، وما الذي يتغير حين نعرف جزءًا جديدًا من الحكاية.</p>
+   <div class="blindspot-threshold">
+    <span class="blindspot-index">ROOM 00 · ممر الاختيارات</span>
+    <h2>هنا لا نطلب منك إجابة مثالية…<br><em>بل نترك لك مساحة لتري ما وراءها.</em></h2>
+    <p>بابان فقط. أحدهما يضعك داخل موقف، والآخر يفتح مساحة للكلام الذي بقي في داخلك.</p>
+    <div class="blindspot-threshold-mark"><i></i><span>اختر الباب الذي يشبه ما تحتاجه الآن</span><i></i></div>
    </div>
    <div class="blindspot-doors">
-    <button type="button" class="blindspot-room-door active" data-open="scenario" style="--door-image:url('https://miro.medium.com/v2/resize%3Afit%3A1358/format%3Awebp/1%2AgJZ3-3gPGu4Udtz_dAT_bg.png')">
-     <span class="door-symbol">◈</span><b>المواقف</b><small>ادخلي موقفًا… واتخذي قرارك</small>
+    <button type="button" class="blindspot-room-door blindspot-door-scenarios active" data-open="scenario">
+     <span class="blindspot-door-no">01 / THE MIRROR ROOM</span>
+     <span class="door-symbol">◈</span>
+     <b>المواقف</b>
+     <small>ادخلي الحكاية. اختاري. ثم شاهدي ما الذي تغيّر حين ظهرت الحقيقة كاملة.</small>
+     <span class="blindspot-door-enter">دخول غرفة المرايا <i>←</i></span>
     </button>
-    <button type="button" class="blindspot-room-door" data-open="confession" style="--door-image:url('https://i.etsystatic.com/10959829/r/il/66ed8a/2325370096/il_600x600.2325370096_ej79.jpg')">
-     <span class="door-symbol">✧</span><b>صندوق الاعترافات</b><small>كلمات لم تجد طريقها للخروج</small>
+    <button type="button" class="blindspot-room-door blindspot-door-confessions" data-open="confession">
+     <span class="blindspot-door-no">02 / THE UNSENT WORDS</span>
+     <span class="door-symbol">✧</span>
+     <b>صندوق الاعترافات</b>
+     <small>رسالة لم تُرسل، حقيقة لم تُقل، أو شعور لم يجد من يسمعه.</small>
+     <span class="blindspot-door-enter">افتحي مساحة البوح <i>←</i></span>
     </button>
    </div>
+   <p class="blindspot-entry-foot">لا توجد إجابة صحيحة هنا. ولا حاجة لأن تكوني شخصًا آخر.</p>
   </div>
-  <div class="blindspot-panel" id="blindspotScenarioList">
-   <button type="button" class="blindspot-page-back" data-blindspot-back>← العودة إلى الأبواب</button>
-   <div class="blindspot-panel-top"><span>المواقف</span><span>اختر موقفًا وافحص ردّة فعلك</span></div>
-   <h2>اختر الموقف الذي تريد خوضه</h2>
-   <p class="blindspot-story-lead">كل موقف حكاية منفصلة، وقرارك فيه يقودك إلى مرآة خاصة به.</p>
+  <div class="blindspot-panel blindspot-scenario-hall" id="blindspotScenarioList">
+   <button type="button" class="blindspot-page-back" data-blindspot-back>← العودة إلى البابين</button>
+   <div class="blindspot-panel-top"><span>01 · غرفة المرايا</span><span>كل اختيار يفتح زاوية جديدة</span></div>
+   <div class="blindspot-room-heading"><span class="blindspot-index">THE MIRROR ROOM</span><h2>أي حكاية ستضعك أمام نفسك؟</h2><p>لن نخبرك من أنت. سنعرض عليك موقفًا، ثم نكشف لك ما الذي قد لا يكون ظاهرًا من النظرة الأولى.</p></div>
    <div class="blindspot-scenario-list">
-    <button type="button" class="blindspot-scenario-card" data-scenario-page="one"><span>001</span><b>حين خرج السر من بينكما</b><small>الثقة · الخصوصية · حدود العلاقات</small><i>افتح الموقف ←</i></button>
-    <button type="button" class="blindspot-scenario-card" data-scenario-page="two"><span>002</span><b>حين لم يكن الصمت حيادًا</b><small>المواجهة · الإنصاف · مسؤولية الموقف</small><i>افتح الموقف ←</i></button>
+    <button type="button" class="blindspot-scenario-card blindspot-case-one" data-scenario-page="one"><span class="blindspot-case-number">CASE 001 <i>·</i> الثقة والحدود</span><b>حين خرج السر من بينكما</b><small>شخص وثقتِ به… وحدّ واضح لم يُحترم. هل يتغير موقفك حين تعرفين التفاصيل؟</small><i>ابدئي الحكاية <b>←</b></i></button>
+    <button type="button" class="blindspot-scenario-card blindspot-case-two" data-scenario-page="two"><span class="blindspot-case-number">CASE 002 <i>·</i> الصمت والإنصاف</span><b>حين لم يكن الصمت حيادًا</b><small>شاهدتِ موقفًا غير منصف. هل تتدخلين، أم تختارين طريقة أخرى للمساندة؟</small><i>ابدئي الحكاية <b>←</b></i></button>
    </div>
+   <div class="blindspot-room-note"><span>◉</span> في نهاية كل حكاية، ستظهر لك مرآة اختياراتك، لا حكمًا عليك.</div>
   </div>
   <div class="blindspot-panel" id="blindspotScenarioOne">
    <button type="button" class="blindspot-page-back" data-blindspot-back>← العودة إلى الأبواب</button>
@@ -2267,23 +2277,26 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
     <button type="button" class="blindspot-outline" id="blindspotTwoAgain">إعادة التجربة</button>
    </div>
   </div>
-  <div class="blindspot-panel" id="blindspotConfession">
-   <button type="button" class="blindspot-page-back" data-blindspot-back>← العودة إلى الأبواب</button>
-   <div class="blindspot-panel-top"><span>صندوق الاعترافات</span><span>مساحة للبوح</span></div>
-   <h2>ما الذي بقي عالقًا في داخلك؟</h2>
-   <p class="blindspot-confession-intro">ليس عليك ترتيب الكلام أو تبريره. اختاري بداية تساعدك، ثم اكتبي بالطريقة التي تريحك.</p>
+  <div class="blindspot-panel blindspot-confession-room" id="blindspotConfession">
+   <button type="button" class="blindspot-page-back" data-blindspot-back>← العودة إلى البابين</button>
+   <div class="blindspot-panel-top"><span>02 · الغرفة التي لا تحكم</span><span>THE UNSENT WORDS</span></div>
+   <div class="blindspot-letter-scene" aria-hidden="true"><div class="blindspot-letter-orbit"></div><div class="blindspot-envelope"><span>00</span><i>✧</i></div><small>UNSENT · UNJUDGED</small></div>
+   <div class="blindspot-confession-heading"><span class="blindspot-index">مساحة لا تحتاجين فيها إلى التبرير</span><h2>لو استطعتِ قولها…<br><em>ماذا ستقولين؟</em></h2><p>قد تكون جملة واحدة، أو حكاية طويلة. لا تبحثي عن الكلمات الأجمل؛ اكتبي الكلمات التي تشبهك.</p></div>
+   <div class="blindspot-confession-divider"><span>اختاري الخيط الذي نبدأ منه</span></div>
    <div class="blindspot-confession-prompts" role="group" aria-label="بدايات للكتابة">
-    <button type="button" data-confession-prompt="شيء تمنيت لو قلته في وقته…">شيء تمنيت لو قلته</button>
-    <button type="button" data-confession-prompt="موقف ما زال عالقًا في ذاكرتي…">موقف ما زال عالقًا</button>
-    <button type="button" data-confession-prompt="حقيقة أخفيها لأنني أخشى ردة الفعل…">حقيقة أخفيها</button>
-    <button type="button" data-confession-prompt="كلام أحتاج أن أقوله لنفسي…">كلام لنفسي</button>
+    <button type="button" data-confession-prompt="هناك كلمة تمنيت لو قلتها في وقتها…"><span>01</span><b>رسالة لم تُرسل</b><small>كلام بقي في المسودّة</small></button>
+    <button type="button" data-confession-prompt="موقف انتهى أمام الناس، لكنه ما زال يحدث داخلي…"><span>02</span><b>موقف لم ينتهِ</b><small>ذكرى ما زالت حاضرة</small></button>
+    <button type="button" data-confession-prompt="حقيقة أخفيها خلف عبارة: أنا بخير…"><span>03</span><b>ما وراء أنا بخير</b><small>شيء لا يعرفه أحد</small></button>
+    <button type="button" data-confession-prompt="شيء أحتاج أن أسامح نفسي عليه…"><span>04</span><b>كلام إلى نفسي</b><small>اعتراف لا يحتاج جمهورًا</small></button>
    </div>
-   <label class="blindspot-confession-label" for="blindspotConfessionText">مساحتك للكتابة</label>
-   <textarea id="blindspotConfessionText" rows="7" maxlength="1200" placeholder="ابدئي من أي مكان… لا توجد صياغة صحيحة أو خاطئة."></textarea>
-   <div class="blindspot-confession-count"><span id="blindspotConfessionCount">0</span> / 1200 حرف</div>
-   <button type="button" class="blindspot-gold" id="blindspotSendConfession">إرسال الاعتراف</button>
-   <p class="blindspot-status" id="blindspotConfessionStatus" aria-live="polite"></p>
-   <p class="blindspot-local-note">تنبيه: لا تكتبي اسمك أو بياناتك الحساسة. لا يمكنني تأكيد سرية الإرسال أو طريقة تخزينه من شكل الصفحة وحده.</p>
+   <div class="blindspot-confession-write">
+    <label class="blindspot-confession-label" for="blindspotConfessionText">ضعي كلماتك هنا</label>
+    <textarea id="blindspotConfessionText" rows="7" maxlength="1200" placeholder="هذه المساحة لك… ابدئي من أي كلمة."></textarea>
+    <div class="blindspot-confession-count"><span id="blindspotConfessionCount">0</span><span> / 1200 حرف</span></div>
+    <button type="button" class="blindspot-gold blindspot-confession-send" id="blindspotSendConfession">أرسلي ما لم يُقل <i>←</i></button>
+    <p class="blindspot-status" id="blindspotConfessionStatus" aria-live="polite"></p>
+   </div>
+   <p class="blindspot-local-note">اكتبي دون أسماء أو بيانات شخصية. الإرسال إلى الموقع لا يعني أن الرسالة مجهولة أو سرية بالكامل؛ تجنبي مشاركة ما قد يعرّف بك.</p>
    <button type="button" id="r00ConfessionsAdminOpen" class="blindspot-outline" style="margin-top:12px">إدارة صندوق الاعترافات</button>
   </div>
   <div class="blindspot-foot"><span>ROOM 00</span><span>لا توجد إجابة واحدة تكشف الإنسان كله.</span></div>
@@ -4395,5 +4408,85 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+<style id="blindspot-experience-redesign">
+#blindspot{--bs-gold:#d9b77d;--bs-cream:#f3e8d8;--bs-ink:#100e13;--bs-plum:#241b29}
+#blindspot .blindspot-header{position:relative;padding-bottom:28px}
+#blindspot .blindspot-header h1{letter-spacing:.02em;text-shadow:0 0 35px rgba(217,183,125,.18)}
+#blindspot .blindspot-threshold{text-align:center;max-width:760px;margin:0 auto 34px;padding:24px 18px 8px}
+#blindspot .blindspot-threshold h2{font-size:clamp(24px,5vw,39px);line-height:1.65;font-weight:500;color:#f3e5d1;margin:15px 0}
+#blindspot .blindspot-threshold h2 em,#blindspot .blindspot-confession-heading h2 em{font-style:normal;color:#d8b77f}
+#blindspot .blindspot-threshold p{max-width:560px;margin:0 auto;color:#c9bdc8;font-size:14px;line-height:2}
+#blindspot .blindspot-threshold-mark{display:flex;align-items:center;justify-content:center;gap:13px;margin:22px auto 0;color:#bfa77f;font-size:11px;letter-spacing:.06em}
+#blindspot .blindspot-threshold-mark i{height:1px;width:42px;background:linear-gradient(90deg,transparent,#b99b6a)}
+#blindspot .blindspot-threshold-mark i:last-child{transform:rotate(180deg)}
+#blindspot .blindspot-doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:900px;margin:0 auto}
+#blindspot .blindspot-room-door{position:relative!important;isolation:isolate;overflow:hidden;min-height:390px!important;padding:30px 27px!important;border:1px solid rgba(215,184,132,.35)!important;border-radius:18px!important;background:#17131c!important;text-align:right!important;display:flex!important;flex-direction:column;align-items:flex-start;justify-content:flex-end;box-shadow:0 22px 55px rgba(0,0,0,.32);transition:transform .35s,border-color .35s,box-shadow .35s}
+#blindspot .blindspot-room-door:before{content:"";position:absolute;inset:0;z-index:-2;background-position:center;background-size:cover;opacity:.44;transition:transform .7s,opacity .5s}
+#blindspot .blindspot-door-scenarios:before{background-image:linear-gradient(0deg,#110e16 5%,rgba(17,14,22,.08) 100%),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=85')}
+#blindspot .blindspot-door-confessions:before{background-image:linear-gradient(0deg,#110e16 5%,rgba(17,14,22,.12) 100%),url('https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85')}
+#blindspot .blindspot-room-door:after{content:"";position:absolute;inset:12px;z-index:-1;border:1px solid rgba(234,208,164,.22);border-radius:12px;pointer-events:none}
+#blindspot .blindspot-room-door:hover,#blindspot .blindspot-room-door:focus-visible{transform:translateY(-6px);border-color:#e0bf86!important;box-shadow:0 28px 70px rgba(0,0,0,.5),0 0 30px rgba(215,184,132,.1);outline:none}
+#blindspot .blindspot-room-door:hover:before{transform:scale(1.07);opacity:.65}
+#blindspot .blindspot-door-no{position:absolute;top:28px;right:28px;color:#d7bd91;font:10px Georgia,serif;letter-spacing:.16em}
+#blindspot .blindspot-room-door .door-symbol{font-size:35px;color:#e4c38e;margin-bottom:12px;text-shadow:0 0 22px #d6ae6b}
+#blindspot .blindspot-room-door b{font-size:clamp(24px,3vw,32px)!important;color:#fff0d8!important;font-weight:500!important;margin-bottom:8px}
+#blindspot .blindspot-room-door small{font-size:13px!important;line-height:1.9!important;color:#e4d7cc!important;max-width:330px}
+#blindspot .blindspot-door-enter{display:flex;align-items:center;gap:14px;margin-top:24px;padding-top:13px;width:100%;border-top:1px solid rgba(220,190,145,.3);color:#dfc18f;font-size:12px}
+#blindspot .blindspot-door-enter i{font-style:normal}
+#blindspot .blindspot-entry-foot{text-align:center;color:#9e909e;font-size:11px;margin:25px 0 5px}
+#blindspot .blindspot-scenario-hall{background:radial-gradient(ellipse at 50% 0%,rgba(114,83,105,.22),transparent 55%),linear-gradient(145deg,#211a27,#100e14)!important}
+#blindspot .blindspot-room-heading{text-align:center;max-width:650px;margin:15px auto 28px}
+#blindspot .blindspot-room-heading h2{font-size:clamp(24px,4vw,34px);color:#f1dfc5;font-weight:500;margin:10px 0}
+#blindspot .blindspot-room-heading p{color:#cbbfca;font-size:13px;line-height:2}
+#blindspot .blindspot-scenario-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#blindspot .blindspot-scenario-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:right;min-height:240px;padding:23px!important;border:1px solid rgba(212,181,130,.32)!important;border-radius:15px!important;background:linear-gradient(145deg,rgba(57,43,57,.95),rgba(23,19,27,.98))!important;color:#f4e8dc!important;overflow:hidden}
+#blindspot .blindspot-scenario-card:after{content:"";position:absolute;width:180px;height:180px;border:1px solid rgba(215,184,132,.14);border-radius:50%;left:-65px;bottom:-95px;box-shadow:0 0 0 18px rgba(215,184,132,.025),0 0 0 38px rgba(215,184,132,.02)}
+#blindspot .blindspot-scenario-card:hover{border-color:#d9b77d!important;transform:translateY(-4px)}
+#blindspot .blindspot-case-number{font-size:10px;letter-spacing:.12em;color:#d4b77f}
+#blindspot .blindspot-case-number i{font-style:normal;padding:0 5px}
+#blindspot .blindspot-scenario-card>b{font-size:22px;color:#f5e4ca;margin:24px 0 10px;font-weight:500}
+#blindspot .blindspot-scenario-card small{font-size:12px;line-height:2;color:#cfc2cf}
+#blindspot .blindspot-scenario-card>i{font-style:normal;color:#dfc18f;font-size:12px;margin-top:auto;padding-top:20px}
+#blindspot .blindspot-scenario-card>i b{font-weight:400;margin-right:8px}
+#blindspot .blindspot-room-note{margin:24px 0 0;padding:15px;border-top:1px solid rgba(211,179,129,.2);color:#c9bac5;font-size:12px;text-align:center}
+#blindspot .blindspot-room-note span{color:#d9b77d;margin-left:8px}
+#blindspot .blindspot-confession-room{background:radial-gradient(ellipse at 50% 8%,rgba(143,104,83,.2),transparent 42%),linear-gradient(145deg,#211b22,#100e13)!important}
+#blindspot .blindspot-letter-scene{height:185px;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;margin:0 auto 14px;width:min(100%,480px)}
+#blindspot .blindspot-letter-orbit{position:absolute;width:145px;height:145px;border:1px solid rgba(218,183,125,.35);border-radius:50%;box-shadow:0 0 45px rgba(218,183,125,.12),inset 0 0 30px rgba(218,183,125,.07)}
+#blindspot .blindspot-envelope{position:relative;width:104px;height:72px;border:1px solid #d5b67f;background:linear-gradient(145deg,#574332,#211b20);box-shadow:0 10px 35px #0008;display:flex;align-items:center;justify-content:center;transform:rotate(-5deg)}
+#blindspot .blindspot-envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,rgba(224,190,137,.5) 50%,transparent 51%),linear-gradient(35deg,transparent 49%,rgba(224,190,137,.4) 50%,transparent 51%)}
+#blindspot .blindspot-envelope span{position:absolute;z-index:1;font:25px Georgia;color:#f0d7a7}
+#blindspot .blindspot-envelope i{position:absolute;z-index:2;bottom:-11px;right:40px;width:23px;height:23px;border-radius:50%;background:#8c3f3c;border:1px solid #d7ad78;color:#f5d7a5;font-style:normal;font-size:12px;text-align:center;line-height:21px}
+#blindspot .blindspot-letter-scene>small{margin-top:19px;color:#bfa77f;font:9px Georgia;letter-spacing:.25em}
+#blindspot .blindspot-confession-heading{text-align:center;max-width:640px;margin:0 auto 25px}
+#blindspot .blindspot-confession-heading h2{font-size:clamp(27px,5vw,40px);font-weight:500;line-height:1.6;color:#f3e5d1;margin:10px 0}
+#blindspot .blindspot-confession-heading p{font-size:13px;line-height:2;color:#d0c2c6}
+#blindspot .blindspot-confession-divider{display:flex;align-items:center;gap:12px;color:#d1b782;font-size:11px;margin:25px 0 15px}
+#blindspot .blindspot-confession-divider:before,#blindspot .blindspot-confession-divider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(211,179,129,.4))}
+#blindspot .blindspot-confession-prompts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:0 0 25px!important}
+#blindspot .blindspot-confession-prompts button{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:right;gap:7px;min-height:108px;padding:15px!important;border:1px solid rgba(211,179,129,.3)!important;border-radius:12px!important;background:rgba(50,39,48,.68)!important;color:#f0e3d2!important}
+#blindspot .blindspot-confession-prompts button span{color:#d5b67f;font:10px Georgia}
+#blindspot .blindspot-confession-prompts button b{font-size:14px;color:#f3dfc1;font-weight:500}
+#blindspot .blindspot-confession-prompts button small{font-size:11px;color:#bdb0bb}
+#blindspot .blindspot-confession-prompts button:hover,#blindspot .blindspot-confession-prompts button:focus-visible{background:rgba(107,76,82,.5)!important;border-color:#d8b77f!important;outline:none;transform:translateY(-2px)}
+#blindspot .blindspot-confession-write{padding:20px;border:1px solid rgba(211,179,129,.3);border-radius:15px;background:rgba(11,10,14,.35)}
+#blindspot .blindspot-confession-label{font-size:13px;color:#e1c99f}
+#blindspot .blindspot-confession-write textarea{min-height:170px!important;background:#f2e9df!important;color:#2b242a!important;border:1px solid #c4a982!important;font-size:14px!important}
+#blindspot .blindspot-confession-write textarea::placeholder{color:#8c7c7d!important}
+#blindspot .blindspot-confession-count{display:flex;justify-content:space-between;direction:rtl;color:#bfae9e;font-size:11px;margin:8px 2px 15px}
+#blindspot .blindspot-confession-send{width:100%;justify-content:center;display:flex;gap:14px;align-items:center}
+#blindspot .blindspot-confession-send i{font-style:normal}
+#blindspot .blindspot-local-note{max-width:700px;margin:16px auto 0;color:#a99ba5;font-size:11px;line-height:1.9;text-align:center}
+#blindspot .blindspot-page-back{border-color:rgba(217,183,125,.5)!important;background:#17131b!important;color:#ead4ad!important}
+@media(max-width:650px){
+ #blindspot .blindspot-doors{grid-template-columns:1fr;gap:14px}
+ #blindspot .blindspot-room-door{min-height:300px!important;padding:24px!important}
+ #blindspot .blindspot-scenario-list{grid-template-columns:1fr}
+ #blindspot .blindspot-scenario-card{min-height:210px}
+ #blindspot .blindspot-confession-prompts{grid-template-columns:1fr 1fr!important}
+ #blindspot .blindspot-confession-prompts button{min-height:105px;padding:12px!important}
+}
+@media(prefers-reduced-motion:reduce){#blindspot .blindspot-room-door,#blindspot .blindspot-scenario-card,#blindspot .blindspot-confession-prompts button{transition:none!important}}
+</style>
 </body>
 </html>
