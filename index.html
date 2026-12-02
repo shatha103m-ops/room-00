@@ -2080,6 +2080,16 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
  object-fit:cover!important;
 }
 </style>
+
+<style id="blindspot-confession-panel-visibility">
+/* ضمان ظهور صندوق الاعترافات وزر الرجوع */
+#blindspot #blindspotConfession.active{display:block!important;visibility:visible!important;opacity:1!important}
+#blindspot #blindspotConfession .blindspot-page-back{display:inline-flex!important;visibility:visible!important;opacity:1!important}
+#blindspot #blindspotConfession h2,
+#blindspot #blindspotConfession p,
+#blindspot #blindspotConfession label{color:#eee2d6}
+#blindspot #blindspotConfession textarea{display:block;width:100%;min-height:130px;margin:16px 0;padding:14px;border:1px solid #806a79;border-radius:12px;background:#17131b;color:#fff;font:inherit;line-height:1.8}
+</style>
 </head>
 <body>
 <header><div class="logo">الغرفة <span>00</span></div><small>كل باب يخفي حكاية ✦</small></header>
@@ -4134,6 +4144,9 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   $('blindspotEntry').hidden=true;
   hideAllPanels();
   root.querySelectorAll('[data-open]').forEach(b=>b.classList.toggle('active',b===btn));
+  chosen.hidden=false;
+  chosen.style.display='block';
+  chosen.style.visibility='visible';
   chosen.classList.add('active');
   chosen.scrollIntoView({behavior:'smooth',block:'start'});
  }));
