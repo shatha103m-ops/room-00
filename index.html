@@ -2185,7 +2185,7 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
     <h3>متى يدرك الإنسان أنه خسر شخصًا كان وجوده في حياته نعمة، وأنه لم يكن مضمون البقاء كما ظن؟</h3>
     <label class="blindspot-reason-label" for="blindspotReflectionOneText">مساحة للنقاش · اكتب رأيك بحرية</label>
     <textarea id="blindspotReflectionOneText" rows="5" maxlength="1200" placeholder="شاركنا وجهة نظرك…"></textarea>
-    <button type="button" class="blindspot-gold" id="blindspotSaveReflection" style="margin-top:12px">إرسال الإجابة</button><p class="blindspot-status" id="blindspotReflectionStatus" aria-live="polite"></p><p class="blindspot-local-note">تُحفظ إجابتك في قاعدة بيانات مستقلة ولا تظهر للزوار.</p><button type="button" id="r00ReflectionsAdminOpen" class="blindspot-outline" style="margin-top:8px" >عرض إجابات الموقف للإدارة</button>
+    <button type="button" class="blindspot-gold" id="blindspotSaveReflection" onclick="window.__room00SaveReflection&&window.__room00SaveReflection()" style="margin-top:12px;position:relative;z-index:30;pointer-events:auto">إرسال الإجابة</button><p class="blindspot-status" id="blindspotReflectionStatus" aria-live="polite"></p><p class="blindspot-local-note">تُحفظ إجابتك في قاعدة بيانات مستقلة ولا تظهر للزوار.</p><button type="button" id="r00ReflectionsAdminOpen" onclick="window.__room00OpenAdmin&&window.__room00OpenAdmin(&quot;reflections&quot;)" class="blindspot-outline" style="margin-top:8px;position:relative;z-index:30;pointer-events:auto" >عرض إجابات الموقف للإدارة</button>
     <div id="blindspotApprovedReflections" class="blindspot-approved-submissions" aria-live="polite" style="margin-top:20px"></div>
    </div>
    <div class="blindspot-interaction-flow">
@@ -4067,15 +4067,18 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   const mode=trigger.id==='r00ConfessionsAdminOpen'?'confessions':trigger.id==='r00ReflectionsAdminOpen'?'reflections':trigger.id==='r00VoicesAdminOpen'?'voices':'reviews';
   openAdmin(mode);
  },true);
- el('blindspotSaveReflection')?.addEventListener('click',async()=>{
-  const area=el('blindspotReflectionOneText'),msg=el('blindspotReflectionStatus'),btn=el('blindspotSaveReflection'),value=area.value.trim();
+ window.__room00SaveReflection=async function(){
+  const area=el('blindspotReflectionOneText'),msg=el('blindspotReflectionStatus'),btn=el('blindspotSaveReflection');
+  if(!area||!msg||!btn)return;
+  const value=area.value.trim();
   if(value.length<3){msg.textContent='اكتبي إجابة من ثلاثة أحرف على الأقل.';return;}
-  const client=window.__room00SupabaseClient;if(!client){msg.textContent='تعذر الاتصال بقاعدة البيانات.';return;}
+  const client=window.__room00SupabaseClient;
+  if(!client){msg.textContent='تعذر الاتصال بقاعدة البيانات. حدّثي الصفحة وحاولي مجددًا.';return;}
   btn.disabled=true;btn.textContent='جارٍ الحفظ…';
   try{const {error}=await client.from('blindspot_responses').insert({article_id:'when-we-are-done',response_text:value});if(error)throw error;area.value='';msg.textContent='تم حفظ إجابتك بنجاح. شكرًا لمشاركتك.';}
-  catch(e){console.error(e);msg.textContent='تعذر حفظ الإجابة الآن. حاولي مرة أخرى.';}
+  catch(e){console.error('ROOM00 reflection save failed:',e);msg.textContent='تعذر حفظ الإجابة: '+(e?.message||'حاولي مرة أخرى.');}
   finally{btn.disabled=false;btn.textContent='إرسال الإجابة';}
- });
+ };
  el('r00AdminClose').addEventListener('click',()=>{modal.hidden=true;modal.style.display='none';adminPin='';el('r00AdminPin').value='';});
  el('r00AdminUnlock').addEventListener('click',async()=>{
   adminPin=el('r00AdminPin').value.trim();
@@ -4533,3 +4536,8 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
 
 </body>
 </html>
+<style id="blindspot-reflection-click-repair">
+#blindspot #blindspotReflectionOne{position:relative;z-index:10;isolation:isolate}
+#blindspot #blindspotReflectionOne button{position:relative;z-index:30;pointer-events:auto;touch-action:manipulation}
+#blindspot #blindspotReflectionOne textarea{position:relative;z-index:20;pointer-events:auto}
+</style>
