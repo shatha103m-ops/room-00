@@ -2444,6 +2444,16 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
    <div class="r009-mirror-wrap"><div class="r009-mirror"><span class="r009-mirror-glow"></span><span class="r009-mirror-mark">009</span></div></div>
    <div class="r009-hero-copy"><span class="r009-eyebrow">THE BLACK MIRROR</span><h2>ما وراء المرآة</h2><p>لن نطلب منك وصف نفسك. سنترك اختياراتك ترسم ملامح لا تظهر من النظرة الأولى.</p><button type="button" class="r009-primary" id="r009Begin">اقترب من المرآة <span>←</span></button></div>
   </div>
+  <div class="r009-chat" id="r009Chat" hidden>
+   <div class="r009-chat-art" id="r009ChatArt"><div class="r009-art-caption"><span>REFLECTION 009</span><b id="r009ArtCaption">المرآة السوداء</b></div></div>
+   <div class="r009-chat-body">
+    <div class="r009-chat-step" id="r009ChatStep">الانعكاس الأول · 01</div>
+    <h3 id="r009ChatQuestion">ما الذي أحتاجه فعلًا ولا أطلبه؟</h3>
+    <p id="r009ChatHint">اختاري العبارة الأقرب إليك، حتى لو لم تقوليها لأحد من قبل.</p>
+    <div class="r009-chat-options" id="r009ChatOptions"></div>
+    <div class="r009-chat-foot"><span>لا توجد إجابة صحيحة</span><span>009 · PRIVATE</span></div>
+   </div>
+  </div>
   <div class="r009-quiz" id="r009Quiz" hidden>
    <div class="r009-progress"><span id="r009ProgressBar"></span></div>
    <div class="r009-question-meta"><span>انعكاس <b id="r009QuestionNumber">01</b></span><span>اختاري ما يشبهك الآن</span></div>
@@ -4856,5 +4866,106 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   if(exit)exit.addEventListener('click',()=>{ $('r009Experience').hidden=true;$('r009Gate').hidden=false;$('blackFeedback').textContent='أُغلق الملف. عودي متى أردتِ.';$('blackCode').value='';});
   const code=$('blackCode');if(code)code.addEventListener('keydown',e=>{if(e.key==='Enter')window.unlockBlack();});
  });
+})();
+</script>
+
+<style id="r009-conversation-redesign">
+#hiddenRoom .r009-hero{position:relative;isolation:isolate;min-height:390px;padding:20px;border:1px solid #8b744c55;border-radius:15px;background:linear-gradient(90deg,rgba(8,9,11,.95),rgba(8,9,11,.66) 55%,rgba(8,9,11,.3)),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1400&q=85') center/cover!important}
+#hiddenRoom .r009-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 24% 50%,#c4a36a24,transparent 45%);pointer-events:none}
+#hiddenRoom .r009-mirror{width:min(100%,230px);background:linear-gradient(145deg,#414044,#111316 44%,#050607 80%);box-shadow:inset 0 0 0 1px #d6bd8b99,inset 0 0 55px #c5a36a33,0 0 65px #d0ad6b2b,0 18px 35px #000b}
+#hiddenRoom .r009-hero-copy p{color:#e1d6c4}
+#hiddenRoom .r009-chat{max-width:850px;margin:24px auto 12px;display:grid;grid-template-columns:minmax(190px,.82fr) minmax(0,1.18fr);gap:clamp(18px,4vw,38px);align-items:stretch;animation:r009Appear .65s both}
+#hiddenRoom .r009-chat-art{position:relative;min-height:390px;overflow:hidden;border:1px solid #b99a665c;border-radius:12px;background:linear-gradient(0deg,rgba(8,9,11,.86),transparent 62%),url('https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=900&q=85') center/cover}
+#hiddenRoom .r009-chat-art:before{content:"";position:absolute;inset:10px;border:1px solid #d4b77b55;border-radius:7px;pointer-events:none}
+#hiddenRoom .r009-art-caption{position:absolute;bottom:22px;right:20px;left:20px;display:grid;gap:8px;color:#f0dfc2}
+#hiddenRoom .r009-art-caption span{font:10px Georgia,serif;letter-spacing:.22em;color:#d4b77b}
+#hiddenRoom .r009-art-caption b{font-size:22px;font-weight:500}
+#hiddenRoom .r009-chat-body{align-self:center;padding:clamp(18px,4vw,30px);border:1px solid #66563d;background:linear-gradient(145deg,#242321f5,#111416f7);border-radius:12px;box-shadow:0 18px 45px #0005}
+#hiddenRoom .r009-chat-step{font:11px Georgia,serif;letter-spacing:.13em;color:#c5a36a}
+#hiddenRoom .r009-chat-body h3{font-size:clamp(22px,4.5vw,30px);font-weight:500;line-height:1.8;color:#f0e4cf;margin:18px 0 5px}
+#hiddenRoom .r009-chat-body>p{color:#b9b1a4;font-size:13px;line-height:1.9;margin:0 0 20px}
+#hiddenRoom .r009-chat-options{display:grid;gap:10px}
+#hiddenRoom .r009-chat-option{width:100%;text-align:right;padding:14px 15px;border:1px solid #514735;border-radius:7px;background:linear-gradient(110deg,#202124,#141619);color:#e9dfcf;font:inherit;line-height:1.85;cursor:pointer;transition:.25s}
+#hiddenRoom .r009-chat-option:before{content:"✧";color:#c5a36a;margin-left:10px}
+#hiddenRoom .r009-chat-option:hover,#hiddenRoom .r009-chat-option:focus-visible{border-color:#d0b17a;background:#302a20;transform:translateX(-3px);outline:none}
+#hiddenRoom .r009-chat-foot{display:flex;justify-content:space-between;gap:10px;margin-top:22px;color:#81796d;font-size:10px}
+#hiddenRoom .r009-reveal{padding:20px;border:1px solid #806b48;border-radius:14px;background:linear-gradient(145deg,#26231f,#101315);overflow:hidden}
+#hiddenRoom .r009-reveal:before{content:"";display:block;height:190px;margin:-20px -20px 24px;background:linear-gradient(0deg,#171819,transparent 75%),url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1400&q=85') center 48%/cover;opacity:.72}
+#hiddenRoom .r009-result-grid article{border-radius:8px}
+#hiddenRoom .r009-chat[hidden],#hiddenRoom .r009-quiz[hidden],#hiddenRoom .r009-reveal[hidden]{display:none!important}
+@media(max-width:600px){
+ #hiddenRoom .r009-hero{min-height:0;padding:14px;background-position:center!important}
+ #hiddenRoom .r009-chat{grid-template-columns:1fr;gap:12px;margin-top:14px}
+ #hiddenRoom .r009-chat-art{min-height:175px;background-position:center 43%}
+ #hiddenRoom .r009-chat-body{padding:20px 16px}
+ #hiddenRoom .r009-reveal:before{height:145px}
+}
+@media(prefers-reduced-motion:reduce){#hiddenRoom .r009-chat-option{transition:none}}
+</style>
+<script id="r009-conversation-engine">
+(function(){
+ if(window.__r009ConversationEngine)return;window.__r009ConversationEngine=true;
+ const $=id=>document.getElementById(id);
+ let selectedSymbol='المرآة السوداء', firstAnswer='', secondAnswer='';
+ const scenes={
+  'المرآة السوداء':"https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=900&q=85",
+  'نافذة المطر':"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85",
+  'الباب الموارب':"https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85"
+ };
+ function showStep(label,question,hint,options,handler){
+  $('r009ChatStep').textContent=label;$('r009ChatQuestion').textContent=question;$('r009ChatHint').textContent=hint;
+  const holder=$('r009ChatOptions');holder.innerHTML='';
+  options.forEach((value,i)=>{const b=document.createElement('button');b.type='button';b.className='r009-chat-option';b.textContent=value;b.addEventListener('click',()=>handler(value,i));holder.appendChild(b);});
+  $('r009Chat').hidden=false;$('r009Hero').hidden=true;$('r009Quiz').hidden=true;$('r009Reveal').hidden=true;
+  $('r009Chat').scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ function startConversation(){
+  firstAnswer='';secondAnswer='';
+  showStep('اختاري انعكاسك · 01','أي صورة تشدّك دون سبب واضح؟','لا تبحثي عن معنى الاختيار الآن. اختاري الصورة التي ترغبين في الاقتراب منها.', ['المرآة السوداء','نافذة المطر','الباب الموارب'],v=>{
+   selectedSymbol=v;$('r009ArtCaption').textContent=v;$('r009ChatArt').style.backgroundImage='linear-gradient(0deg,rgba(8,9,11,.86),transparent 62%),url("'+scenes[v]+'")';
+   showStep('السؤال الأول · 02','ما الذي أحتاجه فعلًا ولا أطلبه؟','اختاري ما يلامس إحساسك الآن، لا ما تتوقعين أنه الإجابة الأفضل.',[
+    'أن يسألني أحد كيف أنا، وينتظر الإجابة فعلًا',
+    'أن أشعر أن وجودي مهم، دون أن أطلب إثبات ذلك',
+    'أن يفهمني أحد دون أن أشرح كل شيء',
+    'أن أرتاح دون أن أشعر أنني مقصّرة',
+    'أصمت وأتصرف وكأنني لا أحتاج شيئًا'
+   ],v2=>{firstAnswer=v2;showFollowup();});
+  });
+ }
+ function showFollowup(){
+  showStep('ما خلف الإجابة · 03','وعندما لا تجدين ما تحتاجينه… ماذا تفعلين؟','هذه المرة لا تختاري ما اعتدتِ فعله فقط؛ اختاري الأقرب لما يحدث داخلك.',[
+   'أبتعد قليلًا وأراقب من سيسأل عني',
+   'أشغل نفسي حتى لا أفكر في الأمر',
+   'أقول إن كل شيء بخير، حتى لو لم يكن كذلك',
+   'أنتظر أن يلاحظ أحد دون أن أطلب',
+   'أحاول أن أشرح، ثم أتراجع'
+  ],v=>{secondAnswer=v;revealConversation();});
+ }
+ function revealConversation(){
+  $('r009Chat').hidden=true;$('r009Reveal').hidden=false;$('r009Hero').hidden=true;$('r009Quiz').hidden=true;
+  let title='الشخصية التي لا تطلب';
+  let lead='قد تكونين اعتدتِ أن تحتوي احتياجك بنفسك، حتى صار الصمت أسهل من شرح ما ينقصك. لا يعني ذلك أنك لا تحتاجين أحدًا؛ ربما يعني أنك لا تريدين أن تطلبي شيئًا يفترض أن يأتي بمحبة.';
+  let surface='تظهرين بمظهر المتماسكة، وتعرفين كيف تواصلين يومك حتى عندما ينقصك شيء مهم.';
+  let hidden='قد يكون خلف هذا التماسك انتظار صغير: أن يلاحظ أحد تعبك، ويسأل عنك بصدق، دون أن تضطري إلى لفت انتباهه.';
+  let need='اهتمام لا يأتي بعد طلب متكرر، وطمأنينة لا تجعلك تشعرين أنك عبء.';
+  let strength='قدرتك على الاستمرار والاحتواء، لكن قوتك لا تعني أن عليك حمل كل شيء وحدك.';
+  if(firstAnswer.includes('مهم')){title='التي تحتاج أن تشعر بقيمتها';need='أن تشعري أن مكانك محفوظ، وأن وجودك لا يحتاج إلى إثبات كل مرة.';}
+  else if(firstAnswer.includes('يفهمني')){title='التي تتمنى أن تُفهم';hidden='ربما تتعبين من ترجمة مشاعرك إلى كلمات، وتتمنين شخصًا ينتبه لما وراءها.';need='إنصاتًا حقيقيًا، ومساحة لا تضطرين فيها إلى الدفاع عن إحساسك.';}
+  else if(firstAnswer.includes('أرتاح')){title='التي تؤجل نفسها';hidden='ربما اعتدتِ وضع احتياجاتك في آخر القائمة، حتى صار أخذ قسط من الراحة يبدو وكأنه تقصير.';need='إذنًا داخليًا بأن تكون راحتك أولوية أحيانًا، دون اعتذار.';}
+  if(secondAnswer.includes('أبتعد')){surface+=' وقد تختارين المسافة حين لا تجدين استجابة واضحة.';}
+  if(secondAnswer.includes('أشرح')){lead+=' وربما تحاولين التعبير، لكنك تتراجعين عندما لا تشعرين أن كلماتك ستُستقبل كما تقصدين.';}
+  $('r009ResultTitle').textContent=title;$('r009ResultLead').textContent=lead;
+  $('r009Surface').textContent=surface;$('r009Hidden').textContent=hidden;$('r009Need').textContent=need;$('r009Strength').textContent=strength;
+  $('r009FinalLine').textContent='«ليس عليك أن تصلي إلى حدّ الإنهاك حتى يلاحظ أحد أنك تحتاجين إلى الاهتمام.»';
+  $('r009StageCount').textContent='REVEALED';
+  $('r009Reveal').scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ document.addEventListener('click',function(e){
+  const b=e.target.closest&&e.target.closest('#r009Begin,#r009Again');
+  if(!b)return;
+  e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+  if(b.id==='r009Again'){$('r009Reveal').hidden=true;$('r009Experience').hidden=false;}
+  startConversation();
+ },true);
 })();
 </script>
