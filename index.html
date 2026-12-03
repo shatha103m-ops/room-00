@@ -4579,3 +4579,54 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
 #blindspot #blindspotReflectionOne button{position:relative;z-index:30;pointer-events:auto;touch-action:manipulation}
 #blindspot #blindspotReflectionOne textarea{position:relative;z-index:20;pointer-events:auto}
 </style>
+
+
+<!-- ROOM00_REFLECTION_BUTTON_RELIABILITY -->
+<script>
+(function(){
+  if(window.__room00ReflectionCaptureInstalled)return;
+  window.__room00ReflectionCaptureInstalled=true;
+  document.addEventListener('click',function(event){
+    var target=event.target&&event.target.closest?event.target.closest('#blindspotSaveReflection,#r00ReflectionsAdminOpen'):null;
+    if(!target)return;
+    event.preventDefault();
+    event.stopPropagation();
+    if(event.stopImmediatePropagation)event.stopImmediatePropagation();
+    if(target.id==='blindspotSaveReflection'){
+      var area=document.getElementById('blindspotReflectionOneText');
+      var status=document.getElementById('blindspotReflectionStatus');
+      if(typeof window.__room00SaveReflection==='function'){
+        window.__room00SaveReflection();
+      }else if(status){
+        status.textContent='تعذر تشغيل خدمة الحفظ. أعيدي تحميل الصفحة ثم حاولي مجددًا.';
+      }
+      return;
+    }
+    var modal=document.getElementById('r00AdminModal');
+    if(typeof window.__room00OpenAdmin==='function'){
+      window.__room00OpenAdmin('reflections');
+    }else if(modal){
+      modal.hidden=false;
+      modal.removeAttribute('hidden');
+      modal.style.setProperty('display','block','important');
+      var title=document.getElementById('r00AdminTitle');
+      var desc=document.getElementById('r00AdminDescription');
+      var login=document.getElementById('r00AdminLogin');
+      var list=document.getElementById('r00AdminList');
+      var status=document.getElementById('r00AdminStatus');
+      if(title)title.textContent='إجابات الموقف';
+      if(desc)desc.textContent='إجابات الموقف محفوظة هنا ولا تظهر للزوار.';
+      if(login)login.hidden=false;
+      if(list)list.innerHTML='';
+      if(status)status.textContent='';
+    }
+    if(modal){
+      modal.hidden=false;
+      modal.removeAttribute('hidden');
+      modal.style.setProperty('display','block','important');
+      modal.setAttribute('aria-modal','true');
+      modal.setAttribute('role','dialog');
+    }
+  },true);
+})();
+</script>
