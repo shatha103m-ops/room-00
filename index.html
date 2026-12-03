@@ -4590,15 +4590,16 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  const KEY='sb_publishable_CkMeQ6iCb-ureA0nAgVvjw_W0dzX-l2';
  const ADMIN=API+'/functions/v1/room00-admin';
  const el=id=>document.getElementById(id);
- let pin='';
+ let pin='',adminMode='reflections';
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function showAdmin(){
+ function showAdmin(mode='reflections'){
+  adminMode=mode;
   const m=el('r00AdminModal'); if(!m)return;
   pin='';
   m.hidden=false;m.removeAttribute('hidden');m.style.setProperty('display','block','important');
   m.setAttribute('aria-modal','true');m.setAttribute('role','dialog');
-  if(el('r00AdminTitle'))el('r00AdminTitle').textContent='إجابات الموقف';
-  if(el('r00AdminDescription'))el('r00AdminDescription').textContent='إجابات الموقف محفوظة هنا ولا تظهر للزوار.';
+  if(el('r00AdminTitle'))el('r00AdminTitle').textContent=adminMode==='confessions'?'إدارة صندوق الاعترافات':'إجابات الموقف';
+  if(el('r00AdminDescription'))el('r00AdminDescription').textContent=adminMode==='confessions'?'هذه الاعترافات خاصة. يمكنك مراجعتها أو الموافقة على نشرها أو حذفها نهائيًا.':'إجابات الموقف محفوظة هنا ولا تظهر للزوار.';
   if(el('r00AdminLogin'))el('r00AdminLogin').hidden=false;
   if(el('r00AdminList'))el('r00AdminList').innerHTML='';
   if(el('r00AdminStatus'))el('r00AdminStatus').textContent='';
@@ -4633,7 +4634,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   if(btn){btn.disabled=true;btn.textContent='جارٍ التحقق…';}
   if(status)status.textContent='جارٍ تحميل الإجابات…';
   try{
-   const result=await adminRequest({action:'list_reflections'});
+   const result=await adminRequest({action:adminMode==='confessions'?'list_confessions':'list_reflections'});
    const data=result.reviews||[];
    if(el('r00AdminLogin'))el('r00AdminLogin').hidden=true;
    if(el('r00AdminList'))el('r00AdminList').innerHTML=data.length?data.map(x=>'<article style="border:1px solid #554735;border-radius:10px;padding:13px;margin:10px 0"><p style="line-height:2;white-space:pre-wrap">'+esc(x.review_text)+'</p><small style="color:#b9a98e">'+new Date(x.created_at).toLocaleString('ar-SA')+' · '+(x.approved?'منشور':'خاص · بانتظار المراجعة')+'</small><div style="display:flex;gap:8px;margin-top:10px"><button type="button" data-r00-approve="'+esc(x.id)+'" '+(x.approved?'disabled':'')+' style="flex:1;padding:9px;border:0;border-radius:18px;background:#8a6743;color:white;font:inherit">موافقة ونشر</button><button type="button" data-r00-reject="'+esc(x.id)+'" '+(!x.approved?'disabled':'')+' style="flex:1;padding:9px;border:1px solid #78615a;border-radius:18px;background:transparent;color:#e6c7bc;font:inherit">إبقاء خاصًا</button></div></article>').join(''):'<p>لا توجد إجابات محفوظة حتى الآن.</p>';
@@ -4646,19 +4647,28 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  }
  async function moderate(id,approved){
   const status=el('r00AdminStatus');if(status)status.textContent='جارٍ حفظ القرار…';
-  try{await adminRequest({action:'moderate_reflection',id,approved});await unlock();}
+  try{await adminRequest({action:adminMode==='confessions'?'moderate_confession':'moderate_reflection',id,approved});await unlock();}
   catch(e){if(status)status.textContent=e.message||'تعذر حفظ القرار.';}
  }
+
+ async function deleteConfession(id){
+  const status=el('r00AdminStatus');if(!confirm('هل تريدين حذف هذا الاعتراف نهائيًا؟ لا يمكن التراجع عن الحذف.'))return;
+  if(status)status.textContent='جارٍ حذف الاعتراف…';
+  try{await adminRequest({action:'delete_confession',id});await unlock();}
+  catch(e){if(status)status.textContent=e.message||'تعذر حذف الاعتراف.';}
+ }
  document.addEventListener('click',function(ev){
-  const t=ev.target&&ev.target.closest?ev.target.closest('#blindspotSaveReflection,#r00ReflectionsAdminOpen,#r00AdminUnlock,#r00AdminClose,[data-r00-approve],[data-r00-reject]'):null;
+  const t=ev.target&&ev.target.closest?ev.target.closest('#blindspotSaveReflection,#r00ReflectionsAdminOpen,#r00ConfessionsAdminOpen,#r00AdminUnlock,#r00AdminClose,[data-r00-approve],[data-r00-reject],[data-r00-delete-confession]'):null;
   if(!t)return;
   ev.preventDefault();ev.stopPropagation();if(ev.stopImmediatePropagation)ev.stopImmediatePropagation();
   if(t.id==='blindspotSaveReflection'){save();return;}
-  if(t.id==='r00ReflectionsAdminOpen'){showAdmin();return;}
+  if(t.id==='r00ReflectionsAdminOpen'){showAdmin('reflections');return;}
+  if(t.id==='r00ConfessionsAdminOpen'){showAdmin('confessions');return;}
   if(t.id==='r00AdminUnlock'){unlock();return;}
   if(t.id==='r00AdminClose'){const m=el('r00AdminModal');if(m){m.hidden=true;m.style.display='none';}pin='';return;}
   if(t.hasAttribute('data-r00-approve')){moderate(t.getAttribute('data-r00-approve'),true);return;}
   if(t.hasAttribute('data-r00-reject')){moderate(t.getAttribute('data-r00-reject'),false);return;}
+  if(t.hasAttribute('data-r00-delete-confession')){deleteConfession(t.getAttribute('data-r00-delete-confession'));return;}
  },true);
  document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&&ev.target.id==='r00AdminPin'){ev.preventDefault();unlock();}});
 })();
