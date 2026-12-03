@@ -4086,7 +4086,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  }
  window.addEventListener('click',event=>{
   const target=event.target;
-  const trigger=target&&target.closest?target.closest('#r00AdminOpen,#r00VoicesAdminOpen,#r00ConfessionsAdminOpen,#r00ReflectionsAdminOpen'):null;
+  const trigger=target&&target.closest?target.closest('#r00AdminOpen,#r00VoicesAdminOpen,#r00ConfessionsAdminOpen'):null;
   if(!trigger)return;
   event.preventDefault();event.stopPropagation();
   const mode=trigger.id==='r00ConfessionsAdminOpen'?'confessions':trigger.id==='r00ReflectionsAdminOpen'?'reflections':trigger.id==='r00VoicesAdminOpen'?'voices':'reviews';
