@@ -2185,7 +2185,7 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
     <h3>متى يدرك الإنسان أنه خسر شخصًا كان وجوده في حياته نعمة، وأنه لم يكن مضمون البقاء كما ظن؟</h3>
     <label class="blindspot-reason-label" for="blindspotReflectionOneText">مساحة للنقاش · اكتب رأيك بحرية</label>
     <textarea id="blindspotReflectionOneText" rows="5" maxlength="1200" placeholder="شاركنا وجهة نظرك…"></textarea>
-    <button type="button" class="blindspot-gold" id="blindspotSaveReflection" style="margin-top:12px">إرسال الإجابة</button><p class="blindspot-status" id="blindspotReflectionStatus" aria-live="polite"></p><p class="blindspot-local-note">تُحفظ إجابتك في قاعدة بيانات مستقلة ولا تظهر للزوار.</p><button type="button" id="r00ReflectionsAdminOpen" class="blindspot-outline" style="margin-top:8px" onclick="window.__room00OpenAdmin&&window.__room00OpenAdmin('reflections')">عرض إجابات الموقف للإدارة</button>
+    <button type="button" class="blindspot-gold" id="blindspotSaveReflection" style="margin-top:12px">إرسال الإجابة</button><p class="blindspot-status" id="blindspotReflectionStatus" aria-live="polite"></p><p class="blindspot-local-note">تُحفظ إجابتك في قاعدة بيانات مستقلة ولا تظهر للزوار.</p><button type="button" id="r00ReflectionsAdminOpen" class="blindspot-outline" style="margin-top:8px" >عرض إجابات الموقف للإدارة</button>
     <div id="blindspotApprovedReflections" class="blindspot-approved-submissions" aria-live="polite" style="margin-top:20px"></div>
    </div>
    <div class="blindspot-interaction-flow">
@@ -4067,7 +4067,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  }
  window.__room00OpenAdmin=openAdmin;
  document.addEventListener('click',event=>{
-  const trigger=event.target.closest('#r00AdminOpen,#r00VoicesAdminOpen,#r00ConfessionsAdminOpen');
+  const trigger=event.target.closest('#r00AdminOpen,#r00VoicesAdminOpen,#r00ConfessionsAdminOpen,#r00ReflectionsAdminOpen');
   if(!trigger)return;
   event.preventDefault();event.stopPropagation();
   const mode=trigger.id==='r00ConfessionsAdminOpen'?'confessions':trigger.id==='r00ReflectionsAdminOpen'?'reflections':trigger.id==='r00VoicesAdminOpen'?'voices':'reviews';
