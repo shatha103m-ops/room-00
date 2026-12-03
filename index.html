@@ -4060,14 +4060,18 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   catch(error){status.textContent=error.message;}
  }
  function openAdmin(mode){
-  adminMode=mode;modal.hidden=false;status.textContent='';el('r00AdminPin').value='';el('r00AdminLogin').hidden=false;el('r00AdminList').innerHTML='';adminPin='';
+  adminMode=mode;modal.hidden=false;modal.removeAttribute('hidden');modal.style.display='block';status.textContent='';el('r00AdminPin').value='';el('r00AdminLogin').hidden=false;el('r00AdminList').innerHTML='';adminPin='';
   el('r00AdminTitle').textContent=mode==='confessions'?'صندوق الاعترافات الخاصة':mode==='reflections'?'إجابات مقال حين نكتفي':mode==='voices'?'إدارة رسائل الزوار':'إدارة آراء المحققين';
   el('r00AdminDescription').textContent=mode==='confessions'?'هذه الرسائل خاصة بكِ وحدك. يمكنك مراجعتها أو حذفها نهائيًا، ولن تظهر للزوار.':mode==='reflections'?'إجابات مقال حين نكتفي محفوظة هنا ولا تظهر للزوار.':mode==='voices'?'راجعي رسائل الزوار، ثم وافقي على نشر المناسب منها أو أبقيها خاصة.':'أدخلي رمز الإدارة لاستعراض آراء المحققين والموافقة على نشرها.';
  }
- el('r00AdminOpen').addEventListener('click',()=>openAdmin('reviews'));
- el('r00VoicesAdminOpen')?.addEventListener('click',()=>openAdmin('voices'));
- el('r00ConfessionsAdminOpen').addEventListener('click',()=>openAdmin('confessions'));
- el('r00ReflectionsAdminOpen')?.addEventListener('click',()=>openAdmin('reflections'));
+ window.__room00OpenAdmin=openAdmin;
+ document.addEventListener('click',event=>{
+  const trigger=event.target.closest('#r00AdminOpen,#r00VoicesAdminOpen,#r00ConfessionsAdminOpen,#r00ReflectionsAdminOpen');
+  if(!trigger)return;
+  event.preventDefault();event.stopPropagation();
+  const mode=trigger.id==='r00ConfessionsAdminOpen'?'confessions':trigger.id==='r00ReflectionsAdminOpen'?'reflections':trigger.id==='r00VoicesAdminOpen'?'voices':'reviews';
+  openAdmin(mode);
+ },true);
  el('blindspotSaveReflection')?.addEventListener('click',async()=>{
   const area=el('blindspotReflectionOneText'),msg=el('blindspotReflectionStatus'),btn=el('blindspotSaveReflection'),value=area.value.trim();
   if(value.length<3){msg.textContent='اكتبي إجابة من ثلاثة أحرف على الأقل.';return;}
@@ -4077,7 +4081,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   catch(e){console.error(e);msg.textContent='تعذر حفظ الإجابة الآن. حاولي مرة أخرى.';}
   finally{btn.disabled=false;btn.textContent='إرسال الإجابة';}
  });
- el('r00AdminClose').addEventListener('click',()=>{modal.hidden=true;adminPin='';el('r00AdminPin').value='';});
+ el('r00AdminClose').addEventListener('click',()=>{modal.hidden=true;modal.style.display='none';adminPin='';el('r00AdminPin').value='';});
  el('r00AdminUnlock').addEventListener('click',async()=>{
   adminPin=el('r00AdminPin').value.trim();
   if(!adminPin){status.textContent='أدخلي رمز الإدارة أولًا.';return;}
