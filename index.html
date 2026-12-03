@@ -4303,14 +4303,27 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   if(value.length>1200){status.textContent='اختصري الرسالة إلى 1200 حرف.';return;}
   btn.disabled=true;btn.textContent='جارٍ إرسال كلماتك…';
   try{
-   const client=window.__room00SupabaseClient;
-   if(!client)throw new Error('تعذر الاتصال بقاعدة البيانات.');
-   const {error}=await client.from('blindspot_confessions').insert({message_text:value});
-   if(error)throw error;
+   const response=await fetch('https://lrixtiuhicadjvwusytf.supabase.co/rest/v1/blindspot_confessions',{
+    method:'POST',
+    headers:{
+     'apikey':'sb_publishable_CkMeQ6iCb-ureA0nAgVvjw_W0dzX-l2',
+     'Authorization':'Bearer sb_publishable_CkMeQ6iCb-ureA0nAgVvjw_W0dzX-l2',
+     'Content-Type':'application/json',
+     'Prefer':'return=minimal'
+    },
+    body:JSON.stringify({message_text:value})
+   });
+   if(!response.ok){
+    let detail={};try{detail=await response.json();}catch{}
+    throw new Error(detail.message||detail.details||detail.hint||('رمز الخطأ '+response.status));
+   }
    $('blindspotConfessionText').value='';
+   $('blindspotConfessionCount').textContent='0';
    status.textContent='وصلت كلماتك بسرية. شكرًا لثقتك؛ لن تظهر للزوار.';
-  }catch(error){console.error('ROOM00 private confession submit failed:',error);status.textContent='تعذر إرسال الرسالة الآن. تحققي من الاتصال وحاولي مرة أخرى.';}
-  finally{btn.disabled=false;btn.textContent='إرسال بسرية';}
+  }catch(error){
+   console.error('ROOM00 private confession submit failed:',error);
+   status.textContent='تعذر إرسال الرسالة: '+(error?.message||'تحققي من الاتصال وحاولي مرة أخرى.');
+  }finally{btn.disabled=false;btn.textContent='إرسال بسرية';}
  });
 })();
 </script>
