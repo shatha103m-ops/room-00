@@ -2469,6 +2469,7 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
    <p class="r009-reveal-intro">بعد أن اكتملت الانعكاسات…</p>
    <h2 id="r009ResultTitle"></h2>
    <p class="r009-result-lead" id="r009ResultLead"></p>
+   <div class="r009-answer-echo"><span id="r009SymbolEcho">اخترتِ: المرآة السوداء</span><b id="r009ChosenEcho"></b></div>
    <div class="r009-result-grid">
     <article><span>ما يظهر منك</span><p id="r009Surface"></p></article>
     <article><span>ما قد تخفينه</span><p id="r009Hidden"></p></article>
@@ -4904,42 +4905,46 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
 </style>
 <script id="r009-conversation-engine">
 (function(){
- if(window.__r009ConversationEngine)return;window.__r009ConversationEngine=true;
+ if(window.__r009ConversationEngineV2)return;window.__r009ConversationEngineV2=true;
  const $=id=>document.getElementById(id);
- let selectedSymbol='المرآة السوداء', firstAnswer='', secondAnswer='';
+ let selectedSymbol='المرآة السوداء', firstAnswer='';
  const scenes={
-  'المرآة السوداء':"https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=900&q=85",
-  'نافذة المطر':"https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85",
-  'الباب الموارب':"https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85"
+  'المرآة السوداء':'https://images.unsplash.com/photo-1677052523944-b0fac5730646?auto=format&fit=crop&w=1200&q=85',
+  'نافذة الليل':'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85',
+  'الباب الموارب':'https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1200&q=85'
  };
  function showStep(label,question,hint,options,handler){
   $('r009ChatStep').textContent=label;$('r009ChatQuestion').textContent=question;$('r009ChatHint').textContent=hint;
   const holder=$('r009ChatOptions');holder.innerHTML='';
-  options.forEach((value,i)=>{const b=document.createElement('button');b.type='button';b.className='r009-chat-option';b.textContent=value;b.addEventListener('click',()=>handler(value,i));holder.appendChild(b);});
+  options.forEach(opt=>{
+   const value=typeof opt==='string'?opt:opt.label;
+   const b=document.createElement('button');b.type='button';
+   b.className='r009-chat-option'+(typeof opt==='object'&&opt.image?' r009-symbol-option':'');
+   b.textContent=value;
+   if(typeof opt==='object'&&opt.image)b.style.backgroundImage='linear-gradient(0deg,rgba(8,9,11,.94),rgba(8,9,11,.12)),url("'+opt.image+'")';
+   b.addEventListener('click',()=>handler(value));holder.appendChild(b);
+  });
   $('r009Chat').hidden=false;$('r009Hero').hidden=true;$('r009Quiz').hidden=true;$('r009Reveal').hidden=true;
   $('r009Chat').scrollIntoView({behavior:'smooth',block:'start'});
  }
  function startConversation(){
-  firstAnswer='';secondAnswer='';
-  showStep('اختاري انعكاسك · 01','أي صورة تشدّك دون سبب واضح؟','لا تبحثي عن معنى الاختيار الآن. اختاري الصورة التي ترغبين في الاقتراب منها.', ['المرآة السوداء','نافذة المطر','الباب الموارب'],v=>{
-   selectedSymbol=v;$('r009ArtCaption').textContent=v;$('r009ChatArt').style.backgroundImage='linear-gradient(0deg,rgba(8,9,11,.86),transparent 62%),url("'+scenes[v]+'")';
-   showStep('السؤال الأول · 02','ما الذي أحتاجه فعلًا ولا أطلبه؟','اختاري ما يلامس إحساسك الآن، لا ما تتوقعين أنه الإجابة الأفضل.',[
+  firstAnswer='';selectedSymbol='المرآة السوداء';$('r009StageCount').textContent='01 / 02';
+  showStep('الاختيار الأول · 01','أي صورة تشدّك دون سبب واضح؟','لا تبحثي عن معنى الاختيار الآن… اقتربي من الصورة التي تشبه إحساسك.',[
+   {label:'المرآة السوداء',image:scenes['المرآة السوداء']},
+   {label:'نافذة الليل',image:scenes['نافذة الليل']},
+   {label:'الباب الموارب',image:scenes['الباب الموارب']}
+  ],v=>{
+   selectedSymbol=v;$('r009ArtCaption').textContent=v;
+   $('r009ChatArt').style.backgroundImage='linear-gradient(0deg,rgba(8,9,11,.86),transparent 62%),url("'+scenes[v]+'")';
+   $('r009StageCount').textContent='02 / 02';
+   showStep('السؤال الذي يهم · 02','ما الذي أحتاجه فعلًا ولا أطلبه؟','اختاري العبارة التي لامستك… حتى لو لم تقوليها لأحد من قبل.',[
     'أن يسألني أحد كيف أنا، وينتظر الإجابة فعلًا',
     'أن أشعر أن وجودي مهم، دون أن أطلب إثبات ذلك',
     'أن يفهمني أحد دون أن أشرح كل شيء',
     'أن أرتاح دون أن أشعر أنني مقصّرة',
     'أصمت وأتصرف وكأنني لا أحتاج شيئًا'
-   ],v2=>{firstAnswer=v2;showFollowup();});
+   ],v2=>{firstAnswer=v2;revealConversation();});
   });
- }
- function showFollowup(){
-  showStep('ما خلف الإجابة · 03','وعندما لا تجدين ما تحتاجينه… ماذا تفعلين؟','هذه المرة لا تختاري ما اعتدتِ فعله فقط؛ اختاري الأقرب لما يحدث داخلك.',[
-   'أبتعد قليلًا وأراقب من سيسأل عني',
-   'أشغل نفسي حتى لا أفكر في الأمر',
-   'أقول إن كل شيء بخير، حتى لو لم يكن كذلك',
-   'أنتظر أن يلاحظ أحد دون أن أطلب',
-   'أحاول أن أشرح، ثم أتراجع'
-  ],v=>{secondAnswer=v;revealConversation();});
  }
  function revealConversation(){
   $('r009Chat').hidden=true;$('r009Reveal').hidden=false;$('r009Hero').hidden=true;$('r009Quiz').hidden=true;
@@ -4949,23 +4954,38 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   let hidden='قد يكون خلف هذا التماسك انتظار صغير: أن يلاحظ أحد تعبك، ويسأل عنك بصدق، دون أن تضطري إلى لفت انتباهه.';
   let need='اهتمام لا يأتي بعد طلب متكرر، وطمأنينة لا تجعلك تشعرين أنك عبء.';
   let strength='قدرتك على الاستمرار والاحتواء، لكن قوتك لا تعني أن عليك حمل كل شيء وحدك.';
-  if(firstAnswer.includes('مهم')){title='التي تحتاج أن تشعر بقيمتها';need='أن تشعري أن مكانك محفوظ، وأن وجودك لا يحتاج إلى إثبات كل مرة.';}
-  else if(firstAnswer.includes('يفهمني')){title='التي تتمنى أن تُفهم';hidden='ربما تتعبين من ترجمة مشاعرك إلى كلمات، وتتمنين شخصًا ينتبه لما وراءها.';need='إنصاتًا حقيقيًا، ومساحة لا تضطرين فيها إلى الدفاع عن إحساسك.';}
-  else if(firstAnswer.includes('أرتاح')){title='التي تؤجل نفسها';hidden='ربما اعتدتِ وضع احتياجاتك في آخر القائمة، حتى صار أخذ قسط من الراحة يبدو وكأنه تقصير.';need='إذنًا داخليًا بأن تكون راحتك أولوية أحيانًا، دون اعتذار.';}
-  if(secondAnswer.includes('أبتعد')){surface+=' وقد تختارين المسافة حين لا تجدين استجابة واضحة.';}
-  if(secondAnswer.includes('أشرح')){lead+=' وربما تحاولين التعبير، لكنك تتراجعين عندما لا تشعرين أن كلماتك ستُستقبل كما تقصدين.';}
+  if(firstAnswer.includes('يسألني')){title='التي تتمنى أن يُسأل عنها';lead='ربما لا ينقصك السؤال نفسه بقدر ما ينقصك أن يشعر أحد أن وراء «أنا بخير» حكاية تستحق أن تُسمع.';hidden='قد تمرّرين تعبك بكلمات قصيرة، بينما تتمنين أن يتوقف أحد قليلًا ليسمع ما لم تقوليه.';need='اهتمامًا صادقًا لا يستعجل إجابتك، وحضورًا يمنحك فرصة أن تكوني على طبيعتك.';}
+  else if(firstAnswer.includes('مهم')){title='التي تحتاج أن تشعر بقيمتها';lead='قد لا تبحثين عن إثبات كبير؛ ربما تريدين فقط أن تشعري أن مكانك محفوظ، وأن وجودك لا يصبح عاديًا في عيون من تحبين.';surface='تمنحين وجودك واهتمامك، لكنك تلاحظين سريعًا حين يصبح حضورك أمرًا مفروغًا منه.';hidden='قد يؤلمك أن تضطري إلى طلب ما كنت تتمنين أن يأتي بعفوية.';need='تقديرًا يظهر في التفاصيل، لا كلمات تُقال عند العتاب فقط.';}
+  else if(firstAnswer.includes('يفهمني')){title='التي تتمنى أن تُفهم';lead='ربما تتعبين من ترجمة ما بداخلك إلى كلمات، وتتمنين شخصًا يلتقط المعنى دون أن تضطري إلى شرح كل تفصيلة.';hidden='قد تختصرين كلامك عندما تشعرين أن الشرح لن يغيّر شيئًا.';need='إنصاتًا حقيقيًا ومساحة لا تضطرين فيها إلى الدفاع عن إحساسك.';}
+  else if(firstAnswer.includes('أرتاح')){title='التي تؤجل نفسها';lead='ربما اعتدتِ أن تنتهي احتياجات الجميع قبل أن تلتفتي إلى نفسك، حتى صار أخذ الراحة يبدو وكأنه شيء يحتاج إلى تبرير.';surface='تواصلين أداء ما عليك حتى عندما تكون طاقتك أقل مما يظهر.';hidden='قد تؤجلين راحتك لأن هناك دائمًا أمرًا آخر يبدو أكثر إلحاحًا.';need='أن تسمحي لنفسك بالراحة دون شعور بالذنب، وأن لا تكون قيمتك مرتبطة بما تنجزينه.';}
   $('r009ResultTitle').textContent=title;$('r009ResultLead').textContent=lead;
   $('r009Surface').textContent=surface;$('r009Hidden').textContent=hidden;$('r009Need').textContent=need;$('r009Strength').textContent=strength;
-  $('r009FinalLine').textContent='«ليس عليك أن تصلي إلى حدّ الإنهاك حتى يلاحظ أحد أنك تحتاجين إلى الاهتمام.»';
-  $('r009StageCount').textContent='REVEALED';
-  $('r009Reveal').scrollIntoView({behavior:'smooth',block:'start'});
+  $('r009FinalLine').textContent=firstAnswer.includes('أصمت')?'«ليس عليك أن تصلي إلى حدّ الإنهاك حتى يلاحظ أحد أنك تحتاجين إلى الاهتمام.»':'«احتياجك لا ينتقص منك… وما تتمنينه بصدق يستحق أن يجد مكانًا في حياتك.»';
+  const echo=$('r009ChosenEcho');if(echo)echo.textContent='«'+firstAnswer+'»';
+  const symbol=$('r009SymbolEcho');if(symbol)symbol.textContent='اخترتِ: '+selectedSymbol;
+  $('r009StageCount').textContent='REVEALED';$('r009Reveal').scrollIntoView({behavior:'smooth',block:'start'});
  }
  document.addEventListener('click',function(e){
-  const b=e.target.closest&&e.target.closest('#r009Begin,#r009Again');
-  if(!b)return;
+  const b=e.target.closest&&e.target.closest('#r009Begin,#r009Again');if(!b)return;
   e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();
   if(b.id==='r009Again'){$('r009Reveal').hidden=true;$('r009Experience').hidden=false;}
   startConversation();
  },true);
 })();
 </script>
+
+<style id="r009-polish-v3">
+#hiddenRoom .r009-hero{background-image:linear-gradient(90deg,rgba(8,9,11,.93),rgba(8,9,11,.52) 58%,rgba(8,9,11,.18)),url('https://images.unsplash.com/photo-1677052523944-b0fac5730646?auto=format&fit=crop&w=1500&q=85')!important;background-position:center 48%!important}
+#hiddenRoom .r009-chat-art{background-image:linear-gradient(0deg,rgba(8,9,11,.86),transparent 62%),url('https://images.unsplash.com/photo-1677052523944-b0fac5730646?auto=format&fit=crop&w=1200&q=85');background-position:center;background-size:cover}
+#hiddenRoom .r009-symbol-option{min-height:170px;display:flex;align-items:flex-end;justify-content:flex-start;background-position:center;background-size:cover;border:1px solid #9a8056;color:#fff;font-size:15px;font-weight:600;text-shadow:0 2px 9px #000;box-shadow:inset 0 0 35px #0005;transition:transform .35s,border-color .35s,filter .35s}
+#hiddenRoom .r009-symbol-option:before{content:"✧";color:#e4c78f;margin-left:9px}
+#hiddenRoom .r009-symbol-option:hover{transform:translateY(-4px) scale(1.015);border-color:#f0d39a;filter:brightness(1.12)}
+#hiddenRoom .r009-chat-options:has(.r009-symbol-option){grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#hiddenRoom .r009-answer-echo{margin:18px 0 22px;padding:15px 17px;border-right:2px solid #d1b174;background:linear-gradient(110deg,#30291e,#171819);border-radius:7px;text-align:right}
+#hiddenRoom .r009-answer-echo span{display:block;color:#c5a36a;font-size:11px;margin-bottom:8px}
+#hiddenRoom .r009-answer-echo b{display:block;color:#f1e4ce;font-size:15px;font-weight:500;line-height:1.9}
+#hiddenRoom .r009-reveal:before{background-image:linear-gradient(0deg,#171819,transparent 75%),url('https://images.unsplash.com/photo-1677052523944-b0fac5730646?auto=format&fit=crop&w=1400&q=85')!important;background-position:center 48%!important}
+#hiddenRoom .r009-reveal{box-shadow:0 25px 70px #0008,0 0 45px #c5a36a16}
+@media(max-width:600px){#hiddenRoom .r009-symbol-option{min-height:135px;padding:11px 8px;font-size:12px}#hiddenRoom .r009-chat-options:has(.r009-symbol-option){grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#hiddenRoom .r009-answer-echo{padding:12px}}
+@media(prefers-reduced-motion:reduce){#hiddenRoom .r009-symbol-option{transition:none}}
+</style>
