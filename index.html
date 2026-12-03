@@ -2562,7 +2562,7 @@ function enterRoom(id,el){
   $('room').classList.add('active');
   document.querySelectorAll('.panel').forEach(x=>x.classList.remove('show'));
   target.classList.add('show');
-  const titles={cases:['مرحبًا بك أيها المحقق','كل قضية تخفي حقيقة… فهل تملك عين المحقق؟'],hiddenRoom:['الباب الأسود','ملف مستقل لم يُكشف سره بعد.']};
+  const titles={cases:['مرحبًا بك أيها المحقق','كل قضية تخفي حقيقة… فهل تملك عين المحقق؟'],hiddenRoom:['الغرفة السرية','مرآة تكشف ما وراء الإجابة الأولى.']};
   if(titles[id]){
    $('roomTitle').textContent=titles[id][0];
    $('roomDesc').textContent=titles[id][1];
