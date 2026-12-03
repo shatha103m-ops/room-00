@@ -2428,7 +2428,49 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
    </div>
   </div>
 
-  <div class="panel" id="hiddenRoom"><h3>الغرفة السرية</h3><p>باب لا يظهر ما خلفه إلا لمن يعرف الرمز.</p><div class="whisper"><h2>009</h2><p>THE BLACK FILE</p></div><input id="blackCode" placeholder="أدخل الرمز"><button class="gold" onclick="unlockBlack()">محاولة فتح الملف</button><div id="blackFeedback" class="feedback"></div><div id="blackSecret" class="secret"><h3>الملف لم يكتمل بعد</h3><p>لقد وصلت إلى ما وراء الباب... لكن بعض الملفات لا تُقرأ في ليلة واحدة.</p></div></div>
+  <div class="panel" id="hiddenRoom">
+ <div class="r009-gate" id="r009Gate">
+  <div class="r009-gate-kicker">ROOM 00 · RESTRICTED ARCHIVE</div>
+  <div class="r009-gate-symbol">009</div>
+  <h2>الغرفة السرية</h2>
+  <p>هناك أشياء لا تظهر في الضوء المعتاد.<br>أدخلي الرمز للاقتراب من المرآة.</p>
+  <div class="r009-code-row"><input id="blackCode" inputmode="numeric" maxlength="3" placeholder="•••" aria-label="رمز الدخول"><button class="gold" onclick="unlockBlack()">فتح الباب</button></div>
+  <div id="blackFeedback" class="feedback" aria-live="polite"></div>
+  <div class="r009-seal">لا يُفتح هذا الأرشيف بالمصادفة</div>
+ </div>
+ <div id="r009Experience" hidden>
+  <div class="r009-topline"><span>ROOM 00</span><span>ملف سري · 009</span><span id="r009StageCount">01 / 07</span></div>
+  <div class="r009-hero" id="r009Hero">
+   <div class="r009-mirror-wrap"><div class="r009-mirror"><span class="r009-mirror-glow"></span><span class="r009-mirror-mark">009</span></div></div>
+   <div class="r009-hero-copy"><span class="r009-eyebrow">THE BLACK MIRROR</span><h2>ما وراء المرآة</h2><p>لن نطلب منك وصف نفسك. سنترك اختياراتك ترسم ملامح لا تظهر من النظرة الأولى.</p><button type="button" class="r009-primary" id="r009Begin">اقترب من المرآة <span>←</span></button></div>
+  </div>
+  <div class="r009-quiz" id="r009Quiz" hidden>
+   <div class="r009-progress"><span id="r009ProgressBar"></span></div>
+   <div class="r009-question-meta"><span>انعكاس <b id="r009QuestionNumber">01</b></span><span>اختاري ما يشبهك الآن</span></div>
+   <h3 id="r009Question"></h3>
+   <p class="r009-question-note" id="r009QuestionNote">لا توجد إجابة صحيحة. اختاري الأقرب إليك دون تفكير طويل.</p>
+   <div class="r009-options" id="r009Options"></div>
+   <div class="r009-quiz-foot"><span>كل اختيار يترك أثرًا</span><span>009 · PRIVATE</span></div>
+  </div>
+  <div class="r009-reveal" id="r009Reveal" hidden aria-live="polite">
+   <div class="r009-reveal-flare"></div>
+   <div class="r009-reveal-label">THE MIRROR HAS SPOKEN</div>
+   <div class="r009-reveal-number">009</div>
+   <p class="r009-reveal-intro">بعد أن اكتملت الانعكاسات…</p>
+   <h2 id="r009ResultTitle"></h2>
+   <p class="r009-result-lead" id="r009ResultLead"></p>
+   <div class="r009-result-grid">
+    <article><span>ما يظهر منك</span><p id="r009Surface"></p></article>
+    <article><span>ما قد تخفينه</span><p id="r009Hidden"></p></article>
+    <article><span>ما تحتاجينه</span><p id="r009Need"></p></article>
+    <article><span>قوتك التي لا تنتبهين لها</span><p id="r009Strength"></p></article>
+   </div>
+   <blockquote id="r009FinalLine"></blockquote>
+   <div class="r009-result-actions"><button type="button" class="r009-primary" id="r009Again">إعادة النظر في المرآة</button><button type="button" class="r009-quiet" id="r009Exit">العودة إلى الغرفة</button></div>
+   <div class="r009-disclaimer">هذه قراءة تأملية مبنية على اختياراتك، وليست تشخيصًا نفسيًا أو وصفًا نهائيًا لشخصيتك.</div>
+  </div>
+ </div>
+</div>
  </div>
 </section>
 
@@ -4671,5 +4713,148 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   if(t.hasAttribute('data-r00-delete-confession')){deleteConfession(t.getAttribute('data-r00-delete-confession'));return;}
  },true);
  document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&&ev.target.id==='r00AdminPin'){ev.preventDefault();unlock();}});
+})();
+</script>
+
+<style id="r009-mirror-experience">
+#hiddenRoom{position:relative;overflow:hidden!important;padding:clamp(16px,4vw,34px)!important;background:radial-gradient(ellipse at 50% 0%,#343027 0%,#171819 42%,#0c0e10 100%)!important;border:1px solid #786344!important;color:#eee4d2!important;min-height:490px}
+#hiddenRoom:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background:repeating-linear-gradient(115deg,transparent 0 38px,#d1b47a0b 39px,#d1b47a0b 40px)}
+#hiddenRoom>*{position:relative;z-index:1}
+#hiddenRoom [hidden]{display:none!important}
+#hiddenRoom .r009-gate{text-align:center;max-width:540px;margin:10px auto 22px;padding:clamp(20px,5vw,42px) 12px}
+#hiddenRoom .r009-gate-kicker,.r009-eyebrow,.r009-reveal-label{font:10px Georgia,serif;letter-spacing:.28em;color:#c5a36a}
+#hiddenRoom .r009-gate-symbol{font:clamp(76px,18vw,130px)/1 Georgia,serif;color:#d2b77f;text-shadow:0 0 35px #d4b16b55;margin:28px 0 12px;letter-spacing:.12em}
+#hiddenRoom .r009-gate h2{font-size:clamp(25px,6vw,36px);font-weight:500;letter-spacing:.06em;margin:0 0 12px;color:#f1e5cf}
+#hiddenRoom .r009-gate>p{color:#bcb4a7;line-height:2;font-size:14px}
+#hiddenRoom .r009-code-row{display:flex;gap:9px;max-width:340px;margin:24px auto 8px}
+#hiddenRoom #blackCode{min-width:0;flex:1;text-align:center;letter-spacing:.55em;font-size:22px;background:#090b0de8;border:1px solid #756144;color:#f2d8a5;border-radius:5px;padding:12px}
+#hiddenRoom .r009-code-row button{white-space:nowrap}
+#hiddenRoom .r009-seal{margin-top:25px;color:#817967;font-size:10px;letter-spacing:.14em}
+#hiddenRoom .r009-topline{display:flex;justify-content:space-between;gap:8px;color:#9d927e;font:10px Georgia,serif;letter-spacing:.12em;border-bottom:1px solid #6e5c3d66;padding:0 0 12px}
+#hiddenRoom .r009-hero{display:grid;grid-template-columns:minmax(130px,.85fr) 1.15fr;gap:clamp(16px,4vw,42px);align-items:center;max-width:820px;margin:28px auto 18px;min-height:340px}
+#hiddenRoom .r009-mirror-wrap{display:grid;place-items:center;min-height:250px;perspective:900px}
+#hiddenRoom .r009-mirror{position:relative;width:min(100%,220px);aspect-ratio:.68;border:8px solid #30291f;border-radius:48% 48% 42% 42%/35% 35% 22% 22%;background:radial-gradient(ellipse at 50% 40%,#313236 0%,#111316 52%,#050607 82%);box-shadow:inset 0 0 0 1px #c5a36a88,inset 0 0 38px #c5a36a20,0 0 45px #c5a36a18,0 18px 35px #000b;animation:r009MirrorFloat 5s ease-in-out infinite}
+#hiddenRoom .r009-mirror:before{content:"";position:absolute;inset:10px;border:1px solid #c4a46b55;border-radius:inherit}
+#hiddenRoom .r009-mirror:after{content:"";position:absolute;inset:18% 17%;border-radius:50%;background:linear-gradient(125deg,#fff2 0 2%,transparent 22% 70%,#d7b77a0b 85%);filter:blur(5px)}
+#hiddenRoom .r009-mirror-glow{position:absolute;width:65%;height:55%;left:18%;top:22%;border-radius:50%;background:#b99a6530;filter:blur(32px);animation:r009Glow 4s ease-in-out infinite alternate}
+#hiddenRoom .r009-mirror-mark{position:absolute;z-index:2;bottom:16%;left:0;right:0;text-align:center;color:#c8aa70;font:12px Georgia,serif;letter-spacing:.35em}
+#hiddenRoom .r009-hero-copy h2{font-size:clamp(29px,6vw,44px);font-weight:500;color:#ead8b6;margin:12px 0}
+#hiddenRoom .r009-hero-copy p{color:#b9b1a4;line-height:2;font-size:14px;max-width:390px}
+#hiddenRoom .r009-primary{border:1px solid #c2a16a;background:linear-gradient(135deg,#b8975e,#80623b);color:#111;padding:12px 19px;border-radius:3px;font-weight:700;box-shadow:0 6px 22px #b18d4a24;transition:.25s}
+#hiddenRoom .r009-primary:hover{filter:brightness(1.13);transform:translateY(-2px)}
+#hiddenRoom .r009-primary span{margin-right:12px}
+#hiddenRoom .r009-quiz{max-width:680px;margin:32px auto 10px;animation:r009Appear .65s both}
+#hiddenRoom .r009-progress{height:2px;background:#3a3731;margin-bottom:24px}
+#hiddenRoom .r009-progress span{display:block;width:14.28%;height:100%;background:#d1b276;box-shadow:0 0 13px #d1b276;transition:width .5s}
+#hiddenRoom .r009-question-meta{display:flex;justify-content:space-between;color:#9e927c;font-size:11px}
+#hiddenRoom .r009-question-meta b{color:#e0c48e;font:14px Georgia,serif;margin-right:6px}
+#hiddenRoom .r009-quiz h3{font-size:clamp(21px,5vw,29px);font-weight:500;line-height:1.8;color:#f0e4cf;margin:20px 0 4px}
+#hiddenRoom .r009-question-note{color:#a69d90;font-size:12px;margin:0 0 18px}
+#hiddenRoom .r009-options{display:grid;gap:10px}
+#hiddenRoom .r009-option{width:100%;display:flex;align-items:center;gap:13px;text-align:right;padding:15px 14px;background:linear-gradient(110deg,#1b1d1f,#121416);border:1px solid #484237;color:#e3d9c8;border-radius:4px;line-height:1.8;transition:.25s;cursor:pointer}
+#hiddenRoom .r009-option:before{content:"";width:9px;height:9px;flex:0 0 9px;border:1px solid #9f8457;border-radius:50%;box-shadow:0 0 0 4px #b6975d0b}
+#hiddenRoom .r009-option:hover,#hiddenRoom .r009-option:focus-visible{border-color:#c5a36a;background:#29251f;transform:translateX(-3px);outline:none}
+#hiddenRoom .r009-quiz-foot{display:flex;justify-content:space-between;margin-top:24px;color:#776f61;font-size:10px;letter-spacing:.08em}
+#hiddenRoom .r009-reveal{position:relative;max-width:820px;margin:35px auto 12px;text-align:center;animation:r009Reveal .95s both}
+#hiddenRoom .r009-reveal-flare{position:absolute;z-index:-1;top:0;left:50%;width:220px;height:180px;transform:translateX(-50%);background:#d2ad6b20;filter:blur(55px);animation:r009Flare 2.2s ease both}
+#hiddenRoom .r009-reveal-number{font:12px Georgia,serif;letter-spacing:.45em;color:#b99a66;margin:18px 0}
+#hiddenRoom .r009-reveal-intro{color:#a79c89;font-size:12px}
+#hiddenRoom .r009-reveal h2{font-size:clamp(27px,6vw,42px);font-weight:500;color:#ecd8b2;margin:8px 0 12px}
+#hiddenRoom .r009-result-lead{max-width:650px;margin:0 auto 26px;color:#d1c4ae;line-height:2;font-size:15px}
+#hiddenRoom .r009-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:right}
+#hiddenRoom .r009-result-grid article{padding:16px;border:1px solid #554a37;background:linear-gradient(140deg,#242321,#141617);min-height:116px}
+#hiddenRoom .r009-result-grid article span{color:#c5a36a;font-size:11px}
+#hiddenRoom .r009-result-grid article p{color:#d6cdbd;line-height:1.9;font-size:13px;margin:9px 0 0}
+#hiddenRoom .r009-reveal blockquote{margin:22px 0;padding:22px 12px;border-top:1px solid #806b48;border-bottom:1px solid #806b48;color:#f0d9ad;font-size:clamp(17px,4vw,22px);line-height:2}
+#hiddenRoom .r009-result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+#hiddenRoom .r009-quiet{background:transparent;border:1px solid #665a46;color:#c6b99f;border-radius:3px;padding:11px 18px}
+#hiddenRoom .r009-disclaimer{margin-top:22px;color:#81796d;font-size:10px;line-height:1.8}
+@keyframes r009MirrorFloat{0%,100%{transform:translateY(0) rotateY(-5deg)}50%{transform:translateY(-9px) rotateY(5deg)}}
+@keyframes r009Glow{from{opacity:.35;transform:scale(.8)}to{opacity:.9;transform:scale(1.15)}}
+@keyframes r009Appear{from{opacity:0;transform:translateY(12px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes r009Reveal{0%{opacity:0;filter:brightness(.15) blur(10px);transform:scale(.97)}65%{opacity:1;filter:brightness(1.5) blur(1px)}100%{filter:brightness(1);transform:scale(1)}}
+@keyframes r009Flare{from{opacity:0;transform:translateX(-50%) scale(.3)}to{opacity:1;transform:translateX(-50%) scale(1.3)}}
+@media(max-width:560px){#hiddenRoom .r009-hero{grid-template-columns:1fr;gap:4px;text-align:center;margin-top:18px}#hiddenRoom .r009-mirror-wrap{min-height:195px}#hiddenRoom .r009-mirror{width:130px;border-width:6px}#hiddenRoom .r009-hero-copy p{margin:0 auto 18px}#hiddenRoom .r009-quiz{margin-top:22px}#hiddenRoom .r009-result-grid{grid-template-columns:1fr}#hiddenRoom .r009-result-grid article{min-height:0}#hiddenRoom .r009-topline{font-size:9px}#hiddenRoom .r009-code-row{max-width:100%}}
+@media(prefers-reduced-motion:reduce){#hiddenRoom *{animation:none!important;transition:none!important}}
+</style>
+<script id="r009-mirror-engine">
+(function(){
+ if(window.__r009MirrorEngine)return;window.__r009MirrorEngine=true;
+ const $=id=>document.getElementById(id);
+ const traits=['depth','independence','sensitivity','clarity','wonder'];
+ const questions=[
+  {q:'أي كلمة تشعرين أنها أقرب إلى عالمك الداخلي؟',opts:[['العمق','depth'],['الحرية','independence'],['الطمأنينة','sensitivity'],['الوضوح','clarity'],['الاكتشاف','wonder']]},
+  {q:'أي مساحة تشبه المكان الذي تستعيدين فيه نفسك؟',opts:[['مكان هادئ لا يصل إليه الضجيج','depth'],['طريق مفتوح بلا قيود','independence'],['مكان دافئ ومألوف','sensitivity'],['مساحة مرتبة وواضحة','clarity'],['مكان جديد لم أره من قبل','wonder']]},
+  {q:'أي شيء يلفت انتباهك أولًا في كتاب أو عمل فني؟',opts:[['المعنى المختبئ بين السطور','depth'],['الشخصية التي لا تشبه الآخرين','independence'],['التفاصيل التي تحمل شعورًا','sensitivity'],['الفكرة التي تربط كل شيء','clarity'],['الرموز والنهايات المفتوحة','wonder']]},
+  {q:'أي عبارة تترك أثرًا أطول بداخلك؟',opts:[['هناك دائمًا معنى أعمق','depth'],['كن وفيًا لما يشبهك','independence'],['اللطف لا يُنسى','sensitivity'],['الحقيقة أريح من التخمين','clarity'],['ما زال هناك ما لم نكتشفه','wonder']]},
+  {q:'حين تختارين شيئًا يعبّر عنك، إلى ماذا تميلين؟',opts:[['شيء بسيط يحمل حكاية','depth'],['شيء مختلف وغير مألوف','independence'],['شيء ناعم ودافئ','sensitivity'],['شيء متوازن ومتقن','clarity'],['شيء غامض يثير الفضول','wonder']]},
+  {q:'أي نوع من المعرفة يجذبك أكثر؟',opts:[['فهم ما وراء الكلمات','depth'],['معرفة ما يجعلني مستقلة','independence'],['فهم المشاعر والروابط','sensitivity'],['رؤية الأمور كما هي','clarity'],['اكتشاف احتمالات جديدة','wonder']]},
+  {q:'أي باب ستفتحينه في نهاية هذه الرحلة؟',opts:[['باب يحمل سرًا قديمًا','depth'],['باب يؤدي إلى مساحة حرة','independence'],['باب خلفه دفء واحتواء','sensitivity'],['باب يكشف حقيقة واضحة','clarity'],['باب لا أعرف ما خلفه','wonder']]}
+ ];
+ const profiles={
+  depth:{title:'حارسة المعنى',lead:'اختياراتك تميل إلى ما وراء السطح. لا يكفيك أن تعرفي ما حدث؛ يلفتك السبب، والتفاصيل الصغيرة، وما لم يُقَل.',surface:'قد تبدين هادئة وملاحِظة، وتمنحين التفاصيل وقتًا أطول قبل أن تصدري حكمك.',hidden:'ربما تحملين أسئلة كثيرة في داخلك، ولا تكشفينها إلا عندما تشعرين أن الطرف الآخر قادر على فهم عمقها.',need:'مساحة آمنة لا تضطرين فيها إلى اختصار أفكارك أو تبرير حساسيتك تجاه التفاصيل.',strength:'قدرتك على التقاط المعاني والروابط التي تمر على الآخرين دون انتباه.'},
+  independence:{title:'صاحبة المساحة',lead:'في اختياراتك ميل واضح إلى الحرية والخصوصية. يبدو أن إحساسك بذاتك يرتبط بأن يكون لك طريقك وصوتك ومساحتك.',surface:'تحبين أن تختاري بإرادتك، ولا ترتاحين كثيرًا لما يُفرض عليك أو يضعك في قالب جاهز.',hidden:'قد تخشين أن تتحول حاجتك إلى القرب إلى تنازل عن مساحتك، فتفضلين أحيانًا الاعتماد على نفسك.',need:'علاقة أو بيئة تحترم استقلالك، وتمنحك القرب دون أن تسلبك حريتك.',strength:'قدرتك على الاحتفاظ بصوتك الخاص حتى عندما تختلف اختياراتك عن المحيط.'},
+  sensitivity:{title:'قلب يلتقط التفاصيل',lead:'اختياراتك تنجذب إلى الدفء والمعنى الإنساني. التفاصيل الصغيرة قد تحمل عندك وزنًا أكبر مما يبدو للآخرين.',surface:'قد تلاحظين نبرة الصوت، وطريقة الاهتمام، والتغيرات البسيطة في تعامل من حولك.',hidden:'ربما تتأثرين بأشياء لا تتحدثين عنها دائمًا، لأنك لا تريدين أن يبدو إحساسك أكبر من الموقف.',need:'تقدير صادق واهتمام يظهر في الأفعال، لا في الكلمات وحدها.',strength:'قدرتك على ملاحظة ما يشعر به الآخرون، وصنع دفء في التفاصيل اليومية.'},
+  clarity:{title:'باحثة عن الحقيقة',lead:'اختياراتك تميل إلى الوضوح والترتيب وفهم الصورة كاملة. الغموض قد يثير فضولك، لكنه لا يريحك طويلًا.',surface:'تحاولين جمع التفاصيل قبل اتخاذ قرار، وتفضلين الكلام المباشر على الإشارات المربكة.',hidden:'قد تتعبين عندما تبقى الأمور معلّقة، أو عندما تضطرين إلى تخمين ما يقصده الآخرون.',need:'صدق واتساق، ومساحة تستطيعين فيها السؤال دون أن يُفهم سؤالك على أنه اعتراض.',strength:'قدرتك على تنظيم الأفكار ورؤية ما يحتاج إلى توضيح بدل الدوران حوله.'},
+  wonder:{title:'روح لا تكتفي بالمألوف',lead:'اختياراتك تحمل انجذابًا إلى الاحتمالات والرموز وما لم يُكتشف بعد. المألوف قد يمنحك راحة، لكن الجديد يمنحك شرارة.',surface:'قد تثير فضولك الأفكار غير المعتادة، وتحبين أن تتركي لنفسك بابًا مفتوحًا للتجربة.',hidden:'ربما تشعرين أحيانًا أن جزءًا منك أكبر من الروتين اليومي، وأنك تحتاجين إلى شيء يعيد إليك الدهشة.',need:'تجدد ومعنى ومساحة للتجربة دون ضغط أن تكون كل خطوة محسوبة مسبقًا.',strength:'قدرتك على رؤية احتمالات جديدة عندما يظن الآخرون أن الخيارات انتهت.'}
+ };
+ let index=0,scores={depth:0,independence:0,sensitivity:0,clarity:0,wonder:0},answers=[];
+ function reset(){index=0;scores={depth:0,independence:0,sensitivity:0,clarity:0,wonder:0};answers=[];$('r009Gate').hidden=true;$('r009Experience').hidden=false;$('r009Hero').hidden=false;$('r009Quiz').hidden=true;$('r009Reveal').hidden=true;$('r009StageCount').textContent='01 / 07';}
+ function renderQuestion(){
+  const q=questions[index];$('r009Hero').hidden=true;$('r009Reveal').hidden=true;$('r009Quiz').hidden=false;
+  $('r009StageCount').textContent=String(index+1).padStart(2,'0')+' / 07';
+  $('r009QuestionNumber').textContent=String(index+1).padStart(2,'0');
+  $('r009Question').textContent=q.q;
+  $('r009ProgressBar').style.width=((index+1)/questions.length*100)+'%';
+  $('r009Options').innerHTML='';
+  q.opts.forEach((opt,i)=>{const b=document.createElement('button');b.type='button';b.className='r009-option';b.textContent=opt[0];b.addEventListener('click',()=>choose(opt[1],i));$('r009Options').appendChild(b);});
+  $('r009Quiz').scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ function choose(trait,optIndex){
+  scores[trait]+=2;answers.push({trait,optIndex});
+  $('r009Options').querySelectorAll('button').forEach(b=>b.disabled=true);
+  if(index<questions.length-1){index++;setTimeout(renderQuestion,260);}else{setTimeout(reveal,650);}
+ }
+ function reveal(){
+  $('r009Quiz').hidden=true;$('r009Hero').hidden=true;$('r009Reveal').hidden=false;
+  const sorted=traits.slice().sort((a,b)=>scores[b]-scores[a]);
+  const first=profiles[sorted[0]],second=profiles[sorted[1]];
+  const blend={
+   depth:'قد يضيف هذا الميل إلى شخصيتك رغبة في فهم ما لا يُقال، لا الاكتفاء بما يظهر.',independence:'ويظهر معه احتياج واضح إلى أن تبقى لك مساحة تختارين فيها طريقك.',sensitivity:'ويضيف إليه انتباهًا للتفاصيل العاطفية التي قد لا يلاحظها الجميع.',clarity:'ويمنحك ميلًا إلى البحث عن الصراحة والاتساق قبل الاطمئنان.',wonder:'ويترك داخلك نافذة مفتوحة للدهشة والاحتمالات الجديدة.'
+  };
+  $('r009ResultTitle').textContent=first.title;
+  $('r009ResultLead').textContent=first.lead+' '+blend[sorted[1]];
+  $('r009Surface').textContent=first.surface;
+  $('r009Hidden').textContent=first.hidden;
+  $('r009Need').textContent=first.need;
+  $('r009Strength').textContent=first.strength;
+  const lines=[
+   'ليس كل ما لا تقولينه غيابًا للكلام؛ أحيانًا يكون مساحة تنتظر من يحسن الإصغاء.',
+   'مساحتك ليست جدارًا… إنها الطريقة التي تحافظين بها على صوتك.',
+   'رهافة ملاحظتك ليست عبئًا دائمًا؛ قد تكون طريقتك الخاصة في فهم العالم.',
+   'الوضوح الذي تبحثين عنه يبدأ أحيانًا من سؤال تمنحين نفسك حق طرحه.',
+   'لا تفقدي دهشتك وأنت تحاولين فهم كل شيء.'
+  ];
+  const lineIndex=traits.indexOf(sorted[0]);$('r009FinalLine').textContent='«'+lines[lineIndex]+'»';
+  $('r009StageCount').textContent='REVEALED';
+  $('r009Reveal').scrollIntoView({behavior:'smooth',block:'start'});
+ }
+ function start(){reset();renderQuestion();}
+ window.unlockBlack=function(){
+  const code=$('blackCode'),feedback=$('blackFeedback');
+  if(code&&code.value.trim()==='009'){
+   feedback.textContent='تم التحقق… المرآة تستجيب.';
+   $('r009Gate').hidden=true;$('r009Experience').hidden=false;
+   $('r009Hero').hidden=false;$('r009Quiz').hidden=true;$('r009Reveal').hidden=true;
+   $('r009Hero').scrollIntoView({behavior:'smooth',block:'start'});
+  }else{feedback.textContent='الرمز غير صحيح. ما زال الباب مغلقًا.';if(code){code.focus();code.select();}}
+ };
+ document.addEventListener('DOMContentLoaded',function(){
+  const begin=$('r009Begin'),again=$('r009Again'),exit=$('r009Exit');
+  if(begin)begin.addEventListener('click',start);
+  if(again)again.addEventListener('click',start);
+  if(exit)exit.addEventListener('click',()=>{ $('r009Experience').hidden=true;$('r009Gate').hidden=false;$('blackFeedback').textContent='أُغلق الملف. عودي متى أردتِ.';$('blackCode').value='';});
+  const code=$('blackCode');if(code)code.addEventListener('keydown',e=>{if(e.key==='Enter')window.unlockBlack();});
+ });
 })();
 </script>
