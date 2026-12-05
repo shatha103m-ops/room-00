@@ -4032,7 +4032,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  }
  window.__r00LoadVisitorStats=async function(pin){
   r00StatsPin=pin||'';
-  const box=el('r00VisitorStats');if(box)box.hidden=false;
+  const box=el('r00VisitorStats');if(box){box.hidden=false;box.removeAttribute('hidden');box.style.setProperty('display','block','important');box.style.setProperty('visibility','visible','important');}
   const broadcast=el('r00BroadcastPanel');if(broadcast)broadcast.hidden=false;
   const loaded=await refreshR00VisitorStats();
   if(!r00StatsTimer)r00StatsTimer=window.setInterval(()=>{
