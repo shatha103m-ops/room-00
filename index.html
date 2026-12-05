@@ -2091,6 +2091,13 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
 #blindspot #blindspotConfession textarea{display:block;width:100%;min-height:130px;margin:16px 0;padding:14px;border:1px solid #806a79;border-radius:12px;background:#17131b;color:#fff;font:inherit;line-height:1.8}
 </style>
 <style id="blindspot-single-article-only">#blindspot .blindspot-interaction-flow{display:none!important}</style>
+<link rel="manifest" href="/room-00/manifest.json">
+<meta name="theme-color" content="#17131b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ROOM 00">
+<link rel="apple-touch-icon" href="/room-00/icon.svg">
 </head>
 <body>
 <header><div class="logo">الغرفة <span>00</span></div><small>كل باب يخفي حكاية ✦</small></header>
@@ -4671,6 +4678,17 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
 })();
 </script>
 
+<script id="room00-pwa-registration">
+(function(){
+ if(window.__room00PwaRegistered)return;
+ window.__room00PwaRegistered=true;
+ if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+   navigator.serviceWorker.register('/room-00/sw.js',{scope:'/room-00/'}).catch(function(e){console.warn('ROOM 00 service worker:',e);});
+  });
+ }
+})();
+</script>
 </body>
 </html>
 <style id="blindspot-reflection-click-repair">
