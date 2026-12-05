@@ -4790,13 +4790,30 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
    $('r00SignupForm').reset();
    if(data.session){await refreshUser(data.user);message('تم إنشاء حسابك وتسجيل دخولك بنجاح.');}
    else{message('تم إنشاء الحساب. أرسلنا رابط تأكيد إلى بريدك الإلكتروني؛ افتحي الرسالة واضغطي رابط التأكيد ثم عودي إلى ROOM 00.');tab('login');}
-  }catch(err){message(err.message==='User already registered'?'هذا البريد مسجل مسبقًا. جرّبي تسجيل الدخول.':('تعذر إنشاء الحساب: '+(err.message||'حاولي لاحقًا.')));}
+  }catch(err){
+   console.error('ROOM00 sign-up error:',err);
+   const code=err?.code||'';
+   message(err.message==='User already registered'?'هذا البريد مسجل مسبقًا. جرّبي تسجيل الدخول.':('تعذر إنشاء الحساب: '+(err.message||code||'حاولي لاحقًا.')));
+  }
   finally{btn.disabled=false;btn.textContent='إنشاء حساب';}
  });
  $('r00LoginForm').addEventListener('submit',async e=>{
   e.preventDefault();const btn=$('r00LoginForm').querySelector('button[type=submit]');btn.disabled=true;btn.textContent='جارٍ الدخول…';message('');
   try{const {data,error}=await client.auth.signInWithPassword({email:$('r00LoginEmail').value.trim(),password:$('r00LoginPassword').value});if(error)throw error;await refreshUser(data.user);message('أهلًا بعودتك. تم تسجيل الدخول.');$('r00LoginForm').reset();}
-  catch(err){message('تعذر تسجيل الدخول. تأكدي من البريد وكلمة المرور، ومن تأكيد البريد الإلكتروني.');}
+  catch(err){
+   console.error('ROOM00 sign-in error:',err);
+   const code=err?.code||'';
+   const detail=err?.message||'';
+   const friendly={
+    invalid_credentials:'البريد الإلكتروني أو كلمة المرور غير صحيحة. تأكدي من البيانات وحاولي مجددًا.',
+    email_not_confirmed:'حسابك لم يتم تأكيده بعد. افتحي رسالة التأكيد في بريدك أولًا.',
+    user_banned:'هذا الحساب موقوف مؤقتًا. تواصلي مع الإدارة.',
+    too_many_requests:'محاولات كثيرة خلال وقت قصير. انتظري قليلًا ثم حاولي.',
+    over_request_rate_limit:'تم تجاوز عدد المحاولات المسموح. انتظري قليلًا ثم حاولي.',
+    weak_password:'كلمة المرور لا تحقق شروط الأمان.'
+   };
+   message(friendly[code]||('تعذر تسجيل الدخول: '+(detail||code||'خطأ غير معروف')+(code?' · '+code:'')));
+  }
   finally{btn.disabled=false;btn.textContent='دخول إلى حسابي';}
  });
  $('r00ForgotPassword').addEventListener('click',async()=>{
