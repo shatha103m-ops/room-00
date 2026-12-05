@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#17131b"/>
+<rect x="36" y="36" width="440" height="440" rx="88" fill="none" stroke="#b99a63" stroke-width="8"/>
+<path d="M172 140h168v34H206v62h112v34H206v68h134v34H172z" fill="#d4b77e"/>
+<circle cx="256" cy="256" r="8" fill="#17131b"/>
+<text x="256" y="438" text-anchor="middle" font-family="Georgia,serif" font-size="40" letter-spacing="8" fill="#d4b77e">ROOM 00</text>
+</svg>
