@@ -2388,7 +2388,7 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
   <div class="r009-topline"><span>ROOM 00</span><span>ملف سري · 009</span><span id="r009StageCount">01 / 07</span></div>
   <div class="r009-hero" id="r009Hero">
    <div class="r009-mirror-wrap"><div class="r009-mirror"><span class="r009-mirror-glow"></span><span class="r009-mirror-mark">009</span></div></div>
-   <div class="r009-hero-copy"><span class="r009-eyebrow">THE SELF CODE</span><h2>شفرة الذات</h2><p>لن تجيبي عن اختبار. ادخلي الغرفة، المسِي ما يلفت انتباهك… واتركي اختياراتك تكشف الأثر.</p><button type="button" class="r009-primary" id="r009Begin">ابدئي الاكتشاف <span>←</span></button></div>
+   <div class="r009-hero-copy"><span class="r009-eyebrow">THE SELF CODE</span><h2>شفرة الذات</h2><p>لن تجيبي عن اختبار. ادخلي الغرفة، المسِي ما يلفت انتباهك… واتركي اختياراتك تكشف الأثر.</p><button type="button" class="r009-primary" id="r009Begin" onclick="event.preventDefault();event.stopPropagation();window.startR009Conversation()">ابدئي الاكتشاف <span>←</span></button></div>
   </div>
   <div class="r009-chat" id="r009Chat" hidden>
    <div class="r009-chat-art" id="r009ChatArt"><div class="r009-art-caption"><span>REFLECTION 009</span><b id="r009ArtCaption">شفرة الذات</b></div></div>
@@ -2423,7 +2423,7 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
     <article><span>قوتك التي لا تنتبهين لها</span><p id="r009Strength"></p></article>
    </div>
    <blockquote id="r009FinalLine"></blockquote>
-   <div class="r009-result-actions"><button type="button" class="r009-primary" id="r009Again">إعادة النظر في المرآة</button><button type="button" class="r009-quiet" id="r009Exit">العودة إلى الغرفة</button></div>
+   <div class="r009-result-actions"><button type="button" class="r009-primary" id="r009Again" onclick="event.preventDefault();event.stopPropagation();window.startR009Conversation()">إعادة النظر في المرآة</button><button type="button" class="r009-quiet" id="r009Exit">العودة إلى الغرفة</button></div>
    <div class="r009-disclaimer">هذه قراءة تأملية مبنية على اختياراتك، وليست تشخيصًا نفسيًا أو وصفًا نهائيًا لشخصيتك.</div>
   </div>
  </div>
@@ -5288,6 +5288,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
    });
   });
  }
+ window.startR009Conversation=function(){ $('r009Experience').hidden=false; $('r009Gate').hidden=true; startConversation(); };
  function revealConversation(){
   const p=window.__r009Path||{};
   $('r009Chat').hidden=true;$('r009Reveal').hidden=false;$('r009Hero').hidden=true;$('r009Quiz').hidden=true;
