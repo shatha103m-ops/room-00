@@ -2098,9 +2098,30 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ROOM 00">
 <link rel="apple-touch-icon" sizes="180x180" href="/room-00/icon-180.png?v=2">
+
+<style id="room00-member-auth-style">
+.r00-member-open{border:1px solid #b99a67;background:#211d19;color:#e6cf9f;border-radius:24px;padding:8px 13px;font-size:12px;white-space:nowrap}
+#room00MemberAuth{position:fixed;inset:0;z-index:99999;background:#050607df;backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:18px}
+#room00MemberAuth.r00-open{display:flex}
+#room00MemberAuth .r00-auth-card{width:min(440px,100%);max-height:90vh;overflow:auto;background:linear-gradient(145deg,#202020,#101214);border:1px solid #9a8056;border-radius:20px;padding:24px 20px;box-shadow:0 25px 90px #000b;color:#eee7dc;position:relative}
+#room00MemberAuth h3{margin:0 0 7px;color:#dfc18b;font-size:22px;font-weight:600}
+#room00MemberAuth p{color:#b8b0a4;font-size:13px;line-height:1.9}
+#room00MemberAuth label{display:block;color:#d6c5a5;font-size:12px;margin:13px 0 6px}
+#room00MemberAuth input{display:block;width:100%;background:#090b0d;border:1px solid #514638;border-radius:10px;padding:12px;color:#fff;outline:none;direction:rtl}
+#room00MemberAuth input:focus{border-color:#c5a36a}
+#room00MemberAuth .r00-auth-primary{width:100%;border:1px solid #c5a36a;border-radius:24px;background:linear-gradient(120deg,#765b39,#3d3427);color:#fff;padding:12px;margin-top:17px}
+#room00MemberAuth .r00-auth-secondary{border:0;background:none;color:#d8bd91;padding:10px 7px;font-size:12px}
+#room00MemberAuth .r00-auth-close{position:absolute;left:15px;top:13px;border:0;background:#ffffff12;color:#eee;border-radius:50%;width:32px;height:32px;font-size:18px}
+#room00MemberAuth .r00-auth-status{min-height:42px;margin:12px 0 0;color:#e5cb97;font-size:12px;line-height:1.8}
+#room00MemberAuth .r00-auth-tabs{display:flex;gap:8px;margin:18px 0}
+#room00MemberAuth .r00-auth-tabs button{flex:1;border:1px solid #514638;background:#171819;color:#c9c0b2;border-radius:20px;padding:9px}
+#room00MemberAuth .r00-auth-tabs button.active{border-color:#c5a36a;color:#f0d9aa;background:#3a3022}
+#room00MemberAuth [hidden]{display:none!important}
+@media(max-width:480px){header{padding:10px 12px}header .logo{font-size:17px}header small{display:none}.r00-member-open{font-size:11px;padding:7px 11px}}
+</style>
 </head>
 <body>
-<header><div class="logo">الغرفة <span>00</span></div><small>كل باب يخفي حكاية ✦</small></header>
+<header><div class="logo">الغرفة <span>00</span></div><div style="display:flex;align-items:center;gap:12px"><small id="r00HeaderTagline">كل باب يخفي حكاية ✦</small><button type="button" id="r00MemberOpen" class="r00-member-open">دخول الأعضاء</button></div></header>
 
 <section class="scene active" id="entrance">
  <video class="r00EntranceVideo" autoplay muted loop playsinline preload="none" poster="https://film.sa/images/J_9EVQurTb5CjmilltXBDhIZ8Z4%3D/3727/original/rrrrr2.jpg">
@@ -4687,6 +4708,112 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
    navigator.serviceWorker.register('/room-00/sw.js',{scope:'/room-00/'}).catch(function(e){console.warn('ROOM 00 service worker:',e);});
   });
  }
+})();
+</script>
+
+<div id="room00MemberAuth" aria-hidden="true">
+ <div class="r00-auth-card" role="dialog" aria-modal="true" aria-labelledby="r00AuthTitle">
+  <button type="button" class="r00-auth-close" id="r00AuthClose" aria-label="إغلاق">×</button>
+  <div class="kicker">ROOM 00 · MEMBERS</div>
+  <h3 id="r00AuthTitle">مساحتك داخل الغرفة</h3>
+  <p id="r00AuthIntro">أنشئي حسابك لتكون لك هوية خاصة داخل ROOM 00.</p>
+  <div id="r00AuthGuest">
+   <div class="r00-auth-tabs">
+    <button type="button" id="r00ShowLogin" class="active">تسجيل الدخول</button>
+    <button type="button" id="r00ShowSignup">إنشاء حساب</button>
+   </div>
+   <form id="r00LoginForm">
+    <label for="r00LoginEmail">البريد الإلكتروني</label><input id="r00LoginEmail" type="email" autocomplete="email" required>
+    <label for="r00LoginPassword">كلمة المرور</label><input id="r00LoginPassword" type="password" autocomplete="current-password" required>
+    <button class="r00-auth-primary" type="submit">دخول إلى حسابي</button>
+    <button class="r00-auth-secondary" type="button" id="r00ForgotPassword">نسيت كلمة المرور؟</button>
+   </form>
+   <form id="r00SignupForm" hidden>
+    <label for="r00SignupName">الاسم الظاهر</label><input id="r00SignupName" type="text" maxlength="60" autocomplete="name" required>
+    <label for="r00SignupEmail">البريد الإلكتروني</label><input id="r00SignupEmail" type="email" autocomplete="email" required>
+    <label for="r00SignupPassword">كلمة المرور (8 أحرف على الأقل)</label><input id="r00SignupPassword" type="password" minlength="8" autocomplete="new-password" required>
+    <label for="r00SignupConfirm">تأكيد كلمة المرور</label><input id="r00SignupConfirm" type="password" minlength="8" autocomplete="new-password" required>
+    <button class="r00-auth-primary" type="submit">إنشاء حساب</button>
+   </form>
+  </div>
+  <div id="r00AuthMember" hidden>
+   <p>أهلًا بك في مساحتك الخاصة.</p>
+   <label for="r00MemberDisplayName">الاسم الظاهر</label><input id="r00MemberDisplayName" type="text" maxlength="60">
+   <p id="r00MemberEmail" style="direction:ltr;text-align:center"></p>
+   <button class="r00-auth-primary" type="button" id="r00SaveProfile">حفظ الاسم</button>
+   <button class="r00-auth-secondary" type="button" id="r00MemberLogout">تسجيل الخروج</button>
+  </div>
+  <div class="r00-auth-status" id="r00AuthStatus" role="status" aria-live="polite"></div>
+ </div>
+</div>
+<script id="room00-member-auth-engine">
+(function(){
+ if(window.__room00MemberAuthReady)return;window.__room00MemberAuthReady=true;
+ const $=id=>document.getElementById(id);
+ const box=$('room00MemberAuth'),status=$('r00AuthStatus'),guest=$('r00AuthGuest'),member=$('r00AuthMember');
+ const client=window.__room00SupabaseClient||window.supabase?.createClient?.('https://lrixtiuhicadjvwusytf.supabase.co','sb_publishable_CkMeQ6iCb-ureA0nAgVvjw_W0dzX-l2');
+ if(!client){$('r00MemberOpen').disabled=true;$('r00MemberOpen').textContent='الحسابات غير متاحة';return;}
+ function message(t){status.textContent=t||''}
+ function open(){box.classList.add('r00-open');box.setAttribute('aria-hidden','false');message('');}
+ function close(){box.classList.remove('r00-open');box.setAttribute('aria-hidden','true');}
+ function tab(which){
+  const signup=which==='signup';$('r00SignupForm').hidden=!signup;$('r00LoginForm').hidden=signup;
+  $('r00ShowSignup').classList.toggle('active',signup);$('r00ShowLogin').classList.toggle('active',!signup);
+  $('r00AuthTitle').textContent=signup?'انضمي إلى ROOM 00':'مساحتك داخل الغرفة';
+  $('r00AuthIntro').textContent=signup?'أنشئي حسابًا بالبريد الإلكتروني وكلمة المرور.':'سجّلي الدخول للعودة إلى حسابك.';
+  message('');
+ }
+ function showUser(user,profile){
+  guest.hidden=!!user;member.hidden=!user;
+  $('r00MemberOpen').textContent=user?'حسابي':'دخول الأعضاء';
+  if(user){$('r00MemberEmail').textContent=user.email||'';$('r00MemberDisplayName').value=profile?.display_name||user.user_metadata?.display_name||'';}
+ }
+ async function refreshUser(user){
+  if(!user){showUser(null);return;}
+  let profile=null;
+  try{const {data}=await client.from('room00_profiles').select('display_name').eq('id',user.id).maybeSingle();profile=data;}catch(e){}
+  showUser(user,profile);
+ }
+ $('r00MemberOpen').addEventListener('click',async()=>{open();const {data}=await client.auth.getUser();await refreshUser(data?.user||null);});
+ $('r00AuthClose').addEventListener('click',close);
+ box.addEventListener('click',e=>{if(e.target===box)close();});
+ $('r00ShowLogin').addEventListener('click',()=>tab('login'));
+ $('r00ShowSignup').addEventListener('click',()=>tab('signup'));
+ $('r00SignupForm').addEventListener('submit',async e=>{
+  e.preventDefault();const name=$('r00SignupName').value.trim(),email=$('r00SignupEmail').value.trim(),password=$('r00SignupPassword').value,confirm=$('r00SignupConfirm').value;
+  if(password.length<8){message('كلمة المرور يجب ألا تقل عن 8 أحرف.');return;}
+  if(password!==confirm){message('كلمتا المرور غير متطابقتين.');return;}
+  const btn=$('r00SignupForm').querySelector('button[type=submit]');btn.disabled=true;btn.textContent='جارٍ إنشاء الحساب…';message('');
+  try{
+   const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:'https://shatha103m-ops.github.io/room-00/'}});
+   if(error)throw error;
+   $('r00SignupForm').reset();
+   if(data.session){await refreshUser(data.user);message('تم إنشاء حسابك وتسجيل دخولك بنجاح.');}
+   else{message('تم إنشاء الحساب. أرسلنا رابط تأكيد إلى بريدك الإلكتروني؛ افتحي الرسالة واضغطي رابط التأكيد ثم عودي إلى ROOM 00.');tab('login');}
+  }catch(err){message(err.message==='User already registered'?'هذا البريد مسجل مسبقًا. جرّبي تسجيل الدخول.':('تعذر إنشاء الحساب: '+(err.message||'حاولي لاحقًا.')));}
+  finally{btn.disabled=false;btn.textContent='إنشاء حساب';}
+ });
+ $('r00LoginForm').addEventListener('submit',async e=>{
+  e.preventDefault();const btn=$('r00LoginForm').querySelector('button[type=submit]');btn.disabled=true;btn.textContent='جارٍ الدخول…';message('');
+  try{const {data,error}=await client.auth.signInWithPassword({email:$('r00LoginEmail').value.trim(),password:$('r00LoginPassword').value});if(error)throw error;await refreshUser(data.user);message('أهلًا بعودتك. تم تسجيل الدخول.');$('r00LoginForm').reset();}
+  catch(err){message('تعذر تسجيل الدخول. تأكدي من البريد وكلمة المرور، ومن تأكيد البريد الإلكتروني.');}
+  finally{btn.disabled=false;btn.textContent='دخول إلى حسابي';}
+ });
+ $('r00ForgotPassword').addEventListener('click',async()=>{
+  const email=$('r00LoginEmail').value.trim();if(!email){message('اكتبي بريدك الإلكتروني أولًا ثم اضغطي نسيت كلمة المرور.');return;}
+  try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:'https://shatha103m-ops.github.io/room-00/'});if(error)throw error;message('إذا كان البريد مسجلًا، فستصلك رسالة لاستعادة كلمة المرور.');}
+  catch(err){message('تعذر إرسال رابط الاستعادة الآن: '+(err.message||'تحققي من إعدادات البريد.'));}
+ });
+ $('r00SaveProfile').addEventListener('click',async()=>{
+  const {data:{user}}=await client.auth.getUser();if(!user){message('انتهت الجلسة؛ سجّلي الدخول مجددًا.');return;}
+  const display_name=$('r00MemberDisplayName').value.trim();if(display_name.length>60){message('الاسم طويل جدًا.');return;}
+  const {error}=await client.from('room00_profiles').update({display_name,updated_at:new Date().toISOString()}).eq('id',user.id);
+  if(error){message('تعذر حفظ الاسم: '+error.message);return;}
+  message('تم حفظ اسمك.');
+ });
+ $('r00MemberLogout').addEventListener('click',async()=>{const {error}=await client.auth.signOut();if(error){message('تعذر تسجيل الخروج.');return;}showUser(null);message('تم تسجيل الخروج.');});
+ client.auth.getSession().then(({data})=>refreshUser(data?.session?.user||null));
+ client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){showUser(null);}else if(session?.user){refreshUser(session.user);}});
 })();
 </script>
 </body>
