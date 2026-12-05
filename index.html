@@ -3874,16 +3874,13 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   });
  });
 })();</script>
-<!-- ROOM 00 · Public approved reviews and private moderation -->
+<!-- ROOM 00 · Private owner entry -->
 <section id="r00PublicReviews" dir="rtl" style="max-width:900px;margin:35px auto;padding:24px 16px;color:#eee5d7">
  <div style="text-align:center;border-top:1px solid #5c4b37;padding-top:24px">
-  <div style="font-size:11px;letter-spacing:2px;color:#c5a36a">ROOM 00 · VOICES OF INVESTIGATORS</div>
-  <h2 style="color:#e8d1a7;margin:8px 0">آراء المحققين</h2>
-  <p style="color:#aaa39a;font-size:13px">آراء المحققين الذين خاضوا التجربة ووافقنا على نشرها</p>
-  <div id="r00ApprovedReviews" style="display:grid;gap:10px;text-align:right;margin-top:18px">
-   <p style="color:#aaa39a;text-align:center;font-size:13px">جارٍ تحميل الآراء المنشورة…</p>
-  </div>
-  <button type="button" id="r00AdminOpen" style="margin-top:22px;background:transparent;border:1px solid #66543e;color:#bca77f;border-radius:20px;padding:8px 16px;font:inherit;font-size:11px">إدارة آراء المحققين</button>
+  <div style="font-size:11px;letter-spacing:2px;color:#c5a36a">ROOM 00 · PRIVATE OWNER SPACE</div>
+  <h2 style="color:#e8d1a7;margin:8px 0">إحصائيات الزوار</h2>
+  <p style="color:#aaa39a;font-size:13px">مساحة خاصة بصاحبة ROOM 00 لمتابعة حركة الزوار</p>
+  <button type="button" id="r00AdminOpen" style="margin-top:18px;background:transparent;border:1px solid #b99762;color:#e3c58f;border-radius:20px;padding:10px 20px;font:inherit;font-size:12px">دخول لوحة الإحصائيات</button>
  </div>
 </section>
 <div id="r00AdminModal" dir="rtl" hidden style="position:fixed;inset:0;z-index:10020;background:#050507ed;overflow:auto;padding:24px 12px">
@@ -4074,8 +4071,8 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  function openAdmin(mode){
   window.__r00StopVisitorStats?.();if(el('r00VisitorStats'))el('r00VisitorStats').hidden=true;
   adminMode=mode;modal.hidden=false;modal.removeAttribute('hidden');modal.style.display='block';status.textContent='';el('r00AdminPin').value='';el('r00AdminLogin').hidden=false;el('r00AdminList').innerHTML='';adminPin='';
-  el('r00AdminTitle').textContent=mode==='confessions'?'صندوق الاعترافات الخاصة':mode==='reflections'?'إجابات الموقف':mode==='voices'?'إدارة رسائل الزوار':'إدارة آراء المحققين';
-  el('r00AdminDescription').textContent=mode==='confessions'?'هذه الرسائل خاصة بكِ وحدك. يمكنك مراجعتها أو حذفها نهائيًا، ولن تظهر للزوار.':mode==='reflections'?'إجابات الموقف محفوظة هنا ولا تظهر للزوار.':mode==='voices'?'راجعي رسائل الزوار، ثم وافقي على نشر المناسب منها أو أبقيها خاصة.':'أدخلي رمز الإدارة لاستعراض آراء المحققين والموافقة على نشرها.';
+  el('r00AdminTitle').textContent=mode==='visitors'?'إحصائيات زوار ROOM 00':mode==='confessions'?'صندوق الاعترافات الخاصة':mode==='reflections'?'إجابات الموقف':mode==='voices'?'إدارة رسائل الزوار':'إدارة آراء المحققين';
+  el('r00AdminDescription').textContent=mode==='visitors'?'أدخلي رمز الإدارة لعرض إحصائيات الزوار الخاصة بكِ.':mode==='confessions'?'هذه الرسائل خاصة بكِ وحدك. يمكنك مراجعتها أو حذفها نهائيًا، ولن تظهر للزوار.':mode==='reflections'?'إجابات الموقف محفوظة هنا ولا تظهر للزوار.':mode==='voices'?'راجعي رسائل الزوار، ثم وافقي على نشر المناسب منها أو أبقيها خاصة.':'أدخلي رمز الإدارة لاستعراض آراء المحققين والموافقة على نشرها.';
  }
  window.__room00OpenAdmin=openAdmin;
  // Bind reflection controls directly instead of relying on inline HTML handlers.
@@ -4107,7 +4104,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   const trigger=target&&target.closest?target.closest('#r00AdminOpen,#r00VoicesAdminOpen,#r00ConfessionsAdminOpen'):null;
   if(!trigger)return;
   event.preventDefault();event.stopPropagation();
-  const mode=trigger.id==='r00ConfessionsAdminOpen'?'confessions':trigger.id==='r00ReflectionsAdminOpen'?'reflections':trigger.id==='r00VoicesAdminOpen'?'voices':'reviews';
+  const mode=trigger.id==='r00AdminOpen'?'visitors':trigger.id==='r00ConfessionsAdminOpen'?'confessions':trigger.id==='r00ReflectionsAdminOpen'?'reflections':trigger.id==='r00VoicesAdminOpen'?'voices':'reviews';
   openAdmin(mode);
  },true);
  window.__room00SaveReflection=async function(){
@@ -4735,14 +4732,14 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   pin=(el('r00AdminPin')?.value||'').trim();
   if(!pin){if(status)status.textContent='أدخلي رمز الإدارة أولًا.';return;}
   if(btn){btn.disabled=true;btn.textContent='جارٍ التحقق…';}
-  if(status)status.textContent='جارٍ تحميل الإجابات…';
+  if(status)status.textContent=adminMode==='visitors'?'جارٍ التحقق من الرمز…':'جارٍ تحميل الإجابات…';
   try{
    const result=await adminRequest({action:adminMode==='confessions'?'list_confessions':'list_reflections'});
    const data=result.reviews||[];
    if(el('r00AdminLogin'))el('r00AdminLogin').hidden=true;
    await window.__r00LoadVisitorStats?.(pin);
-   if(el('r00AdminList'))el('r00AdminList').innerHTML=data.length?data.map(x=>'<article style="border:1px solid #554735;border-radius:10px;padding:13px;margin:10px 0"><p style="line-height:2;white-space:pre-wrap">'+esc(x.review_text)+'</p><small style="color:#b9a98e">'+new Date(x.created_at).toLocaleString('ar-SA')+' · '+(x.approved?'منشور':'خاص · بانتظار المراجعة')+'</small><div style="display:flex;gap:8px;margin-top:10px"><button type="button" data-r00-approve="'+esc(x.id)+'" '+(x.approved?'disabled':'')+' style="flex:1;padding:9px;border:0;border-radius:18px;background:#8a6743;color:white;font:inherit">موافقة ونشر</button><button type="button" data-r00-reject="'+esc(x.id)+'" '+(!x.approved?'disabled':'')+' style="flex:1;padding:9px;border:1px solid #78615a;border-radius:18px;background:transparent;color:#e6c7bc;font:inherit">إبقاء خاصًا</button></div></article>').join(''):'<p>لا توجد إجابات محفوظة حتى الآن.</p>';
-   if(status)status.textContent='تم تحميل الإجابات.';
+   if(el('r00AdminList'))el('r00AdminList').innerHTML=adminMode==='visitors'?'':(data.length?data.map(x=>'<article style="border:1px solid #554735;border-radius:10px;padding:13px;margin:10px 0"><p style="line-height:2;white-space:pre-wrap">'+esc(x.review_text)+'</p><small style="color:#b9a98e">'+new Date(x.created_at).toLocaleString('ar-SA')+' · '+(x.approved?'منشور':'خاص · بانتظار المراجعة')+'</small><div style="display:flex;gap:8px;margin-top:10px"><button type="button" data-r00-approve="'+esc(x.id)+'" '+(x.approved?'disabled':'')+' style="flex:1;padding:9px;border:0;border-radius:18px;background:#8a6743;color:white;font:inherit">موافقة ونشر</button><button type="button" data-r00-reject="'+esc(x.id)+'" '+(!x.approved?'disabled':'')+' style="flex:1;padding:9px;border:1px solid #78615a;border-radius:18px;background:transparent;color:#e6c7bc;font:inherit">إبقاء خاصًا</button></div></article>').join(''):'<p>لا توجد إجابات محفوظة حتى الآن.</p>');
+   if(status)status.textContent=adminMode==='visitors'?'تم فتح إحصائيات الزوار.':'تم تحميل الإجابات.';
   }catch(e){
    if(el('r00AdminLogin'))el('r00AdminLogin').hidden=false;
    if(status)status.textContent=e.message||'تعذر فتح الإدارة.';
