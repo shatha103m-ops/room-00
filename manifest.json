@@ -1,0 +1,21 @@
+{
+  "id": "/room-00/",
+  "name": "ROOM 00 | عالم الحكايات",
+  "short_name": "ROOM 00",
+  "description": "بعض الحكايات لا تُروى… لكنها تترك أثرًا.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/room-00/",
+  "scope": "/room-00/",
+  "display": "standalone",
+  "background_color": "#17131b",
+  "theme_color": "#17131b",
+  "icons": [
+    {
+      "src": "/room-00/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
