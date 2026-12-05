@@ -4994,7 +4994,12 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
     }
     const modal=el('r00AdminModal');
     if(modal){modal.hidden=false;modal.removeAttribute('hidden');modal.style.setProperty('display','block','important');}
-    if(status)status.textContent='تم فتح إحصائيات الزوار.';
+    if(stats){
+     let summary=el('r00VisitorSummary');
+     if(!summary){summary=document.createElement('p');summary.id='r00VisitorSummary';summary.style.cssText='margin:12px 0 0;padding:12px;border:1px solid #806846;border-radius:10px;background:#252129;color:#f3d7a6;text-align:center;font-size:13px;line-height:2';stats.appendChild(summary);}
+     summary.textContent='إجمالي الزوار: '+(el('r00VisitorTotal')?.textContent||'0')+' · اليوم: '+(el('r00VisitorToday')?.textContent||'0')+' · آخر 7 أيام: '+(el('r00VisitorWeek')?.textContent||'0');
+    }
+    if(status)status.textContent='الإحصائيات: الإجمالي '+(el('r00VisitorTotal')?.textContent||'0')+' · اليوم '+(el('r00VisitorToday')?.textContent||'0')+' · آخر 7 أيام '+(el('r00VisitorWeek')?.textContent||'0');
     if(stats)stats.scrollIntoView({behavior:'smooth',block:'nearest'});
     return;
    }
