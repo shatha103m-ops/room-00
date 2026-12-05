@@ -3919,7 +3919,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   <div style="font-size:11px;letter-spacing:2px;color:#c5a36a">ROOM 00 · PRIVATE OWNER SPACE</div>
   <h2 style="color:#e8d1a7;margin:8px 0">إحصائيات الزوار</h2>
   <p style="color:#aaa39a;font-size:13px">مساحة خاصة بصاحبة ROOM 00 لمتابعة حركة الزوار</p>
-  <button type="button" id="r00AdminOpen" style="margin-top:18px;background:transparent;border:1px solid #b99762;color:#e3c58f;border-radius:20px;padding:10px 20px;font:inherit;font-size:12px">دخول لوحة الإحصائيات</button>
+  <button type="button" id="r00AdminOpen" onclick="(function(){var m=document.getElementById('r00AdminModal');if(window.__room00OpenAdmin)window.__room00OpenAdmin('visitors');if(m){m.hidden=false;m.removeAttribute('hidden');m.style.setProperty('display','block','important');m.style.setProperty('visibility','visible','important');m.style.setProperty('pointer-events','auto','important');}var t=document.getElementById('r00AdminTitle');if(t)t.textContent='إحصائيات زوار ROOM 00';var d=document.getElementById('r00AdminDescription');if(d)d.textContent='أدخلي رمز الإدارة لعرض إحصائيات الزوار الخاصة بكِ.';var l=document.getElementById('r00AdminLogin');if(l)l.hidden=false;var p=document.getElementById('r00AdminPin');if(p){p.value='';setTimeout(function(){p.focus();},100);}})()" style="position:relative;z-index:10030;pointer-events:auto;touch-action:manipulation;margin-top:18px;background:transparent;border:1px solid #b99762;color:#e3c58f;border-radius:20px;padding:10px 20px;font:inherit;font-size:12px">دخول لوحة الإحصائيات</button>
  </div>
 </section>
 <div id="r00AdminModal" dir="rtl" hidden style="position:fixed;inset:0;z-index:10020;background:#050507ed;overflow:auto;padding:24px 12px">
