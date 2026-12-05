@@ -3894,6 +3894,19 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
    <input id="r00AdminPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="رمز الإدارة" style="width:100%;padding:12px;border-radius:8px;border:1px solid #76634d;background:#100e13;color:white;font:inherit;letter-spacing:5px;text-align:center">
    <button id="r00AdminUnlock" type="button" style="margin-top:10px;width:100%;padding:12px;border:1px solid #c7a36d;border-radius:24px;background:#8a6743;color:white;font:inherit">دخول</button>
   </div>
+  <section id="r00VisitorStats" hidden style="margin:16px 0;padding:16px;border:1px solid #806846;border-radius:14px;background:linear-gradient(145deg,#191820,#111116)">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <div><div style="font-size:10px;letter-spacing:1.5px;color:#c5a36a">ROOM 00 · PRIVATE ANALYTICS</div><h3 style="margin:5px 0;color:#f0d7a9;font-size:18px">إحصائيات الزوار</h3></div>
+    <button id="r00VisitorRefresh" type="button" style="border:1px solid #8b7556;border-radius:20px;background:#28232a;color:#f2dfbd;padding:8px 12px;font:inherit;font-size:11px">تحديث الآن ↻</button>
+   </div>
+   <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px">
+    <div style="padding:13px 6px;border-radius:10px;background:#252129;text-align:center"><div style="font-size:10px;color:#bdb2a4">إجمالي الزوار</div><strong id="r00VisitorTotal" style="display:block;font-size:25px;color:#f3d7a6;margin-top:5px">—</strong></div>
+    <div style="padding:13px 6px;border-radius:10px;background:#252129;text-align:center"><div style="font-size:10px;color:#bdb2a4">زوار اليوم</div><strong id="r00VisitorToday" style="display:block;font-size:25px;color:#f3d7a6;margin-top:5px">—</strong></div>
+    <div style="padding:13px 6px;border-radius:10px;background:#252129;text-align:center"><div style="font-size:10px;color:#bdb2a4">آخر 7 أيام</div><strong id="r00VisitorWeek" style="display:block;font-size:25px;color:#f3d7a6;margin-top:5px">—</strong></div>
+   </div>
+   <p id="r00VisitorUpdated" style="font-size:10px;color:#a99d8c;margin:10px 0 0;text-align:center">يتم تحديث الأرقام تلقائيًا كل دقيقة</p>
+   <p style="font-size:10px;color:#827b73;line-height:1.8;margin:5px 0 0;text-align:center">العداد يبدأ من تاريخ تفعيل الميزة، ويحسب المتصفحات الفريدة تقريبًا وليس الأشخاص بأسمائهم.</p>
+  </section>
   <div id="r00AdminList" style="margin-top:16px"></div>
   <p id="r00AdminStatus" aria-live="polite" style="min-height:24px;color:#d8bd91;font-size:12px"></p>
  </div>
@@ -3906,6 +3919,17 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  const ADMIN_URL=URL+'/functions/v1/room00-admin';
  const root=window.supabase?.createClient?window.supabase.createClient(URL,KEY):null;
  window.__room00SupabaseClient=root;
+ // Count one anonymous browser identifier per Riyadh day; never store personal details.
+ (function trackRoom00Visitor(){
+  try{
+   let visitorId=localStorage.getItem('room00_visitor_id');
+   if(!visitorId){
+    visitorId=window.crypto?.randomUUID?window.crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16);});
+    localStorage.setItem('room00_visitor_id',visitorId);
+   }
+   fetch(ADMIN_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY},body:JSON.stringify({action:'track_visit',visitor_id:visitorId})}).catch(()=>{});
+  }catch(error){console.warn('ROOM00 visitor tracking unavailable:',error);}
+ })();
  const el=id=>document.getElementById(id);
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const modal=el('r00AdminModal'),status=el('r00AdminStatus');
@@ -3932,6 +3956,38 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   }
   return result;
  }
+ // This panel is displayed only after the existing private admin PIN is accepted.
+ let r00StatsPin='',r00StatsTimer=null;
+ async function refreshR00VisitorStats(){
+  const updated=el('r00VisitorUpdated');
+  try{
+   const response=await fetch(ADMIN_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY},body:JSON.stringify({action:'visitor_stats',pin:r00StatsPin})});
+   const data=await response.json();
+   if(!response.ok)throw new Error(data.error||'visitor_stats_read_failed');
+   el('r00VisitorTotal').textContent=Number(data.totalVisitors||0).toLocaleString('ar-SA');
+   el('r00VisitorToday').textContent=Number(data.todayVisitors||0).toLocaleString('ar-SA');
+   el('r00VisitorWeek').textContent=Number(data.weekVisitors||0).toLocaleString('ar-SA');
+   if(updated)updated.textContent='آخر تحديث: '+new Date(data.updatedAt||Date.now()).toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'});
+  }catch(error){
+   if(updated)updated.textContent='تعذر تحديث الإحصائيات الآن. اضغطي «تحديث الآن» للمحاولة مجددًا.';
+   console.warn('ROOM00 visitor stats failed:',error);
+  }
+ }
+ window.__r00LoadVisitorStats=async function(pin){
+  r00StatsPin=pin||'';
+  const box=el('r00VisitorStats');if(box)box.hidden=false;
+  await refreshR00VisitorStats();
+  if(!r00StatsTimer)r00StatsTimer=window.setInterval(()=>{
+   const modalNow=el('r00AdminModal');
+   if(!modalNow||modalNow.hidden){window.__r00StopVisitorStats?.();return;}
+   refreshR00VisitorStats();
+  },60000);
+ };
+ window.__r00StopVisitorStats=function(){
+  if(r00StatsTimer){window.clearInterval(r00StatsTimer);r00StatsTimer=null;}
+  r00StatsPin='';
+ };
+ el('r00VisitorRefresh')?.addEventListener('click',refreshR00VisitorStats);
  async function loadArticleOpinions(){
   if(!root)return;
   const configs=[
@@ -3986,6 +4042,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
    const action=adminMode==='voices'?'list_voices':adminMode==='confessions'?'list_confessions':adminMode==='reflections'?'list_reflections':'list';
    const result=await adminRequest({action});
    el('r00AdminLogin').hidden=true;
+   await window.__r00LoadVisitorStats?.(adminPin);
    const data=result.reviews||[];
    el('r00AdminList').innerHTML=data.length?data.map(x=>'<article style="border:1px solid #554735;border-radius:10px;padding:13px;margin:10px 0"><p style="line-height:2;white-space:pre-wrap">'+esc(x.review_text)+'</p><small style="color:#b9a98e">'+new Date(x.created_at).toLocaleString('ar-SA')+' · '+(x.approved?'منشور':'خاص · بانتظار المراجعة')+'</small><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">'+'<button data-approve="'+x.id+'" '+(x.approved?'disabled':'')+' style="flex:1;padding:9px;border:0;border-radius:18px;background:#8a6743;color:white;font:inherit">موافقة ونشر</button><button data-reject="'+x.id+'" '+(!x.approved?'disabled':'')+' style="padding:9px;border:1px solid #78615a;border-radius:18px;background:transparent;color:#e6c7bc;font:inherit">إبقاء خاصًا</button>'+(adminMode==='confessions'?'<button data-delete="'+x.id+'" style="width:100%;padding:9px;border:1px solid #9a5e58;border-radius:18px;background:transparent;color:#f0b7aa;font:inherit">حذف نهائي</button>':'')+'+'</div></article>').join(''):'<p>لا توجد رسائل حتى الآن.</p>';
    el('r00AdminList').querySelectorAll('[data-approve]').forEach(b=>b.addEventListener('click',()=>moderate(b.dataset.approve,true)));
@@ -4015,6 +4072,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   catch(error){status.textContent=error.message;}
  }
  function openAdmin(mode){
+  window.__r00StopVisitorStats?.();if(el('r00VisitorStats'))el('r00VisitorStats').hidden=true;
   adminMode=mode;modal.hidden=false;modal.removeAttribute('hidden');modal.style.display='block';status.textContent='';el('r00AdminPin').value='';el('r00AdminLogin').hidden=false;el('r00AdminList').innerHTML='';adminPin='';
   el('r00AdminTitle').textContent=mode==='confessions'?'صندوق الاعترافات الخاصة':mode==='reflections'?'إجابات الموقف':mode==='voices'?'إدارة رسائل الزوار':'إدارة آراء المحققين';
   el('r00AdminDescription').textContent=mode==='confessions'?'هذه الرسائل خاصة بكِ وحدك. يمكنك مراجعتها أو حذفها نهائيًا، ولن تظهر للزوار.':mode==='reflections'?'إجابات الموقف محفوظة هنا ولا تظهر للزوار.':mode==='voices'?'راجعي رسائل الزوار، ثم وافقي على نشر المناسب منها أو أبقيها خاصة.':'أدخلي رمز الإدارة لاستعراض آراء المحققين والموافقة على نشرها.';
@@ -4064,7 +4122,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   catch(e){console.error('ROOM00 reflection save failed:',e);msg.textContent='تعذر حفظ الإجابة: '+(e?.message||'حاولي مرة أخرى.');}
   finally{btn.disabled=false;btn.textContent='إرسال الإجابة';}
  };
- el('r00AdminClose').addEventListener('click',()=>{modal.hidden=true;modal.style.display='none';adminPin='';el('r00AdminPin').value='';});
+ el('r00AdminClose').addEventListener('click',()=>{window.__r00StopVisitorStats?.();modal.hidden=true;modal.style.display='none';adminPin='';el('r00AdminPin').value='';});
  el('r00AdminUnlock').addEventListener('click',async()=>{
   adminPin=el('r00AdminPin').value.trim();
   if(!adminPin){status.textContent='أدخلي رمز الإدارة أولًا.';return;}
@@ -4640,6 +4698,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   adminMode=mode;
   const m=el('r00AdminModal'); if(!m)return;
   pin='';
+  window.__r00StopVisitorStats?.();if(el('r00VisitorStats'))el('r00VisitorStats').hidden=true;
   m.hidden=false;m.removeAttribute('hidden');m.style.setProperty('display','block','important');
   m.setAttribute('aria-modal','true');m.setAttribute('role','dialog');
   if(el('r00AdminTitle'))el('r00AdminTitle').textContent=adminMode==='confessions'?'إدارة صندوق الاعترافات':'إجابات الموقف';
@@ -4681,6 +4740,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
    const result=await adminRequest({action:adminMode==='confessions'?'list_confessions':'list_reflections'});
    const data=result.reviews||[];
    if(el('r00AdminLogin'))el('r00AdminLogin').hidden=true;
+   await window.__r00LoadVisitorStats?.(pin);
    if(el('r00AdminList'))el('r00AdminList').innerHTML=data.length?data.map(x=>'<article style="border:1px solid #554735;border-radius:10px;padding:13px;margin:10px 0"><p style="line-height:2;white-space:pre-wrap">'+esc(x.review_text)+'</p><small style="color:#b9a98e">'+new Date(x.created_at).toLocaleString('ar-SA')+' · '+(x.approved?'منشور':'خاص · بانتظار المراجعة')+'</small><div style="display:flex;gap:8px;margin-top:10px"><button type="button" data-r00-approve="'+esc(x.id)+'" '+(x.approved?'disabled':'')+' style="flex:1;padding:9px;border:0;border-radius:18px;background:#8a6743;color:white;font:inherit">موافقة ونشر</button><button type="button" data-r00-reject="'+esc(x.id)+'" '+(!x.approved?'disabled':'')+' style="flex:1;padding:9px;border:1px solid #78615a;border-radius:18px;background:transparent;color:#e6c7bc;font:inherit">إبقاء خاصًا</button></div></article>').join(''):'<p>لا توجد إجابات محفوظة حتى الآن.</p>';
    if(status)status.textContent='تم تحميل الإجابات.';
   }catch(e){
@@ -4709,7 +4769,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   if(t.id==='r00ReflectionsAdminOpen'){showAdmin('reflections');return;}
   if(t.id==='r00ConfessionsAdminOpen'){showAdmin('confessions');return;}
   if(t.id==='r00AdminUnlock'){unlock();return;}
-  if(t.id==='r00AdminClose'){const m=el('r00AdminModal');if(m){m.hidden=true;m.style.display='none';}pin='';return;}
+  if(t.id==='r00AdminClose'){window.__r00StopVisitorStats?.();const m=el('r00AdminModal');if(m){m.hidden=true;m.style.display='none';}pin='';return;}
   if(t.hasAttribute('data-r00-approve')){moderate(t.getAttribute('data-r00-approve'),true);return;}
   if(t.hasAttribute('data-r00-reject')){moderate(t.getAttribute('data-r00-reject'),false);return;}
   if(t.hasAttribute('data-r00-delete-confession')){deleteConfession(t.getAttribute('data-r00-delete-confession'));return;}
