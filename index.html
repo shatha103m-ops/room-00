@@ -4620,6 +4620,105 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
 }
 </style>
 
+<style id="r009-unique-exploration-v1">
+#hiddenRoom #r009New{color:#eee5d7;max-width:940px;margin:0 auto}
+#hiddenRoom #r009New .r9-top{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#c5a36a;font-size:11px;letter-spacing:1px;margin-bottom:14px}
+#hiddenRoom #r009New .r9-progress{height:3px;background:#393632;border-radius:9px;overflow:hidden;margin:0 0 22px}
+#hiddenRoom #r009New .r9-progress i{display:block;height:100%;width:0;background:#c5a36a;transition:width .4s}
+#hiddenRoom #r009New h2{color:#f0d7a9;text-align:center;font-size:clamp(23px,5vw,32px);font-weight:500;margin:8px 0}
+#hiddenRoom #r009New .r9-sub{color:#bcb2a3;text-align:center;font-size:13px;line-height:1.9;margin:0 auto 22px;max-width:540px}
+#hiddenRoom #r009New .r9-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#hiddenRoom #r009New .r9-card{position:relative;min-height:230px;border:1px solid #766344;border-radius:10px;overflow:hidden;background:#17191b center/cover;display:flex;align-items:flex-end;text-align:right;padding:14px;color:#fff;cursor:pointer;isolation:isolate;transition:transform .25s,border-color .25s}
+#hiddenRoom #r009New .r9-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#090a0cf2,transparent 78%)}
+#hiddenRoom #r009New .r9-card:hover{transform:translateY(-4px);border-color:#e0c38e}
+#hiddenRoom #r009New .r9-card b{font-size:17px;font-weight:500;color:#f4dfb8}
+#hiddenRoom #r009New .r9-card small{display:block;color:#e2d7c6;font-size:11px;line-height:1.8;margin-top:5px}
+#hiddenRoom #r009New .r9-object{min-height:170px;align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,#29251e,#131619);border-color:#514735}
+#hiddenRoom #r009New .r9-object b{font-size:16px}
+#hiddenRoom #r009New .r9-object:before{background:radial-gradient(circle at 50% 35%,#c5a36a22,transparent 60%)}
+#hiddenRoom #r009New .r9-actions{display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+#hiddenRoom #r009New .r9-actions button{border:1px solid #9d8050;background:#c5a36a;color:#171513;border-radius:24px;padding:11px 22px;font:inherit;font-size:13px}
+#hiddenRoom #r009New .r9-actions .r9-quiet{background:transparent;color:#cfc3b0;border-color:#5a5144}
+#hiddenRoom #r009New .r9-report{max-width:650px;margin:0 auto;padding:24px;border:1px solid #90764c;border-radius:12px;background:linear-gradient(145deg,#24221e,#111416);box-shadow:0 18px 55px #0007}
+#hiddenRoom #r009New .r9-report .r9-stamp{color:#c5a36a;font-size:10px;letter-spacing:2px;text-align:center}
+#hiddenRoom #r009New .r9-report h2{font-size:clamp(25px,5vw,34px);margin:12px 0}
+#hiddenRoom #r009New .r9-report p{color:#ded4c5;font-size:14px;line-height:2;text-align:center}
+#hiddenRoom #r009New .r9-proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0}
+#hiddenRoom #r009New .r9-proof div{border:1px solid #4a4236;border-radius:8px;padding:10px;text-align:center;background:#17191a}
+#hiddenRoom #r009New .r9-proof small{display:block;color:#b99b69;font-size:10px;margin-bottom:6px}
+#hiddenRoom #r009New .r9-proof b{font-size:12px;color:#eee2cf;font-weight:500}
+#hiddenRoom #r009New .r9-foot{color:#bda77e!important;font-size:13px!important}
+@media(max-width:600px){#hiddenRoom #r009New .r9-cards{gap:7px}#hiddenRoom #r009New .r9-card{min-height:175px;padding:9px}#hiddenRoom #r009New .r9-card b{font-size:14px}#hiddenRoom #r009New .r9-card small{font-size:10px}#hiddenRoom #r009New .r9-object{min-height:132px}#hiddenRoom #r009New .r9-proof{gap:5px}#hiddenRoom #r009New .r9-proof div{padding:8px 4px}#hiddenRoom #r009New .r9-proof b{font-size:10px}#hiddenRoom #r009New .r9-report{padding:18px 13px}}
+@media(prefers-reduced-motion:reduce){#hiddenRoom #r009New *{transition:none!important}}
+</style>
+<script id="r009-unique-exploration-engine">
+(function(){
+ if(window.__r009UniqueExplorationV1)return;window.__r009UniqueExplorationV1=true;
+ const start=()=>{
+  const root=document.getElementById('r009Experience');if(!root||root.dataset.uniqueReady)return;
+  root.dataset.uniqueReady='1';
+  root.innerHTML='<div id="r009New"><div class="r9-top"><span>ROOM 00 · RESTRICTED</span><span id="r9Count">01 / 03</span></div><div class="r9-progress"><i id="r9Bar"></i></div><main id="r9Stage"></main><div class="r9-actions" id="r9Actions"></div></div>';
+  const stage=root.querySelector('#r9Stage'),actions=root.querySelector('#r9Actions'),count=root.querySelector('#r9Count'),bar=root.querySelector('#r9Bar');
+  const picks={door:null,object:null,detail:null};
+  const doors=[
+   {name:'الباب العتيق',hint:'خشب أكلته السنوات',pic:'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85',trait:'memory'},
+   {name:'الباب الزجاجي',hint:'ضوء خلف ستار خفيف',pic:'https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85',trait:'feeling'},
+   {name:'الباب الأسود',hint:'لا يظهر ما وراءه',pic:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=85',trait:'mystery'}
+  ];
+  const objects=[
+   {name:'مفتاح صغير',hint:'شيء قد يفتح ما أُغلق',trait:'control'},
+   {name:'رسالة مختومة',hint:'كلمات لم تصل بعد',trait:'connection'},
+   {name:'مرآة مشروخة',hint:'انعكاس لا يبدو كاملًا',trait:'self'},
+   {name:'ساعة متوقفة',hint:'لحظة لم تنتهِ',trait:'memory'}
+  ];
+  const details=[
+   {name:'الكرسي الفارغ',hint:'لم ينتبه له أحد',trait:'absence'},
+   {name:'النافذة المفتوحة',hint:'كان يمكن إغلاقها',trait:'freedom'},
+   {name:'الظل خلف الستارة',hint:'ظهر للحظة ثم اختفى',trait:'caution'}
+  ];
+  function frame(step,title,sub,items,kind){
+   count.textContent=String(step).padStart(2,'0')+' / 03';bar.style.width=((step-1)/3*100)+'%';
+   stage.innerHTML='<h2>'+title+'</h2><p class="r9-sub">'+sub+'</p><div class="r9-cards" id="r9Cards"></div>';
+   const holder=stage.querySelector('#r9Cards');
+   items.forEach(item=>{
+    const b=document.createElement('button');b.type='button';b.className='r9-card'+(kind==='object'?' r9-object':'');
+    if(item.pic)b.style.backgroundImage='linear-gradient(0deg,#090a0cf2,rgba(9,10,12,.12)),url("'+item.pic+'")';
+    const text=document.createElement('span');const strong=document.createElement('b');strong.textContent=item.name;text.appendChild(strong);
+    if(item.hint){const small=document.createElement('small');small.textContent=item.hint;text.appendChild(small)}
+    b.appendChild(text);b.addEventListener('click',()=>{picks[kind]=item;if(step===1)frame(2,'وصلتِ إلى الغرفة','لا تختاري الأكثر جمالًا… اختاري الشيء الذي اقتربتِ منه أولًا.',objects,'object');else if(step===2)frame(3,'قبل أن تغادري','في هذا المشهد، ما أول تفصيل شدّ انتباهك؟',details,'detail');else reveal();});
+    holder.appendChild(b);
+   });
+   actions.innerHTML='';
+   const exit=document.createElement('button');exit.type='button';exit.className='r9-quiet';exit.textContent='إغلاق التجربة';exit.onclick=()=>{root.hidden=true;const gate=document.getElementById('r009Gate');if(gate){gate.hidden=false;const f=document.getElementById('blackFeedback');if(f)f.textContent='أُغلقت التجربة.';}};
+   actions.appendChild(exit);
+  }
+  function reveal(){
+   bar.style.width='100%';count.textContent='FILE 009';
+   const d=picks.door.trait,o=picks.object.trait,x=picks.detail.trait;
+   const profiles={
+    explorer:{title:'عين تبحث عمّا وراء الظاهر',lead:'اختياراتك جمعت بين الغموض والانتباه لما لا يُقال. يبدو أنك لا تكتفين بالمشهد الأول؛ تتركين لنفسك مساحة لتسألي: ماذا يوجد خلفه؟',end:'فضولك قد يقودك إلى تفاصيل لا يلاحظها الآخرون.'},
+    heart:{title:'تلتقطين ما يتركه الآخرون',lead:'اختياراتك مالت إلى الأثر الإنساني: ما غاب، وما لم يصل، وما بقي دون إجابة. قد تكون التفاصيل الصغيرة عندك أبلغ من الكلام المباشر.',end:'ما تلاحظينه بصمت قد يكون أكثر ما يعني لك.'},
+    seeker:{title:'تبحثين عن مساحة تخصك',lead:'في اختياراتك ميل إلى ما يفتح احتمالًا جديدًا، مع رغبة في فهم ما يحدث قبل الاقتراب منه. لا يبدو أنك تحبين أن تُدفعي إلى إجابة جاهزة.',end:'تحتاجين أحيانًا إلى طريق تختارينه بنفسك.'},
+    keeper:{title:'ذاكرة لا تمرّ على الأشياء سريعًا',lead:'اختياراتك اتجهت إلى ما يحمل أثرًا أو لحظة معلّقة. قد تمنحين التفاصيل وقتًا أطول، لأن بعضها يذكّرك بما لم يُحسم بعد.',end:'ليس كل ما تحتفظين به ظاهرًا للآخرين.'}
+   };
+   let key='explorer';
+   if(o==='connection'||x==='absence'||d==='feeling')key='heart';
+   if(o==='control'||x==='freedom'||d==='mystery')key='seeker';
+   if(o==='memory'||x==='caution'||d==='memory')key='keeper';
+   if(d==='mystery'&&o==='self'&&x==='caution')key='explorer';
+   const p=profiles[key];
+   stage.innerHTML='<article class="r9-report"><div class="r9-stamp">ROOM 00 · PRIVATE READING</div><h2>'+p.title+'</h2><p>'+p.lead+'</p><div class="r9-proof"><div><small>الباب</small><b></b></div><div><small>ما جذبك</small><b></b></div><div><small>ما لاحظتِ</small><b></b></div></div><p class="r9-foot">'+p.end+'</p><div class="r9-actions"><button type="button" id="r9Again">إعادة التجربة</button><button type="button" class="r9-quiet" id="r9Close">إغلاق الملف</button></div></article>';
+   const proof=stage.querySelectorAll('.r9-proof b');proof[0].textContent=picks.door.name;proof[1].textContent=picks.object.name;proof[2].textContent=picks.detail.name;
+   actions.innerHTML='';
+   stage.querySelector('#r9Again').onclick=()=>{picks.door=picks.object=picks.detail=null;frame(1,'أي باب جذبك أولًا؟','لا توجد إجابة صحيحة. اختاري الباب الذي توقفتِ عنده بعينك.',doors,'door');};
+   stage.querySelector('#r9Close').onclick=()=>{root.hidden=true;const gate=document.getElementById('r009Gate');if(gate)gate.hidden=false;};
+  }
+  frame(1,'أي باب جذبك أولًا؟','لا توجد إجابة صحيحة. اختاري الباب الذي توقفتِ عنده بعينك.',doors,'door');
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+
 </body>
 </html>
 <style id="blindspot-reflection-click-repair">
