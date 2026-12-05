@@ -4020,6 +4020,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  // This panel is displayed only after the existing private admin PIN is accepted.
  let r00StatsPin='',r00StatsTimer=null;
  async function refreshR00VisitorStats(){
+  let succeeded=false;
   const updated=el('r00VisitorUpdated');
   try{
    const response=await fetch(ADMIN_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':KEY},body:JSON.stringify({action:'visitor_stats',pin:r00StatsPin})});
@@ -4029,21 +4030,24 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
    el('r00VisitorToday').textContent=Number(data.todayVisitors||0).toLocaleString('ar-SA');
    el('r00VisitorWeek').textContent=Number(data.weekVisitors||0).toLocaleString('ar-SA');
    if(updated)updated.textContent='آخر تحديث: '+new Date(data.updatedAt||Date.now()).toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'});
+   succeeded=true;
   }catch(error){
    if(updated)updated.textContent='تعذر تحديث الإحصائيات الآن. اضغطي «تحديث الآن» للمحاولة مجددًا.';
    console.warn('ROOM00 visitor stats failed:',error);
   }
+  return succeeded;
  }
  window.__r00LoadVisitorStats=async function(pin){
   r00StatsPin=pin||'';
   const box=el('r00VisitorStats');if(box)box.hidden=false;
   const broadcast=el('r00BroadcastPanel');if(broadcast)broadcast.hidden=false;
-  await refreshR00VisitorStats();
+  const loaded=await refreshR00VisitorStats();
   if(!r00StatsTimer)r00StatsTimer=window.setInterval(()=>{
    const modalNow=el('r00AdminModal');
    if(!modalNow||modalNow.hidden){window.__r00StopVisitorStats?.();return;}
    refreshR00VisitorStats();
   },60000);
+  return loaded;
  };
  window.__r00StopVisitorStats=function(){
   if(r00StatsTimer){window.clearInterval(r00StatsTimer);r00StatsTimer=null;}
@@ -4982,6 +4986,13 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   if(btn){btn.disabled=true;btn.textContent='جارٍ التحقق…';}
   if(status)status.textContent=adminMode==='visitors'?'جارٍ التحقق من الرمز…':'جارٍ تحميل الإجابات…';
   try{
+   if(adminMode==='visitors'){
+    const loaded=await window.__r00LoadVisitorStats?.(pin);
+    if(loaded===false)throw new Error('تعذر تحميل إحصائيات الزوار. اضغطي تحديث الآن للمحاولة مجددًا.');
+    if(el('r00AdminLogin'))el('r00AdminLogin').hidden=true;
+    if(status)status.textContent='تم فتح إحصائيات الزوار.';
+    return;
+   }
    const result=await adminRequest({action:adminMode==='confessions'?'list_confessions':'list_reflections'});
    const data=result.reviews||[];
    if(el('r00AdminLogin'))el('r00AdminLogin').hidden=true;
@@ -5007,12 +5018,13 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   catch(e){if(status)status.textContent=e.message||'تعذر حذف الاعتراف.';}
  }
  document.addEventListener('click',function(ev){
-  const t=ev.target&&ev.target.closest?ev.target.closest('#blindspotSaveReflection,#r00ReflectionsAdminOpen,#r00ConfessionsAdminOpen,#r00AdminUnlock,#r00AdminClose,[data-r00-approve],[data-r00-reject],[data-r00-delete-confession]'):null;
+  const t=ev.target&&ev.target.closest?ev.target.closest('#blindspotSaveReflection,#r00ReflectionsAdminOpen,#r00ConfessionsAdminOpen,#r00AdminOpen,#r00AdminUnlock,#r00AdminClose,[data-r00-approve],[data-r00-reject],[data-r00-delete-confession]'):null;
   if(!t)return;
   ev.preventDefault();ev.stopPropagation();if(ev.stopImmediatePropagation)ev.stopImmediatePropagation();
   if(t.id==='blindspotSaveReflection'){save();return;}
   if(t.id==='r00ReflectionsAdminOpen'){showAdmin('reflections');return;}
   if(t.id==='r00ConfessionsAdminOpen'){showAdmin('confessions');return;}
+  if(t.id==='r00AdminOpen'){showAdmin('visitors');return;}
   if(t.id==='r00AdminUnlock'){unlock();return;}
   if(t.id==='r00AdminClose'){window.__r00StopVisitorStats?.();const m=el('r00AdminModal');if(m){m.hidden=true;m.style.display='none';}pin='';return;}
   if(t.hasAttribute('data-r00-approve')){moderate(t.getAttribute('data-r00-approve'),true);return;}
