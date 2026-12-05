@@ -4950,8 +4950,8 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   window.__r00StopVisitorStats?.();if(el('r00VisitorStats'))el('r00VisitorStats').hidden=true;
   m.hidden=false;m.removeAttribute('hidden');m.style.setProperty('display','block','important');
   m.setAttribute('aria-modal','true');m.setAttribute('role','dialog');
-  if(el('r00AdminTitle'))el('r00AdminTitle').textContent=adminMode==='confessions'?'إدارة صندوق الاعترافات':'إجابات الموقف';
-  if(el('r00AdminDescription'))el('r00AdminDescription').textContent=adminMode==='confessions'?'هذه الاعترافات خاصة. يمكنك مراجعتها أو الموافقة على نشرها أو حذفها نهائيًا.':'إجابات الموقف محفوظة هنا ولا تظهر للزوار.';
+  if(el('r00AdminTitle'))el('r00AdminTitle').textContent=adminMode==='visitors'?'إحصائيات زوار ROOM 00':adminMode==='confessions'?'إدارة صندوق الاعترافات':'إجابات الموقف';
+  if(el('r00AdminDescription'))el('r00AdminDescription').textContent=adminMode==='visitors'?'أدخلي رمز الإدارة لعرض إحصائيات الزوار الخاصة بكِ.':adminMode==='confessions'?'هذه الاعترافات خاصة. يمكنك مراجعتها أو الموافقة على نشرها أو حذفها نهائيًا.':'إجابات الموقف محفوظة هنا ولا تظهر للزوار.';
   if(el('r00AdminLogin'))el('r00AdminLogin').hidden=false;
   if(el('r00AdminList'))el('r00AdminList').innerHTML='';
   if(el('r00AdminStatus'))el('r00AdminStatus').textContent='';
