@@ -2157,7 +2157,7 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
     <div class="blindspot-confession-heading"><span class="blindspot-index">من المجهول… إلى من يحتاج أن يسمع</span><h2>قد تكون رسالة عابرة…<br><em>لكن أثرها لا يكون عابرًا.</em></h2><p>اقرئي كلمات تركها أشخاص لا تعرفينهم. وإن كان لديكِ ما يستحق أن يُقال، اتركي رسالتكِ دون اسم.</p></div>
    </div>
    <div class="blindspot-confession-shelf">
-    <div class="blindspot-confession-shelf-head"><span class="blindspot-index">أصوات وصلت إلى هنا</span></div><div id="blindspotApprovedConfessions" class="blindspot-approved-submissions" aria-live="polite"></div>
+    <div class="blindspot-confession-shelf-head"><span class="blindspot-index">أصوات وصلت إلى هنا</span></div><div id="blindspotApprovedVoices" class="blindspot-approved-submissions" aria-live="polite"></div>
    </div>
    <div class="blindspot-confession-divider"><span>اتركي أثرًا بصوتك</span></div>
    <div class="blindspot-confession-prompts" role="group" aria-label="بدايات للكتابة">
@@ -3970,7 +3970,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  async function loadBlindspotPublic(){
   if(!root)return;
   const reflectionsBox=el('blindspotApprovedReflections');
-  const confessionsBox=el('blindspotApprovedConfessions');
+  const confessionsBox=el('blindspotApprovedConfessionsFooter');
   if(reflectionsBox){
    const {data,error}=await root.from('blindspot_responses').select('id,response_text,created_at').eq('approved',true).eq('article_id','when-we-are-done').order('created_at',{ascending:false}).limit(30);
    reflectionsBox.innerHTML=error?'<p class="blindspot-local-note">تعذر تحميل المشاركات المنشورة.</p>':(data||[]).length?'<h3 class="blindspot-index">آراء نُشرت بعد المراجعة</h3>'+(data||[]).map(x=>'<article class="blindspot-voice-card"><p>«'+esc(x.response_text)+'»</p></article>').join(''):'';
