@@ -4620,143 +4620,86 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
 }
 </style>
 
-<style id="r009-unique-exploration-v2">
-#hiddenRoom #r009New{color:#eee5d7;max-width:940px;margin:0 auto}
-#hiddenRoom #r009New .r9-top{display:flex;justify-content:space-between;align-items:center;color:#c5a36a;font-size:11px;letter-spacing:1px;margin-bottom:14px}
-#hiddenRoom #r009New .r9-progress{height:3px;background:#393632;border-radius:9px;overflow:hidden;margin:0 0 22px}
-#hiddenRoom #r009New .r9-progress i{display:block;height:100%;width:0;background:#d7b77e;transition:width .5s}
-#hiddenRoom #r009New h2{color:#f0d7a9;text-align:center;font-size:clamp(23px,5vw,32px);font-weight:500;margin:8px 0}
-#hiddenRoom #r009New .r9-sub{color:#bcb2a3;text-align:center;font-size:13px;line-height:1.9;margin:0 auto 22px;max-width:540px}
-#hiddenRoom #r009New .r9-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-#hiddenRoom #r009New .r9-card{position:relative;min-height:235px;border:1px solid #766344;border-radius:11px;overflow:hidden;background:#17191b center/cover;display:flex;align-items:flex-end;text-align:right;padding:14px;color:#fff;cursor:pointer;isolation:isolate;transition:transform .25s,border-color .25s,filter .25s}
-#hiddenRoom #r009New .r9-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#090a0cf5 0%,#090a0c18 85%)}
-#hiddenRoom #r009New .r9-card:hover{transform:translateY(-4px);border-color:#e0c38e}
-#hiddenRoom #r009New .r9-card.r9-opening{transform:scale(.96);filter:brightness(1.5);border-color:#f0d39a}
-#hiddenRoom #r009New .r9-card b{font-size:17px;font-weight:500;color:#f4dfb8}
-#hiddenRoom #r009New .r9-card small{display:block;color:#e2d7c6;font-size:11px;line-height:1.8;margin-top:5px}
-#hiddenRoom #r009New .r9-object{min-height:175px;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 34%,#8b714433,transparent 54%),linear-gradient(145deg,#29251e,#131619);border-color:#514735}
-#hiddenRoom #r009New .r9-object:after{content:"";position:absolute;inset:12px;border:1px solid #c5a36a30;border-radius:7px;pointer-events:none}
-#hiddenRoom #r009New .r9-object b{font-size:16px}
-#hiddenRoom #r009New .r9-glyph{display:block;font-size:39px;color:#d1b17a;line-height:1;margin-bottom:12px;text-shadow:0 4px 22px #c5a36a55}
-#hiddenRoom #r009New .r9-actions{display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}
-#hiddenRoom #r009New .r9-actions button,#hiddenRoom #r009New .r9-report button{border:1px solid #9d8050;background:#c5a36a;color:#171513;border-radius:24px;padding:11px 22px;font:inherit;font-size:13px;cursor:pointer}
-#hiddenRoom #r009New .r9-actions .r9-quiet,#hiddenRoom #r009New .r9-report .r9-quiet{background:transparent;color:#cfc3b0;border-color:#5a5144}
-#hiddenRoom #r009New .r9-report{max-width:690px;margin:0 auto;padding:clamp(18px,4vw,30px);border:1px solid #90764c;border-radius:12px;background:radial-gradient(ellipse at 50% 0%,#80663b25,transparent 48%),linear-gradient(145deg,#24221e,#111416);box-shadow:0 18px 55px #0007;animation:r9Reveal .65s ease both}
-#hiddenRoom #r009New .r9-stamp{color:#c5a36a;font-size:10px;letter-spacing:2px;text-align:center}
-#hiddenRoom #r009New .r9-report h2{font-size:clamp(25px,5vw,34px);margin:12px 0}
-#hiddenRoom #r009New .r9-report p{color:#ded4c5;font-size:14px;line-height:2;text-align:center}
-#hiddenRoom #r009New .r9-report .r9-opening-line{color:#f0d7a9;font-size:16px}
-#hiddenRoom #r009New .r9-proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0}
-#hiddenRoom #r009New .r9-proof div{border:1px solid #4a4236;border-radius:8px;padding:11px 7px;text-align:center;background:#17191a}
-#hiddenRoom #r009New .r9-proof small{display:block;color:#b99b69;font-size:10px;margin-bottom:6px}
-#hiddenRoom #r009New .r9-proof b{font-size:12px;color:#eee2cf;font-weight:500}
-#hiddenRoom #r009New .r9-insight{border-top:1px solid #655239;border-bottom:1px solid #655239;padding:15px 8px;margin:16px 0}
-#hiddenRoom #r009New .r9-insight p{margin:5px 0}
-#hiddenRoom #r009New .r9-foot{color:#bda77e!important;font-size:13px!important}
-#hiddenRoom #r009New .r9-signature{color:#8e806c;text-align:center;font-size:10px;letter-spacing:1px;margin-top:20px}
-@keyframes r9Reveal{from{opacity:0;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
-@media(max-width:600px){#hiddenRoom #r009New .r9-cards{gap:7px}#hiddenRoom #r009New .r9-card{min-height:190px;padding:9px}#hiddenRoom #r009New .r9-card b{font-size:14px}#hiddenRoom #r009New .r9-card small{font-size:10px}#hiddenRoom #r009New .r9-object{min-height:145px}#hiddenRoom #r009New .r9-proof{gap:5px}#hiddenRoom #r009New .r9-proof div{padding:8px 4px}#hiddenRoom #r009New .r9-proof b{font-size:10px}}
-@media(prefers-reduced-motion:reduce){#hiddenRoom #r009New *{animation:none!important;transition:none!important}}
+<style id="r009-unique-exploration-v3">
+#hiddenRoom #r009New{max-width:760px;margin:0 auto;color:#eee5d7}
+#hiddenRoom #r009New .r9-head{display:flex;justify-content:space-between;color:#bca174;font-size:11px;letter-spacing:1px;margin:0 0 12px}
+#hiddenRoom #r009New .r9-track{height:3px;background:#37332d;border-radius:9px;overflow:hidden;margin-bottom:26px}
+#hiddenRoom #r009New .r9-track i{display:block;height:100%;width:0;background:#d6b77e;transition:width .35s}
+#hiddenRoom #r009New .r9-intro,#hiddenRoom #r009New .r9-result{border:1px solid #796442;border-radius:14px;background:radial-gradient(ellipse at 50% 0%,#a3865125,transparent 55%),linear-gradient(145deg,#24221e,#111416);padding:clamp(20px,5vw,38px);text-align:center;box-shadow:0 18px 55px #0005}
+#hiddenRoom #r009New .r9-kicker{font-size:10px;letter-spacing:2px;color:#c7a66e}
+#hiddenRoom #r009New h2{font-size:clamp(25px,6vw,36px);font-weight:500;color:#f0d7a9;line-height:1.5;margin:12px 0}
+#hiddenRoom #r009New .r9-intro p,#hiddenRoom #r009New .r9-question-note{font-size:14px;line-height:2;color:#c9c0b2;max-width:540px;margin:0 auto 20px}
+#hiddenRoom #r009New .r9-mark{width:104px;height:104px;border:1px solid #a98b5c;border-radius:50%;display:grid;place-items:center;margin:0 auto 20px;box-shadow:0 0 45px #b18b4b22,inset 0 0 30px #b18b4b18;color:#d7bd8c;font-size:32px}
+#hiddenRoom #r009New .r9-start,#hiddenRoom #r009New .r9-option,#hiddenRoom #r009New .r9-action{font:inherit;cursor:pointer}
+#hiddenRoom #r009New .r9-start{border:1px solid #c2a16a;border-radius:30px;background:#c5a36a;color:#171513;padding:12px 28px;font-size:14px;margin-top:8px}
+#hiddenRoom #r009New .r9-question{font-size:clamp(21px,5vw,28px);line-height:1.65;text-align:center;color:#f0d7a9;font-weight:500;margin:10px auto}
+#hiddenRoom #r009New .r9-question-note{text-align:center;margin-bottom:24px}
+#hiddenRoom #r009New .r9-options{display:grid;gap:10px;max-width:610px;margin:0 auto}
+#hiddenRoom #r009New .r9-option{display:block;width:100%;text-align:right;padding:15px 17px;border:1px solid #5b5040;border-radius:10px;background:linear-gradient(110deg,#24221f,#191a1a);color:#e9dfcf;font-size:14px;line-height:1.8;transition:border-color .2s,transform .2s,background .2s}
+#hiddenRoom #r009New .r9-option:before{content:"";display:inline-block;width:7px;height:7px;border:1px solid #b99a67;border-radius:50%;margin-left:12px;vertical-align:middle}
+#hiddenRoom #r009New .r9-option:active{transform:scale(.985);border-color:#d4b77e;background:#302a20}
+#hiddenRoom #r009New .r9-question-foot{text-align:center;color:#8f8576;font-size:11px;margin-top:20px}
+#hiddenRoom #r009New .r9-result{text-align:right;animation:r9In .6s ease both}
+#hiddenRoom #r009New .r9-result .r9-kicker{text-align:center}
+#hiddenRoom #r009New .r9-result h2{text-align:center}
+#hiddenRoom #r009New .r9-result p{font-size:14px;line-height:2.05;color:#ddd2c1;margin:13px 0}
+#hiddenRoom #r009New .r9-result .r9-lead{text-align:center;color:#e9d3a7;font-size:16px}
+#hiddenRoom #r009New .r9-result h3{font-size:14px;color:#c9a96f;font-weight:500;margin:22px 0 5px}
+#hiddenRoom #r009New .r9-advice{border:1px solid #8b7048;border-radius:10px;padding:15px 17px;background:#c5a36a12;color:#f0dfc2!important}
+#hiddenRoom #r009New .r9-sign{font-size:10px!important;color:#8e806c!important;text-align:center;letter-spacing:1px;margin-top:25px!important}
+#hiddenRoom #r009New .r9-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+#hiddenRoom #r009New .r9-action{border:1px solid #a88a58;border-radius:24px;background:#c5a36a;color:#171513;padding:11px 22px;font-size:13px}
+#hiddenRoom #r009New .r9-action.secondary{background:transparent;color:#cfc3b0;border-color:#5a5144}
+@keyframes r9In{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#hiddenRoom #r009New *{transition:none!important;animation:none!important}}
 </style><script id="r009-unique-exploration-engine">
 (function(){
- if(window.__r009UniqueExplorationV2)return;window.__r009UniqueExplorationV2=true;
- const start=()=>{
-  const root=document.getElementById('r009Experience');if(!root||root.dataset.uniqueReady==='v2')return;
-  root.dataset.uniqueReady='v2';
-  root.innerHTML='<div id="r009New"><div class="r9-top"><span>ROOM 00 · RESTRICTED</span><span id="r9Count">01 / 03</span></div><div class="r9-progress"><i id="r9Bar"></i></div><main id="r9Stage"></main><div class="r9-actions" id="r9Actions"></div></div>';
-  const stage=root.querySelector('#r9Stage'),actions=root.querySelector('#r9Actions'),count=root.querySelector('#r9Count'),bar=root.querySelector('#r9Bar');
-  const picks={door:null,object:null,detail:null};
-  const svg=(scene)=>'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(scene);
-  const art=[
-   svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420"><defs><linearGradient id="w" x2="1" y2="1"><stop stop-color="#555044"/><stop offset="1" stop-color="#171a1b"/></linearGradient><radialGradient id="l"><stop stop-color="#d0ad70" stop-opacity=".55"/><stop offset="1" stop-color="#d0ad70" stop-opacity="0"/></radialGradient></defs><rect width="600" height="420" fill="url(#w)"/><path d="M0 0H600V420H0Z" fill="url(#l)"/><path d="M160 420V58Q300 -12 440 58V420Z" fill="#171719" stroke="#a58b60" stroke-width="7"/><path d="M184 420V72Q300 8 416 72V420Z" fill="#40372b" stroke="#796648" stroke-width="5"/><path d="M206 420V89Q300 35 394 89V420Z" fill="#262321" stroke="#9b8055" stroke-width="2"/><circle cx="376" cy="250" r="7" fill="#d2b47c"/><path d="M0 380L600 330" stroke="#b39462" opacity=".18" stroke-width="3"/></svg>'),
-   svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420"><defs><linearGradient id="w" x2="0" y2="1"><stop stop-color="#66645b"/><stop offset="1" stop-color="#15191b"/></linearGradient><radialGradient id="g"><stop stop-color="#e6d3a4" stop-opacity=".8"/><stop offset="1" stop-color="#e6d3a4" stop-opacity="0"/></radialGradient></defs><rect width="600" height="420" fill="url(#w)"/><rect x="145" y="35" width="310" height="385" rx="3" fill="#17191b" stroke="#b49a6c" stroke-width="7"/><rect x="163" y="53" width="274" height="367" fill="#7e8178"/><rect x="180" y="70" width="240" height="350" fill="#b6b09a"/><path d="M300 70V420M180 230H420" stroke="#534f45" stroke-width="9"/><path d="M180 70L420 420M420 70L180 420" stroke="#eee2c9" stroke-opacity=".12" stroke-width="2"/><ellipse cx="300" cy="200" rx="190" ry="230" fill="url(#g)"/><path d="M0 385H600" stroke="#b39462" opacity=".3" stroke-width="4"/></svg>'),
-   svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420"><defs><linearGradient id="w" x2="1" y2="1"><stop stop-color="#33312e"/><stop offset="1" stop-color="#090b0d"/></linearGradient><radialGradient id="g"><stop stop-color="#b99862" stop-opacity=".32"/><stop offset="1" stop-color="#b99862" stop-opacity="0"/></radialGradient></defs><rect width="600" height="420" fill="url(#w)"/><ellipse cx="300" cy="210" rx="280" ry="250" fill="url(#g)"/><rect x="160" y="25" width="280" height="395" fill="#08090b" stroke="#746044" stroke-width="8"/><rect x="179" y="44" width="242" height="376" fill="#141516" stroke="#3b3429" stroke-width="3"/><path d="M300 45V420" stroke="#92784e" stroke-width="2" opacity=".55"/><circle cx="392" cy="235" r="6" fill="#c4a36d"/><path d="M0 385L600 385" stroke="#b39462" opacity=".2" stroke-width="3"/></svg>')
+ if(window.__r009UniqueExplorationV3)return;window.__r009UniqueExplorationV3=true;
+ const $=id=>document.getElementById(id);
+ function start(){
+  const root=$('r009Experience');if(!root||root.dataset.uniqueReady==='v3')return;root.dataset.uniqueReady='v3';
+  root.innerHTML='<div id="r009New"><div class="r9-head"><span>ROOM 00 · PRIVATE FILE</span><span id="r9Step">00 / 05</span></div><div class="r9-track"><i id="r9Progress"></i></div><main id="r9Stage"></main><div class="r9-controls" id="r9Controls"></div></div>';
+  const stage=$('r9Stage'),controls=$('r9Controls'),step=$('r9Step'),progress=$('r9Progress');
+  const scores={silent:0,guarded:0,deep:0,clear:0};const answers=[];
+  const profiles={
+   silent:{name:'التي تحمل أكثر مما تُظهر',tag:'تبدين بخير… حتى حين لا تكونين كذلك',read:'غالبًا لا تحبين أن تثقلي على أحد بما تشعرين به. ترتبين فوضاك وحدك، وتكملين يومك حتى لو كان داخلك يحتاج إلى من يسأل بصدق. قوتك حقيقية، لكن المشكلة أنك قد تجعلين الآخرين يعتادون أنك لا تحتاجين شيئًا.',strength:'يمكن الاعتماد عليك، وتعرفين كيف تستمرين وقت الارتباك.',blind:'قد لا يلاحظ أحد تعبك إذا كنتِ دائمًا تخفينه بإتقان. وأحيانًا يتحول الصبر إلى تأجيل لاحتياجاتك.',advice:'لا تنتظري أن يصل أحد إلى مرحلة انهيارك كي تصدقي أن من حقك طلب المساندة. اطلبي ما تحتاجينه بوضوح، قبل أن يتحول التعب إلى عتب.'},
+   guarded:{name:'التي تحمي قلبها بالمسافة',tag:'لا تبتعدين لأنك لا تهتمين… بل لأنك اهتممتِ بما يكفي',read:'حين تشعرين أن شيئًا تغيّر، قد تقللين كلامك وتراقبين بدل أن تواجهي فورًا. لا تمنحين ثقتك بسهولة، وإذا خاب ظنك فقد تختارين الانسحاب على تكرار الشرح. المسافة عندك ليست دائمًا برودًا؛ قد تكون وسيلة لاستعادة توازنك.',strength:'تعرفين متى تتوقفين عن استنزاف نفسك، ولا تتعلقين بأي ثمن.',blind:'قد يفهم الآخرون صمتك على أنه عدم اكتراث، بينما أنتِ تنتظرين إشارة أمان أو وضوحًا.',advice:'لا تجعلي الصمت هو الاختبار الوحيد للآخرين. قولي مرة واحدة ما الذي أزعجك وما الذي تحتاجينه؛ بعدها راقبي الأفعال، لا الوعود.'},
+   deep:{name:'التي تشعر بما بين السطور',tag:'تفاصيل صغيرة قد تبقى معك أطول مما يتوقع الآخرون',read:'تلتقطين تغيّر النبرة، وتأخر الرد، والاختلاف البسيط في التصرف. لا يعني ذلك أنك تتوهمين؛ بل أن التفاصيل تترك عندك أثرًا. غالبًا تحاولين فهم السبب قبل أن تحكمي، لكن كثرة الاحتمالات قد تتعبك.',strength:'حسّ ملاحظة وتعاطف يساعدانك على فهم ما لا يُقال مباشرة.',blind:'قد تمنحين إشارة صغيرة مساحة أكبر من حجمها، وتستهلكين طاقتك في تفسير ما لم يُشرح.',advice:'ميّزي بين ما رأيتِه فعلًا وما افترضتِ أنه يعنيه. اسألي عند الحاجة، ولا تحمّلي نفسك مسؤولية فك كل صمت.'},
+   clear:{name:'التي تحتاج وضوحًا لتطمئن',tag:'أكثر ما يتعبك ليس الحقيقة… بل البقاء معلّقة',read:'ترتاحين حين تعرفين أين تقفين. الكلام الملتبس والوعود المفتوحة والتصرفات المتناقضة تستنزفك أكثر من جواب صريح قد لا يعجبك. تحاولين ترتيب الأمور وفهمها لأن الوضوح يمنحك شعورًا بالأمان والسيطرة على خطوتك التالية.',strength:'صريحة مع نفسك، وتبحثين عن حلول بدل الدوران في المكان نفسه.',blind:'قد تنتظرين تفسيرًا كاملًا من شخص لا يريد أو لا يستطيع أن يمنحك إياه.',advice:'ليس كل غموض يحتاج منك مزيدًا من التحليل. أحيانًا يكون غياب الوضوح بحد ذاته معلومة كافية لتقرري ما يناسبك.'}
+  };
+  const questions=[
+   {q:'إذا لاحظتِ أن شخصًا قريبًا تغيّر معك فجأة… ماذا تفعلين غالبًا؟',a:[['أتصرف طبيعيًا وأكمل، حتى لا أُظهر أن الأمر أثر فيّ','silent'],['أهدأ وأقلل وجودي، وأراقب إن كان سيلاحظ','guarded'],['أراجع التفاصيل وأحاول معرفة ما الذي تغيّر','deep'],['أفضل أن أسأله مباشرة: هل هناك شيء؟','clear']]},
+   {q:'بعد يوم طويل استنزفك، ما الشيء الأقرب لما يحدث فعلًا؟',a:[['أكمل مسؤولياتي، وأؤجل راحتي لوقت لاحق','silent'],['أحتاج أن أختفي قليلًا وألا يطلب مني أحد شيئًا','guarded'],['أعيد أحداث اليوم في رأسي وأفكر فيما حدث','deep'],['أرتب ما عليّ وأحاول حل سبب الضغط','clear']]},
+   {q:'ما الذي يترك فيك أثرًا أكبر من حجمه؟',a:[['أن أكون موجودة للجميع ولا ينتبه أحد لما أحتاجه','silent'],['أن أقترب من شخص ثم أشعر أنني لست بأمان معه','guarded'],['تغيّر نبرة شخص أحبه دون تفسير','deep'],['أن أظل لا أعرف موقفي أو ما الذي ينتظرني','clear']]},
+   {q:'حين يجرحك شخص ثم يعود وكأن شيئًا لم يحدث…',a:[['أتجاوز وأتصرف كأنني بخير، لكن يبقى الأثر','silent'],['أستقبله بحذر، ولا أعود كما كنت بسهولة','guarded'],['أحتاج أن أفهم لماذا فعل ذلك وما الذي كان يقصده','deep'],['أحتاج اعترافًا واضحًا بما حدث قبل أن نكمل','clear']]},
+   {q:'أي جملة تشبهك أكثر، حتى لو لم تقوليها بصوت عالٍ؟',a:[['«ليت أحدًا يسألني كيف أنا، وينتظر الإجابة فعلًا»','silent'],['«أرتاح حين لا أضطر إلى شرح سبب ابتعادي»','guarded'],['«ألاحظ أشياء كثيرة، وأتمنى أحيانًا لو لم ألاحظها»','deep'],['«لا أريد الكثير؛ أريد فقط أن أعرف أين أقف»','clear']]}
   ];
-  const doors=[
-   {name:'الباب العتيق',hint:'خشب احتفظ بأثر يدٍ قديمة',pic:art[0],axis:'الذاكرة',trait:'past',scene:'باب ثقيل يحمل آثار زمن طويل'},
-   {name:'الباب الزجاجي',hint:'ضوء يكشف ولا يشرح',pic:art[1],axis:'الوضوح',trait:'clarity',scene:'باب شفاف يسمح لك برؤية ما وراءه دون ضمان فهمه'},
-   {name:'الباب الأسود',hint:'مساحة لا تمنحك إجابة',pic:art[2],axis:'المجهول',trait:'unknown',scene:'باب معتم لا يكشف شيئًا عمّا ينتظرك'}
-  ];
-  const objects=[
-   {name:'مفتاح صغير',hint:'أداة تفتح احتمالًا',glyph:'⌁',axis:'المبادرة',trait:'agency'},
-   {name:'رسالة مختومة',hint:'كلام بقي خلف الورق',glyph:'✉',axis:'المعنى',trait:'meaning'},
-   {name:'مرآة مشروخة',hint:'صورة لا تكتمل من زاوية واحدة',glyph:'◇',axis:'الصورة الذاتية',trait:'self'},
-   {name:'ساعة متوقفة',hint:'لحظة لم تغادر مكانها',glyph:'◷',axis:'الزمن',trait:'time'}
-  ];
-  const details=[
-   {name:'الكرسي الفارغ',hint:'مكان محفوظ لشخص غائب',glyph:'♧',axis:'الغياب',trait:'absence'},
-   {name:'النافذة المفتوحة',hint:'هواء يدخل من جهة غير متوقعة',glyph:'▧',axis:'الاحتمال',trait:'possibility'},
-   {name:'الظل خلف الستارة',hint:'حركة لم تتضح ملامحها',glyph:'◒',axis:'الحذر',trait:'caution'}
-  ];
-  const $=tag=>document.createElement(tag);
-  function frame(step,title,sub,items,kind){
-   count.textContent=String(step).padStart(2,'0')+' / 03';bar.style.width=((step-1)/3*100)+'%';
-   stage.innerHTML='<h2>'+title+'</h2><p class="r9-sub">'+sub+'</p><div class="r9-cards" id="r9Cards"></div>';
-   const holder=stage.querySelector('#r9Cards');
-   items.forEach(item=>{
-    const b=$('button');b.type='button';b.className='r9-card'+(kind==='object'||kind==='detail'?' r9-object':'');
-    if(item.pic)b.style.backgroundImage='linear-gradient(0deg,#090a0cf2 0%,#090a0c18 85%),url("'+item.pic+'")';
-    const text=$('span');
-    if(item.glyph){const glyph=$('i');glyph.className='r9-glyph';glyph.textContent=item.glyph;text.appendChild(glyph)}
-    const strong=$('b');strong.textContent=item.name;text.appendChild(strong);
-    const small=$('small');small.textContent=item.hint;text.appendChild(small);b.appendChild(text);
-    b.addEventListener('click',()=>{picks[kind]=item;b.classList.add('r9-opening');setTimeout(()=>{if(step===1)frame(2,'داخل الغرفة','على الطاولة أربعة أشياء. أيّها ستقتربين منه؟',objects,'object');else if(step===2)frame(3,'قبل أن تغادري','في زاوية الغرفة، تفصيل واحد لم ينسجم مع بقية المشهد. ما الذي لاحظتِه؟',details,'detail');else reveal();},220)});
-    holder.appendChild(b);
-   });
-   actions.innerHTML='';const exit=$('button');exit.type='button';exit.className='r9-quiet';exit.textContent='إغلاق التجربة';exit.onclick=close;actions.appendChild(exit);
+  function showIntro(){
+   step.textContent='00 / 05';progress.style.width='0%';controls.innerHTML='';
+   stage.innerHTML='<section class="r9-intro"><div class="r9-mark">009</div><div class="r9-kicker">A PRIVATE MIRROR · ROOM 00</div><h2>ما الذي لا يلاحظه الآخرون عنك؟</h2><p>خمسة أسئلة قصيرة عن ردود فعلك الحقيقية، لا عن الصورة التي تحبين أن يراك الناس بها. اختاري ما تفعلينه غالبًا، لا ما تتمنين فعله.</p><button class="r9-start" id="r9Begin">اكشفي ما وراء إجاباتك</button></section>';
+   $('r9Begin').onclick=()=>{answers.length=0;Object.keys(scores).forEach(k=>scores[k]=0);ask(0)};
   }
-  function close(){root.hidden=true;const gate=document.getElementById('r009Gate');if(gate){gate.hidden=false;const f=document.getElementById('blackFeedback');if(f)f.textContent='أُغلقت التجربة.'}}
+  function ask(n){
+   const q=questions[n];step.textContent=String(n+1).padStart(2,'0')+' / 05';progress.style.width=(n/5*100)+'%';
+   stage.innerHTML='<div class="r9-kicker" style="text-align:center">الانعكاس '+String(n+1).padStart(2,'0')+'</div><h2 class="r9-question">'+q.q+'</h2><p class="r9-question-note">اختاري التصرف الذي يحدث منك فعلًا، حتى لو لم يكن مثاليًا.</p><div class="r9-options" id="r9Options"></div><div class="r9-question-foot">إجابتك تبقى داخل هذه التجربة · 009</div>';
+   const box=$('r9Options');
+   q.a.forEach(([label,key])=>{const btn=document.createElement('button');btn.type='button';btn.className='r9-option';btn.textContent=label;btn.onclick=()=>{answers[n]=key;scores[key]++;if(n<questions.length-1)ask(n+1);else reveal()};box.appendChild(btn)});
+   controls.innerHTML='';if(n>0){const back=document.createElement('button');back.className='r9-action secondary';back.textContent='السابق';back.onclick=()=>{scores[answers[n-1]]--;ask(n-1)};controls.appendChild(back)}
+   const close=document.createElement('button');close.className='r9-action secondary';close.textContent='إغلاق';close.onclick=closeRoom;controls.appendChild(close);
+  }
   function reveal(){
-   bar.style.width='100%';count.textContent='FILE 009';
-   const d=picks.door.trait,o=picks.object.trait,x=picks.detail.trait;
-   const readings={
-    past:{title:'لا تمرّين على الأثر مرورًا عابرًا',core:'الباب الذي اخترتِه يوحي بأن ما مضى لا يفقد معناه لمجرد أنه انتهى. أنتِ لا تبحثين بالضرورة عن العودة؛ لكنك تريدين فهم الأثر قبل تجاوزه.',strength:'تمنحين التجارب فرصة لأن تُفهم، لا لأن تُنسى بسرعة.',shadow:'وقد تحملين أحيانًا تفاصيل انتهى وقتها أكثر مما تستحق.'},
-    clarity:{title:'تفضّلين أن تري الصورة قبل أن تخطي',core:'اختيار الباب الشفاف يشير إلى ميل نحو الوضوح. لا يعني أنك ترفضين الغموض، بل أنك ترتاحين أكثر حين تعرفين شكل المساحة التي تدخلينها.',strength:'تنتبهين للفجوة بين ما يُقال وما يظهر.',shadow:'وقد تؤجلين خطوة جيدة لأن الصورة لم تكتمل بعد.'},
-    unknown:{title:'الغموض لا يوقفك… لكنه لا يخدعك',core:'لم تختاري بابًا يشرح نفسه. يبدو أنك مستعدة للاقتراب من المجهول، لكنك تفضلين أن يكون قرار الاقتراب بيدك.',strength:'لديك قابلية لاستكشاف ما لا تعرفينه دون انتظار ضمان كامل.',shadow:'وقد تختبرين الأشياء بصمت بدل أن تسألي مباشرة.'}
-   };
-   const itemRead={
-    agency:'وجود المفتاح في اختيارك يضيف معنى المبادرة: لا تنتظرين دائمًا أن يفتح أحد الطريق، بل تبحثين عن وسيلة للدخول بنفسك.',
-    meaning:'الرسالة تضيف بُعدًا إنسانيًا: ما يشغلك ليس الحدث وحده، بل الكلام الذي لم يُقل أو المعنى الذي لم يصل.',
-    self:'المرآة تجعل السؤال أقرب إلى الداخل: كيف ترين نفسك حين لا تكونين مضطرة إلى مجاراة نظرة أحد؟',
-    time:'الساعة المتوقفة تلفت إلى اللحظات غير المحسومة؛ ربما يصعب عليك إغلاق صفحة قبل أن تفهمي ما الذي بقي فيها.'
-   };
-   const detailRead={
-    absence:'الكرسي الفارغ يجعل انتباهك يتجه إلى ما ينقص المشهد، لا إلى ما يملؤه. قد تلاحظين الغياب حتى حين لا يسميه أحد.',
-    possibility:'النافذة المفتوحة توحي بأنك ترين المخرج أو الاحتمال حتى في مكان يبدو مغلقًا. السؤال عندك قد يكون: ماذا لو كان هناك طريق آخر؟',
-    caution:'الظل خلف الستارة يضيف حسّ الترقب: تلتقطين الإشارة الصغيرة قبل أن تتضح، لكنك لا تمنحينها حكمًا نهائيًا بسرعة.'
-   };
-   const combos={
-    'past|agency|absence':'تركيبتك لافتة: أثر قديم، ومفتاح، ومقعد فارغ. لا تكتفين بتذكّر ما حدث؛ تحاولين معرفة ما الذي كان يمكن فعله، ومن أو ما الذي ترك فراغًا.','past|meaning|absence':'تركيبتك تميل إلى الحكايات التي بقي فيها كلام ناقص وغياب لم يُفسّر. قد يكون الصمت عندك معلومة، لا مجرد فراغ.','clarity|self|caution':'أنتِ تجمعين بين الرغبة في رؤية الأمور بوضوح والانتباه لما لا يظهر. تريدين الصراحة، لكنك لا تتخلين عن حذرك بسهولة.','unknown|agency|possibility':'اختياراتك ترسم شخصية لا تنتظر خريطة كاملة: باب مجهول، مفتاح، ونافذة مفتوحة. حين يضيق طريق، تبحثين عن احتمال تصنعينه بنفسك.','unknown|meaning|absence':'هناك خيط واضح بين اختياراتك: ما لا يُقال، وما يغيب، وما يظل خلف باب مغلق. يبدو أن الأسئلة غير المكتملة تترك أثرًا لديك.'};
-   const base=readings[d];
-   let synthesis=combos[d+'|'+o+'|'+x];
-   if(!synthesis){
-    const first=d==='past'?'أنتِ تبدأين من أثرٍ له تاريخ':d==='clarity'?'أنتِ تبدأين من رغبة في رؤية الصورة':'أنتِ تبدأين من مساحة لا تكشف أسرارها';
-    const second=o==='agency'?'ثم تبحثين عن وسيلة للفعل':o==='meaning'?'ثم تفتشين عن المعنى الذي لم يصل':o==='self'?'ثم تلتفتين إلى صورتك الداخلية':'ثم تتوقفين عند لحظة لم تكتمل';
-    const third=x==='absence'?'وتنتهين بملاحظة ما غاب عن المشهد':x==='possibility'?'وتنتهين برؤية منفذ لم ينتبه له غيرك':'وتنتهين بالتقاط إشارة لم تتضح بعد';
-    synthesis=first+'، '+second+'، '+third+'. هذا التسلسل هو ما يجعل قراءتك مختلفة عن اختيار واحد منفرد.';
-   }
-   const report=$('article');report.className='r9-report';
-   const stamp=$('div');stamp.className='r9-stamp';stamp.textContent='ROOM 00 · ملف خاص · 009';report.appendChild(stamp);
-   const heading=$('h2');heading.textContent=base.title;report.appendChild(heading);
-   const opening=$('p');opening.className='r9-opening-line';opening.textContent=synthesis;report.appendChild(opening);
-   const p=$('p');p.textContent=base.core;report.appendChild(p);
-   const proof=$('div');proof.className='r9-proof';
-   [[ 'الباب الذي اخترتِه',picks.door.name],['الغرض الذي جذبك',picks.object.name],['التفصيل الذي لاحظتِه',picks.detail.name]].forEach(pair=>{const cell=$('div'),small=$('small'),bold=$('b');small.textContent=pair[0];bold.textContent=pair[1];cell.append(small,bold);proof.appendChild(cell)});
-   report.appendChild(proof);
-   const insight=$('div');insight.className='r9-insight';const ip=$('p');ip.textContent=itemRead[o];const xp=$('p');xp.textContent=detailRead[x];insight.append(ip,xp);report.appendChild(insight);
-   const strength=$('p');strength.textContent='ما يميّز هذا النمط: '+base.strength;report.appendChild(strength);
-   const shadow=$('p');shadow.textContent='الجانب الذي يستحق الانتباه: '+base.shadow;report.appendChild(shadow);
-   const foot=$('p');foot.className='r9-foot';foot.textContent='هذه قراءة تأملية من اختياراتك في هذه اللحظة، وليست حكمًا ثابتًا على شخصيتك.';report.appendChild(foot);
-   const sig=$('div');sig.className='r9-signature';sig.textContent='END OF PRIVATE FILE';report.appendChild(sig);
-   stage.replaceChildren(report);actions.innerHTML='';
-   const again=$('button');again.textContent='إعادة التجربة';again.onclick=()=>{picks.door=picks.object=picks.detail=null;frame(1,'أي باب جذبك أولًا؟','لا تختاري الأجمل؛ اختاري الباب الذي استوقفك فعلًا.',doors,'door')};
-   const exit=$('button');exit.className='r9-quiet';exit.textContent='إغلاق الملف';exit.onclick=close;actions.append(again,exit);
+   progress.style.width='100%';step.textContent='FILE 009';
+   const order=Object.entries(scores).sort((a,b)=>b[1]-a[1]);const main=order[0][0],second=order[1][0],p=profiles[main],sp=profiles[second];
+   const tie=order[0][1]===order[1][1];
+   stage.innerHTML='<article class="r9-result"><div class="r9-kicker">ROOM 00 · YOUR PRIVATE READING</div><h2>'+p.name+'</h2><p class="r9-lead">'+p.tag+'</p><p>'+p.read+'</p><h3>الجانب الذي قد لا تنتبهين له</h3><p>'+p.blind+'</p><h3>وهناك جزء آخر ظهر في إجاباتك</h3><p>ظهر عندك أيضًا شيء من نمط «'+sp.name+'». '+(tie?'وتقارب النمطان في إجاباتك؛ لذلك قد تتنقلين بينهما بحسب الشخص والموقف.':'وهذا يضيف إلى طريقتك جانبًا آخر: '+sp.strength)+'</p><h3>نصيحتك الأخيرة</h3><p class="r9-advice">'+p.advice+'</p><p style="text-align:center;font-size:12px;color:#bda77e">هذه قراءة تأملية لإجاباتك، وليست تشخيصًا أو حكمًا نهائيًا عليك.</p><div class="r9-sign">END OF PRIVATE FILE · 009</div></article>';
+   controls.innerHTML='';const again=document.createElement('button');again.className='r9-action';again.textContent='أعيدي اكتشاف نفسك';again.onclick=showIntro;const close=document.createElement('button');close.className='r9-action secondary';close.textContent='إغلاق الملف';close.onclick=closeRoom;controls.append(again,close);
   }
-  window.__r009Restart=()=>{root.hidden=false;picks.door=picks.object=picks.detail=null;frame(1,'أي باب جذبك أولًا؟','لا تختاري الأجمل؛ اختاري الباب الذي استوقفك فعلًا.',doors,'door')};
-  frame(1,'أي باب جذبك أولًا؟','لا تختاري الأجمل؛ اختاري الباب الذي استوقفك فعلًا.',doors,'door');
- };
- const originalUnlock=window.unlockBlack;
- if(typeof originalUnlock==='function'&&!originalUnlock.__r009Wrapped){const wrapped=function(){originalUnlock.apply(this,arguments);window.__r009Restart?.()};wrapped.__r009Wrapped=true;window.unlockBlack=wrapped}
+  function closeRoom(){root.hidden=true;const gate=$('r009Gate');if(gate)gate.hidden=false;const f=$('blackFeedback');if(f)f.textContent='أُغلق الملف.'}
+  window.__r009Restart=()=>{root.hidden=false;showIntro()};
+  showIntro();
+ }
+ const original=window.unlockBlack;
+ if(typeof original==='function'&&!original.__r009Wrapped){const wrapped=function(){original.apply(this,arguments);if($('blackCode')?.value.trim()==='009'){const gate=$('r009Gate');if(gate)gate.hidden=true;const root=$('r009Experience');if(root)root.hidden=false;window.__r009Restart?.()}};wrapped.__r009Wrapped=true;window.unlockBlack=wrapped}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
