@@ -4164,14 +4164,27 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
    setTimeout(()=>el('r00AdminPin')?.focus(),80);
   });
  }
- window.addEventListener('click',event=>{
+ document.addEventListener('click',event=>{
   const target=event.target;
   const trigger=target&&target.closest?target.closest('#r00AdminOpen,#r00VoicesAdminOpen,#r00ConfessionsAdminOpen'):null;
   if(!trigger)return;
-  event.preventDefault();event.stopPropagation();
-  const mode=trigger.id==='r00AdminOpen'?'visitors':trigger.id==='r00ConfessionsAdminOpen'?'confessions':trigger.id==='r00ReflectionsAdminOpen'?'reflections':trigger.id==='r00VoicesAdminOpen'?'voices':'reviews';
+  event.preventDefault();event.stopPropagation();if(event.stopImmediatePropagation)event.stopImmediatePropagation();
+  const mode=trigger.id==='r00AdminOpen'?'visitors':trigger.id==='r00ConfessionsAdminOpen'?'confessions':trigger.id==='r00VoicesAdminOpen'?'voices':'reviews';
   openAdmin(mode);
+  modal.hidden=false;modal.removeAttribute('hidden');
+  modal.style.setProperty('display','block','important');
+  modal.style.setProperty('visibility','visible','important');
+  modal.style.setProperty('pointer-events','auto','important');
+  modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');
+  setTimeout(()=>el('r00AdminPin')?.focus(),100);
  },true);
+ const adminOpenButton=el('r00AdminOpen');
+ if(adminOpenButton){
+  adminOpenButton.style.setProperty('position','relative');
+  adminOpenButton.style.setProperty('z-index','10021');
+  adminOpenButton.style.setProperty('pointer-events','auto');
+  adminOpenButton.style.setProperty('touch-action','manipulation');
+ }
  window.__room00SaveReflection=async function(){
   const area=el('blindspotReflectionOneText'),msg=el('blindspotReflectionStatus'),btn=el('blindspotSaveReflection');
   if(!area||!msg||!btn)return;
