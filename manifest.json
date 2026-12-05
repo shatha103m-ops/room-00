@@ -12,10 +12,10 @@
   "theme_color": "#17131b",
   "icons": [
     {
-      "src": "/room-00/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "/room-00/icon-180.png?v=2",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
