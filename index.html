@@ -2119,6 +2119,17 @@ body.r00-article-page-open .r00-article-page-content .r00-article-hero{height:cl
 #room00MemberAuth [hidden]{display:none!important}
 @media(max-width:480px){header{padding:10px 12px}header .logo{font-size:17px}header small{display:none}.r00-member-open{font-size:11px;padding:7px 11px}}
 </style>
+
+<style id="room00-notification-center-style">
+#room00MemberAuth .r00-notification-center{margin:18px 0 12px;padding:14px;border:1px solid #67563b;border-radius:12px;background:linear-gradient(145deg,#201f1c,#101214);text-align:right}
+#room00MemberAuth .r00-notification-head{display:flex;align-items:center;justify-content:space-between;color:#e2c58e;margin-bottom:10px}
+#room00MemberAuth .r00-notification-head button{border:1px solid #67563b;background:#26231e;color:#e4d3b3;border-radius:18px;padding:5px 10px;font-size:11px}
+#room00MemberAuth .r00-notification-item{padding:11px 2px;border-top:1px solid #ffffff12}
+#room00MemberAuth .r00-notification-item b{display:block;color:#f0e4d1;font-size:13px;margin-bottom:4px}
+#room00MemberAuth .r00-notification-item p,#room00MemberAuth .r00-notification-empty{color:#bdb3a4;font-size:12px;line-height:1.8;margin:0}
+#room00MemberAuth .r00-notification-item time{display:block;color:#8f8576;font-size:10px;margin-top:5px}
+#room00MemberAuth .r00-notification-item.unread{border-right:2px solid #c5a36a;padding-right:9px}
+</style>
 </head>
 <body>
 <header><div class="logo">الغرفة <span>00</span></div><div style="display:flex;align-items:center;gap:12px"><small id="r00HeaderTagline">كل باب يخفي حكاية ✦</small><button type="button" id="r00MemberOpen" class="r00-member-open">دخول الأعضاء</button></div></header>
@@ -4740,6 +4751,10 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
    <p>أهلًا بك في مساحتك الخاصة.</p>
    <label for="r00MemberDisplayName">الاسم الظاهر</label><input id="r00MemberDisplayName" type="text" maxlength="60">
    <p id="r00MemberEmail" style="direction:ltr;text-align:center"></p>
+   <section id="r00NotificationCenter" class="r00-notification-center" aria-live="polite">
+    <div class="r00-notification-head"><strong>الإشعارات</strong><button type="button" id="r00NotificationsRefresh">تحديث ↻</button></div>
+    <div id="r00NotificationsList"><p class="r00-notification-empty">لا توجد إشعارات جديدة.</p></div>
+   </section>
    <button class="r00-auth-primary" type="button" id="r00SaveProfile">حفظ الاسم</button>
    <button class="r00-auth-secondary" type="button" id="r00MemberLogout">تسجيل الخروج</button>
   </div>
@@ -4767,7 +4782,28 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   guest.hidden=!!user;member.hidden=!user;
   $('r00MemberOpen').textContent=user?'حسابي':'دخول الأعضاء';
   if(user){$('r00MemberEmail').textContent=user.email||'';$('r00MemberDisplayName').value=profile?.display_name||user.user_metadata?.display_name||'';}
+  if(user)loadNotifications();
  }
+
+ async function loadNotifications(){
+  const holder=$('r00NotificationsList');if(!holder)return;
+  holder.innerHTML='<p class="r00-notification-empty">جارٍ تحميل الإشعارات…</p>';
+  try{
+   const {data,error}=await client.from('room00_notifications').select('id,kind,title,body,target_url,created_at,read_at').order('created_at',{ascending:false}).limit(20);
+   if(error)throw error;
+   if(!data||!data.length){holder.innerHTML='<p class="r00-notification-empty">لا توجد إشعارات حتى الآن. ستظهر هنا تنبيهات حسابك.</p>';return;}
+   holder.innerHTML='';
+   data.forEach(n=>{
+    const item=document.createElement('article');item.className='r00-notification-item'+(n.read_at?'':' unread');
+    const title=document.createElement('b');title.textContent=n.title;
+    const body=document.createElement('p');body.textContent=n.body||'';
+    const time=document.createElement('time');time.textContent=new Date(n.created_at).toLocaleString('ar-SA',{dateStyle:'medium',timeStyle:'short'});
+    item.append(title,body,time);holder.appendChild(item);
+    if(!n.read_at)client.from('room00_notifications').update({read_at:new Date().toISOString()}).eq('id',n.id).then(()=>{});
+   });
+  }catch(err){console.error('ROOM00 notifications:',err);holder.innerHTML='<p class="r00-notification-empty">تعذر تحميل الإشعارات. حاولي التحديث.</p>';}
+ }
+
  async function refreshUser(user){
   if(!user){showUser(null);return;}
   let profile=null;
@@ -4775,6 +4811,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   showUser(user,profile);
  }
  $('r00MemberOpen').addEventListener('click',async()=>{open();const {data}=await client.auth.getUser();await refreshUser(data?.user||null);});
+ $('r00NotificationsRefresh').addEventListener('click',loadNotifications);
  $('r00AuthClose').addEventListener('click',close);
  box.addEventListener('click',e=>{if(e.target===box)close();});
  $('r00ShowLogin').addEventListener('click',()=>tab('login'));
