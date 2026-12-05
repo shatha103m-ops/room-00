@@ -3943,6 +3943,17 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
    <p id="r00VisitorUpdated" style="font-size:10px;color:#a99d8c;margin:10px 0 0;text-align:center">يتم تحديث الأرقام تلقائيًا كل دقيقة</p>
    <p style="font-size:10px;color:#827b73;line-height:1.8;margin:5px 0 0;text-align:center">العداد يبدأ من تاريخ تفعيل الميزة، ويحسب المتصفحات الفريدة تقريبًا وليس الأشخاص بأسمائهم.</p>
   </section>
+  <section id="r00BroadcastPanel" hidden style="margin:16px 0;padding:16px;border:1px solid #806846;border-radius:14px;background:#17151b">
+   <div style="font-size:10px;letter-spacing:1.5px;color:#c5a36a">ROOM 00 · MEMBER ALERT</div>
+   <h3 style="margin:6px 0;color:#f0d7a9;font-size:18px">إرسال إشعار للأعضاء</h3>
+   <p style="font-size:11px;line-height:1.8;color:#bdb2a4">بعد نشر قضية أو تجربة جديدة، اكتبي عنوان التنبيه ورسالة قصيرة لإرسالها إلى حسابات الأعضاء.</p>
+   <label for="r00BroadcastTitle" style="display:block;font-size:12px;color:#d8bd91;margin:10px 0 5px">عنوان الإشعار</label>
+   <input id="r00BroadcastTitle" maxlength="120" placeholder="قضية جديدة تنتظرك…" style="box-sizing:border-box;width:100%;padding:11px;border:1px solid #65533d;border-radius:9px;background:#0c0b10;color:#fff;font:inherit">
+   <label for="r00BroadcastMessage" style="display:block;font-size:12px;color:#d8bd91;margin:10px 0 5px">نص الإشعار</label>
+   <textarea id="r00BroadcastMessage" maxlength="500" rows="3" placeholder="تم فتح ملف جديد في ROOM 00…" style="box-sizing:border-box;width:100%;padding:11px;border:1px solid #65533d;border-radius:9px;background:#0c0b10;color:#fff;font:inherit;resize:vertical"></textarea>
+   <button id="r00BroadcastSend" type="button" style="width:100%;margin-top:12px;padding:12px;border:1px solid #c7a36d;border-radius:24px;background:linear-gradient(120deg,#765b39,#3d3427);color:white;font:inherit">إرسال إلى الأعضاء</button>
+   <p id="r00BroadcastStatus" aria-live="polite" style="font-size:11px;color:#d8bd91;line-height:1.8"></p>
+  </section>
   <div id="r00AdminList" style="margin-top:16px"></div>
   <p id="r00AdminStatus" aria-live="polite" style="min-height:24px;color:#d8bd91;font-size:12px"></p>
  </div>
@@ -3992,6 +4003,20 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   }
   return result;
  }
+ const broadcastButton=el('r00BroadcastSend');
+ broadcastButton?.addEventListener('click',async()=>{
+  const title=el('r00BroadcastTitle').value.trim();
+  const message=el('r00BroadcastMessage').value.trim();
+  const out=el('r00BroadcastStatus');
+  if(!title){out.textContent='اكتبي عنوان الإشعار أولًا.';return;}
+  broadcastButton.disabled=true;broadcastButton.textContent='جارٍ الإرسال…';out.textContent='';
+  try{
+   const result=await adminRequest({action:'broadcast_members',kind:'new_case',title,message,target_url:'/room-00/'});
+   out.textContent=result.sent?'تم إرسال الإشعار إلى '+result.sent+' عضوًا داخل حساباتهم.':'لا توجد حسابات أعضاء لإرسال التنبيه إليها بعد.';
+   if(result.sent){el('r00BroadcastTitle').value='';el('r00BroadcastMessage').value='';}
+  }catch(error){out.textContent=error.message||'تعذر إرسال الإشعار.';}
+  finally{broadcastButton.disabled=false;broadcastButton.textContent='إرسال إلى الأعضاء';}
+ });
  // This panel is displayed only after the existing private admin PIN is accepted.
  let r00StatsPin='',r00StatsTimer=null;
  async function refreshR00VisitorStats(){
@@ -4012,6 +4037,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
  window.__r00LoadVisitorStats=async function(pin){
   r00StatsPin=pin||'';
   const box=el('r00VisitorStats');if(box)box.hidden=false;
+  const broadcast=el('r00BroadcastPanel');if(broadcast)broadcast.hidden=false;
   await refreshR00VisitorStats();
   if(!r00StatsTimer)r00StatsTimer=window.setInterval(()=>{
    const modalNow=el('r00AdminModal');
