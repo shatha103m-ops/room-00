@@ -4983,7 +4983,19 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
     const loaded=await window.__r00LoadVisitorStats?.(pin);
     if(loaded===false)throw new Error('تعذر تحميل إحصائيات الزوار. اضغطي تحديث الآن للمحاولة مجددًا.');
     if(el('r00AdminLogin'))el('r00AdminLogin').hidden=true;
+    const stats=el('r00VisitorStats');
+    if(stats){
+     stats.hidden=false;
+     stats.removeAttribute('hidden');
+     stats.style.setProperty('display','block','important');
+     stats.style.setProperty('visibility','visible','important');
+     stats.style.setProperty('opacity','1','important');
+     stats.style.setProperty('height','auto','important');
+    }
+    const modal=el('r00AdminModal');
+    if(modal){modal.hidden=false;modal.removeAttribute('hidden');modal.style.setProperty('display','block','important');}
     if(status)status.textContent='تم فتح إحصائيات الزوار.';
+    if(stats)stats.scrollIntoView({behavior:'smooth',block:'nearest'});
     return;
    }
    const result=await adminRequest({action:adminMode==='confessions'?'list_confessions':'list_reflections'});
