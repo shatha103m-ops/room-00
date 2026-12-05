@@ -4631,6 +4631,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
 #hiddenRoom #r009New .r9-card{position:relative;min-height:230px;border:1px solid #766344;border-radius:10px;overflow:hidden;background:#17191b center/cover;display:flex;align-items:flex-end;text-align:right;padding:14px;color:#fff;cursor:pointer;isolation:isolate;transition:transform .25s,border-color .25s}
 #hiddenRoom #r009New .r9-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#090a0cf2,transparent 78%)}
 #hiddenRoom #r009New .r9-card:hover{transform:translateY(-4px);border-color:#e0c38e}
+#hiddenRoom #r009New .r9-card.r9-opening{transform:perspective(700px) rotateY(-18deg) scale(.96);filter:brightness(1.35);border-color:#f0d39a}
 #hiddenRoom #r009New .r9-card b{font-size:17px;font-weight:500;color:#f4dfb8}
 #hiddenRoom #r009New .r9-card small{display:block;color:#e2d7c6;font-size:11px;line-height:1.8;margin-top:5px}
 #hiddenRoom #r009New .r9-object{min-height:170px;align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,#29251e,#131619);border-color:#514735}
@@ -4685,7 +4686,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
     if(item.pic)b.style.backgroundImage='linear-gradient(0deg,#090a0cf2,rgba(9,10,12,.12)),url("'+item.pic+'")';
     const text=document.createElement('span');const strong=document.createElement('b');strong.textContent=item.name;text.appendChild(strong);
     if(item.hint){const small=document.createElement('small');small.textContent=item.hint;text.appendChild(small)}
-    b.appendChild(text);b.addEventListener('click',()=>{picks[kind]=item;if(step===1)frame(2,'وصلتِ إلى الغرفة','لا تختاري الأكثر جمالًا… اختاري الشيء الذي اقتربتِ منه أولًا.',objects,'object');else if(step===2)frame(3,'قبل أن تغادري','في هذا المشهد، ما أول تفصيل شدّ انتباهك؟',details,'detail');else reveal();});
+    b.appendChild(text);b.addEventListener('click',()=>{picks[kind]=item;b.classList.add('r9-opening');setTimeout(()=>{if(step===1)frame(2,'وصلتِ إلى الغرفة','لا تختاري الأكثر جمالًا… اختاري الشيء الذي اقتربتِ منه أولًا.',objects,'object');else if(step===2)frame(3,'قبل أن تغادري','في هذا المشهد، ما أول تفصيل شدّ انتباهك؟',details,'detail');else reveal();},240);});
     holder.appendChild(b);
    });
    actions.innerHTML='';
@@ -4713,8 +4714,11 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
    stage.querySelector('#r9Again').onclick=()=>{picks.door=picks.object=picks.detail=null;frame(1,'أي باب جذبك أولًا؟','لا توجد إجابة صحيحة. اختاري الباب الذي توقفتِ عنده بعينك.',doors,'door');};
    stage.querySelector('#r9Close').onclick=()=>{root.hidden=true;const gate=document.getElementById('r009Gate');if(gate)gate.hidden=false;};
   }
+  window.__r009Restart=()=>{picks.door=picks.object=picks.detail=null;frame(1,'أي باب جذبك أولًا؟','لا توجد إجابة صحيحة. اختاري الباب الذي توقفتِ عنده بعينك.',doors,'door');};
   frame(1,'أي باب جذبك أولًا؟','لا توجد إجابة صحيحة. اختاري الباب الذي توقفتِ عنده بعينك.',doors,'door');
  };
+ const originalUnlock=window.unlockBlack;
+ if(typeof originalUnlock==='function')window.unlockBlack=function(){originalUnlock();window.__r009Restart?.();};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
