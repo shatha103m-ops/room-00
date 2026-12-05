@@ -4809,6 +4809,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   $('r00MemberOpen').textContent=user?'حسابي':'دخول الأعضاء';
   if(user){$('r00MemberEmail').textContent=user.email||'';$('r00MemberDisplayName').value=profile?.display_name||user.user_metadata?.display_name||'';}
   if(user)loadNotifications();
+  watchNotifications(user);
  }
 
  async function loadNotifications(){
@@ -4830,6 +4831,15 @@ document.addEventListener('click',e=>{const d=e.target.closest('#cases .place-do
   }catch(err){console.error('ROOM00 notifications:',err);holder.innerHTML='<p class="r00-notification-empty">تعذر تحميل الإشعارات. حاولي التحديث.</p>';}
  }
 
+
+ let notificationChannel=null;
+ async function watchNotifications(user){
+  if(notificationChannel){try{await client.removeChannel(notificationChannel);}catch(e){}notificationChannel=null;}
+  if(!user)return;
+  notificationChannel=client.channel('room00-notifications-'+user.id)
+   .on('postgres_changes',{event:'INSERT',schema:'public',table:'room00_notifications',filter:'user_id=eq.'+user.id},()=>loadNotifications())
+   .subscribe();
+ }
  async function refreshUser(user){
   if(!user){showUser(null);return;}
   let profile=null;
